@@ -1,0 +1,500 @@
+id: go-systems
+title: "AI-Native Systems & Infrastructure Engineer (Go)"
+subtitle: "Architect high-throughput AI gateways, low-latency MCP servers, and durable concurrent agent infrastructure in Go."
+track: go
+status: planned
+audience: "Go backend, platform, and distributed-systems engineers building production AI gateways, tool runtimes, and resilient multi-tenant agent infrastructure."
+prerequisites:
+  - "Comfortable with idiomatic Go (interfaces, context.Context, goroutines, channels, net/http)"
+  - "Familiarity with PostgreSQL, structured logging, and microservice operations"
+stack:
+  - "Go 1.24+ (net/http, errgroup, generics, context cancellation)"
+  - "Official OpenAI, Anthropic & Google GenAI Go SDKs"
+  - "Google ADK for Go, Firebase Genkit (Go) & CloudWeGo Eino"
+  - "Official MCP Go SDK"
+  - "PostgreSQL + pgvector + pgx"
+  - "Temporal Go SDK / Postgres Durable State Machines"
+  - "SSE / gRPC Streaming & OpenTelemetry Go SDK"
+  - "Ollama / LM Studio (Zero-Cost Local Parity)"
+zero_cost_path: "Modules 01-08 can be completed entirely with Ollama / LM Studio or free-tier APIs (Google AI Studio / OpenRouter :free)."
+capstone:
+  name: "Sentinel AI Platform"
+  summary: "A production-grade Go AI gateway and durable workflow runner featuring provider-agnostic tiered routing, concurrent tool sandboxing, stateless HTTP MCP server, hybrid pgx/pgvector retrieval, checkpointed HITL workflows, SSE/gRPC streaming with load shedding, and zero-trust RBAC."
+  spec_path: "./capstone.md"
+
+modules:
+  - number: 1
+    slug: ai-native-architecture-mindset
+    title: "The AI-Native Architecture Mindset"
+    core_skill_layer: "Probabilistic vs. deterministic design"
+    summary: "Apply Go's explicit error handling, strict types, and context deadlines to contain probabilistic LLM behavior inside reliable systems."
+    deliverable: "Refactor an unconstrained LLM proxy into a typed, context-bounded hybrid Go service."
+    lessons:
+      - ref: core/01-ai-native-mindset/01-probabilistic-vs-deterministic
+        title: "Probabilistic vs. Deterministic Design"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/01-ai-native-mindset/02-latency-token-reliability-budgets
+        title: "Latency, Token & Reliability Budgets"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/01-ai-native-mindset/03-anatomy-of-an-ai-request
+        title: "Anatomy of an AI Request Lifecycle"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: go/01-hybrid-architecture-lab/01-context-budgets-and-hybrid-boundaries-go
+        title: "Lab: Hybrid Deterministic Boundaries & context.Context Budgets"
+        track: go
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+      - ref: go/01-hybrid-architecture-lab/02-bootstrapping-sentinel-platform
+        title: "Lab: Bootstrapping Sentinel AI Platform with Clean Interfaces"
+        track: go
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 2
+    slug: model-routing-provider-agnostic-apis
+    title: "Model Routing & Provider-Agnostic APIs"
+    core_skill_layer: "Inference economics & local/cloud parity"
+    summary: "Design a minimal Go ModelClient interface unifying Ollama and official cloud Go SDKs with tiered routing and explicit context accounting."
+    deliverable: "Provider-agnostic Go model router switching cleanly between local Ollama and cloud providers."
+    lessons:
+      - ref: core/02-model-routing-economics/01-provider-agnostic-interfaces
+        title: "Provider-Agnostic APIs & Local/Cloud Parity"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/02-model-routing-economics/02-tiered-model-routing
+        title: "Tiered Model Routing (Small vs. Frontier)"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/02-model-routing-economics/03-context-windows-and-prompt-caching
+        title: "Context Windows, Truncation & Prompt Caching"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: go/02-multi-provider-client/01-unified-go-provider-interface
+        title: "Lab: Unified Go ModelClient Over Ollama & Official Cloud SDKs"
+        track: go
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+      - ref: go/02-multi-provider-client/02-tiered-router-and-context-guard-go
+        title: "Lab: Tiered Router, Context Accounting & Prompt Cache Headers"
+        track: go
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 3
+    slug: structured-outputs-prompts-as-code
+    title: "Structured Outputs & Prompt Engineering as Code"
+    core_skill_layer: "Contracts, schemas & validation"
+    summary: "Embed versioned prompt templates with go:embed and decode LLM responses into strongly typed Go structs with strict JSON Schema validation."
+    deliverable: "Generic Go structured-output decoder with strict JSON Schema validation and bounded repair retries."
+    lessons:
+      - ref: core/03-structured-outputs-prompts/01-prompts-as-versioned-code
+        title: "Treating Prompts as Versioned Code Assets"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/03-structured-outputs-prompts/02-schema-contracts-and-constrained-decoding
+        title: "JSON Schemas & Constrained Decoding"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/03-structured-outputs-prompts/03-schema-drift-and-repair-loops
+        title: "Handling Schema Drift & Self-Healing Validation"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: go/03-typed-json-schema-validators/01-go-embed-prompts-and-generic-decoder
+        title: "Lab: go:embed Prompts & Generic Struct JSON Schema Decoding"
+        track: go
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+      - ref: go/03-typed-json-schema-validators/02-bounded-repair-retry-loop-go
+        title: "Lab: Bounded Self-Healing Validation & DisallowUnknownFields"
+        track: go
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 4
+    slug: tool-calling-function-execution
+    title: "Tool Calling & Function Execution"
+    core_skill_layer: "Action layers & sandboxing"
+    summary: "Build a type-safe, concurrent Go tool executor using errgroup with per-tool timeouts, idempotency keys, and dry-run separation."
+    deliverable: "Concurrent Go tool dispatcher with strict argument validation, timeouts, and idempotent write guards."
+    lessons:
+      - ref: core/04-tool-calling-execution/01-designing-atomic-tool-contracts
+        title: "Designing Clean, Atomic Tool Interfaces"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/04-tool-calling-execution/02-parallel-tools-and-idempotency
+        title: "Parallel Tool Execution & Idempotency"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/04-tool-calling-execution/03-recoverable-errors-and-dry-runs
+        title: "Recoverable Tool Errors & Read/Write Separation"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: go/04-concurrent-tool-executor/01-typed-tool-registry-and-errgroup
+        title: "Lab: Concurrent Tool Execution with errgroup & Deadlines"
+        track: go
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+      - ref: go/04-concurrent-tool-executor/02-idempotency-dry-runs-and-recovery-go
+        title: "Lab: Idempotency Store, Dry-Run Mode & Structured Error Feedback"
+        track: go
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 5
+    slug: mcp-and-agent-interop
+    title: "Model Context Protocol (MCP) & Agent Interop"
+    core_skill_layer: "Standards & ecosystem integration"
+    summary: "Ship ultra-low-overhead stateless HTTP MCP servers and OAuth-hardened clients using the official Go MCP SDK."
+    deliverable: "Single-binary stateless HTTP MCP server and OAuth 2.1 Go MCP client with capability caching."
+    lessons:
+      - ref: core/05-mcp-interop/01-mcp-primitives-tools-resources-prompts
+        title: "MCP Primitives: Tools, Resources & Prompts"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/05-mcp-interop/02-stateless-http-mcp-architecture
+        title: "Stateless HTTP-Native MCP & Capability Discovery"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/05-mcp-interop/03-mcp-auth-oauth-and-scoped-permissions
+        title: "Hardening MCP Auth: OAuth 2.1 & Scoped Tokens"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: go/05-high-perf-mcp-server-go/01-stateless-http-mcp-server-go
+        title: "Lab: Single-Binary Stateless HTTP MCP Server in Go"
+        track: go
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+      - ref: go/05-high-perf-mcp-server-go/02-oauth-middleware-and-mcp-client-go
+        title: "Lab: OAuth 2.1 Middleware & Capability-Cached MCP Client"
+        track: go
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 6
+    slug: context-engineering-modern-rag
+    title: "Context Engineering & Modern RAG"
+    core_skill_layer: "Retrieval, embeddings & memory"
+    summary: "Implement fast concurrent hybrid retrieval using pgx + pgvector + PostgreSQL full-text search, reranking, and deterministic token budgeting."
+    deliverable: "Concurrent pgx + pgvector hybrid search service with RRF fusion, reranking, and context pruner."
+    lessons:
+      - ref: core/06-context-engineering-rag/01-why-naive-rag-fails
+        title: "Why Naive Chunking + Vector Search Fails"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/06-context-engineering-rag/02-hybrid-retrieval-bm25-and-vectors
+        title: "Hybrid Retrieval: BM25 + Vectors + RRF"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/06-context-engineering-rag/03-metadata-filtering-and-reranking
+        title: "Metadata Filtering & Cross-Encoder Reranking"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/06-context-engineering-rag/04-context-budgeting-and-memory-pruning
+        title: "Context Budgeting, Deduplication & Tool Pruning"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: go/06-pgx-pgvector-retrieval-go/01-hybrid-search-pgx-pgvector
+        title: "Lab: Hybrid BM25 + pgvector Retrieval with pgx & RRF"
+        track: go
+        kind: lab
+        duration_target_sec: 300
+        status: planned
+      - ref: go/06-pgx-pgvector-retrieval-go/02-concurrent-reranking-and-budgeting
+        title: "Lab: Concurrent Retrieval Fan-Out & Token-Budgeted Pruning"
+        track: go
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 7
+    slug: stateful-workflows-agent-orchestration
+    title: "Stateful Workflows & Concurrent Orchestration"
+    core_skill_layer: "Graphs, loops & routing"
+    summary: "Build bounded state machines and fan-out/fan-in agent pipelines in idiomatic Go, comparing explicit FSMs with Google ADK for Go and Eino."
+    deliverable: "Bounded cyclic generate -> critique -> refine Go workflow engine with typed state and errgroup parallelism."
+    lessons:
+      - ref: core/07-stateful-agent-orchestration/01-choosing-the-right-abstraction
+        title: "The Agency Ladder: Call -> Chain -> Router -> Graph"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/07-stateful-agent-orchestration/02-bounded-cycles-and-fanout-fanin
+        title: "Fan-Out/Fan-In Parallelism & Bounded Cycles"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/07-stateful-agent-orchestration/03-typed-shared-state-vs-message-arrays
+        title: "Typed Shared State vs. Raw Message Arrays"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: go/07-bounded-fsm-goroutines-go/01-typed-state-machine-and-cycles-go
+        title: "Lab: Bounded Cyclic State Machine in Idiomatic Go"
+        track: go
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+      - ref: go/07-bounded-fsm-goroutines-go/02-parallel-fanout-with-go-adk-eino
+        title: "Lab: Fan-Out/Fan-In Orchestration (Go FSM vs. ADK / Eino)"
+        track: go
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 8
+    slug: durable-execution-hitl
+    title: "Durable Execution & Human-in-the-Loop (HITL)"
+    core_skill_layer: "Reliability & persistence"
+    summary: "Persist workflow checkpoints in Postgres or Temporal Go workflows so multi-step agents survive node restarts and pause cleanly for approvals."
+    deliverable: "Durable Go workflow runner with Postgres/Temporal checkpointing and approval signal resume."
+    lessons:
+      - ref: core/08-durable-execution-hitl/01-checkpointing-and-crash-recovery
+        title: "Checkpointing State for Crash Recovery"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/08-durable-execution-hitl/02-human-in-the-loop-interrupts
+        title: "Human-in-the-Loop Approval Interrupts"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/08-durable-execution-hitl/03-async-queues-and-background-runs
+        title: "Decoupling Slow Agent Runs onto Async Queues"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: go/08-temporal-postgres-workflows-go/01-postgres-checkpoint-store-go
+        title: "Lab: Transactional Postgres Checkpointing & Resume in Go"
+        track: go
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+      - ref: go/08-temporal-postgres-workflows-go/02-temporal-signals-and-hitl-go
+        title: "Lab: Temporal Workflows, Approval Signals & Worker Pools"
+        track: go
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+
+  - number: 9
+    slug: ai-gateway-streaming-sse-grpc
+    title: "High-Throughput AI Gateways, Streaming & Load Shedding"
+    core_skill_layer: "Systems networking, backpressure & resilience"
+    summary: "Build a multi-tenant Go LLM gateway handling SSE and gRPC token streams, backpressure, circuit breakers, and graceful cancellation."
+    deliverable: "Multi-tenant Go AI gateway with SSE/gRPC streaming, provider circuit breakers, and token-bucket load shedding."
+    lessons:
+      - ref: go/09-ai-gateway-streaming-sse-grpc/01-anatomy-of-an-ai-gateway
+        title: "Why Teams Put a Go AI Gateway in Front of Every LLM"
+        track: go
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: go/09-ai-gateway-streaming-sse-grpc/02-sse-and-grpc-token-streaming
+        title: "Lab: Zero-Leak SSE & gRPC Token Streaming with Cancellation"
+        track: go
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+      - ref: go/09-ai-gateway-streaming-sse-grpc/03-circuit-breakers-and-fallback-lanes
+        title: "Lab: Provider Circuit Breakers, Hedging & Fallback Lanes"
+        track: go
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+      - ref: go/09-ai-gateway-streaming-sse-grpc/04-token-bucket-load-shedding
+        title: "Lab: Per-Tenant Token-Bucket Rate Limiting & Load Shedding"
+        track: go
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 10
+    slug: evals-datasets-regression-testing
+    title: "Evals, Datasets & Regression Testing"
+    core_skill_layer: "Quality assurance"
+    summary: "Build fast parallel table-driven Go eval harnesses combining deterministic checks and LLM-as-a-judge rubrics directly inside `go test`."
+    deliverable: "Parallel `go test` eval harness with golden datasets, judge rubrics, and CI pass-rate enforcement."
+    lessons:
+      - ref: core/10-evals-datasets-regression/01-building-golden-datasets
+        title: "Building Golden Datasets from Real Failure Modes"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/10-evals-datasets-regression/02-two-tier-evals-code-and-llm-judges
+        title: "Two-Tier Evals: Deterministic Checks + LLM Judges"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/10-evals-datasets-regression/03-ci-regression-gates-for-prompts
+        title: "Running AI Evals in CI Before Merging Changes"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: go/10-go-test-eval-runner-go/01-parallel-go-test-eval-harness
+        title: "Lab: Parallel Table-Driven go test Eval Runner"
+        track: go
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+      - ref: go/10-go-test-eval-runner-go/02-llm-judge-rubrics-and-ci-gates-go
+        title: "Lab: Calibrated Judge Rubrics & CI Regression Thresholds"
+        track: go
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 11
+    slug: observability-tracing-cost-control
+    title: "Observability, Tracing & Cost Control"
+    core_skill_layer: "Ops, telemetry & FinOps"
+    summary: "Emit OpenTelemetry GenAI spans and Prometheus metrics from Go services, enforce semantic caching, and prevent runaway spend."
+    deliverable: "OpenTelemetry + metrics instrumented Sentinel AI Platform with Redis/Postgres semantic caching and cost caps."
+    lessons:
+      - ref: core/11-observability-cost-control/01-opentelemetry-genai-conventions
+        title: "Vendor-Neutral Tracing with OpenTelemetry GenAI"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/11-observability-cost-control/02-debugging-multi-turn-agent-traces
+        title: "Debugging Multi-Turn Traces vs. Single-Span Latency"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/11-observability-cost-control/03-rate-limits-caching-and-token-caps
+        title: "429 Backoff, Semantic Caching & Per-User Caps"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: go/11-otel-collector-rate-limits-go/01-otel-go-genai-middleware
+        title: "Lab: OpenTelemetry GenAI Tracing & Metrics Middleware in Go"
+        track: go
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+      - ref: go/11-otel-collector-rate-limits-go/02-backoff-semantic-cache-and-quotas-go
+        title: "Lab: Jittered 429 Backoff, Semantic Cache & Tenant Spend Quotas"
+        track: go
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 12
+    slug: security-guardrails-production-deployment
+    title: "Security, Guardrails & Production Deployment"
+    core_skill_layer: "Safety & shipping"
+    summary: "Build a zero-trust policy engine outside the prompt, defend against indirect injection, scrub PII logs, and ship distroless Go binaries."
+    deliverable: "Production-hardened distroless Sentinel AI Platform with RBAC policy middleware and canary rollout config."
+    lessons:
+      - ref: core/12-security-guardrails-prod/01-prompt-and-indirect-injection-defense
+        title: "Defending Against Direct & Indirect Prompt Injection"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/12-security-guardrails-prod/02-enforcing-rbac-outside-the-prompt
+        title: "Never Trust the Prompt: Code-Level Tool RBAC"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/12-security-guardrails-prod/03-pii-redaction-and-zero-downtime-rollouts
+        title: "PII Redaction, Secret Isolation & Safe Rollouts"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: go/12-policy-engine-prod-hardening-go/01-zero-trust-rbac-policy-middleware
+        title: "Lab: Zero-Trust Tool RBAC & Injection Defenses in Go"
+        track: go
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+      - ref: go/12-policy-engine-prod-hardening-go/02-pii-slog-scrubber-and-distroless-ship
+        title: "Lab: PII slog Redaction, Distroless Builds & Safe Rollouts"
+        track: go
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+recommended_kits:
+  - ref: kits/go-official-sdks
+    module_numbers: [2, 3]
+    reason: "Clean adapter over official OpenAI, Anthropic, and Google GenAI Go SDKs."
+  - ref: kits/go-google-adk
+    module_numbers: [7, 8]
+    reason: "Typed multi-agent orchestration and session runners using Google ADK for Go."
+  - ref: kits/go-genkit-and-eino
+    module_numbers: [4, 7]
+    reason: "Comparing Firebase Genkit (Go) and CloudWeGo Eino against custom Go FSMs."
+  - ref: kits/cross-mcp-deep-dive
+    module_numbers: [5]
+    reason: "High-performance stateless HTTP MCP servers and OAuth 2.1 across languages."
+  - ref: kits/cross-temporal-ai-agents
+    module_numbers: [8]
+    reason: "Battle-tested durable agent execution with Temporal's native Go SDK."
+  - ref: kits/cross-otel-genai-stack
+    module_numbers: [11]
+    reason: "Vendor-neutral OTel Collector + Langfuse telemetry pipelines."

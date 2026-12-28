@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# HyperFrames rendered outputs & local artifacts
+# Keep source compositions, SPEC.md, hyperframes.json, and small static assets in git.
+**/video/**/*.mp4
+**/video/**/*.mov
+**/video/**/*.webm
+**/video/out/
+**/video/renders/
+.hyperframes/
+**/.hyperframes/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python labs
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Go labs
+*.exe
+*.test
+*.out
+dist/
+build/
+
+# Logs & temporary files
+*.log
+tmp/
+.tmp/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/settings.json

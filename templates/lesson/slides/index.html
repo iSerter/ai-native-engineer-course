@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sample Lesson: Deterministic Wrappers Around LLMs — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../packages/slide-deck/slide-deck.css" />
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- Slide 1: Title -->
+      <section class="slide" data-layout="title">
+        <p class="eyebrow">CORE ARCHITECTURE · LESSON 01</p>
+        <h1>Sample Lesson: Deterministic Wrappers Around LLMs</h1>
+        <p class="lead">
+          How AI-Native Engineers turn probabilistic model outputs into predictable, production-grade software.
+        </p>
+        <div class="deck-hud-group">
+          <span class="badge badge-deterministic">Deterministic Contracts</span>
+          <span class="badge badge-probabilistic">Probabilistic Reasoning</span>
+          <span class="badge badge-action">Safe Actions</span>
+        </div>
+        <aside class="notes">
+          Open with a real production failure: an unconstrained LLM returning prose when downstream code expected strict JSON.
+        </aside>
+      </section>
+
+      <!-- Slide 2: Mental Model -->
+      <section class="slide" data-layout="diagram">
+        <p class="eyebrow">MENTAL MODEL</p>
+        <h2>The AI Request Lifecycle</h2>
+        <div class="flow-row">
+          <div class="flow-node card-deterministic step">
+            <span class="badge badge-deterministic">01</span>
+            <h3>Typed Input</h3>
+            <p>Validate &amp; authorize in code</p>
+          </div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node card-probabilistic step">
+            <span class="badge badge-probabilistic">02</span>
+            <h3>Bounded LLM</h3>
+            <p>Reason, classify, synthesize</p>
+          </div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node card-deterministic step">
+            <span class="badge badge-deterministic">03</span>
+            <h3>Schema Gate</h3>
+            <p>Parse, validate, retry or fallback</p>
+          </div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node card-action step">
+            <span class="badge badge-action">04</span>
+            <h3>Safe Action</h3>
+            <p>Idempotent tool execution</p>
+          </div>
+        </div>
+        <aside class="notes">
+          Walk left-to-right revealing each step. Emphasize that only Step 02 is probabilistic; Steps 01, 03, and 04 remain deterministic engineering.
+        </aside>
+      </section>
+
+      <!-- Slide 3: Comparison -->
+      <section class="slide" data-layout="comparison">
+        <p class="eyebrow">ARCHITECTURE SHIFT</p>
+        <h2>Prompt-Only vs. AI-Native Design</h2>
+        <div class="grid-2">
+          <div class="card card-guardrail">
+            <span class="badge badge-guardrail">Fragile Pattern</span>
+            <h3>Prompt-Only App</h3>
+            <ul>
+              <li>Business rules buried in system prompts</li>
+              <li>Unchecked free-text outputs parsed with regex</li>
+              <li>No retry caps, token budgets, or evals</li>
+            </ul>
+          </div>
+          <div class="card card-deterministic">
+            <span class="badge badge-deterministic">AI-Native Pattern</span>
+            <h3>Deterministic Wrapper</h3>
+            <ul>
+              <li>RBAC, policy, and routing enforced in code</li>
+              <li>Typed schema contracts with repair loops</li>
+              <li>Observable spans, budgets, and CI regression evals</li>
+            </ul>
+          </div>
+        </div>
+        <aside class="notes">
+          Contrast the prototype mindset against production engineering. Keep each side to 3 crisp bullets.
+        </aside>
+      </section>
+
+      <!-- Slide 4: Takeaway -->
+      <section class="slide" data-layout="takeaway">
+        <p class="eyebrow">KEY TAKEAWAY</p>
+        <h2>Wrap every probabilistic model call in deterministic software contracts.</h2>
+        <p class="lead">
+          Let code handle rules, types, and permissions—so the model only does what models do best.
+        </p>
+        <aside class="notes">
+          Land on the single memorable engineering thesis that bridges directly into the HyperFrames explainer closing frame.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+  <script type="module" src="../../../packages/slide-deck/slide-deck.js"></script>
+</body>
+</html>

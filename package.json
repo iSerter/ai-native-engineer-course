@@ -1,0 +1,28 @@
+{
+  "name": "ai-native-engineer-course",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Modular AI-Native Engineer courses (TypeScript Full-Stack, Python Agents, Go Systems + AI Agent SDK Kits) with Markdown tutorials, HTML/CSS slideshows, and HyperFrames motion graphics explainer videos.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "validate": "node tooling/validate.mjs",
+    "status": "node tooling/status.mjs",
+    "new:module": "node tooling/scaffold.mjs module",
+    "new:lesson": "node tooling/scaffold.mjs lesson",
+    "tokens:sync": "node tooling/sync-tokens.mjs",
+    "slides:dev": "node packages/slide-deck/dev-server.mjs",
+    "video:check": "node tooling/video.mjs check",
+    "video:lint": "node tooling/video.mjs lint",
+    "video:preview": "node tooling/video.mjs preview",
+    "video:snapshot": "node tooling/video.mjs snapshot"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "yaml": "^2.7.1"
+  }
+}

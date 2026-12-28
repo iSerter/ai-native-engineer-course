@@ -1,0 +1,236 @@
+#!/usr/bin/env node
+/**
+ * Validates course, module, lesson, and template manifests against JSON schemas
+ * and checks cross-references and deliverable existence.
+ */
+
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import YAML from "yaml";
+import Ajv2020 from "ajv/dist/2020.js";
+import addFormats from "ajv-formats";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, "..");
+
+const ajv = new Ajv2020({ allErrors: true, strict: false });
+addFormats(ajv);
+
+function loadSchema(name) {
+  const schemaPath = path.join(REPO_ROOT, "schemas", name);
+  return ajv.compile(JSON.parse(fs.readFileSync(schemaPath, "utf8")));
+}
+
+const validateCourse = loadSchema("course.schema.json");
+const validateModule = loadSchema("module.schema.json");
+const validateLesson = loadSchema("lesson.schema.json");
+
+const errors = [];
+const counts = { courses: 0, modules: 0, lessons: 0, templates: 0 };
+
+function rel(filePath) {
+  return path.relative(REPO_ROOT, filePath).replaceAll(path.sep, "/");
+}
+
+function parseYamlFile(filePath) {
+  try {
+    return YAML.parse(fs.readFileSync(filePath, "utf8"));
+  } catch (err) {
+    errors.push(`${rel(filePath)}: YAML parse error — ${err.message}`);
+    return null;
+  }
+}
+
+function formatAjvErrors(filePath, ajvErrors) {
+  for (const err of ajvErrors || []) {
+    const loc = err.instancePath || "(root)";
+    errors.push(`${rel(filePath)}: ${loc} ${err.message}`);
+  }
+}
+
+function findFilesNamed(dir, filename, results = []) {
+  if (!fs.existsSync(dir)) return results;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === "node_modules" || entry.name === ".git" || entry.name === ".hyperframes") {
+      continue;
+    }
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      findFilesNamed(full, filename, results);
+    } else if (entry.name === filename) {
+      results.push(full);
+    }
+  }
+  return results.sort();
+}
+
+function refToLessonDir(lessonRef) {
+  const [track, modSlug, lessonSlug] = lessonRef.split("/");
+  return path.join(REPO_ROOT, "modules", track, modSlug, "lessons", lessonSlug);
+}
+
+// 1. Validate template lesson
+const templateLessonPath = path.join(REPO_ROOT, "templates", "lesson", "lesson.yaml");
+if (fs.existsSync(templateLessonPath)) {
+  counts.templates++;
+  const data = parseYamlFile(templateLessonPath);
+  if (data && !validateLesson(data)) {
+    formatAjvErrors(templateLessonPath, validateLesson.errors);
+  }
+  const tplDir = path.dirname(templateLessonPath);
+  for (const reqFile of [
+    "tutorial.md",
+    "slides/index.html",
+    "video/index.html",
+    "video/hyperframes.json",
+    "video/SPEC.md",
+    "video/assets/styles/tokens.css",
+  ]) {
+    if (!fs.existsSync(path.join(tplDir, reqFile))) {
+      errors.push(`templates/lesson: missing required starter file ${reqFile}`);
+    }
+  }
+} else {
+  errors.push("templates/lesson/lesson.yaml is missing");
+}
+
+// 2. Validate courses/*/course.yaml
+const courseFiles = findFilesNamed(path.join(REPO_ROOT, "courses"), "course.yaml");
+const courseIds = new Set();
+
+for (const filePath of courseFiles) {
+  counts.courses++;
+  const course = parseYamlFile(filePath);
+  if (!course) continue;
+
+  if (!validateCourse(course)) {
+    formatAjvErrors(filePath, validateCourse.errors);
+    continue;
+  }
+
+  if (courseIds.has(course.id)) {
+    errors.push(`${rel(filePath)}: duplicate course id "${course.id}"`);
+  }
+  courseIds.add(course.id);
+
+  // Check capstone spec file exists
+  const specAbs = path.resolve(path.dirname(filePath), course.capstone.spec_path);
+  if (!fs.existsSync(specAbs)) {
+    errors.push(`${rel(filePath)}: capstone.spec_path not found (${course.capstone.spec_path})`);
+  }
+
+  // Check module numbering and lesson uniqueness within course
+  const seenLessonRefs = new Set();
+  const seenModuleNumbers = new Set();
+
+  for (const mod of course.modules) {
+    if (seenModuleNumbers.has(mod.number)) {
+      errors.push(`${rel(filePath)}: duplicate module number ${mod.number}`);
+    }
+    seenModuleNumbers.add(mod.number);
+
+    for (const lesson of mod.lessons) {
+      if (seenLessonRefs.has(lesson.ref)) {
+        errors.push(`${rel(filePath)}: duplicate lesson ref "${lesson.ref}"`);
+      }
+      seenLessonRefs.add(lesson.ref);
+
+      const refTrack = lesson.ref.split("/")[0];
+      if (refTrack !== lesson.track) {
+        errors.push(
+          `${rel(filePath)}: lesson "${lesson.ref}" has track "${lesson.track}" which mismatches ref prefix "${refTrack}"`
+        );
+      }
+
+      if (lesson.status !== "planned") {
+        const dir = refToLessonDir(lesson.ref);
+        if (!fs.existsSync(path.join(dir, "lesson.yaml"))) {
+          errors.push(
+            `${rel(filePath)}: lesson "${lesson.ref}" has status "${lesson.status}" but ${rel(dir)}/lesson.yaml does not exist`
+          );
+        }
+      }
+    }
+  }
+}
+
+// 3. Validate modules/*/*/module.yaml
+const moduleFiles = findFilesNamed(path.join(REPO_ROOT, "modules"), "module.yaml");
+const moduleIds = new Set();
+
+for (const filePath of moduleFiles) {
+  counts.modules++;
+  const mod = parseYamlFile(filePath);
+  if (!mod) continue;
+
+  if (!validateModule(mod)) {
+    formatAjvErrors(filePath, validateModule.errors);
+    continue;
+  }
+
+  if (moduleIds.has(mod.id)) {
+    errors.push(`${rel(filePath)}: duplicate module id "${mod.id}"`);
+  }
+  moduleIds.add(mod.id);
+
+  const modDir = path.dirname(filePath);
+  for (const lessonSlug of mod.lessons) {
+    const lessonManifest = path.join(modDir, "lessons", lessonSlug, "lesson.yaml");
+    if (!fs.existsSync(lessonManifest)) {
+      errors.push(`${rel(filePath)}: listed lesson "${lessonSlug}" missing at ${rel(lessonManifest)}`);
+    }
+  }
+}
+
+// 4. Validate modules/**/lessons/*/lesson.yaml
+const lessonFiles = findFilesNamed(path.join(REPO_ROOT, "modules"), "lesson.yaml");
+const lessonIds = new Set();
+
+for (const filePath of lessonFiles) {
+  counts.lessons++;
+  const lesson = parseYamlFile(filePath);
+  if (!lesson) continue;
+
+  if (!validateLesson(lesson)) {
+    formatAjvErrors(filePath, validateLesson.errors);
+    continue;
+  }
+
+  if (lessonIds.has(lesson.id)) {
+    errors.push(`${rel(filePath)}: duplicate lesson id "${lesson.id}"`);
+  }
+  lessonIds.add(lesson.id);
+
+  if (lesson.status !== "planned") {
+    const dir = path.dirname(filePath);
+    if (lesson.deliverables.tutorial && !fs.existsSync(path.join(dir, "tutorial.md"))) {
+      errors.push(`${rel(filePath)}: missing tutorial.md`);
+    }
+    if (lesson.deliverables.slides && !fs.existsSync(path.join(dir, "slides", "index.html"))) {
+      errors.push(`${rel(filePath)}: missing slides/index.html`);
+    }
+    if (lesson.deliverables.video) {
+      for (const vf of ["video/index.html", "video/hyperframes.json", "video/SPEC.md"]) {
+        if (!fs.existsSync(path.join(dir, vf))) {
+          errors.push(`${rel(filePath)}: missing ${vf}`);
+        }
+      }
+    }
+    if (lesson.deliverables.lab && !fs.existsSync(path.join(dir, "lab"))) {
+      errors.push(`${rel(filePath)}: deliverables.lab is true but lab/ directory is missing`);
+    }
+  }
+}
+
+if (errors.length > 0) {
+  console.error(`\n✗ Validation failed with ${errors.length} error(s):\n`);
+  for (const err of errors) {
+    console.error(`  - ${err}`);
+  }
+  process.exit(1);
+}
+
+console.log(
+  `✓ Validation passed (${counts.courses} courses, ${counts.modules} modules, ${counts.lessons} lessons, ${counts.templates} template).`
+);

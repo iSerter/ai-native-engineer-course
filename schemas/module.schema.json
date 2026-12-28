@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-native-engineer.local/schemas/module.schema.json",
+  "title": "Module Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "track",
+    "title",
+    "summary",
+    "status",
+    "learning_objectives",
+    "lessons"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(core|ts|py|go|kits)/[a-z0-9-]+$"
+    },
+    "track": {
+      "type": "string",
+      "enum": ["core", "ts", "py", "go", "kits"]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10
+    },
+    "status": {
+      "type": "string",
+      "enum": ["planned", "drafting", "in_review", "published"]
+    },
+    "learning_objectives": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 5 }
+    },
+    "lessons": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9]{2}-[a-z0-9-]+$"
+      }
+    }
+  }
+}

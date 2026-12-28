@@ -1,0 +1,504 @@
+id: typescript-fullstack
+title: "AI-Native Full-Stack Engineer (TypeScript)"
+subtitle: "From calling an LLM API to shipping reliable, observable, cost-controlled AI-native web products."
+track: ts
+status: planned
+audience: "Full-stack TypeScript/Node.js/Next.js developers who build APIs, databases, and UIs and want to ship production AI features and agentic workflows."
+prerequisites:
+  - "Comfortable with TypeScript, async/await, and REST or RPC APIs"
+  - "Basic familiarity with SQL/PostgreSQL and React or Next.js"
+stack:
+  - "TypeScript 5+ & Node.js 22+"
+  - "Next.js / React (Streaming & Generative UI)"
+  - "Zod (Typed Contracts & Schema Validation)"
+  - "PostgreSQL + pgvector + Drizzle ORM"
+  - "Vercel AI SDK, LangGraph.js & Mastra"
+  - "Official MCP TypeScript SDK"
+  - "OpenTelemetry GenAI & Langfuse"
+  - "Ollama / LM Studio (Zero-Cost Local Parity)"
+zero_cost_path: "Modules 01-08 can be completed entirely with Ollama / LM Studio or free-tier APIs (Google AI Studio / OpenRouter :free)."
+bonus_track: "Indie Maker / Solo Builder self-hosted Docker stack (local embeddings + OpenTelemetry/Langfuse on a single VPS) integrated into Modules 02 and 11."
+capstone:
+  name: "Atlas Workspace"
+  summary: "An evolving full-stack autonomous research & workflow workspace that begins as a single structured extraction endpoint and ends as a deployed, evaluated, streaming multi-agent app with MCP support and human-in-the-loop approvals."
+  spec_path: "./capstone.md"
+
+modules:
+  - number: 1
+    slug: ai-native-architecture-mindset
+    title: "The AI-Native Architecture Mindset"
+    core_skill_layer: "Probabilistic vs. deterministic design"
+    summary: "Understand why AI apps fail when treated like CRUD, and learn how to wrap probabilistic LLM steps inside deterministic TypeScript boundaries."
+    deliverable: "Refactor a chat-only spec into a hybrid rule + LLM architecture for Atlas Workspace."
+    lessons:
+      - ref: core/01-ai-native-mindset/01-probabilistic-vs-deterministic
+        title: "Probabilistic vs. Deterministic Design"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/01-ai-native-mindset/02-latency-token-reliability-budgets
+        title: "Latency, Token & Reliability Budgets"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/01-ai-native-mindset/03-anatomy-of-an-ai-request
+        title: "Anatomy of an AI Request Lifecycle"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: ts/01-hybrid-architecture-lab/01-refactoring-chat-spec-to-hybrid-ts
+        title: "Lab: Refactoring a Chat Spec into Hybrid TS Boundaries"
+        track: ts
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+      - ref: ts/01-hybrid-architecture-lab/02-bootstrapping-atlas-workspace
+        title: "Lab: Bootstrapping Atlas Workspace & Request Envelopes"
+        track: ts
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 2
+    slug: model-routing-provider-agnostic-apis
+    title: "Model Routing & Provider-Agnostic APIs"
+    core_skill_layer: "Inference economics & local/cloud parity"
+    summary: "Eliminate vendor lock-in with OpenAI-compatible adapters, tiered model routing, explicit context window guards, and prompt caching."
+    deliverable: "Unified TypeScript LLM client switching cleanly between Ollama and cloud providers with tiered routing."
+    lessons:
+      - ref: core/02-model-routing-economics/01-provider-agnostic-interfaces
+        title: "Provider-Agnostic APIs & Local/Cloud Parity"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/02-model-routing-economics/02-tiered-model-routing
+        title: "Tiered Model Routing (Small vs. Frontier)"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/02-model-routing-economics/03-context-windows-and-prompt-caching
+        title: "Context Windows, Truncation & Prompt Caching"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: ts/02-provider-agnostic-router/01-unified-client-ollama-and-cloud
+        title: "Lab: Building a Unified Ollama + Cloud Client in TypeScript"
+        track: ts
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+      - ref: ts/02-provider-agnostic-router/02-tiered-router-and-context-guard
+        title: "Lab: Tiered Model Router & Explicit Context Window Guards"
+        track: ts
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 3
+    slug: structured-outputs-prompts-as-code
+    title: "Structured Outputs & Prompt Engineering as Code"
+    core_skill_layer: "Contracts, schemas & validation"
+    summary: "Version prompts like source code and enforce strict Zod schemas with streaming JSON parsing and bounded self-healing retry loops."
+    deliverable: "Zod-validated extraction pipeline with automatic retry-on-parse-failure."
+    lessons:
+      - ref: core/03-structured-outputs-prompts/01-prompts-as-versioned-code
+        title: "Treating Prompts as Versioned Code Assets"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/03-structured-outputs-prompts/02-schema-contracts-and-constrained-decoding
+        title: "JSON Schemas & Constrained Decoding"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/03-structured-outputs-prompts/03-schema-drift-and-repair-loops
+        title: "Handling Schema Drift & Self-Healing Validation"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: ts/03-zod-contracts-and-retries/01-zod-structured-extraction-pipeline
+        title: "Lab: Zod-Validated Structured Extraction Pipeline"
+        track: ts
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+      - ref: ts/03-zod-contracts-and-retries/02-self-healing-parse-retry-loop
+        title: "Lab: Self-Healing Validation & Partial Stream Parsing"
+        track: ts
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 4
+    slug: tool-calling-function-execution
+    title: "Tool Calling & Function Execution"
+    core_skill_layer: "Action layers & sandboxing"
+    summary: "Move from text generation to safe real-world actions with atomic tool schemas, parallel execution, idempotency, and dry-run modes."
+    deliverable: "Validated read/write TypeScript tool registry with strict argument checks and dry-run separation."
+    lessons:
+      - ref: core/04-tool-calling-execution/01-designing-atomic-tool-contracts
+        title: "Designing Clean, Atomic Tool Interfaces"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/04-tool-calling-execution/02-parallel-tools-and-idempotency
+        title: "Parallel Tool Execution & Idempotency"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/04-tool-calling-execution/03-recoverable-errors-and-dry-runs
+        title: "Recoverable Tool Errors & Read/Write Separation"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: ts/04-safe-tool-registry-ts/01-typed-tool-registry-with-zod
+        title: "Lab: Typed Tool Registry with Parallel Execution"
+        track: ts
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+      - ref: ts/04-safe-tool-registry-ts/02-idempotency-dry-runs-and-recovery
+        title: "Lab: Idempotency Keys, Dry-Run Mode & Recoverable Errors"
+        track: ts
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 5
+    slug: mcp-and-agent-interop
+    title: "Model Context Protocol (MCP) & Agent Interop"
+    core_skill_layer: "Standards & ecosystem integration"
+    summary: "Build stateless HTTP-native MCP servers and clients with capability discovery, caching, graceful degradation, and OAuth 2.1 auth."
+    deliverable: "Stateless TypeScript MCP server exposing Atlas Workspace tools and resources with scoped OAuth auth."
+    lessons:
+      - ref: core/05-mcp-interop/01-mcp-primitives-tools-resources-prompts
+        title: "MCP Primitives: Tools, Resources & Prompts"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/05-mcp-interop/02-stateless-http-mcp-architecture
+        title: "Stateless HTTP-Native MCP & Capability Discovery"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/05-mcp-interop/03-mcp-auth-oauth-and-scoped-permissions
+        title: "Hardening MCP Auth: OAuth 2.1 & Scoped Tokens"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: ts/05-stateless-mcp-server-ts/01-building-http-mcp-server-ts
+        title: "Lab: Stateless HTTP MCP Server with Official TS SDK"
+        track: ts
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+      - ref: ts/05-stateless-mcp-server-ts/02-connecting-mcp-client-with-oauth
+        title: "Lab: Connecting Atlas to External MCP Servers with OAuth"
+        track: ts
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 6
+    slug: context-engineering-modern-rag
+    title: "Context Engineering & Modern RAG"
+    core_skill_layer: "Retrieval, embeddings & memory"
+    summary: "Move beyond naive vector search with BM25 + pgvector hybrid retrieval, metadata filtering, reranking, and context token budgeting."
+    deliverable: "Hybrid search (full-text + pgvector) pipeline with reranking and context pruning in PostgreSQL."
+    lessons:
+      - ref: core/06-context-engineering-rag/01-why-naive-rag-fails
+        title: "Why Naive Chunking + Vector Search Fails"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/06-context-engineering-rag/02-hybrid-retrieval-bm25-and-vectors
+        title: "Hybrid Retrieval: BM25 + Vectors + RRF"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/06-context-engineering-rag/03-metadata-filtering-and-reranking
+        title: "Metadata Filtering & Cross-Encoder Reranking"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/06-context-engineering-rag/04-context-budgeting-and-memory-pruning
+        title: "Context Budgeting, Deduplication & Tool Pruning"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: ts/06-hybrid-rag-pgvector-ts/01-hybrid-search-pgvector-drizzle
+        title: "Lab: Hybrid BM25 + pgvector Search with Drizzle"
+        track: ts
+        kind: lab
+        duration_target_sec: 300
+        status: planned
+      - ref: ts/06-hybrid-rag-pgvector-ts/02-reranking-and-context-budgeter
+        title: "Lab: Reranking & Token-Budgeted Context Assembly"
+        track: ts
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 7
+    slug: stateful-workflows-agent-orchestration
+    title: "Stateful Workflows & Agent Orchestration"
+    core_skill_layer: "Graphs, loops & routing"
+    summary: "Choose the right orchestration abstraction and build typed fan-out/fan-in and bounded cyclic workflows using LangGraph.js / Mastra."
+    deliverable: "Cyclic generate -> critique -> refine research workflow with explicit max-iteration caps."
+    lessons:
+      - ref: core/07-stateful-agent-orchestration/01-choosing-the-right-abstraction
+        title: "The Agency Ladder: Call -> Chain -> Router -> Graph"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/07-stateful-agent-orchestration/02-bounded-cycles-and-fanout-fanin
+        title: "Fan-Out/Fan-In Parallelism & Bounded Cycles"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/07-stateful-agent-orchestration/03-typed-shared-state-vs-message-arrays
+        title: "Typed Shared State vs. Raw Message Arrays"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: ts/07-graphs-and-workflows-ts/01-generate-critique-refine-graph
+        title: "Lab: Cyclic Generate-Critique-Refine Workflow (LangGraph.js / Mastra)"
+        track: ts
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+      - ref: ts/07-graphs-and-workflows-ts/02-parallel-research-fanout-fanin
+        title: "Lab: Parallel Fan-Out/Fan-In with Typed Shared State"
+        track: ts
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 8
+    slug: durable-execution-hitl
+    title: "Durable Execution & Human-in-the-Loop (HITL)"
+    core_skill_layer: "Reliability & persistence"
+    summary: "Persist workflow state to Postgres/SQLite, pause before high-stakes actions for human approval, and move slow runs to background queues."
+    deliverable: "Checkpointed workflow with approval interrupts and background queue execution that survives restarts."
+    lessons:
+      - ref: core/08-durable-execution-hitl/01-checkpointing-and-crash-recovery
+        title: "Checkpointing State for Crash Recovery"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/08-durable-execution-hitl/02-human-in-the-loop-interrupts
+        title: "Human-in-the-Loop Approval Interrupts"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/08-durable-execution-hitl/03-async-queues-and-background-runs
+        title: "Decoupling Slow Agent Runs onto Async Queues"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: ts/08-checkpoints-queues-hitl-ts/01-postgres-checkpointing-and-resume
+        title: "Lab: Postgres Checkpointing & Mid-Run Crash Recovery"
+        track: ts
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+      - ref: ts/08-checkpoints-queues-hitl-ts/02-approval-interrupts-and-job-queue
+        title: "Lab: Approval Interrupts & Async Worker Queue"
+        track: ts
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+
+  - number: 9
+    slug: ai-native-product-ux-streaming-ui
+    title: "AI-Native Product UX & Streaming Interfaces"
+    core_skill_layer: "Frontend ergonomics & trust"
+    summary: "Go beyond raw chat boxes with streaming structured objects, live tool-call states, inline citations, undo controls, and Generative UI."
+    deliverable: "Streaming Next.js/React interface with tool status indicators, inline citations, and approval diff cards."
+    lessons:
+      - ref: ts/09-ai-native-ux-streaming-ui/01-beyond-the-chat-box
+        title: "Beyond the Chat Box: Designing AI-Native Surfaces"
+        track: ts
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: ts/09-ai-native-ux-streaming-ui/02-streaming-tokens-and-partial-objects
+        title: "Lab: Streaming Tokens, Partial Objects & Tool Status States"
+        track: ts
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+      - ref: ts/09-ai-native-ux-streaming-ui/03-inline-citations-and-uncertainty-ux
+        title: "Lab: Inline Citations, Failure States & One-Click Undo/Edit"
+        track: ts
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+      - ref: ts/09-ai-native-ux-streaming-ui/04-generative-ui-approval-cards
+        title: "Lab: Generative UI for Interactive HITL Approval Diffs"
+        track: ts
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+
+  - number: 10
+    slug: evals-datasets-regression-testing
+    title: "Evals, Datasets & Regression Testing"
+    core_skill_layer: "Quality assurance"
+    summary: "Replace vibes-based testing with golden datasets, deterministic assertions, calibrated LLM-as-a-judge rubrics, and CI regression gates."
+    deliverable: "CI-ready TypeScript eval suite combining deterministic assertions and LLM-as-a-judge rubrics."
+    lessons:
+      - ref: core/10-evals-datasets-regression/01-building-golden-datasets
+        title: "Building Golden Datasets from Real Failure Modes"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/10-evals-datasets-regression/02-two-tier-evals-code-and-llm-judges
+        title: "Two-Tier Evals: Deterministic Checks + LLM Judges"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/10-evals-datasets-regression/03-ci-regression-gates-for-prompts
+        title: "Running AI Evals in CI Before Merging Changes"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: ts/10-ci-eval-harness-ts/01-deterministic-and-judge-eval-suite
+        title: "Lab: Building a Two-Tier Eval Harness in TypeScript"
+        track: ts
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+      - ref: ts/10-ci-eval-harness-ts/02-github-actions-eval-gate
+        title: "Lab: Gating Prompt & Model PRs in GitHub Actions"
+        track: ts
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 11
+    slug: observability-tracing-cost-control
+    title: "Observability, Tracing & Cost Control"
+    core_skill_layer: "Ops, telemetry & FinOps"
+    summary: "Instrument once with OpenTelemetry GenAI conventions, trace multi-turn agent bugs, and enforce 429 backoff, semantic caching, and token caps."
+    deliverable: "OpenTelemetry-instrumented Atlas Workspace with token budgets, semantic caching, and self-hosted Docker telemetry option."
+    lessons:
+      - ref: core/11-observability-cost-control/01-opentelemetry-genai-conventions
+        title: "Vendor-Neutral Tracing with OpenTelemetry GenAI"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/11-observability-cost-control/02-debugging-multi-turn-agent-traces
+        title: "Debugging Multi-Turn Traces vs. Single-Span Latency"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/11-observability-cost-control/03-rate-limits-caching-and-token-caps
+        title: "429 Backoff, Semantic Caching & Per-User Caps"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: ts/11-otel-tracing-and-budgets-ts/01-otel-instrumentation-and-langfuse
+        title: "Lab: OpenTelemetry GenAI Spans & Self-Hosted Collector"
+        track: ts
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+      - ref: ts/11-otel-tracing-and-budgets-ts/02-backoff-caching-and-user-budgets
+        title: "Lab: 429 Backoff, Fallback Providers & Per-User Token Caps"
+        track: ts
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 12
+    slug: security-guardrails-production-deployment
+    title: "Security, Guardrails & Production Deployment"
+    core_skill_layer: "Safety & shipping"
+    summary: "Defend against prompt and indirect injection, enforce RBAC in tool code outside the prompt, redact PII, and ship with safe rollouts."
+    deliverable: "Production-hardened Atlas Workspace with code-level RBAC, PII log redaction, and deployment checklist."
+    lessons:
+      - ref: core/12-security-guardrails-prod/01-prompt-and-indirect-injection-defense
+        title: "Defending Against Direct & Indirect Prompt Injection"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/12-security-guardrails-prod/02-enforcing-rbac-outside-the-prompt
+        title: "Never Trust the Prompt: Code-Level Tool RBAC"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/12-security-guardrails-prod/03-pii-redaction-and-zero-downtime-rollouts
+        title: "PII Redaction, Secret Isolation & Safe Rollouts"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: ts/12-rbac-guardrails-deploy-ts/01-tool-rbac-and-injection-barriers
+        title: "Lab: Enforcing Code-Level RBAC & Tool Poisoning Defenses"
+        track: ts
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+      - ref: ts/12-rbac-guardrails-deploy-ts/02-pii-redaction-and-prod-ship
+        title: "Lab: PII Log Scrubbing, Monitoring & Zero-Downtime Rollout"
+        track: ts
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+recommended_kits:
+  - ref: kits/ts-vercel-ai-sdk
+    module_numbers: [2, 4, 9]
+    reason: "Unified TypeScript model provider layer, tool calling, and React streaming / Generative UI."
+  - ref: kits/ts-mastra
+    module_numbers: [7, 8, 10]
+    reason: "TypeScript-native agent workflows, suspend/resume durability, and integrated evals."
+  - ref: kits/ts-langgraph
+    module_numbers: [7, 8]
+    reason: "Explicit stateful graphs, Postgres checkpointing, and human-in-the-loop interrupts."
+  - ref: kits/ts-openai-claude-agents
+    module_numbers: [4, 7]
+    reason: "Minimal official TypeScript agent SDK patterns for handoffs and subagents."
+  - ref: kits/cross-mcp-deep-dive
+    module_numbers: [5]
+    reason: "Stateless HTTP MCP architecture, OAuth 2.1, and cross-language client/server testing."
+  - ref: kits/cross-otel-genai-stack
+    module_numbers: [11]
+    reason: "Self-hosted Indie/Solo Builder Docker stack with OpenTelemetry Collector + Langfuse."
+  - ref: kits/cross-local-inference
+    module_numbers: [2, 6]
+    reason: "Zero-cost local development with Ollama/LM Studio and local embeddings."

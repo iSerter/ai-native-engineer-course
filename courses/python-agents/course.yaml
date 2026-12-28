@@ -1,0 +1,503 @@
+id: python-agents
+title: "AI-Native Backend & Agent Engineer (Python)"
+subtitle: "Build typed, durable, evaluated multi-agent backend services and automation pipelines in modern Python."
+track: py
+status: planned
+audience: "Python backend, data, and ML-adjacent engineers comfortable with FastAPI/async Python who want to engineer production agent services beyond notebook prototypes."
+prerequisites:
+  - "Comfortable with modern Python 3.12+ (type hints, asyncio, virtual environments)"
+  - "Familiarity with FastAPI or REST APIs and PostgreSQL"
+stack:
+  - "Python 3.12+ & uv"
+  - "FastAPI & Pydantic v2"
+  - "PostgreSQL + pgvector + SQLAlchemy / psycopg"
+  - "PydanticAI, LangGraph & Google ADK / OpenAI Agents SDK"
+  - "Official MCP Python SDK / FastMCP"
+  - "Isolated Sandbox Execution (Containers / MicroVMs)"
+  - "pytest Eval Suites & OpenTelemetry GenAI"
+  - "Ollama / LM Studio (Zero-Cost Local Parity)"
+zero_cost_path: "Modules 01-08 can be completed entirely with Ollama / LM Studio or free-tier APIs (Google AI Studio / OpenRouter :free)."
+capstone:
+  name: "Meridian Agent Service"
+  summary: "An async multi-agent research and document-operations backend API featuring Pydantic v2 contracts, hybrid RAG with reranking, sandboxed code execution, checkpointed HITL interrupts, pytest CI evals, and OpenTelemetry cost tracing."
+  spec_path: "./capstone.md"
+
+modules:
+  - number: 1
+    slug: ai-native-architecture-mindset
+    title: "The AI-Native Architecture Mindset"
+    core_skill_layer: "Probabilistic vs. deterministic design"
+    summary: "Move beyond notebooks and fragile scripts by wrapping probabilistic model calls inside typed, deterministic Python service boundaries."
+    deliverable: "Refactor a brittle Python prompt script into a hybrid rule + LLM FastAPI service skeleton."
+    lessons:
+      - ref: core/01-ai-native-mindset/01-probabilistic-vs-deterministic
+        title: "Probabilistic vs. Deterministic Design"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/01-ai-native-mindset/02-latency-token-reliability-budgets
+        title: "Latency, Token & Reliability Budgets"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/01-ai-native-mindset/03-anatomy-of-an-ai-request
+        title: "Anatomy of an AI Request Lifecycle"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: py/01-hybrid-architecture-lab/01-refactoring-notebook-to-hybrid-service
+        title: "Lab: Refactoring a Notebook Prototype into a Hybrid FastAPI Service"
+        track: py
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+      - ref: py/01-hybrid-architecture-lab/02-bootstrapping-meridian-with-uv
+        title: "Lab: Bootstrapping Meridian Agent Service with uv & Typed Envelopes"
+        track: py
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 2
+    slug: model-routing-provider-agnostic-apis
+    title: "Model Routing & Provider-Agnostic APIs"
+    core_skill_layer: "Inference economics & local/cloud parity"
+    summary: "Abstract cloud and local runtimes cleanly in async Python with tiered routing, explicit context window tracking, and prompt caching."
+    deliverable: "Async Python model gateway switching seamlessly between Ollama and cloud providers with tiered routing."
+    lessons:
+      - ref: core/02-model-routing-economics/01-provider-agnostic-interfaces
+        title: "Provider-Agnostic APIs & Local/Cloud Parity"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/02-model-routing-economics/02-tiered-model-routing
+        title: "Tiered Model Routing (Small vs. Frontier)"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/02-model-routing-economics/03-context-windows-and-prompt-caching
+        title: "Context Windows, Truncation & Prompt Caching"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: py/02-litellm-and-local-routing/01-async-provider-adapter-ollama-cloud
+        title: "Lab: Async Provider Adapter for Ollama & Cloud Models"
+        track: py
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+      - ref: py/02-litellm-and-local-routing/02-tiered-routing-and-prompt-cache
+        title: "Lab: Tiered Model Router & Explicit Token Window Guards"
+        track: py
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 3
+    slug: structured-outputs-prompts-as-code
+    title: "Structured Outputs & Prompt Engineering as Code"
+    core_skill_layer: "Contracts, schemas & validation"
+    summary: "Treat prompts as versioned modules and enforce strict Pydantic v2 contracts with custom validators and bounded repair loops."
+    deliverable: "Pydantic v2 extraction pipeline with semantic validators and automatic retry-on-validation-error."
+    lessons:
+      - ref: core/03-structured-outputs-prompts/01-prompts-as-versioned-code
+        title: "Treating Prompts as Versioned Code Assets"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/03-structured-outputs-prompts/02-schema-contracts-and-constrained-decoding
+        title: "JSON Schemas & Constrained Decoding"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/03-structured-outputs-prompts/03-schema-drift-and-repair-loops
+        title: "Handling Schema Drift & Self-Healing Validation"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: py/03-pydantic-extraction-pipelines/01-pydantic-v2-structured-extraction
+        title: "Lab: Pydantic v2 Structured Extraction & Model Validators"
+        track: py
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+      - ref: py/03-pydantic-extraction-pipelines/02-self-healing-validation-loop-py
+        title: "Lab: Self-Healing Validation & Prompt Versioning in Python"
+        track: py
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 4
+    slug: tool-calling-function-execution
+    title: "Tool Calling & Function Execution"
+    core_skill_layer: "Action layers & sandboxing"
+    summary: "Design typed async Python tools with dependency injection, concurrent execution via asyncio, idempotency keys, and dry-run modes."
+    deliverable: "Typed async tool registry with dependency injection, dry-run guards, and structured error recovery."
+    lessons:
+      - ref: core/04-tool-calling-execution/01-designing-atomic-tool-contracts
+        title: "Designing Clean, Atomic Tool Interfaces"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/04-tool-calling-execution/02-parallel-tools-and-idempotency
+        title: "Parallel Tool Execution & Idempotency"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/04-tool-calling-execution/03-recoverable-errors-and-dry-runs
+        title: "Recoverable Tool Errors & Read/Write Separation"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: py/04-typed-tools-and-dry-runs/01-async-tool-registry-and-di
+        title: "Lab: Typed Async Tool Registry with Dependency Injection"
+        track: py
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+      - ref: py/04-typed-tools-and-dry-runs/02-parallel-execution-and-dry-runs
+        title: "Lab: Concurrent asyncio Tool Calls, Idempotency & Dry Runs"
+        track: py
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 5
+    slug: mcp-and-agent-interop
+    title: "Model Context Protocol (MCP) & Agent Interop"
+    core_skill_layer: "Standards & ecosystem integration"
+    summary: "Expose and consume tools and resources cleanly over stateless HTTP MCP using the official Python SDK / FastMCP and OAuth 2.1."
+    deliverable: "Stateless HTTP MCP server and OAuth-authenticated Python agent client."
+    lessons:
+      - ref: core/05-mcp-interop/01-mcp-primitives-tools-resources-prompts
+        title: "MCP Primitives: Tools, Resources & Prompts"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/05-mcp-interop/02-stateless-http-mcp-architecture
+        title: "Stateless HTTP-Native MCP & Capability Discovery"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/05-mcp-interop/03-mcp-auth-oauth-and-scoped-permissions
+        title: "Hardening MCP Auth: OAuth 2.1 & Scoped Tokens"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: py/05-fastmcp-and-auth-python/01-stateless-http-mcp-server-py
+        title: "Lab: Stateless HTTP MCP Server with Official Python SDK"
+        track: py
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+      - ref: py/05-fastmcp-and-auth-python/02-oauth-hardening-and-mcp-client-py
+        title: "Lab: OAuth 2.1 Scoped Auth & MCP Client Discovery"
+        track: py
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 6
+    slug: context-engineering-modern-rag
+    title: "Context Engineering & Modern RAG"
+    core_skill_layer: "Retrieval, embeddings & memory"
+    summary: "Build high-precision hybrid retrieval with PostgreSQL pgvector + BM25, cross-encoder reranking, and deterministic context compaction."
+    deliverable: "Hybrid BM25 + pgvector retrieval service with cross-encoder reranking and token-budgeted context assembly."
+    lessons:
+      - ref: core/06-context-engineering-rag/01-why-naive-rag-fails
+        title: "Why Naive Chunking + Vector Search Fails"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/06-context-engineering-rag/02-hybrid-retrieval-bm25-and-vectors
+        title: "Hybrid Retrieval: BM25 + Vectors + RRF"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/06-context-engineering-rag/03-metadata-filtering-and-reranking
+        title: "Metadata Filtering & Cross-Encoder Reranking"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/06-context-engineering-rag/04-context-budgeting-and-memory-pruning
+        title: "Context Budgeting, Deduplication & Tool Pruning"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: py/06-hybrid-rag-reranking-py/01-hybrid-pgvector-sqlalchemy
+        title: "Lab: Hybrid BM25 + pgvector Retrieval with psycopg/SQLAlchemy"
+        track: py
+        kind: lab
+        duration_target_sec: 300
+        status: planned
+      - ref: py/06-hybrid-rag-reranking-py/02-reranking-and-context-compression
+        title: "Lab: Reranking & Context Window Compression Pipeline"
+        track: py
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 7
+    slug: stateful-workflows-agent-orchestration
+    title: "Stateful Workflows & Multi-Agent Orchestration"
+    core_skill_layer: "Graphs, loops & routing"
+    summary: "Implement bounded cyclic graphs, parallel sub-agent fan-out, and supervisor handoffs comparing PydanticAI, LangGraph, and Google ADK."
+    deliverable: "Cyclic multi-agent research & critique graph with typed Pydantic state and strict iteration budgets."
+    lessons:
+      - ref: core/07-stateful-agent-orchestration/01-choosing-the-right-abstraction
+        title: "The Agency Ladder: Call -> Chain -> Router -> Graph"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/07-stateful-agent-orchestration/02-bounded-cycles-and-fanout-fanin
+        title: "Fan-Out/Fan-In Parallelism & Bounded Cycles"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/07-stateful-agent-orchestration/03-typed-shared-state-vs-message-arrays
+        title: "Typed Shared State vs. Raw Message Arrays"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: py/07-multi-agent-graphs-py/01-bounded-critique-graph-langgraph
+        title: "Lab: Bounded Generate-Critique-Refine Graph in LangGraph"
+        track: py
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+      - ref: py/07-multi-agent-graphs-py/02-supervisor-and-parallel-subagents
+        title: "Lab: Parallel Research Fan-Out & Typed Agent Handoffs"
+        track: py
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 8
+    slug: durable-execution-hitl
+    title: "Durable Execution & Human-in-the-Loop (HITL)"
+    core_skill_layer: "Reliability & persistence"
+    summary: "Make long-running Python agents survive crashes with Postgres checkpointing, approval interrupts, and decoupled worker queues."
+    deliverable: "Checkpointed multi-agent workflow with webhook/API approval interrupts and async background workers."
+    lessons:
+      - ref: core/08-durable-execution-hitl/01-checkpointing-and-crash-recovery
+        title: "Checkpointing State for Crash Recovery"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/08-durable-execution-hitl/02-human-in-the-loop-interrupts
+        title: "Human-in-the-Loop Approval Interrupts"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/08-durable-execution-hitl/03-async-queues-and-background-runs
+        title: "Decoupling Slow Agent Runs onto Async Queues"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: py/08-durable-agents-hitl-py/01-postgres-checkpointer-crash-recovery
+        title: "Lab: Postgres Checkpointing & Resuming Interrupted Runs"
+        track: py
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+      - ref: py/08-durable-agents-hitl-py/02-hitl-approval-api-and-workers
+        title: "Lab: HITL Approval Endpoints & Async Task Workers"
+        track: py
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+
+  - number: 9
+    slug: sandboxed-code-execution-and-workers
+    title: "Sandboxed Code Execution & Async Agent Workers"
+    core_skill_layer: "Execution isolation & backend streaming"
+    summary: "Safely let Python agents run generated analysis code inside isolated sandboxes, manage artifacts, and stream job events via SSE."
+    deliverable: "Isolated container/microVM code-execution tool with resource caps, artifact storage, and FastAPI SSE event stream."
+    lessons:
+      - ref: py/09-sandboxed-code-and-workers/01-never-exec-untrusted-llm-code
+        title: "Why exec() Kills Production: Sandbox Threat Models"
+        track: py
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: py/09-sandboxed-code-and-workers/02-container-sandbox-runner-with-caps
+        title: "Lab: Ephemeral Container Sandbox with CPU, RAM & Network Caps"
+        track: py
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+      - ref: py/09-sandboxed-code-and-workers/03-artifact-handoffs-and-structured-outputs
+        title: "Lab: Safe File/Artifact Passing Between Agent & Sandbox"
+        track: py
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+      - ref: py/09-sandboxed-code-and-workers/04-fastapi-sse-agent-progress-streams
+        title: "Lab: Streaming Multi-Step Agent Events Over FastAPI SSE"
+        track: py
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 10
+    slug: evals-datasets-regression-testing
+    title: "Evals, Datasets & Regression Testing"
+    core_skill_layer: "Quality assurance"
+    summary: "Build repeatable pytest evaluation suites pairing deterministic trajectory checks with calibrated LLM-as-a-judge rubrics in CI."
+    deliverable: "CI-ready pytest evaluation harness measuring retrieval precision, tool trajectory accuracy, and rubric scores."
+    lessons:
+      - ref: core/10-evals-datasets-regression/01-building-golden-datasets
+        title: "Building Golden Datasets from Real Failure Modes"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/10-evals-datasets-regression/02-two-tier-evals-code-and-llm-judges
+        title: "Two-Tier Evals: Deterministic Checks + LLM Judges"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/10-evals-datasets-regression/03-ci-regression-gates-for-prompts
+        title: "Running AI Evals in CI Before Merging Changes"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: py/10-pytest-evals-and-judges-py/01-pytest-trajectory-and-judge-suite
+        title: "Lab: pytest Eval Harness with Deterministic & Judge Checks"
+        track: py
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+      - ref: py/10-pytest-evals-and-judges-py/02-ci-regression-report-and-thresholds
+        title: "Lab: Enforcing Eval Thresholds & Cost Deltas in CI"
+        track: py
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 11
+    slug: observability-tracing-cost-control
+    title: "Observability, Tracing & Cost Control"
+    core_skill_layer: "Ops, telemetry & FinOps"
+    summary: "Instrument Python agent services with OpenTelemetry GenAI spans, trace tool loops, and enforce caching, backoff, and tenant token caps."
+    deliverable: "OTel-traced Meridian Agent Service with semantic caching, 429 retry policies, and per-tenant spend caps."
+    lessons:
+      - ref: core/11-observability-cost-control/01-opentelemetry-genai-conventions
+        title: "Vendor-Neutral Tracing with OpenTelemetry GenAI"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/11-observability-cost-control/02-debugging-multi-turn-agent-traces
+        title: "Debugging Multi-Turn Traces vs. Single-Span Latency"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/11-observability-cost-control/03-rate-limits-caching-and-token-caps
+        title: "429 Backoff, Semantic Caching & Per-User Caps"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: py/11-otel-langfuse-finops-py/01-otel-python-spans-and-collectors
+        title: "Lab: OpenTelemetry GenAI Instrumentation in FastAPI"
+        track: py
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+      - ref: py/11-otel-langfuse-finops-py/02-resilient-retries-cache-and-budgets
+        title: "Lab: Jittered 429 Backoff, Semantic Cache & Spend Caps"
+        track: py
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+  - number: 12
+    slug: security-guardrails-production-deployment
+    title: "Security, Guardrails & Production Deployment"
+    core_skill_layer: "Safety & shipping"
+    summary: "Harden Python agent services against indirect prompt injection, enforce code-level tool RBAC, scrub PII logs, and deploy cleanly."
+    deliverable: "Production-hardened Meridian Agent Service with RBAC middleware, injection barriers, and containerized deployment."
+    lessons:
+      - ref: core/12-security-guardrails-prod/01-prompt-and-indirect-injection-defense
+        title: "Defending Against Direct & Indirect Prompt Injection"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/12-security-guardrails-prod/02-enforcing-rbac-outside-the-prompt
+        title: "Never Trust the Prompt: Code-Level Tool RBAC"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/12-security-guardrails-prod/03-pii-redaction-and-zero-downtime-rollouts
+        title: "PII Redaction, Secret Isolation & Safe Rollouts"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: py/12-injection-defense-deploy-py/01-rbac-tool-guards-and-sanitization
+        title: "Lab: Enforcing Caller RBAC & Indirect Injection Defenses"
+        track: py
+        kind: lab
+        duration_target_sec: 270
+        status: planned
+      - ref: py/12-injection-defense-deploy-py/02-pii-scrubbing-and-prod-containers
+        title: "Lab: PII Log Redaction, Secrets & Production Container Ship"
+        track: py
+        kind: lab
+        duration_target_sec: 240
+        status: planned
+
+recommended_kits:
+  - ref: kits/py-pydantic-ai
+    module_numbers: [3, 4, 10]
+    reason: "Type-safe dependency injection, validated outputs, and deterministic TestModel unit testing."
+  - ref: kits/py-langgraph
+    module_numbers: [7, 8]
+    reason: "Cyclic state graphs, Postgres checkpointing, and human-in-the-loop interrupts."
+  - ref: kits/py-google-adk
+    module_numbers: [5, 7, 10]
+    reason: "Hierarchical multi-agent composition, MCP toolsets, and built-in trajectory evaluation."
+  - ref: kits/py-openai-claude-agents
+    module_numbers: [4, 7, 12]
+    reason: "Official OpenAI Agents SDK handoffs/guardrails and Claude Agent SDK autonomous loops."
+  - ref: kits/py-framework-showdown
+    module_numbers: [7]
+    reason: "Head-to-head comparison of Raw SDK vs. PydanticAI vs. LangGraph vs. CrewAI on the same spec."
+  - ref: kits/cross-temporal-ai-agents
+    module_numbers: [8]
+    reason: "Production-scale durable agent workflows with Temporal Python SDK."
+  - ref: kits/cross-otel-genai-stack
+    module_numbers: [11]
+    reason: "Self-hosted OpenTelemetry Collector + Langfuse observability stack."

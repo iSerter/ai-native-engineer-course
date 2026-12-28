@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-native-engineer.local/schemas/lesson.schema.json",
+  "title": "Lesson Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "track",
+    "kind",
+    "duration_target_sec",
+    "status",
+    "summary",
+    "deliverables",
+    "tags",
+    "prerequisites"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(core|ts|py|go|kits)/[a-z0-9-]+/[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "track": {
+      "type": "string",
+      "enum": ["core", "ts", "py", "go", "kits"]
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["concept", "lab", "kit"]
+    },
+    "duration_target_sec": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 300
+    },
+    "status": {
+      "type": "string",
+      "enum": ["planned", "drafting", "in_review", "published"]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10
+    },
+    "deliverables": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tutorial", "slides", "video", "lab"],
+      "properties": {
+        "tutorial": { "type": "boolean" },
+        "slides": { "type": "boolean" },
+        "video": { "type": "boolean" },
+        "lab": { "type": "boolean" }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

@@ -1,0 +1,184 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 108px 136px;
+      gap: 44px;
+      font-family: var(--ane-font-body);
+    }
+    #concept-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    #concept-eyebrow {
+      font-family: var(--ane-font-mono);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--ane-context);
+    }
+    #concept-heading {
+      font-family: var(--ane-font-display);
+      font-size: 58px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ane-text-primary);
+    }
+    #concept-pipeline {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 28px;
+      width: 100%;
+    }
+    .concept-card {
+      flex: 1;
+      background: var(--ane-bg-surface);
+      border-radius: 20px;
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      border: 2px solid var(--ane-border-subtle);
+    }
+    #concept-node-1 {
+      border-color: var(--ane-deterministic-border);
+    }
+    #concept-node-2 {
+      border-color: var(--ane-probabilistic-border);
+    }
+    #concept-node-3 {
+      border-color: var(--ane-action-border);
+    }
+    .concept-badge {
+      font-family: var(--ane-font-mono);
+      font-size: 28px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    #concept-badge-1 {
+      color: var(--ane-deterministic);
+      background: var(--ane-deterministic-soft);
+    }
+    #concept-badge-2 {
+      color: var(--ane-probabilistic);
+      background: var(--ane-probabilistic-soft);
+    }
+    #concept-badge-3 {
+      color: var(--ane-action);
+      background: var(--ane-action-soft);
+    }
+    .concept-card-title {
+      font-family: var(--ane-font-display);
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--ane-text-primary);
+    }
+    .concept-card-desc {
+      font-size: 29px;
+      line-height: 1.42;
+      color: var(--ane-text-secondary);
+    }
+    .concept-arrow {
+      display: flex;
+      align-items: center;
+      font-family: var(--ane-font-mono);
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--ane-text-secondary);
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-concept" data-width="1920" data-height="1080">
+    <div id="concept-header">
+      <div id="concept-eyebrow">MENTAL MODEL</div>
+      <h2 id="concept-heading">Deterministic Boundaries Around Probabilistic Steps</h2>
+    </div>
+
+    <div id="concept-pipeline">
+      <div id="concept-node-1" class="concept-card">
+        <span id="concept-badge-1" class="concept-badge">01 · CODE</span>
+        <div class="concept-card-title">Typed Input &amp; Policy</div>
+        <p class="concept-card-desc">Validate auth, assemble budgeted context, enforce rules in code.</p>
+      </div>
+
+      <div id="concept-arrow-1" class="concept-arrow">→</div>
+
+      <div id="concept-node-2" class="concept-card">
+        <span id="concept-badge-2" class="concept-badge">02 · LLM</span>
+        <div class="concept-card-title">Bounded LLM Call</div>
+        <p class="concept-card-desc">Classify, extract, or synthesize with a strict output schema.</p>
+      </div>
+
+      <div id="concept-arrow-2" class="concept-arrow">→</div>
+
+      <div id="concept-node-3" class="concept-card">
+        <span id="concept-badge-3" class="concept-badge">03 · ACTION</span>
+        <div class="concept-card-title">Validate &amp; Execute</div>
+        <p class="concept-card-desc">Verify types, retry on parse drift, and trigger safe tools.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#concept-header",
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
+      0.15
+    );
+    tl.fromTo(
+      "#concept-node-1",
+      { opacity: 0, y: 36, scale: 0.96 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out" },
+      0.7
+    );
+    tl.fromTo(
+      "#concept-arrow-1",
+      { opacity: 0, x: -16 },
+      { opacity: 1, x: 0, duration: 0.35, ease: "power2.out" },
+      1.35
+    );
+    tl.fromTo(
+      "#concept-node-2",
+      { opacity: 0, y: 36, scale: 0.96 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out" },
+      1.6
+    );
+    tl.fromTo(
+      "#concept-arrow-2",
+      { opacity: 0, x: -16 },
+      { opacity: 1, x: 0, duration: 0.35, ease: "power2.out" },
+      2.25
+    );
+    tl.fromTo(
+      "#concept-node-3",
+      { opacity: 0, y: 36, scale: 0.96 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out" },
+      2.5
+    );
+    tl.fromTo(
+      "#concept-pipeline",
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -20, duration: 0.4, ease: "power2.in", immediateRender: false },
+      5.45
+    );
+    tl.fromTo(
+      "#concept-header",
+      { opacity: 1 },
+      { opacity: 0, duration: 0.35, ease: "power2.in", immediateRender: false },
+      5.5
+    );
+
+    window.__timelines["scene-concept"] = tl;
+  </script>
+</template>

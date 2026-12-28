@@ -1,0 +1,17 @@
+id: core/00-template/01-sample-lesson
+title: "Sample Lesson: Deterministic Wrappers Around LLMs"
+track: core
+kind: concept
+duration_target_sec: 180
+status: planned
+summary: "Canonical starter lesson demonstrating the AI-Native Engineer tutorial, HTML/CSS slideshow, and HyperFrames explainer template."
+deliverables:
+  tutorial: true
+  slides: true
+  video: true
+  lab: false
+tags:
+  - architecture
+  - reliability
+  - template
+prerequisites: []

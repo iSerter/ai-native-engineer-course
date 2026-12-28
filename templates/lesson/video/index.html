@@ -1,0 +1,118 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"trackLabel","type":"string","label":"Track Label","default":"CORE ARCHITECTURE"},
+    {"id":"lessonNumber","type":"string","label":"Lesson Number","default":"LESSON 01"},
+    {"id":"lessonTitle","type":"string","label":"Lesson Title","default":"Sample Lesson: Deterministic Wrappers Around LLMs"},
+    {"id":"takeawayLine","type":"string","label":"Closing Takeaway","default":"Wrap every probabilistic model call in deterministic software contracts."}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>AI-Native Engineer — Lesson Explainer Template</title>
+    <link rel="stylesheet" href="assets/styles/tokens.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ane-bg-canvas);
+        color: var(--ane-text-primary);
+        font-family: var(--ane-font-body);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      #stage-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background:
+          radial-gradient(circle at 82% 18%, rgba(129, 140, 248, 0.14), transparent 44%),
+          radial-gradient(circle at 16% 84%, rgba(56, 189, 248, 0.11), transparent 42%),
+          var(--ane-bg-canvas);
+      }
+      #stage-grid {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background-image:
+          linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+        background-size: 64px 64px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="15"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div id="stage-bg"></div>
+      <div id="stage-grid"></div>
+
+      <div
+        id="scene-hook"
+        class="clip"
+        data-composition-id="scene-hook"
+        data-composition-src="compositions/01-hook.html"
+        data-track-kind="graphics"
+        data-track-index="1"
+        data-start="0"
+        data-duration="5"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 2"
+      ></div>
+
+      <div
+        id="scene-concept"
+        class="clip"
+        data-composition-id="scene-concept"
+        data-composition-src="compositions/02-concept.html"
+        data-track-kind="graphics"
+        data-track-index="1"
+        data-start="5"
+        data-duration="6"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 3"
+      ></div>
+
+      <div
+        id="scene-takeaway"
+        class="clip"
+        data-composition-id="scene-takeaway"
+        data-composition-src="compositions/03-takeaway.html"
+        data-track-kind="graphics"
+        data-track-index="1"
+        data-start="11"
+        data-duration="4"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 4"
+      ></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

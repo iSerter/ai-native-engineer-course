@@ -1,0 +1,64 @@
+/*
+ * AI-Native Engineer — Canonical Design Tokens
+ * Shared by HTML/CSS slideshows (packages/slide-deck/) and synced into
+ * HyperFrames video projects (video/assets/styles/tokens.css) via `pnpm tokens:sync`.
+ *
+ * All font families below (Outfit, Inter, JetBrains Mono) are bundled natively in HyperFrames.
+ */
+
+:root {
+  /* Canvas & Surfaces */
+  --ane-bg-canvas: #0b1020;
+  --ane-bg-surface: #131b2e;
+  --ane-bg-elevated: #1c2742;
+  --ane-bg-code: #080d1a;
+
+  /* Borders */
+  --ane-border-subtle: #263455;
+  --ane-border-strong: #3b4e7a;
+
+  /* Foreground Text (WCAG AA+ on dark surfaces) */
+  --ane-text-primary: #f1f5f9;
+  --ane-text-secondary: #b6c4db;
+  --ane-text-muted: #8a9bb8;
+  --ane-text-inverse: #0b1020;
+
+  /* Semantic Concept Accents */
+  /* Deterministic code, schemas, validation, state */
+  --ane-deterministic: #34d399;
+  --ane-deterministic-soft: rgba(52, 211, 153, 0.14);
+  --ane-deterministic-border: rgba(52, 211, 153, 0.45);
+
+  /* Probabilistic reasoning, LLMs, synthesis */
+  --ane-probabilistic: #818cf8;
+  --ane-probabilistic-soft: rgba(129, 140, 248, 0.15);
+  --ane-probabilistic-border: rgba(129, 140, 248, 0.45);
+
+  /* Tool calling, MCP, external actions */
+  --ane-action: #fbbf24;
+  --ane-action-soft: rgba(251, 191, 36, 0.14);
+  --ane-action-border: rgba(251, 191, 36, 0.45);
+
+  /* Context, RAG, retrieval, streaming telemetry */
+  --ane-context: #38bdf8;
+  --ane-context-soft: rgba(56, 189, 248, 0.14);
+  --ane-context-border: rgba(56, 189, 248, 0.45);
+
+  /* Evals, guardrails, failures, security */
+  --ane-guardrail: #fb7185;
+  --ane-guardrail-soft: rgba(251, 113, 133, 0.15);
+  --ane-guardrail-border: rgba(251, 113, 133, 0.45);
+
+  /* Typography */
+  --ane-font-display: "Outfit", sans-serif;
+  --ane-font-body: "Inter", sans-serif;
+  --ane-font-mono: "JetBrains Mono", monospace;
+
+  /* Radii & Spacing */
+  --ane-radius-sm: 8px;
+  --ane-radius-md: 14px;
+  --ane-radius-lg: 22px;
+  --ane-radius-pill: 9999px;
+
+  --ane-shadow-card: 0 18px 48px rgba(0, 0, 0, 0.42);
+}
