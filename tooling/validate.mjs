@@ -10,6 +10,12 @@ import { fileURLToPath } from "node:url";
 import YAML from "yaml";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
+import {
+  contrastFailures,
+  renderTokensCss,
+  SYNC_HEADER,
+  TOKENS_CSS_PATH,
+} from "../packages/design-tokens/build.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -221,6 +227,21 @@ for (const filePath of lessonFiles) {
       errors.push(`${rel(filePath)}: deliverables.lab is true but lab/ directory is missing`);
     }
   }
+}
+
+// 5. Validate design tokens: generated CSS is current and text stays readable
+const tokensCss = renderTokensCss();
+const templateTokens = path.join(REPO_ROOT, "templates/lesson/video/assets/styles/tokens.css");
+for (const [file, expected] of [
+  [TOKENS_CSS_PATH, tokensCss],
+  [templateTokens, SYNC_HEADER + tokensCss],
+]) {
+  if (fs.existsSync(file) && fs.readFileSync(file, "utf8") !== expected) {
+    errors.push(`${rel(file)}: out of date with tokens.json — run \`pnpm tokens:sync\``);
+  }
+}
+for (const failure of contrastFailures()) {
+  errors.push(`packages/design-tokens/tokens.json: ${failure}`);
 }
 
 if (errors.length > 0) {

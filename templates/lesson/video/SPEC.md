@@ -1,14 +1,16 @@
 # Video Production Spec — Sample Lesson: Deterministic Wrappers Around LLMs
 
-- **Target Runtime:** 15 s (starter template; real lessons target 60–300 s)
-- **Canvas:** 1920×1080 @ 30 fps (`16:9`)
-- **Visual System:** AI-Native Engineer dark slate (`#0B1020`) with semantic accents:
-  - Deterministic Code / Schemas: `#34D399`
-  - Probabilistic LLM: `#818CF8`
-  - Tools / Actions: `#FBBF24`
-  - Context / Retrieval: `#38BDF8`
-  - Guardrails / Evals: `#FB7185`
-- **Typography (HyperFrames Bundled):** `Outfit` (display), `Inter` (body), `JetBrains Mono` (code & metadata)
+- **Target Runtime:** 20 s (starter template; real lessons target 60–300 s)
+- **Canvas:** 1920×1080 @ 30 fps (`16:9`), white, with a dark closing scene (`data-theme="ink"`)
+- **Visual Rule:** solid outlines are deterministic, dashed outlines are probabilistic. Colours come from `assets/styles/tokens.css`:
+  - Deterministic code and schemas: blue `#009CE0`
+  - Probabilistic model: violet `#8B5CF6`, dashed
+  - Tools and actions: amber `#F08C00`
+  - Context and retrieval: teal `#12A594`
+  - Guardrails and evals: red `#E5484D`
+- **Typography (HyperFrames Bundled):** `Inter` for everything, `JetBrains Mono` for code
+- **Banned:** background grids, glows, gradients, rows of cards, uppercase monospace labels
+- **Sound:** none in the template; add narration, music and effects per lesson
 
 ## Explainer Design Rules
 
@@ -21,6 +23,6 @@
 
 | Scene ID | File | Window (s) | Visual Action |
 | :--- | :--- | :--- | :--- |
-| `scene-hook` | `compositions/01-hook.html` | `0.0 – 5.0` | Track eyebrow badge, lesson title reveal, grounded problem subtitle |
-| `scene-concept` | `compositions/02-concept.html` | `5.0 – 11.0` | Progressive 3-stage pipeline growing left-to-right (Typed Input → Bounded LLM → Schema Gate) |
-| `scene-takeaway` | `compositions/03-takeaway.html` | `11.0 – 15.0` | Single-line closing thesis with accent underline |
+| `scene-hook` | `compositions/01-hook.html` | `0.0 – 5.0` | Title on the left; the dashed model circle drifts on the right, held by nothing. It then slides to the exact spot where the next scene starts |
+| `scene-concept` | `compositions/02-concept.html` | `5.0 – 15.0` | One diagram grows: a request arrives, the model fans into many possible answers, a solid frame of code draws around it, four answers stop, one leaves through the gate and triggers the action |
+| `scene-takeaway` | `compositions/03-takeaway.html` | `15.0 – 20.0` | Dark closing thesis; the frame closes around the circle to form the course mark |

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Syncs packages/design-tokens/tokens.css into templates/lesson/video/assets/styles/tokens.css
+ * Generates packages/design-tokens/tokens.css from tokens.json, then syncs it into templates/lesson/video/assets/styles/tokens.css
  * and every existing lesson's video/assets/styles/tokens.css so HyperFrames projects stay
  * 100% self-contained while sharing the exact same visual design system.
  */
@@ -8,19 +8,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { renderTokensCss, SYNC_HEADER, TOKENS_CSS_PATH } from "../packages/design-tokens/build.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 
-const SOURCE_TOKENS = path.join(REPO_ROOT, "packages", "design-tokens", "tokens.css");
-if (!fs.existsSync(SOURCE_TOKENS)) {
-  console.error("✗ Source tokens file missing:", SOURCE_TOKENS);
-  process.exit(1);
-}
-
-const header =
-  "/* AUTO-SYNCED from packages/design-tokens/tokens.css — run `pnpm tokens:sync` to update. */\n\n";
-const content = header + fs.readFileSync(SOURCE_TOKENS, "utf8");
+const css = renderTokensCss();
+fs.writeFileSync(TOKENS_CSS_PATH, css, "utf8");
+console.log(`✓ Generated ${path.relative(REPO_ROOT, TOKENS_CSS_PATH)}`);
+const content = SYNC_HEADER + css;
 
 function findVideoDirs(dir, results = []) {
   if (!fs.existsSync(dir)) return results;

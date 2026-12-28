@@ -20,11 +20,11 @@ const VALID_TRACKS = new Set(["core", "ts", "py", "go", "kits"]);
 const VALID_KINDS = new Set(["concept", "lab", "kit"]);
 
 const TRACK_LABELS = {
-  core: "CORE ARCHITECTURE",
-  ts: "TYPESCRIPT FULL-STACK",
-  py: "PYTHON AGENTS",
-  go: "GO SYSTEMS",
-  kits: "AGENT SDK KIT",
+  core: "Core Architecture",
+  ts: "TypeScript Full-Stack",
+  py: "Python Agents",
+  go: "Go Systems",
+  kits: "Agent SDK Kit",
 };
 
 function parseArgs(argv) {
@@ -54,6 +54,8 @@ function fail(msg) {
 function copyTemplateDir(srcDir, destDir, replacements) {
   fs.mkdirSync(destDir, { recursive: true });
   for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
+    // Local HyperFrames check reports and caches belong to the template only
+    if (entry.name === ".hyperframes" || entry.name === "snapshots") continue;
     const srcPath = path.join(srcDir, entry.name);
     const destPath = path.join(destDir, entry.name);
     if (entry.isDirectory()) {
@@ -163,8 +165,8 @@ function scaffoldLesson(opts) {
     "core/00-template/01-sample-lesson": lessonId,
     "Sample Lesson: Deterministic Wrappers Around LLMs": title,
     "Sample Lesson": title,
-    "CORE ARCHITECTURE": TRACK_LABELS[track],
-    "LESSON 01": `LESSON ${lessonNumber}`,
+    "Core Architecture": TRACK_LABELS[track],
+    "Lesson 01": `Lesson ${lessonNumber}`,
     "../../../packages/slide-deck": slideEngineRel,
   });
 

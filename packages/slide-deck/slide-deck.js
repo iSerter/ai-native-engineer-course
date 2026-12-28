@@ -1,207 +1,275 @@
 /**
- * AI-Native Engineer — Zero-Dependency Slide Deck Controller
- * Controls: ArrowRight/Space (next), ArrowLeft (prev), O/G (overview), N (speaker notes), F (fullscreen).
+ * AI-Native Engineer — Slide Deck Controller (zero dependencies)
+ *
+ * Load with <script defer>, not type="module": browsers block modules over file://,
+ * and decks must open with a double-click.
+ *
+ * Keys: → / Space next · ← previous · Home / End · O or G overview · N notes · F fullscreen
+ * Links: #slide-3 opens slide 3; #slide-3.2 opens it with two steps shown; #slide-3.all with all.
+ * Embeds: add ?embed to hide the controls (keys and clicks still work), e.g. in an <iframe>.
  */
 
-function initDeck() {
-  const deck = document.querySelector(".deck");
-  if (!deck) return;
+(() => {
+  "use strict";
 
-  const slides = Array.from(deck.querySelectorAll(".slide"));
-  if (slides.length === 0) return;
+  const SLIDE_W = 1920;
+  const SLIDE_H = 1080;
+  const IDLE_MS = 2500;
 
-  let currentIndex = 0;
+  // ── Code highlighting ───────────────────────────────────────────────────────
 
-  // Build HUD and Notes Drawer
-  const hud = document.createElement("footer");
-  hud.className = "deck-hud";
-  hud.innerHTML = `
-    <div class="deck-progress"><div class="deck-progress-bar"></div></div>
-    <div class="deck-hud-group">
-      <strong class="deck-title"></strong>
-    </div>
-    <div class="deck-hud-group">
-      <button type="button" class="deck-btn" data-action="prev" title="Previous (←)">← Prev</button>
-      <span class="deck-counter">1 / ${slides.length}</span>
-      <button type="button" class="deck-btn" data-action="next" title="Next (→ / Space)">Next →</button>
-      <button type="button" class="deck-btn" data-action="overview" title="Overview Grid (O)">Grid (O)</button>
-      <button type="button" class="deck-btn" data-action="notes" title="Speaker Notes (N)">Notes (N)</button>
-    </div>
-  `;
-  document.body.appendChild(hud);
+  const KEYWORDS = {
+    ts: "as async await break case catch class const continue default else enum export extends finally for from function if implements import in instanceof interface let new null of return satisfies switch this throw true false try type typeof undefined while",
+    python: "and as assert async await break class continue def elif else except False finally for from if import in is lambda match case None nonlocal not or pass raise return True try while with yield",
+    go: "break case chan const continue default defer else fallthrough false for func go if import interface map nil package range return select struct switch true type var",
+    json: "true false null",
+  };
+  const ALIASES = { js: "ts", tsx: "ts", javascript: "ts", typescript: "ts", py: "python" };
 
-  const notesDrawer = document.createElement("aside");
-  notesDrawer.className = "deck-notes-drawer";
-  notesDrawer.innerHTML = `<h4>Speaker Notes</h4><p class="deck-notes-text"></p>`;
-  document.body.appendChild(notesDrawer);
-
-  const progressBar = hud.querySelector(".deck-progress-bar");
-  const counterEl = hud.querySelector(".deck-counter");
-  const titleEl = hud.querySelector(".deck-title");
-  const notesTextEl = notesDrawer.querySelector(".deck-notes-text");
-
-  titleEl.textContent = document.title || "AI-Native Engineer";
-
-  function getUnrevealedSteps(slide) {
-    return Array.from(slide.querySelectorAll(".step:not(.is-revealed)"));
+  function escapeHtml(text) {
+    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
-  function revealAllSteps(slide) {
-    slide.querySelectorAll(".step").forEach((el) => el.classList.add("is-revealed"));
+  function highlight(source, lang) {
+    const words = KEYWORDS[lang];
+    if (!words) return escapeHtml(source);
+    const comment = { python: "#[^\\n]*", json: "(?!)" }[lang] || "\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/";
+    const triple = lang === "python" ? '"""[\\s\\S]*?"""|' : "";
+    const pattern = new RegExp(
+      [
+        `(?<comment>${comment})`,
+        `(?<string>${triple}"(?:\\\\.|[^"\\\\\\n])*"|'(?:\\\\.|[^'\\\\\\n])*'|\`(?:\\\\.|[^\`\\\\])*\`)`,
+        `(?<number>\\b\\d[\\d_.]*\\b)`,
+        `(?<keyword>(?<![.\\w])(?:${words.split(" ").join("|")})\\b)`,
+      ].join("|"),
+      "g"
+    );
+    let html = "";
+    let last = 0;
+    for (const match of source.matchAll(pattern)) {
+      const kind = Object.keys(match.groups).find((key) => match.groups[key] !== undefined);
+      // Close and reopen spans at newlines so each line can be wrapped on its own
+      const token = escapeHtml(match[0]).replace(/\n/g, `</span>\n<span class="tok-${kind}">`);
+      html += `${escapeHtml(source.slice(last, match.index))}<span class="tok-${kind}">${token}</span>`;
+      last = match.index + match[0].length;
+    }
+    return html + escapeHtml(source.slice(last));
   }
 
-  function resetSteps(slide) {
-    slide.querySelectorAll(".step").forEach((el) => el.classList.remove("is-revealed"));
+  /** "4-6,9" → Set { 4, 5, 6, 9 } */
+  function parseLines(spec) {
+    const lines = new Set();
+    for (const part of (spec || "").split(",").filter(Boolean)) {
+      const [from, to = from] = part.split("-").map(Number);
+      for (let n = from; n <= to; n++) lines.add(n);
+    }
+    return lines;
   }
 
-  function updateNotes(slide) {
-    const noteEl = slide.querySelector(".notes");
-    notesTextEl.textContent = noteEl
-      ? noteEl.textContent.trim()
-      : "No speaker notes for this slide.";
+  function renderCode(pre) {
+    const code = pre.querySelector("code") || pre;
+    const lang = (pre.dataset.lang || "").toLowerCase();
+    const focus = parseLines(pre.dataset.lines);
+    const source = code.textContent.replace(/^\n|\s+$/g, "");
+    code.innerHTML = highlight(source, ALIASES[lang] || lang)
+      .split("\n")
+      .map((line, i) => `<span class="line${focus.has(i + 1) ? " is-focus" : ""}">${line}</span>`)
+      .join("");
+    pre.classList.toggle("has-focus", focus.size > 0);
   }
 
-  function goTo(index, { revealSteps = false } = {}) {
-    const clamped = Math.max(0, Math.min(slides.length - 1, index));
-    slides.forEach((slide, idx) => {
-      slide.classList.toggle("is-active", idx === clamped);
-      if (idx === clamped) {
-        if (revealSteps) revealAllSteps(slide);
-        else resetSteps(slide);
-      }
+  // ── Deck ────────────────────────────────────────────────────────────────────
+
+  function initDeck() {
+    const deck = document.querySelector(".deck");
+    const slides = deck ? Array.from(deck.querySelectorAll(".slide")) : [];
+    if (slides.length === 0) return;
+
+    const root = document.documentElement;
+    const body = document.body;
+    const lessonName = document.title.split(" — ")[0];
+    const isEmbed = new URLSearchParams(location.search).has("embed");
+    let current = 0;
+
+    deck.querySelectorAll(".code pre").forEach(renderCode);
+
+    const frames = slides.map((slide, i) => {
+      const frame = document.createElement("div");
+      frame.className = "slide-frame";
+      slide.replaceWith(frame);
+      frame.append(slide);
+
+      const foot = document.createElement("div");
+      foot.className = "slide-foot";
+      const name = document.createElement("span");
+      // The title slide already says the lesson name in large type
+      name.textContent = slide.dataset.layout === "title" ? "AI-Native Engineer" : lessonName;
+      const number = document.createElement("span");
+      number.textContent = String(i + 1);
+      foot.append(name, number);
+      slide.append(foot);
+      return frame;
     });
-    currentIndex = clamped;
-    counterEl.textContent = `${currentIndex + 1} / ${slides.length}`;
-    const pct = slides.length > 1 ? (currentIndex / (slides.length - 1)) * 100 : 100;
-    progressBar.style.width = `${pct}%`;
-    updateNotes(slides[currentIndex]);
-    history.replaceState(null, "", `#slide-${currentIndex + 1}`);
-  }
 
-  function next() {
-    if (document.body.classList.contains("is-overview")) {
-      document.body.classList.remove("is-overview");
-      return;
-    }
-    const pending = getUnrevealedSteps(slides[currentIndex]);
-    if (pending.length > 0) {
-      pending[0].classList.add("is-revealed");
-      return;
-    }
-    if (currentIndex < slides.length - 1) {
-      goTo(currentIndex + 1);
-    }
-  }
+    const hud = document.createElement("nav");
+    hud.className = "deck-hud";
+    hud.setAttribute("aria-label", "Slide controls");
+    hud.innerHTML = `
+      <button type="button" class="deck-btn" data-action="prev" aria-label="Previous" title="Previous (←)"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+      <span class="deck-counter" aria-live="polite"></span>
+      <button type="button" class="deck-btn" data-action="next" aria-label="Next" title="Next (→ or Space)"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
+      <button type="button" class="deck-btn" data-action="overview" aria-pressed="false" title="All slides (O)">All slides</button>
+      <button type="button" class="deck-btn" data-action="notes" aria-pressed="false" title="Speaker notes (N)">Notes</button>`;
+    const drawer = document.createElement("aside");
+    drawer.className = "deck-notes-drawer";
+    drawer.hidden = true;
+    drawer.innerHTML = `<h4>Speaker notes</h4><p></p>`;
+    body.append(hud, drawer);
 
-  function prev() {
-    if (document.body.classList.contains("is-overview")) {
-      document.body.classList.remove("is-overview");
-      return;
-    }
-    const revealed = Array.from(slides[currentIndex].querySelectorAll(".step.is-revealed"));
-    if (revealed.length > 0) {
-      revealed[revealed.length - 1].classList.remove("is-revealed");
-      return;
-    }
-    if (currentIndex > 0) {
-      goTo(currentIndex - 1, { revealSteps: true });
-    }
-  }
+    const counter = hud.querySelector(".deck-counter");
+    const button = (action) => hud.querySelector(`[data-action="${action}"]`);
+    const isOverview = () => body.classList.contains("is-overview");
+    const steps = (slide) => Array.from(slide.querySelectorAll(".step"));
 
-  function toggleOverview() {
-    document.body.classList.toggle("is-overview");
-  }
-
-  function toggleNotes() {
-    notesDrawer.classList.toggle("is-open");
-  }
-
-  function toggleFullscreen() {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen?.();
-    } else {
-      document.exitFullscreen?.();
+    function fit() {
+      const scale = isOverview()
+        ? frames[0].clientWidth / SLIDE_W
+        : Math.min(innerWidth / SLIDE_W, innerHeight / SLIDE_H);
+      root.style.setProperty("--scale", String(scale));
     }
-  }
 
-  // Click slide in overview mode to jump directly
-  slides.forEach((slide, idx) => {
-    slide.addEventListener("click", () => {
-      if (document.body.classList.contains("is-overview")) {
-        document.body.classList.remove("is-overview");
-        goTo(idx);
+    function writeHash() {
+      const shown = slides[current].querySelectorAll(".step.is-revealed").length;
+      history.replaceState(null, "", `#slide-${current + 1}${shown ? `.${shown}` : ""}`);
+    }
+
+    function goTo(index, shownSteps = 0) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      frames.forEach((frame, i) => frame.classList.toggle("is-active", i === current));
+      const slide = slides[current];
+      steps(slide).forEach((el, i) => el.classList.toggle("is-revealed", i < shownSteps));
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      drawer.querySelector("p").textContent =
+        slide.querySelector(".notes")?.textContent.trim().replace(/\s+/g, " ") || "No notes for this slide.";
+      // Letterbox bars take the slide's own background
+      if (slide.dataset.theme) body.dataset.theme = slide.dataset.theme;
+      else delete body.dataset.theme;
+      writeHash();
+    }
+
+    function setOverview(on) {
+      body.classList.toggle("is-overview", on);
+      button("overview").setAttribute("aria-pressed", String(on));
+      fit();
+      if (on) frames[current].scrollIntoView({ block: "center" });
+    }
+
+    function setNotes(on) {
+      drawer.hidden = !on;
+      button("notes").setAttribute("aria-pressed", String(on));
+    }
+
+    function next() {
+      if (isOverview()) return setOverview(false);
+      const pending = slides[current].querySelector(".step:not(.is-revealed)");
+      if (pending) {
+        pending.classList.add("is-revealed");
+        writeHash();
+      } else if (current < slides.length - 1) {
+        goTo(current + 1);
       }
-    });
-  });
-
-  // HUD buttons
-  hud.addEventListener("click", (event) => {
-    const btn = event.target.closest("[data-action]");
-    if (!btn) return;
-    const action = btn.getAttribute("data-action");
-    if (action === "next") next();
-    else if (action === "prev") prev();
-    else if (action === "overview") toggleOverview();
-    else if (action === "notes") toggleNotes();
-  });
-
-  // Keyboard shortcuts
-  window.addEventListener("keydown", (event) => {
-    if (event.metaKey || event.ctrlKey || event.altKey) return;
-    switch (event.key) {
-      case "ArrowRight":
-      case "PageDown":
-      case " ":
-        event.preventDefault();
-        next();
-        break;
-      case "ArrowLeft":
-      case "PageUp":
-        event.preventDefault();
-        prev();
-        break;
-      case "Home":
-        event.preventDefault();
-        goTo(0);
-        break;
-      case "End":
-        event.preventDefault();
-        goTo(slides.length - 1, { revealSteps: true });
-        break;
-      case "o":
-      case "O":
-      case "g":
-      case "G":
-        event.preventDefault();
-        toggleOverview();
-        break;
-      case "n":
-      case "N":
-        event.preventDefault();
-        toggleNotes();
-        break;
-      case "f":
-      case "F":
-        event.preventDefault();
-        toggleFullscreen();
-        break;
-      case "Escape":
-        document.body.classList.remove("is-overview");
-        notesDrawer.classList.remove("is-open");
-        break;
-      default:
-        break;
     }
-  });
 
-  // Read initial slide from hash
-  const match = window.location.hash.match(/^#slide-(\d+)$/);
-  const initialIndex = match ? parseInt(match[1], 10) - 1 : 0;
-  goTo(initialIndex);
-}
+    function prev() {
+      if (isOverview()) return setOverview(false);
+      const shown = steps(slides[current]).filter((el) => el.classList.contains("is-revealed"));
+      if (shown.length > 0) {
+        shown.at(-1).classList.remove("is-revealed");
+        writeHash();
+      } else if (current > 0) {
+        goTo(current - 1, Infinity);
+      }
+    }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initDeck);
-} else {
-  initDeck();
-}
+    function toggleFullscreen() {
+      if (document.fullscreenElement) document.exitFullscreen?.();
+      else root.requestFullscreen?.();
+    }
+
+    function openFromHash() {
+      const match = location.hash.match(/^#slide-(\d+)(?:\.(\d+|all))?$/);
+      if (!match) return goTo(0);
+      goTo(Number(match[1]) - 1, match[2] === "all" ? Infinity : Number(match[2] || 0));
+    }
+
+    const actions = {
+      prev,
+      next,
+      overview: () => setOverview(!isOverview()),
+      notes: () => setNotes(drawer.hidden),
+    };
+
+    hud.addEventListener("click", (event) => {
+      actions[event.target.closest("[data-action]")?.dataset.action]?.();
+    });
+
+    frames.forEach((frame, i) => {
+      frame.addEventListener("click", () => {
+        if (isOverview()) {
+          setOverview(false);
+          goTo(i);
+        } else if (isEmbed) {
+          next();
+        }
+      });
+    });
+
+    const keys = {
+      ArrowRight: next,
+      PageDown: next,
+      " ": next,
+      ArrowLeft: prev,
+      PageUp: prev,
+      Home: () => goTo(0),
+      End: () => goTo(slides.length - 1, Infinity),
+      o: actions.overview,
+      g: actions.overview,
+      n: actions.notes,
+      f: toggleFullscreen,
+      Escape: () => {
+        setOverview(false);
+        setNotes(false);
+      },
+    };
+
+    addEventListener("keydown", (event) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      // Space on a focused button should press that button
+      if (event.key === " " && event.target.closest?.("button")) return;
+      const run = keys[event.key.length === 1 ? event.key.toLowerCase() : event.key];
+      if (!run) return;
+      event.preventDefault();
+      run();
+    });
+
+    let idleTimer;
+    function wake() {
+      body.classList.remove("is-idle");
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => body.classList.toggle("is-idle", !isOverview()), IDLE_MS);
+    }
+    for (const type of ["pointermove", "pointerdown", "focusin"]) addEventListener(type, wake);
+
+    addEventListener("resize", fit);
+    addEventListener("hashchange", openFromHash);
+
+    body.classList.toggle("is-embed", isEmbed);
+    deck.classList.add("is-ready");
+    openFromHash();
+    fit();
+    wake();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initDeck);
+  else initDeck();
+})();

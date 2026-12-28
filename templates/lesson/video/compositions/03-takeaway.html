@@ -3,75 +3,67 @@
     #root {
       position: absolute;
       inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 120px 220px;
-      text-align: center;
       font-family: var(--ane-font-body);
     }
-    #takeaway-wrap {
+    #takeaway-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--ane-bg-canvas);
+    }
+    #takeaway-stack {
+      position: absolute;
+      left: 192px;
+      top: 0;
+      width: 1020px;
+      height: 1080px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 32px;
-      max-width: 1360px;
+      justify-content: center;
+      gap: 36px;
     }
     #takeaway-label {
-      font-family: var(--ane-font-mono);
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: var(--ane-deterministic);
+      font-size: 30px;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--ane-text-muted);
     }
     #takeaway-text {
-      font-family: var(--ane-font-display);
-      font-size: 72px;
-      font-weight: 700;
-      line-height: 1.14;
-      letter-spacing: -0.025em;
+      font-size: 80px;
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.032em;
       color: var(--ane-text-primary);
+      text-wrap: balance;
     }
-    #takeaway-rule {
-      width: 240px;
-      height: 6px;
-      border-radius: 4px;
-      background: linear-gradient(90deg, var(--ane-context), var(--ane-probabilistic));
-      transform-origin: center center;
+    #takeaway-mark {
+      position: absolute;
+      left: 1348px;
+      top: 350px;
+      width: 380px;
+      height: 380px;
     }
+    .t-frame { fill: none; stroke: var(--ane-deterministic); stroke-width: 6; }
+    .t-model { fill: var(--ane-probabilistic-soft); stroke: var(--ane-probabilistic); stroke-width: 4; stroke-dasharray: 14 12; stroke-linecap: round; }
   </style>
 
-  <div id="root" data-composition-id="scene-takeaway" data-width="1920" data-height="1080">
-    <div id="takeaway-wrap">
-      <div id="takeaway-label">KEY TAKEAWAY</div>
-      <h2 id="takeaway-text" data-var-text="takeawayLine">
-        Wrap every probabilistic model call in deterministic software contracts.
-      </h2>
-      <div id="takeaway-rule"></div>
+  <div id="root" data-theme="ink" data-composition-id="scene-takeaway" data-width="1920" data-height="1080">
+    <div id="takeaway-bg"></div>
+    <div id="takeaway-stack">
+      <div id="takeaway-label">Key takeaway</div>
+      <h2 id="takeaway-text" data-var-text="takeawayLine">Wrap every probabilistic model call in deterministic software contracts.</h2>
     </div>
+    <svg id="takeaway-mark" viewBox="0 0 380 380" aria-hidden="true">
+      <circle class="t-model" cx="190" cy="190" r="106" />
+      <rect id="takeaway-frame" class="t-frame" pathLength="1000" stroke-dasharray="1000" x="3" y="3" width="374" height="374" rx="48" />
+    </svg>
   </div>
 
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    tl.fromTo(
-      "#takeaway-label",
-      { opacity: 0, y: 18 },
-      { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" },
-      0.15
-    );
-    tl.fromTo(
-      "#takeaway-text",
-      { opacity: 0, y: 28 },
-      { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" },
-      0.35
-    );
-    tl.fromTo(
-      "#takeaway-rule",
-      { scaleX: 0, opacity: 0 },
-      { scaleX: 1, opacity: 1, duration: 0.55, ease: "power2.out" },
-      0.85
-    );
+    tl.fromTo("#takeaway-label", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.1);
+    tl.fromTo("#takeaway-text", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.25);
+    tl.fromTo("#takeaway-frame", { strokeDashoffset: 1000 }, { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" }, 0.4);
 
     window.__timelines["scene-takeaway"] = tl;
   </script>

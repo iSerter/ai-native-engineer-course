@@ -1,6 +1,6 @@
 # Sample Lesson: Deterministic Wrappers Around LLMs
 
-> **Track:** CORE ARCHITECTURE · **Target Video Length:** 3 min · **Kind:** Concept
+> **Track:** Core Architecture · **Target Video Length:** 3 min · **Kind:** Concept
 
 ## Why This Matters
 
@@ -18,11 +18,11 @@ Every reliable AI request follows a deterministic envelope around one bounded pr
 
 | Layer | Responsibility | Color Token |
 | :--- | :--- | :--- |
-| **Deterministic Code** | Routing, validation, permissions, state persistence | Emerald (`--ane-deterministic`) |
-| **Probabilistic Step** | Classification, synthesis, structured extraction | Indigo (`--ane-probabilistic`) |
-| **Context & Retrieval** | Hybrid search, deduplication, token budgeting | Cyan (`--ane-context`) |
+| **Deterministic Code** | Routing, validation, permissions, state persistence | Blue, solid outline (`--ane-deterministic`) |
+| **Probabilistic Step** | Classification, synthesis, structured extraction | Violet, dashed outline (`--ane-probabilistic`) |
+| **Context & Retrieval** | Hybrid search, deduplication, token budgeting | Teal (`--ane-context`) |
 | **Action / Tool Layer** | Idempotent tool calls, MCP, sandboxed writes | Amber (`--ane-action`) |
-| **Guardrails & Evals** | Retries, rate-limit backoff, injection checks | Rose (`--ane-guardrail`) |
+| **Guardrails & Evals** | Retries, rate-limit backoff, injection checks | Red (`--ane-guardrail`) |
 
 ---
 

@@ -2,8 +2,8 @@
 <html
   lang="en"
   data-composition-variables='[
-    {"id":"trackLabel","type":"string","label":"Track Label","default":"CORE ARCHITECTURE"},
-    {"id":"lessonNumber","type":"string","label":"Lesson Number","default":"LESSON 01"},
+    {"id":"trackLabel","type":"string","label":"Track Label","default":"Core Architecture"},
+    {"id":"lessonNumber","type":"string","label":"Lesson Number","default":"Lesson 01"},
     {"id":"lessonTitle","type":"string","label":"Lesson Title","default":"Sample Lesson: Deterministic Wrappers Around LLMs"},
     {"id":"takeawayLine","type":"string","label":"Closing Takeaway","default":"Wrap every probabilistic model call in deterministic software contracts."}
   ]'
@@ -35,24 +35,6 @@
         height: 1080px;
         overflow: hidden;
       }
-      #stage-bg {
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-        background:
-          radial-gradient(circle at 82% 18%, rgba(129, 140, 248, 0.14), transparent 44%),
-          radial-gradient(circle at 16% 84%, rgba(56, 189, 248, 0.11), transparent 42%),
-          var(--ane-bg-canvas);
-      }
-      #stage-grid {
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        background-image:
-          linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
-        background-size: 64px 64px;
-      }
     </style>
   </head>
   <body>
@@ -60,13 +42,10 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="15"
+      data-duration="20"
       data-width="1920"
       data-height="1080"
     >
-      <div id="stage-bg"></div>
-      <div id="stage-grid"></div>
-
       <div
         id="scene-hook"
         class="clip"
@@ -89,7 +68,7 @@
         data-track-kind="graphics"
         data-track-index="1"
         data-start="5"
-        data-duration="6"
+        data-duration="10"
         data-width="1920"
         data-height="1080"
         style="z-index: 3"
@@ -102,8 +81,8 @@
         data-composition-src="compositions/03-takeaway.html"
         data-track-kind="graphics"
         data-track-index="1"
-        data-start="11"
-        data-duration="4"
+        data-start="15"
+        data-duration="5"
         data-width="1920"
         data-height="1080"
         style="z-index: 4"

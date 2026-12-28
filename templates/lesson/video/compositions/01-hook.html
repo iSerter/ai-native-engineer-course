@@ -3,115 +3,97 @@
     #root {
       position: absolute;
       inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 120px 200px;
+      background: var(--ane-bg-canvas);
       font-family: var(--ane-font-body);
     }
     #hook-stack {
+      position: absolute;
+      left: 192px;
+      top: 0;
+      width: 900px;
+      height: 1080px;
       display: flex;
       flex-direction: column;
-      gap: 28px;
-      max-width: 1420px;
+      justify-content: center;
+      gap: 36px;
     }
-    #hook-eyebrow-row {
+    #hook-eyebrow {
       display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-    .hook-pill {
-      font-family: var(--ane-font-mono);
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      padding: 10px 24px;
-      border-radius: 999px;
-      color: var(--ane-context);
-      background: var(--ane-context-soft);
-      border: 2px solid var(--ane-context-border);
-    }
-    .hook-lesson-tag {
-      font-family: var(--ane-font-mono);
-      font-size: 28px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--ane-text-secondary);
+      gap: 14px;
+      font-size: 30px;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--ane-text-muted);
     }
     #hook-title {
-      font-family: var(--ane-font-display);
-      font-size: 84px;
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.025em;
+      font-size: var(--ane-size-h1);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: var(--ane-tracking-display);
       color: var(--ane-text-primary);
-    }
-    #hook-accent-bar {
-      width: 140px;
-      height: 6px;
-      border-radius: 4px;
-      background: var(--ane-deterministic);
-      transform-origin: left center;
+      text-wrap: balance;
     }
     #hook-sub {
-      font-family: var(--ane-font-body);
-      font-size: 34px;
-      line-height: 1.45;
+      font-size: var(--ane-size-lead);
+      line-height: 1.4;
+      letter-spacing: -0.015em;
       color: var(--ane-text-secondary);
-      max-width: 1100px;
+      text-wrap: balance;
+    }
+    #hook-art {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .hook-model {
+      fill: var(--ane-probabilistic-soft);
+      stroke: var(--ane-probabilistic);
+      stroke-width: 4;
+      stroke-dasharray: 14 12;
+      stroke-linecap: round;
     }
   </style>
 
   <div id="root" data-composition-id="scene-hook" data-width="1920" data-height="1080">
     <div id="hook-stack">
-      <div id="hook-eyebrow-row">
-        <span id="hook-track" class="hook-pill" data-var-text="trackLabel">CORE ARCHITECTURE</span>
-        <span id="hook-num" class="hook-lesson-tag" data-var-text="lessonNumber">LESSON 01</span>
+      <div id="hook-eyebrow">
+        <span id="hook-track" data-var-text="trackLabel">Core Architecture</span>
+        <span>·</span>
+        <span id="hook-num" data-var-text="lessonNumber">Lesson 01</span>
       </div>
-      <h1 id="hook-title" data-var-text="lessonTitle">
-        Sample Lesson: Deterministic Wrappers Around LLMs
-      </h1>
-      <div id="hook-accent-bar"></div>
-      <p id="hook-sub">
-        Why raw prompt calls break in production—and how typed boundaries keep AI systems predictable.
-      </p>
+      <h1 id="hook-title" data-var-text="lessonTitle">Sample Lesson: Deterministic Wrappers Around LLMs</h1>
+      <p id="hook-sub">Why raw prompt calls break in production, and what holds them steady.</p>
     </div>
+    <svg id="hook-art" viewBox="0 0 1920 1080" aria-hidden="true">
+      <g id="hook-circle"><circle class="hook-model" cx="1480" cy="540" r="190" /></g>
+    </svg>
   </div>
 
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    // Frame 0 starts readable (strong thumbnail), then animates into focus
-    tl.fromTo(
-      "#hook-eyebrow-row",
-      { opacity: 0.9, y: 8 },
-      { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
-      0
-    );
-    tl.fromTo(
-      "#hook-title",
-      { opacity: 0.95, y: 12 },
-      { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
-      0
-    );
-    tl.fromTo(
-      "#hook-accent-bar",
-      { scaleX: 0.25, opacity: 0.8 },
-      { scaleX: 1, opacity: 1, duration: 0.55, ease: "power2.out" },
-      0.15
-    );
-    tl.fromTo(
-      "#hook-sub",
-      { opacity: 0, y: 18 },
-      { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
-      0.5
-    );
-    tl.fromTo(
-      "#hook-stack",
-      { opacity: 1, y: 0 },
-      { opacity: 0, y: -24, duration: 0.4, ease: "power2.in", immediateRender: false },
-      4.45
-    );
+    // Frame 0 is already a readable thumbnail
+    tl.fromTo("#hook-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.5);
+
+    // Unframed, the model never settles
+    const drift = [
+      [34, -46, 0.9],
+      [-52, 30, 1.0],
+      [40, 52, 0.9],
+      [-22, -30, 0.8],
+    ];
+    let at = 0;
+    let from = { x: 0, y: 0 };
+    for (const [x, y, duration] of drift) {
+      tl.fromTo("#hook-circle", { ...from }, { x, y, duration, ease: "sine.inOut", immediateRender: false }, at);
+      from = { x, y };
+      at += duration;
+    }
+
+    // Hand over: text leaves, the circle lands exactly where scene-concept begins
+    tl.fromTo("#hook-stack", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 4.0);
+    tl.fromTo("#hook-circle", { ...from }, { x: -520, y: 50, duration: 1.2, ease: "power3.inOut", immediateRender: false }, 3.7);
 
     window.__timelines["scene-hook"] = tl;
   </script>

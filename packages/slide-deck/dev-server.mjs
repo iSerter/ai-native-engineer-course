@@ -46,53 +46,72 @@ function findSlideDecks(dir, results = []) {
   return results.sort();
 }
 
+const GROUPS = [
+  ["modules/core/", "Core Architecture"],
+  ["modules/ts/", "TypeScript Full-Stack"],
+  ["modules/py/", "Python Agents"],
+  ["modules/go/", "Go Systems"],
+  ["modules/kits/", "Agent SDK Kits"],
+  ["", "Templates and reference"],
+];
+
+function deckTitle(rel) {
+  const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
+  return html.match(/<title>(.*?)<\/title>/s)?.[1].split(" — ")[0].trim() || rel;
+}
+
 function renderIndexPage() {
-  const decks = findSlideDecks(REPO_ROOT);
-  const items = decks
-    .map(
-      (rel) =>
-        `<li><a href="/${rel}"><code>${rel}</code></a></li>`
-    )
-    .join("\n");
+  const remaining = findSlideDecks(REPO_ROOT);
+  const sections = GROUPS.map(([prefix, label]) => {
+    const decks = remaining.filter((rel) => rel.startsWith(prefix));
+    for (const rel of decks) remaining.splice(remaining.indexOf(rel), 1);
+    if (decks.length === 0) return "";
+    const items = decks
+      .map(
+        (rel) => `<li><a href="/${rel}">
+          <span class="thumb"><iframe src="/${rel}?embed" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></span>
+          <strong>${deckTitle(rel)}</strong>
+          <span class="path">${path.dirname(path.dirname(rel))}</span>
+        </a></li>`
+      )
+      .join("\n");
+    return `<section><h2>${label}</h2><ul>${items}</ul></section>`;
+  }).join("\n");
 
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AI-Native Engineer — Slide Decks</title>
+  <title>Slide decks — AI-Native Engineer</title>
+  <link rel="stylesheet" href="/packages/design-tokens/fonts.css" />
   <link rel="stylesheet" href="/packages/design-tokens/tokens.css" />
   <style>
     body {
       margin: 0;
-      padding: 48px 32px;
+      padding: 72px 32px 96px;
       background: var(--ane-bg-canvas);
       color: var(--ane-text-primary);
-      font-family: var(--ane-font-body);
+      font: 16px/1.5 var(--ane-font-body);
+      -webkit-font-smoothing: antialiased;
     }
-    main { max-width: 820px; margin: 0 auto; }
-    h1 { font-family: var(--ane-font-display); margin: 0 0 8px; }
-    p { color: var(--ane-text-secondary); margin: 0 0 28px; }
-    ul { list-style: none; padding: 0; display: grid; gap: 12px; }
-    a {
-      display: block;
-      padding: 16px 20px;
-      background: var(--ane-bg-surface);
-      border: 1px solid var(--ane-border-subtle);
-      border-radius: var(--ane-radius-md);
-      color: var(--ane-context);
-      text-decoration: none;
-      font-family: var(--ane-font-mono);
-      font-size: 14px;
-    }
-    a:hover { border-color: var(--ane-context); }
+    main { max-width: 1120px; margin: 0 auto; }
+    h1 { margin: 0; font-size: 44px; line-height: 1.1; font-weight: 600; letter-spacing: var(--ane-tracking-heading); }
+    h2 { margin: 56px 0 20px; font-size: 20px; font-weight: 600; letter-spacing: -0.012em; }
+    ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px 28px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+    a { display: block; color: inherit; text-decoration: none; border-radius: 12px; }
+    a:focus-visible { outline: 2px solid var(--ane-deterministic); outline-offset: 6px; }
+    .thumb { display: block; aspect-ratio: 16 / 9; margin-bottom: 14px; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px var(--ane-border-subtle); transition: box-shadow var(--ane-motion-fast); }
+    a:hover .thumb { box-shadow: 0 0 0 2px var(--ane-deterministic); }
+    iframe { display: block; width: 100%; height: 100%; border: 0; pointer-events: none; }
+    strong { display: block; font-weight: 600; line-height: 1.35; }
+    .path { font: 13px/1.6 var(--ane-font-mono); color: var(--ane-text-muted); overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
   <main>
-    <h1>AI-Native Engineer — Slide Decks</h1>
-    <p>Available HTML/CSS slide decks discovered in this repository (${decks.length}):</p>
-    <ul>${items || "<li>No slide decks found yet.</li>"}</ul>
+    <h1>Slide decks</h1>
+    ${sections || "<p>No slide decks yet. Create a lesson with <code>pnpm new:lesson</code>.</p>"}
   </main>
 </body>
 </html>`;

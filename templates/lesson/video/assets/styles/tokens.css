@@ -1,66 +1,131 @@
 /* AUTO-SYNCED from packages/design-tokens/tokens.css — run `pnpm tokens:sync` to update. */
 
 /*
- * AI-Native Engineer — Canonical Design Tokens
- * Shared by HTML/CSS slideshows (packages/slide-deck/) and synced into
- * HyperFrames video projects (video/assets/styles/tokens.css) via `pnpm tokens:sync`.
+ * AI-Native Engineer — Design Tokens v2.0.0
+ * GENERATED from tokens.json. Edit that file, then run `pnpm tokens:sync`.
  *
- * All font families below (Outfit, Inter, JetBrains Mono) are bundled natively in HyperFrames.
+ * Per concept: base = strokes and fills, -ink = text, -soft = panel fill, -border = quiet outline.
  */
 
 :root {
-  /* Canvas & Surfaces */
-  --ane-bg-canvas: #0b1020;
-  --ane-bg-surface: #131b2e;
-  --ane-bg-elevated: #1c2742;
-  --ane-bg-code: #080d1a;
+  color-scheme: light;
+  --ane-bg-canvas: #FFFFFF;
+  --ane-bg-surface: #F5F5F7;
+  --ane-bg-elevated: #FFFFFF;
+  --ane-bg-code: #141416;
+  --ane-border-subtle: #E3E3E8;
+  --ane-border-strong: #C7C7CE;
+  --ane-text-primary: #1D1D1F;
+  --ane-text-secondary: #55555B;
+  --ane-text-muted: #6E6E73;
+  --ane-text-inverse: #FFFFFF;
 
-  /* Borders */
-  --ane-border-subtle: #263455;
-  --ane-border-strong: #3b4e7a;
+  /* Deterministic code, schemas, rules, validation. Solid outline. */
+  --ane-deterministic: #009CE0;
+  --ane-deterministic-ink: #0077AB;
+  --ane-deterministic-soft: #EEF8FD;
+  --ane-deterministic-border: #B8E2F5;
 
-  /* Foreground Text (WCAG AA+ on dark surfaces) */
-  --ane-text-primary: #f1f5f9;
-  --ane-text-secondary: #b6c4db;
-  --ane-text-muted: #8a9bb8;
-  --ane-text-inverse: #0b1020;
+  /* LLMs, reasoning, generation, synthesis. Dashed outline. */
+  --ane-probabilistic: #8B5CF6;
+  --ane-probabilistic-ink: #6D3FD1;
+  --ane-probabilistic-soft: #F5F1FE;
+  --ane-probabilistic-border: #D9CBFB;
 
-  /* Semantic Concept Accents */
-  /* Deterministic code, schemas, validation, state */
-  --ane-deterministic: #34d399;
-  --ane-deterministic-soft: rgba(52, 211, 153, 0.14);
-  --ane-deterministic-border: rgba(52, 211, 153, 0.45);
+  /* Tool calling, MCP, external side effects */
+  --ane-action: #F08C00;
+  --ane-action-ink: #A05000;
+  --ane-action-soft: #FFF6E8;
+  --ane-action-border: #F8D9A8;
 
-  /* Probabilistic reasoning, LLMs, synthesis */
-  --ane-probabilistic: #818cf8;
-  --ane-probabilistic-soft: rgba(129, 140, 248, 0.15);
-  --ane-probabilistic-border: rgba(129, 140, 248, 0.45);
+  /* RAG, embeddings, memory, state, streaming data */
+  --ane-context: #12A594;
+  --ane-context-ink: #0B7567;
+  --ane-context-soft: #EAF8F5;
+  --ane-context-border: #A9E0D7;
 
-  /* Tool calling, MCP, external actions */
-  --ane-action: #fbbf24;
-  --ane-action-soft: rgba(251, 191, 36, 0.14);
-  --ane-action-border: rgba(251, 191, 36, 0.45);
+  /* Evals, failures, security, rate limits, guardrails */
+  --ane-guardrail: #E5484D;
+  --ane-guardrail-ink: #C02A3C;
+  --ane-guardrail-soft: #FFF1F2;
+  --ane-guardrail-border: #F6C3C8;
 
-  /* Context, RAG, retrieval, streaming telemetry */
-  --ane-context: #38bdf8;
-  --ane-context-soft: rgba(56, 189, 248, 0.14);
-  --ane-context-border: rgba(56, 189, 248, 0.45);
+  /* Code syntax: deliberately not concept colours; always on a dark panel */
+  --ane-syntax-plain: #F5F5F7;
+  --ane-syntax-keyword: #9CC4E0;
+  --ane-syntax-string: #A9D3A4;
+  --ane-syntax-number: #E0C795;
+  --ane-syntax-comment: #98989F;
 
-  /* Evals, guardrails, failures, security */
-  --ane-guardrail: #fb7185;
-  --ane-guardrail-soft: rgba(251, 113, 133, 0.15);
-  --ane-guardrail-border: rgba(251, 113, 133, 0.45);
-
-  /* Typography */
-  --ane-font-display: "Outfit", sans-serif;
+  /* Type (px values are for the 1920x1080 canvas) */
+  --ane-font-display: "Inter", sans-serif;
   --ane-font-body: "Inter", sans-serif;
   --ane-font-mono: "JetBrains Mono", monospace;
+  --ane-size-display: 104px;
+  --ane-size-h1: 84px;
+  --ane-size-h2: 64px;
+  --ane-size-h3: 36px;
+  --ane-size-lead: 38px;
+  --ane-size-body: 30px;
+  --ane-size-label: 24px;
+  --ane-size-code: 24px;
+  --ane-tracking-display: -0.035em;
+  --ane-tracking-heading: -0.028em;
+  --ane-tracking-body: -0.011em;
 
-  /* Radii & Spacing */
-  --ane-radius-sm: 8px;
-  --ane-radius-md: 14px;
-  --ane-radius-lg: 22px;
+  /* Space, shape, motion */
+  --ane-space-1: 8px;
+  --ane-space-2: 16px;
+  --ane-space-3: 24px;
+  --ane-space-4: 32px;
+  --ane-space-5: 48px;
+  --ane-space-6: 64px;
+  --ane-space-7: 96px;
+  --ane-space-margin: 120px;
+  --ane-radius-sm: 10px;
+  --ane-radius-md: 20px;
+  --ane-radius-lg: 32px;
   --ane-radius-pill: 9999px;
+  --ane-stroke-hairline: 2px;
+  --ane-stroke-line: 3px;
+  --ane-stroke-frame: 5px;
+  --ane-motion-fast: 150ms;
+  --ane-motion-normal: 260ms;
+  --ane-motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ane-shadow-float: 0 1px 2px rgba(0, 0, 0, 0.05), 0 12px 32px rgba(0, 0, 0, 0.10);
+}
 
-  --ane-shadow-card: 0 18px 48px rgba(0, 0, 0, 0.42);
+/* Dark accent: put data-theme="ink" on any slide, scene or code panel */
+[data-theme="ink"] {
+  color-scheme: dark;
+  --ane-bg-canvas: #141416;
+  --ane-bg-surface: #1E1E21;
+  --ane-bg-elevated: #29292D;
+  --ane-bg-code: #1E1E21;
+  --ane-border-subtle: #333338;
+  --ane-border-strong: #55555C;
+  --ane-text-primary: #F5F5F7;
+  --ane-text-secondary: #BDBDC4;
+  --ane-text-muted: #98989F;
+  --ane-text-inverse: #141416;
+  --ane-deterministic: #2FB4EC;
+  --ane-deterministic-ink: #6CCBF3;
+  --ane-deterministic-soft: #10293A;
+  --ane-deterministic-border: #1F5674;
+  --ane-probabilistic: #A78BFA;
+  --ane-probabilistic-ink: #C0ABFC;
+  --ane-probabilistic-soft: #271F3F;
+  --ane-probabilistic-border: #54418A;
+  --ane-action: #F5A524;
+  --ane-action-ink: #F9C063;
+  --ane-action-soft: #35260F;
+  --ane-action-border: #7A5518;
+  --ane-context: #2CC4B1;
+  --ane-context-ink: #66D9CA;
+  --ane-context-soft: #0F2F2B;
+  --ane-context-border: #1D645B;
+  --ane-guardrail: #F2696F;
+  --ane-guardrail-ink: #F8979C;
+  --ane-guardrail-soft: #3A1C20;
+  --ane-guardrail-border: #7E363D;
 }

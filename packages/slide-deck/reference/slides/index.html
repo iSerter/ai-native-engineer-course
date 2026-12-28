@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Slide Reference: Every Layout and Component — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../slide-deck.css" />
+  <script defer src="../../slide-deck.js"></script>
+</head>
+<body>
+  <!-- Copy a <section> from here into a lesson. The lesson template shows title, code and trace in use. -->
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- title, dark -->
+      <section class="slide" data-layout="title" data-theme="ink">
+        <header class="slide-head">
+          <p class="eyebrow">Reference · title layout, dark</p>
+          <h1>Every layout and component</h1>
+          <p class="lead">Copy what you need. Any slide can be light or dark.</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 720 620" role="img" aria-label="A solid frame of code around a dashed model. Many outputs are possible; only the valid one leaves the frame.">
+            <rect class="d-solid" x="90" y="60" width="500" height="500" rx="44" />
+            <circle class="d-dashed" cx="310" cy="310" r="150" />
+            <path class="d-maybe" d="M172 310C260 310 330 150 520 150M172 310C270 310 350 230 520 230M172 310C270 310 350 390 520 390M172 310C260 310 330 470 520 470" />
+            <path class="d-stop" d="M536 134v32M536 214v32M536 374v32M536 454v32" />
+            <path class="d-line" d="M0 310H717M701 294l16 16-16 16" />
+            <rect class="d-port" x="72" y="292" width="36" height="36" rx="8" />
+            <rect class="d-port" x="572" y="292" width="36" height="36" rx="8" />
+            <text class="d-text d-text-deterministic" x="122" y="112">Your code</text>
+            <text class="d-text d-text-probabilistic" x="310" y="500" text-anchor="middle">Model</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- section -->
+      <section class="slide" data-layout="section" data-theme="ink">
+        <header class="slide-head">
+          <p class="eyebrow">Section layout</p>
+          <h2>Part two: retrieval</h2>
+          <p class="lead">Marks a change of topic in a longer deck.</p>
+        </header>
+      </section>
+
+      <!-- statement -->
+      <section class="slide" data-layout="statement">
+        <header class="slide-head">
+          <p class="eyebrow">Statement layout</p>
+          <h2>One claim the audience should remember, with nothing beside it.</h2>
+        </header>
+      </section>
+
+      <!-- concepts -->
+      <section class="slide" data-layout="diagram">
+        <header class="slide-head">
+          <p class="eyebrow">Concept colours</p>
+          <h2>Solid is certain, dashed is not</h2>
+        </header>
+        <div class="slide-body">
+          <div class="flow" style="gap: 24px">
+            <div class="node is-deterministic">
+              <span class="badge badge-deterministic">Deterministic</span>
+              <p>Code, schemas, rules</p>
+            </div>
+            <div class="node is-probabilistic">
+              <span class="badge badge-probabilistic">Probabilistic</span>
+              <p>Models, generation</p>
+            </div>
+            <div class="node is-action">
+              <span class="badge badge-action">Action</span>
+              <p>Tools, side effects</p>
+            </div>
+            <div class="node is-context">
+              <span class="badge badge-context">Context</span>
+              <p>Retrieval, memory</p>
+            </div>
+            <div class="node is-guardrail">
+              <span class="badge badge-guardrail">Guardrail</span>
+              <p>Evals, limits, failures</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-layout="diagram" data-theme="ink">
+        <header class="slide-head">
+          <p class="eyebrow">Concept colours</p>
+          <h2>The same five on dark</h2>
+        </header>
+        <div class="slide-body">
+          <div class="flow" style="gap: 24px">
+            <div class="node is-deterministic">
+              <span class="badge badge-deterministic">Deterministic</span>
+              <p>Code, schemas, rules</p>
+            </div>
+            <div class="node is-probabilistic">
+              <span class="badge badge-probabilistic">Probabilistic</span>
+              <p>Models, generation</p>
+            </div>
+            <div class="node is-action">
+              <span class="badge badge-action">Action</span>
+              <p>Tools, side effects</p>
+            </div>
+            <div class="node is-context">
+              <span class="badge badge-context">Context</span>
+              <p>Retrieval, memory</p>
+            </div>
+            <div class="node is-guardrail">
+              <span class="badge badge-guardrail">Guardrail</span>
+              <p>Evals, limits, failures</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- cards -->
+      <section class="slide" data-layout="diagram">
+        <header class="slide-head">
+          <p class="eyebrow">Cards</p>
+          <h2>Use cards for parallel items, never for a sequence</h2>
+        </header>
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card">
+              <h3>Neutral</h3>
+              <p>The default. Most cards should look like this.</p>
+            </div>
+            <div class="card card-guardrail">
+              <span class="badge badge-guardrail">Guardrail</span>
+              <h3>Rate limit hit</h3>
+              <p>Tinted only when the concept is the point.</p>
+            </div>
+            <div class="card card-probabilistic">
+              <span class="badge badge-probabilistic">Model</span>
+              <h3>Summary draft</h3>
+              <p>Dashed, because the output can vary.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- diagram -->
+      <section class="slide" data-layout="diagram">
+        <header class="slide-head">
+          <p class="eyebrow">Mental model</p>
+          <h2>One uncertain step, held inside code you control</h2>
+        </header>
+        <div class="slide-body">
+          <div class="flow">
+            <div class="envelope">
+              <div class="node is-deterministic step">
+                <span class="badge badge-deterministic">Code</span>
+                <h3>Typed input</h3>
+                <p>Check access, load policy, set a token budget</p>
+              </div>
+              <span class="link"></span>
+              <div class="node is-probabilistic step">
+                <span class="badge badge-probabilistic">Model</span>
+                <h3>Bounded call</h3>
+                <p>Classify or extract, nothing more</p>
+              </div>
+              <span class="link"></span>
+              <div class="node is-deterministic step">
+                <span class="badge badge-deterministic">Code</span>
+                <h3>Schema gate</h3>
+                <p>Validate, retry once, or hand off</p>
+              </div>
+              <div class="envelope-frame step"><span class="envelope-label">Your software</span></div>
+            </div>
+            <span class="link"></span>
+            <div class="node is-action step">
+              <span class="badge badge-action">Action</span>
+              <h3>Safe action</h3>
+              <p>Runs once, even if called twice</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          Reveal left to right. Only the dashed step is probabilistic. Draw the frame last among the three, then show that the action sits outside it and only ever receives checked data.
+        </aside>
+      </section>
+
+
+      <!-- comparison -->
+      <section class="slide" data-layout="comparison">
+        <header class="slide-head">
+          <p class="eyebrow">Architecture shift</p>
+          <h2>Move the rules out of the prompt</h2>
+        </header>
+        <div class="slide-body">
+          <table class="compare">
+            <thead>
+              <tr>
+                <th></th>
+                <th scope="col">Prompt-only app</th>
+                <th scope="col" class="is-pick">Deterministic wrapper</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Business rules</th>
+                <td>Buried in a system prompt</td>
+                <td class="is-pick">Access, policy and routing enforced in code</td>
+              </tr>
+              <tr>
+                <th scope="row">Model output</th>
+                <td>Free text, parsed with regex</td>
+                <td class="is-pick">Typed schema, with one repair attempt</td>
+              </tr>
+              <tr>
+                <th scope="row">Limits</th>
+                <td>No retry cap, budget or evals</td>
+                <td class="is-pick">Budgets, traces and evals in CI</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="notes">
+          Read across, not down: same question, two answers. Keep it to three rows.
+        </aside>
+      </section>
+
+
+      <!-- code, full width -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head">
+          <p class="eyebrow">Code layout, full width</p>
+          <h2>Python, Go, TypeScript and JSON are highlighted</h2>
+        </header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>retrieve.py</figcaption>
+            <pre data-lang="python" data-lines="5-6"><code>
+async def retrieve(query: str, budget: int = 2_000) -> list[Chunk]:
+    """Return the best chunks that fit the token budget."""
+    hits = await index.search(query, limit=40)
+
+    ranked = rerank(query, dedupe(hits))
+    return take_until(ranked, budget)  # never overfill the prompt
+</code></pre>
+          </figure>
+        </div>
+      </section>
+
+      <!-- takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <p class="eyebrow">Key takeaway</p>
+          <h2>Wrap every probabilistic model call in deterministic software contracts.</h2>
+          <p class="lead">Let code handle rules, types and permissions, so the model only does what models do best.</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="3" y="3" width="374" height="374" rx="48" />
+            <circle class="d-dashed" cx="190" cy="190" r="106" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Land on the one sentence. It matches the closing frame of the explainer video.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

@@ -5,105 +5,241 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sample Lesson: Deterministic Wrappers Around LLMs — AI-Native Engineer</title>
   <link rel="stylesheet" href="../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../packages/slide-deck/slide-deck.js"></script>
 </head>
 <body>
   <div class="deck-stage">
     <main class="deck">
 
-      <!-- Slide 1: Title -->
+      <!-- 1. Title -->
       <section class="slide" data-layout="title">
-        <p class="eyebrow">CORE ARCHITECTURE · LESSON 01</p>
-        <h1>Sample Lesson: Deterministic Wrappers Around LLMs</h1>
-        <p class="lead">
-          How AI-Native Engineers turn probabilistic model outputs into predictable, production-grade software.
-        </p>
-        <div class="deck-hud-group">
-          <span class="badge badge-deterministic">Deterministic Contracts</span>
-          <span class="badge badge-probabilistic">Probabilistic Reasoning</span>
-          <span class="badge badge-action">Safe Actions</span>
+        <header class="slide-head">
+          <p class="eyebrow">Core Architecture · Lesson 01</p>
+          <h1>Sample Lesson: Deterministic Wrappers Around LLMs</h1>
+          <p class="lead">How to turn a model's best guess into software you can rely on.</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 720 620" role="img" aria-label="A solid frame of code around a dashed model. Many outputs are possible; only the valid one leaves the frame.">
+            <rect class="d-solid" x="90" y="60" width="500" height="500" rx="44" />
+            <circle class="d-dashed" cx="310" cy="310" r="150" />
+            <path class="d-maybe" d="M172 310C260 310 330 150 520 150M172 310C270 310 350 230 520 230M172 310C270 310 350 390 520 390M172 310C260 310 330 470 520 470" />
+            <path class="d-stop" d="M536 134v32M536 214v32M536 374v32M536 454v32" />
+            <path class="d-line" d="M0 310H717M701 294l16 16-16 16" />
+            <rect class="d-port" x="72" y="292" width="36" height="36" rx="8" />
+            <rect class="d-port" x="572" y="292" width="36" height="36" rx="8" />
+            <text class="d-text d-text-deterministic" x="122" y="112">Your code</text>
+            <text class="d-text d-text-probabilistic" x="310" y="500" text-anchor="middle">Model</text>
+          </svg>
         </div>
         <aside class="notes">
-          Open with a real production failure: an unconstrained LLM returning prose when downstream code expected strict JSON.
+          Open with a real production failure: an unconstrained LLM returned prose when the code expected strict JSON. The picture is the whole lesson: many outputs are possible, and only the valid one leaves the frame.
         </aside>
       </section>
 
-      <!-- Slide 2: Mental Model -->
-      <section class="slide" data-layout="diagram">
-        <p class="eyebrow">MENTAL MODEL</p>
-        <h2>The AI Request Lifecycle</h2>
-        <div class="flow-row">
-          <div class="flow-node card-deterministic step">
-            <span class="badge badge-deterministic">01</span>
-            <h3>Typed Input</h3>
-            <p>Validate &amp; authorize in code</p>
-          </div>
-          <span class="flow-arrow">→</span>
-          <div class="flow-node card-probabilistic step">
-            <span class="badge badge-probabilistic">02</span>
-            <h3>Bounded LLM</h3>
-            <p>Reason, classify, synthesize</p>
-          </div>
-          <span class="flow-arrow">→</span>
-          <div class="flow-node card-deterministic step">
-            <span class="badge badge-deterministic">03</span>
-            <h3>Schema Gate</h3>
-            <p>Parse, validate, retry or fallback</p>
-          </div>
-          <span class="flow-arrow">→</span>
-          <div class="flow-node card-action step">
-            <span class="badge badge-action">04</span>
-            <h3>Safe Action</h3>
-            <p>Idempotent tool execution</p>
-          </div>
-        </div>
-        <aside class="notes">
-          Walk left-to-right revealing each step. Emphasize that only Step 02 is probabilistic; Steps 01, 03, and 04 remain deterministic engineering.
-        </aside>
-      </section>
-
-      <!-- Slide 3: Comparison -->
+      <!-- 2. The failure -->
       <section class="slide" data-layout="comparison">
-        <p class="eyebrow">ARCHITECTURE SHIFT</p>
-        <h2>Prompt-Only vs. AI-Native Design</h2>
-        <div class="grid-2">
-          <div class="card card-guardrail">
-            <span class="badge badge-guardrail">Fragile Pattern</span>
-            <h3>Prompt-Only App</h3>
-            <ul>
-              <li>Business rules buried in system prompts</li>
-              <li>Unchecked free-text outputs parsed with regex</li>
-              <li>No retry caps, token budgets, or evals</li>
-            </ul>
-          </div>
-          <div class="card card-deterministic">
-            <span class="badge badge-deterministic">AI-Native Pattern</span>
-            <h3>Deterministic Wrapper</h3>
-            <ul>
-              <li>RBAC, policy, and routing enforced in code</li>
-              <li>Typed schema contracts with repair loops</li>
-              <li>Observable spans, budgets, and CI regression evals</li>
-            </ul>
+        <header class="slide-head">
+          <p class="eyebrow">Why this matters</p>
+          <h2>The model answered. The app still broke.</h2>
+        </header>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="model-says">
+              <blockquote>“Sure! I've reviewed the order, and since the lamp arrived cracked I'd recommend a full refund.”</blockquote>
+              <span class="badge badge-probabilistic">What the model returned</span>
+            </div>
+            <figure class="code step" data-theme="ink">
+              <figcaption>refund.ts</figcaption>
+              <pre data-lang="ts"><code>
+const reply = await callModel(message);
+const { reason } = JSON.parse(reply);
+</code></pre>
+              <p class="code-error">SyntaxError: Unexpected token 'S', "Sure! I've"... is not valid JSON</p>
+            </figure>
           </div>
         </div>
         <aside class="notes">
-          Contrast the prototype mindset against production engineering. Keep each side to 3 crisp bullets.
+          The answer is sensible and polite, and it is useless to the next line of code. Reveal the error after the audience has read the reply.
         </aside>
       </section>
 
-      <!-- Slide 4: Takeaway -->
-      <section class="slide" data-layout="takeaway">
-        <p class="eyebrow">KEY TAKEAWAY</p>
-        <h2>Wrap every probabilistic model call in deterministic software contracts.</h2>
-        <p class="lead">
-          Let code handle rules, types, and permissions—so the model only does what models do best.
-        </p>
+      <!-- 3. Mental model -->
+      <section class="slide" data-layout="diagram">
+        <header class="slide-head">
+          <p class="eyebrow">Mental model</p>
+          <h2>One uncertain step, held inside code you control</h2>
+        </header>
+        <div class="slide-body">
+          <div class="flow">
+            <div class="envelope">
+              <div class="node is-deterministic step">
+                <span class="badge badge-deterministic">Code</span>
+                <h3>Typed input</h3>
+                <p>Check access, load policy, set a token budget</p>
+              </div>
+              <span class="link"></span>
+              <div class="node is-probabilistic step">
+                <span class="badge badge-probabilistic">Model</span>
+                <h3>Bounded call</h3>
+                <p>Classify or extract, nothing more</p>
+              </div>
+              <span class="link"></span>
+              <div class="node is-deterministic step">
+                <span class="badge badge-deterministic">Code</span>
+                <h3>Schema gate</h3>
+                <p>Validate, retry once, or hand off</p>
+              </div>
+              <div class="envelope-frame step"><span class="envelope-label">Your software</span></div>
+            </div>
+            <span class="link"></span>
+            <div class="node is-action step">
+              <span class="badge badge-action">Action</span>
+              <h3>Safe action</h3>
+              <p>Runs once, even if called twice</p>
+            </div>
+          </div>
+        </div>
         <aside class="notes">
-          Land on the single memorable engineering thesis that bridges directly into the HyperFrames explainer closing frame.
+          Reveal left to right. Only the dashed step is probabilistic. Draw the frame last among the three, then show that the action sits outside it and only ever receives checked data.
+        </aside>
+      </section>
+
+      <!-- 4. Comparison -->
+      <section class="slide" data-layout="comparison">
+        <header class="slide-head">
+          <p class="eyebrow">Architecture shift</p>
+          <h2>Move the rules out of the prompt</h2>
+        </header>
+        <div class="slide-body">
+          <table class="compare">
+            <thead>
+              <tr>
+                <th></th>
+                <th scope="col">Prompt-only app</th>
+                <th scope="col" class="is-pick">Deterministic wrapper</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Business rules</th>
+                <td>Buried in a system prompt</td>
+                <td class="is-pick">Access, policy and routing enforced in code</td>
+              </tr>
+              <tr>
+                <th scope="row">Model output</th>
+                <td>Free text, parsed with regex</td>
+                <td class="is-pick">Typed schema, with one repair attempt</td>
+              </tr>
+              <tr>
+                <th scope="row">Limits</th>
+                <td>No retry cap, budget or evals</td>
+                <td class="is-pick">Budgets, traces and evals in CI</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="notes">
+          Read across, not down: same question, two answers. Keep it to three rows.
+        </aside>
+      </section>
+
+      <!-- 5. Code -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head">
+          <p class="eyebrow">Worked example</p>
+          <h2>The gate is a few lines of code</h2>
+        </header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>triage.ts</figcaption>
+            <pre data-lang="ts" data-lines="10-12"><code>
+const Triage = z.object({
+  reason: z.enum(["damaged", "late", "other"]),
+  sentiment: z.enum(["calm", "frustrated"]),
+  confidence: z.number().min(0).max(1),
+});
+
+async function triage(message: string) {
+  let error: string | undefined;
+  for (let attempt = 0; attempt &lt; 2; attempt++) {
+    const result = Triage.safeParse(await callModel(message, error));
+    if (result.success) return result.data;
+    error = result.error.message;
+  }
+  return null; // hand off to a person
+}
+</code></pre>
+          </figure>
+          <div class="code-notes">
+            <div>
+              <h3>Valid or nothing</h3>
+              <p>Only data that matches the schema gets out.</p>
+            </div>
+            <div>
+              <h3>One repair</h3>
+              <p>The retry tells the model exactly what was wrong.</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          Focus on the highlighted lines. The loop is capped at two attempts, so cost and latency are bounded too.
+        </aside>
+      </section>
+
+      <!-- 6. Trace -->
+      <section class="slide" data-layout="trace">
+        <header class="slide-head">
+          <p class="eyebrow">One request, end to end</p>
+          <h2>“My lamp arrived cracked. Can I get a refund?”</h2>
+        </header>
+        <div class="slide-body">
+          <ol class="trace">
+            <li class="is-context step">
+              <span class="badge badge-context">Context</span>
+              <p>Load the order and the refund policy</p>
+              <code>policy.eligible = true</code>
+            </li>
+            <li class="is-probabilistic step">
+              <span class="badge badge-probabilistic">Model</span>
+              <p>Read the message, extract the facts</p>
+              <code>{ reason: "damaged", confidence: 0.93 }</code>
+            </li>
+            <li class="is-deterministic step">
+              <span class="badge badge-deterministic">Code</span>
+              <p>Check the schema and the threshold</p>
+              <code>eligible &amp;&amp; confidence >= 0.85</code>
+            </li>
+            <li class="is-action step">
+              <span class="badge badge-action">Action</span>
+              <p>Refund, or send to a person if any check fails</p>
+              <code>refund("order_1042")</code>
+            </li>
+          </ol>
+        </div>
+        <aside class="notes">
+          Follow the one request down the page. The model never decides whether to refund; it only reads the message. The values are illustrative.
+        </aside>
+      </section>
+
+      <!-- 7. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <p class="eyebrow">Key takeaway</p>
+          <h2>Wrap every probabilistic model call in deterministic software contracts.</h2>
+          <p class="lead">Let code handle rules, types and permissions, so the model only does what models do best.</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="3" y="3" width="374" height="374" rx="48" />
+            <circle class="d-dashed" cx="190" cy="190" r="106" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Land on the one sentence. It matches the closing frame of the explainer video.
         </aside>
       </section>
 
     </main>
   </div>
-  <script type="module" src="../../../packages/slide-deck/slide-deck.js"></script>
 </body>
 </html>

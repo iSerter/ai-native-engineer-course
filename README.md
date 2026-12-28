@@ -28,11 +28,12 @@ See [courses/README.md](./courses/README.md) for the cross-course module sharing
 ├── courses/                  # 3 course manifests (course.yaml), syllabi & capstone specs
 ├── modules/                  # Reusable lesson units (core/, ts/, py/, go/, kits/)
 ├── packages/
-│   ├── design-tokens/        # Canonical color, semantic accent & typography tokens
-│   └── slide-deck/           # Zero-dependency HTML/CSS/JS slide engine + local dev server
+│   ├── design-tokens/        # tokens.json (source), generated tokens.css, self-hosted fonts
+│   └── slide-deck/           # Zero-dependency slide engine, layout reference deck & dev server
 ├── templates/lesson/         # Starter tutorial, slideshow & HyperFrames explainer video
 ├── schemas/                  # JSON Schemas for course.yaml, module.yaml, lesson.yaml
 ├── tooling/                  # Validation, scaffolding, token sync, status & video helpers
+├── tasks/                    # Planned work that is not started yet
 └── docs/                     # Architecture guides, curriculum blueprints & proposals
 ```
 
@@ -62,12 +63,12 @@ pnpm slides:dev
 pnpm new:module --track core --slug 01-ai-native-mindset --title "The AI-Native Architecture Mindset"
 pnpm new:lesson --track core --module 01-ai-native-mindset --slug 01-probabilistic-vs-deterministic --title "Probabilistic vs. Deterministic Design" --kind concept --duration 180
 
-# Sync shared design tokens into HyperFrames video templates & lessons
+# Regenerate tokens.css from tokens.json and sync it into the video projects
 pnpm tokens:sync
 
 # Check, snapshot, or preview a HyperFrames video project
 pnpm video:check templates/lesson/video
-pnpm video:snapshot templates/lesson/video --at 2,8,13
+pnpm video:snapshot templates/lesson/video --at 2,9,14,19
 pnpm video:preview templates/lesson/video
 ```
 
