@@ -1,0 +1,117 @@
+import assert from "node:assert/strict";
+import { once } from "node:events";
+import type { AddressInfo } from "node:net";
+import { after, test } from "node:test";
+import { documents } from "../src/data.ts";
+import type { RequestRecord } from "../src/envelope.ts";
+import type { AskModel } from "../src/model.ts";
+import { savedModel } from "../src/models.ts";
+import { DailyLimit } from "../src/rules.ts";
+import { createApp } from "../src/server.ts";
+
+const QUESTION = "What do our customers say about delivery?";
+const good = { points: [{ claim: "Late parcels are common", document: "D1", quote: "41 of 180 messages" }], missing: [] };
+const never = () => new Promise<never>(() => {});
+const stops: (() => void)[] = [];
+after(() => stops.forEach((stop) => stop()));
+
+async function start(askModel: AskModel, deadlineMs = 2000) {
+  const records: RequestRecord[] = [];
+  const app = createApp({ documents, limit: new DailyLimit(), askModel, today: () => "2026-12-30" }, (record) => records.push(record), deadlineMs);
+  app.listen(0, "127.0.0.1");
+  await once(app, "listening");
+  stops.push(() => { app.closeAllConnections(); app.close(); });
+  const url = `http://127.0.0.1:${(app.address() as AddressInfo).port}/briefs`;
+  const ask = (init: RequestInit = {}) => fetch(url, { method: "POST", headers: { authorization: "Bearer demo-mia" }, body: JSON.stringify({ question: QUESTION }), signal: AbortSignal.timeout(1500), ...init });
+  return { ask, records };
+}
+async function until(ready: () => boolean) {
+  for (let i = 0; i < 200 && !ready(); i++) await new Promise((next) => setTimeout(next, 5));
+  assert(ready(), "waited for a second");
+}
+
+test("the answer and the record have the same ID", async () => {
+  const { ask, records } = await start(savedModel());
+  const response = await ask(), body = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(body.status, "done");
+  assert.equal(body.id, response.headers.get("x-request-id"));
+  assert.equal(records.length, 1);
+  assert.equal(records[0]!.id, body.id);
+  assert.equal(records[0]!.outcome, "done");
+  assert.equal(records[0]!.person, "mia");
+});
+
+test("a model that never answers can't hold the request past its deadline", async () => {
+  const { ask, records } = await start(never, 100);
+  const started = performance.now(), response = await ask();
+  assert.equal(response.status, 504);
+  assert(performance.now() - started < 1000);
+  assert.deepEqual([records.length, records[0]!.stage, records[0]!.outcome], [1, "model", "too late"]);
+  assert(records[0]!.total_ms >= 95);
+});
+
+test("the model call is told to stop at the deadline", async () => {
+  let signal: AbortSignal | undefined;
+  const { ask } = await start((_, __, given) => ((signal = given), never()), 50);
+  await ask();
+  assert.equal(signal?.aborted, true);
+});
+
+test("a brief that came too late doesn't count", async () => {
+  let slow = true;
+  const { ask } = await start(async () => (slow ? never() : good), 50);
+  for (let i = 0; i < 4; i++) assert.equal((await ask()).status, 504);
+  slow = false;
+  assert.equal((await ask()).status, 200);
+
+  // the same with a model that hands over what it has when it is told to stop
+  const other = await start((_, __, signal) => new Promise((reply) => signal.addEventListener("abort", () => reply(good))), 50);
+  for (let i = 0; i < 4; i++) assert.equal((await other.ask()).status, 504);
+});
+
+test("when the person leaves, the model call stops, and the brief counts", async () => {
+  let signal: AbortSignal | undefined, slow = true;
+  const { ask, records } = await start(async (_, __, given) => ((signal = given), slow ? never() : good));
+  for (let i = 1; i <= 3; i++) {
+    signal = undefined;
+    const page = new AbortController(), answer = ask({ signal: page.signal }).catch(() => "left");
+    await until(() => signal !== undefined);
+    page.abort();
+    assert.equal(await answer, "left");
+    await until(() => records.length === i);
+    assert.equal(signal!.aborted, true);
+    assert.equal(records.at(-1)!.outcome, "cancelled");
+  }
+  slow = false;
+  assert.equal((await ask()).status, 429);
+});
+
+test("who is asking comes from the session, not from the body", async () => {
+  let seen: string[] = [];
+  const { ask, records } = await start(async (_, given) => ((seen = given.map((one) => one.id)), good));
+  assert.equal((await ask({ headers: {} })).status, 401);
+  assert.equal((await ask({ headers: { authorization: "Bearer omar" } })).status, 401);
+  assert.deepEqual(seen, []);
+  await ask({ body: JSON.stringify({ question: QUESTION, person: "omar" }) });
+  assert.deepEqual(seen, ["D1", "D2", "D3"]);
+  assert.deepEqual(records.map((one) => one.person), [null, null, "mia"]);
+});
+
+test("a bad request is refused before the model, and still leaves a record", async () => {
+  let calls = 0;
+  const { ask, records } = await start(async () => (calls++, good));
+  const bodies = ["", "{", "null", "[]", '{"question": 7}', '{"question": "  "}', JSON.stringify({ question: "x".repeat(501) }), "x".repeat(5_000_000)];
+  for (const body of bodies) assert.equal((await ask({ body })).status, 400, body.slice(0, 20));
+  assert.equal(calls, 0);
+  assert.equal(records.length, bodies.length);
+  assert(records.every((one) => one.stage === "input" && one.outcome === "bad request"));
+});
+
+test("a failure is explained in the record, not to the person", async () => {
+  const { ask, records } = await start(async () => { throw new Error("connect ECONNREFUSED 10.0.0.7:11434"); });
+  const response = await ask(), text = await response.text();
+  assert.equal(response.status, 502);
+  assert.doesNotMatch(text, /10\.0\.0\.7/);
+  assert.match(records[0]!.outcome, /10\.0\.0\.7/);
+});

@@ -1,0 +1,16 @@
+{
+  "from": "ts/01-hybrid-architecture-lab/01-refactoring-chat-spec-to-hybrid-ts",
+  "changed": [
+    "src/brief.ts",
+    "src/data.ts",
+    "src/envelope.ts",
+    "src/main.ts",
+    "src/model.ts",
+    "src/models.ts",
+    "src/server.ts",
+    "test/brief.test.ts",
+    "test/envelope.test.ts",
+    "test/server.test.ts"
+  ],
+  "serves": true
+}

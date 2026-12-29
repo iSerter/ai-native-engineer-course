@@ -1,12 +1,14 @@
 id: ts/01-hybrid-architecture-lab
 track: ts
 title: Hybrid Architecture Lab
-summary: Start Atlas Workspace. Turn a chat prompt with five rules into TypeScript that you can test, then give every request
-  an ID, a deadline and a clear ending.
-status: drafting
+summary: Start Atlas Workspace. Turn a chat prompt with five rules into
+  TypeScript that you can test, then give every request an ID, a deadline and a
+  clear ending.
+status: in_review
 learning_objectives:
   - Move rules from a prompt into code before and after the model call.
   - Treat a model's reply as unknown data until code has checked it.
   - Test an AI feature without calling a model.
 lessons:
   - 01-refactoring-chat-spec-to-hybrid-ts
+  - 02-bootstrapping-atlas-workspace

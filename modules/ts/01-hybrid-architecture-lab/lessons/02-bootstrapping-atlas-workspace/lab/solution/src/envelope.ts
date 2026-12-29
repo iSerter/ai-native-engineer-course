@@ -1,0 +1,64 @@
+import { randomUUID } from "node:crypto";
+
+export type Stage = "input" | "context" | "model" | "validation"; // later: "action" and "state"
+export type RequestRecord = { id: string; person: string | null; stage: Stage; outcome: string; ms: { [stage in Stage]?: number }; total_ms: number };
+
+/** Travels with one request from start to end: who it is, how long it may take, and how it ended. */
+export class Envelope {
+  readonly id = randomUUID();
+  person: string | null = null;
+  stage: Stage = "input";
+  private readonly controller = new AbortController();
+  private readonly ms: RequestRecord["ms"] = {};
+  private readonly started = performance.now();
+  private entered = this.started;
+  private ended = false;
+  private readonly timer: NodeJS.Timeout;
+  private readonly save: (record: RequestRecord) => void;
+
+  constructor(deadlineMs: number, save: (record: RequestRecord) => void) {
+    this.save = save;
+    this.timer = setTimeout(() => this.stop("too late"), deadlineMs);
+  }
+
+  /** Pass this to everything that waits, so that it can stop too. */
+  get signal() { return this.controller.signal; }
+  /** Why the request was stopped, or null while it may go on. */
+  get stopped(): "too late" | "cancelled" | null { return this.signal.aborted ? this.signal.reason : null; }
+  stop(why: "too late" | "cancelled") { this.controller.abort(why); }
+
+  enter(stage: Stage) {
+    this.measure();
+    this.stage = stage;
+  }
+
+  /** Waits for the work, but never past the deadline, even if the work ignores the signal. */
+  async wait<T>(work: Promise<T>): Promise<T> {
+    let onStop = () => {};
+    const stop = new Promise<never>((_, reject) => {
+      onStop = () => reject(new Error(this.stopped ?? "stopped"));
+      if (this.signal.aborted) onStop();
+      else this.signal.addEventListener("abort", onStop, { once: true });
+    });
+    try {
+      return await Promise.race([work, stop]);
+    } finally {
+      this.signal.removeEventListener("abort", onStop);
+    }
+  }
+
+  /** Every request ends once. Only the first ending counts. */
+  end(outcome: string) {
+    if (this.ended) return;
+    this.ended = true;
+    clearTimeout(this.timer);
+    this.measure();
+    this.save({ id: this.id, person: this.person, stage: this.stage, outcome, ms: this.ms, total_ms: Math.round(performance.now() - this.started) });
+  }
+
+  private measure() {
+    const now = performance.now();
+    this.ms[this.stage] = Math.round((this.ms[this.stage] ?? 0) + now - this.entered);
+    this.entered = now;
+  }
+}

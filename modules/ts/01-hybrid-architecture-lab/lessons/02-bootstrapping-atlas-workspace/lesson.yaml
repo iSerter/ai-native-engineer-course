@@ -1,0 +1,21 @@
+id: ts/01-hybrid-architecture-lab/02-bootstrapping-atlas-workspace
+title: "Lab: Bootstrapping Atlas Workspace & Request Envelopes"
+track: ts
+kind: lab
+duration_target_sec: 240
+status: in_review
+summary: Put Atlas Workspace behind a server. Each request gets an envelope with an ID, a deadline and exactly one ending, so
+  that a slow model can't keep working for a page that nobody is looking at.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - reliability
+  - http
+prerequisites:
+  - ts/01-hybrid-architecture-lab/01-refactoring-chat-spec-to-hybrid-ts
+  - core/01-ai-native-mindset/02-latency-token-reliability-budgets
+  - core/01-ai-native-mindset/03-anatomy-of-an-ai-request

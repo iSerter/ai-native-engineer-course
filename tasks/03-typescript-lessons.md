@@ -1,6 +1,6 @@
 # Task 3: TypeScript lessons
 
-**Status:** In progress. Module 1, lab 1 is in review. Needs the [pilot module](./01-pilot-module.md). Each module also needs its [core lessons](./02-core-lessons.md) first.
+**Status:** In progress. Module 1 is in review. Needs the [pilot module](./01-pilot-module.md). Each module also needs its [core lessons](./02-core-lessons.md) first.
 
 ## Goal
 
@@ -18,7 +18,7 @@ The [workflow guide](../docs/architecture/authoring-and-production-workflow.md) 
 
 The number is the lesson count. The text is what the learner has at the end.
 
-- [ ] `ts/01-hybrid-architecture-lab` (2): Refactor a chat-only spec into a hybrid rule + LLM architecture for Atlas Workspace.
+- [x] `ts/01-hybrid-architecture-lab` (2): Refactor a chat-only spec into a hybrid rule + LLM architecture for Atlas Workspace.
 - [ ] `ts/02-provider-agnostic-router` (2): Unified TypeScript LLM client switching cleanly between Ollama and cloud providers with tiered routing.
 - [ ] `ts/03-zod-contracts-and-retries` (2): Zod-validated extraction pipeline with automatic retry-on-parse-failure.
 - [ ] `ts/04-safe-tool-registry-ts` (2): Validated read/write TypeScript tool registry with strict argument checks and dry-run separation.
