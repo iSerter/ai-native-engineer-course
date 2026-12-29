@@ -108,7 +108,7 @@ otherwise:             send to a person
 
 This is a **router**. The model chooses, but only once and only from your list. You can test it with a list of messages and the right topic for each.
 
-If a path needs to go back a step or wait for somebody, you have a **graph**. The next lesson builds one.
+If a path needs to go back a step or wait for somebody, you have a **graph**. [The next lesson](../02-bounded-cycles-and-fanout-fanin/tutorial.md) builds one.
 
 ### 5. Go down again when you can
 

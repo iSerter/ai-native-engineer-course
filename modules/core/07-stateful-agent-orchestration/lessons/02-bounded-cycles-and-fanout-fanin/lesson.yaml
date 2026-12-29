@@ -1,0 +1,19 @@
+id: core/07-stateful-agent-orchestration/02-bounded-cycles-and-fanout-fanin
+title: "Fan-Out/Fan-In Parallelism & Bounded Cycles"
+track: core
+kind: concept
+duration_target_sec: 240
+status: in_review
+summary: Eighty calls start at once, most are refused, and the report quietly counts the rest. Limit how many run at the
+  same time, check what is missing, and give every loop an end.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - concurrency
+  - workflows
+  - rate-limits
+prerequisites:
+  - core/07-stateful-agent-orchestration/01-choosing-the-right-abstraction
