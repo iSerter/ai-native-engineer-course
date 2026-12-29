@@ -1,0 +1,19 @@
+id: core/06-context-engineering-rag/01-why-naive-rag-fails
+title: "Why Naive Chunking + Vector Search Fails"
+track: core
+kind: concept
+duration_target_sec: 180
+status: in_review
+summary: A customer asks for a part by its number. The search returns five other parts and puts the right one in 68th
+  place. See what cutting and search by meaning each break, with every ranking measured.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - rag
+  - embeddings
+  - chunking
+prerequisites:
+  - core/04-tool-calling-execution/01-designing-atomic-tool-contracts

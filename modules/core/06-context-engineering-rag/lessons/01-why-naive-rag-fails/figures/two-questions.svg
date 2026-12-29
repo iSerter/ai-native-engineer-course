@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-label="A question in the customer's words finds the right page. A question with a part number finds the wrong part.">
+<rect width="1200" height="400" rx="24" fill="#fff"/>
+<text x="20" y="44" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">The question</text>
+<text x="600" y="44" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">First result</text>
+<rect x="20" y="70" width="420" height="130" rx="20" fill="#fff" stroke="#C7C7CE" stroke-width="3"/>
+<text x="48" y="126" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="27" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">“it’s burnt out,</text>
+<text x="48" y="162" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="27" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">how do I swap it”</text>
+<path d="M456 135L584 135M574.1 143.4L584 135L574.1 126.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="600" y="70" width="580" height="130" rx="20" fill="#EAF8F5" stroke="#12A594" stroke-width="3"/>
+<text x="632" y="126" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="29" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Changing the bulb</text>
+<text x="632" y="168" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">The right page</text>
+<rect x="20" y="230" width="420" height="130" rx="20" fill="#fff" stroke="#C7C7CE" stroke-width="3"/>
+<text x="48" y="304" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="27" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">“Do you have SH-4471?”</text>
+<path d="M456 295L584 295M574.1 303.4L584 295L574.1 286.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="600" y="230" width="580" height="130" rx="20" fill="#FFF1F2" stroke="#E5484D" stroke-width="3"/>
+<text x="632" y="286" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="29" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Base for the Fjord lamp</text>
+<text x="632" y="328" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#C02A3C" text-anchor="start" xml:space="preserve">The right part is in 68th place</text>
+</svg>

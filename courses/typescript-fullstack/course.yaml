@@ -226,7 +226,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
       - ref: core/06-context-engineering-rag/02-hybrid-retrieval-bm25-and-vectors
         title: "Hybrid Retrieval: BM25 + Vectors + RRF"
         track: core

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Why Naive Chunking + Vector Search Fails — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.bad, .bad { color: var(--ane-guardrail-ink); }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-text-primary); border-radius: 30px; font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bx.teal { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.gray { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .r { position: absolute; left: 120px; width: 1680px; display: grid; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { border: 0; font-size: 36px; font-weight: 400; }
+    .r.last { border-bottom: 2px solid var(--ane-border-subtle); }
+    .r .soft { font-weight: 400; }
+    .big { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .msg { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg p { font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: pre; }
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 820px; gap: 36px">
+          <p class="eyebrow">Core Architecture · Module 6, lesson 1</p>
+          <h1 style="font-size: 92px">Why Naive Chunking + Vector Search Fails</h1>
+        </header>
+        <div class="slide-visual">
+          <p class="n" style="left: 1080px; top: 310px; width: 720px; font-size: 54px; font-weight: 600">“Do you have SH-4471?”</p><div class="bx red" style="left: 1080px; top: 440px; width: 720px; height: 220px;font-size: 54px">The right part is<br />in 68th place</div>
+        </div>
+        <aside class="notes">
+          A customer asks for a spare part by its number. The part exists, it is in stock and it costs twenty four dollars. The help assistant can't find it. Ask the room: whose fault is that, the model or the search?
+        </aside>
+      </section>
+
+      <!-- 2. What came back -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>The search returned five other parts</h2></header>
+        <div class="slide-visual">
+          <div class="r " style="top: 250px; height: 100px; grid-template-columns: 160px 1000px 1fr"><span class="soft">1</span><span class="">Base for the Fjord lamp</span><span class="mono soft">BS-5902</span></div><div class="r " style="top: 350px; height: 100px; grid-template-columns: 160px 1000px 1fr"><span class="soft">2</span><span class="">Dimmer for the Fjord lamp</span><span class="mono soft">SW-2278</span></div><div class="r " style="top: 450px; height: 100px; grid-template-columns: 160px 1000px 1fr"><span class="soft">3</span><span class="">Base for the Grove lamp</span><span class="mono soft">BS-5871</span></div><div class="r " style="top: 550px; height: 100px; grid-template-columns: 160px 1000px 1fr"><span class="soft">4</span><span class="">Cable for the Grove lamp</span><span class="mono soft">CB-8277</span></div><div class="r " style="top: 650px; height: 100px; grid-template-columns: 160px 1000px 1fr"><span class="soft">5</span><span class="">Dimmer for the Ember lamp</span><span class="mono soft">SW-4307</span></div><div class="step"><div class="r last" style="top: 770px; height: 120px; grid-template-columns: 160px 1000px 1fr"><span class="bad">68</span><span class="bad">Shade for the Arden lamp</span><span class="mono bad">SH-4471</span></div></div>
+        </div>
+        <aside class="notes">
+          Before the model answers, code searches the shop's texts and puts the best five in the prompt. These are the five it found. The right part is in sixty eighth place. The model never sees it, so no better prompt will help. The search failed, not the model.
+        </aside>
+      </section>
+
+      <!-- 3. Cut in the wrong place -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>First problem: we cut through the facts</h2></header>
+        <div class="slide-visual">
+          <div class="msg mono" style="left: 120px; top: 250px; width: 1050px; height: 300px"><p>RG-6518  Screw ring, Brass  $42
+
+Arden lamp, 2026 model
+SH-4417  Shade, White glass</p></div><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M120 588L1170 588" stroke="var(--ane-guardrail)" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round" /></svg><div class="msg mono" style="left: 120px; top: 626px; width: 1050px; height: 240px"><p> $24
+BS-1859  Base, White steel  $24</p></div><p class="n " style="left: 1230px; top: 300px; width: 570px;">One piece ends here</p><p class="n bad" style="left: 1230px; top: 560px; width: 570px;">Cut after 500 characters</p><p class="n " style="left: 1230px; top: 672px; width: 570px;">A base for which lamp? This piece doesn’t say</p>
+        </div>
+        <aside class="notes">
+          The parts came as one long list, cut every five hundred characters. The price of this shade landed in the next piece, and the base below it no longer says which lamp it fits. The next heading in that piece is for another lamp, so the model may name the wrong one. One hundred and fifty seven of our four hundred parts lose their heading or part of their line. Letting the pieces overlap by a hundred characters still leaves eighty seven.
+        </aside>
+      </section>
+
+      <!-- 4. One part, one text -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Let every piece make sense alone</h2></header>
+        <div class="slide-visual">
+          <div class="msg mono" style="left: 120px; top: 250px; width: 1680px; height: 200px"><p>Part SH-4417. Shade for the Arden lamp, 2026 model.
+White glass. $24. In stock.</p></div><p class="n " style="left: 120px; top: 540px; width: 760px;">14 parts in one piece</p><p class="n big" style="left: 120px; top: 610px; width: 760px">118</p><p class="n " style="left: 120px; top: 780px; width: 760px;">of 400 in the best five</p><div class="step"><p class="n " style="left: 1000px; top: 540px; width: 800px;">One part, one text</p><p class="n big" style="left: 1000px; top: 610px; width: 760px">283</p><p class="n " style="left: 1000px; top: 780px; width: 800px;">of 400 in the best five</p></div>
+        </div>
+        <aside class="notes">
+          Cut where the facts end, and repeat what the piece needs: the lamp and the year. We asked for all four hundred parts by number. With about fourteen parts in each piece, one vector has to stand for all of them, and the right piece was in the best five one hundred and eighteen times. With one text for each part, it is two hundred and eighty three. Much better. What about the other one hundred and seventeen?
+        </aside>
+      </section>
+
+      <!-- 5. Similar, not exact -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>It finds what is similar, not what is exact</h2></header>
+        <div class="slide-visual">
+          <div class="bx gray" style="left: 120px; top: 262px; width: 760px; height: 260px;">“it’s burnt out,<br />how do I swap it”</div><div class="bx gray" style="left: 1040px; top: 262px; width: 760px; height: 260px;">“Do you have SH-4471?”</div><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M500 540L500 608M480 590L500 610L520 590" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M1420 540L1420 608M1400 590L1420 610L1440 590" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="bx teal" style="left: 120px; top: 630px; width: 760px; height: 160px;">Changing the bulb</div><div class="bx red" style="left: 1040px; top: 630px; width: 760px; height: 160px;">Base for the Fjord lamp</div><p class="n " style="left: 120px; top: 815px; width: 760px;text-align: center; font-size: 38px">The right page</p><p class="n " style="left: 1040px; top: 815px; width: 760px;text-align: center; font-size: 38px">The right part is in 68th place</p>
+        </div>
+        <aside class="notes">
+          An embedding model turns each text into a list of numbers, so that texts about similar things land close together. That is great when the customer describes a problem. This page never says burnt out or swap. But a part number describes very little. The search gets a rough idea of it, not enough to tell it from hundreds of numbers like it.
+        </aside>
+      </section>
+
+      <!-- 6. A small shop hides it -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>A small demo hides the problem</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><rect x="200" y="310" width="190" height="460" rx="14" fill="var(--ane-text-primary)"/><rect x="530" y="338" width="190" height="432" rx="14" fill="var(--ane-text-primary)"/><rect x="860" y="370" width="190" height="400" rx="14" fill="var(--ane-text-primary)"/><rect x="1190" y="407" width="190" height="363" rx="14" fill="var(--ane-text-primary)"/><rect x="1520" y="443" width="190" height="327" rx="14" fill="var(--ane-guardrail)"/><path d="M120 770L1800 770" stroke="var(--ane-border-subtle)" stroke-width="3"/></svg><p class="n " style="left: 145px; top: 236.00000000000006px; width: 300px;text-align: center"><b>100%</b></p><p class="n " style="left: 145px; top: 784px; width: 300px;text-align: center">10 parts</p><p class="n " style="left: 475px; top: 263.6px; width: 300px;text-align: center"><b>94%</b></p><p class="n " style="left: 475px; top: 784px; width: 300px;text-align: center">50 parts</p><p class="n " style="left: 805px; top: 295.8px; width: 300px;text-align: center"><b>87%</b></p><p class="n " style="left: 805px; top: 784px; width: 300px;text-align: center">100 parts</p><p class="n " style="left: 1135px; top: 332.6px; width: 300px;text-align: center"><b>79%</b></p><p class="n " style="left: 1135px; top: 784px; width: 300px;text-align: center">200 parts</p><p class="n bad" style="left: 1465px; top: 369.40000000000003px; width: 300px;text-align: center"><b>71%</b></p><p class="n " style="left: 1465px; top: 784px; width: 300px;text-align: center">400 parts</p><p class="n " style="left: 120px; top: 890px; width: 1680px;font-size: 36px">Right part in the best five. In the customer’s words: 21 of 23 at first, 19 of 23 at the end</p>
+        </div>
+        <aside class="notes">
+          This is how often the right part was in the best five, for a shop with ten parts, up to four hundred. Every new part is one more text that looks like the right one. Questions in the customer's own words hardly notice: twenty one of twenty three at first, nineteen at the end. We used one small embedding model. Another one will give other numbers, so measure yours, with a shop of the real size.
+        </aside>
+      </section>
+
+      <!-- 7. Look it up -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Look exact things up</h2></header>
+        <div class="slide-visual">
+          <div class="msg mono" style="left: 120px; top: 262px; width: 1680px; height: 210px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft)"><p>SELECT * FROM parts
+WHERE number = 'SH-4471'</p></div><p class="n big" style="left: 120px; top: 570px; width: 700px">400</p><p class="n " style="left: 120px; top: 740px; width: 700px;">of 400 found</p><p class="n step" style="left: 1000px; top: 590px; width: 800px;font-size: 50px; font-weight: 600">“I dropped my lamp, do you still have SH-4471?”</p><p class="n step" style="left: 1000px; top: 740px; width: 800px;">A table lookup finds nothing for this</p>
+        </div>
+        <aside class="notes">
+          A database is built for this. But it needs the number exactly as the table has it. Customers put it in the middle of a sentence. So we need a search that finds exact words in a sentence, and a way to combine it with search by meaning.
+        </aside>
+      </section>
+
+      <!-- 8. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 92px; letter-spacing: -0.045em">Search by meaning finds what is similar, not what is exact, so test it with the names and numbers your customers type.</h2>
+          <p class="lead">Next: two kinds of search, one list of results</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then give one task: write down ten questions with an exact name, number or error code from your own system. Run your search and note the place of the right answer.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>
