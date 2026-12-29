@@ -1,0 +1,20 @@
+id: core/10-evals-datasets-regression/03-ci-regression-gates-for-prompts
+title: "Running AI Evals in CI Before Merging Changes"
+track: core
+kind: concept
+duration_target_sec: 240
+status: in_review
+summary: One new line in the prompt seems to stop the wrong refunds, and quietly loses five broken lamps. Run the old and
+  the new version several times, compare them case by case, and block the change.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - evals
+  - ci
+  - regression
+prerequisites:
+  - core/10-evals-datasets-regression/01-building-golden-datasets
+  - core/03-structured-outputs-prompts/01-prompts-as-versioned-code

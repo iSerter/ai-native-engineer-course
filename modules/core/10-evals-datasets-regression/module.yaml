@@ -15,3 +15,4 @@ learning_objectives:
 lessons:
   - 01-building-golden-datasets
   - 02-two-tier-evals-code-and-llm-judges
+  - 03-ci-regression-gates-for-prompts

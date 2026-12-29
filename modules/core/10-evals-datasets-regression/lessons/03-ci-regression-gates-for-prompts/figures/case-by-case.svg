@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-label="17 messages about broken lamps in columns, three runs in rows. Above, the old prompt: nearly all right. Below, the new line: the same five columns fail in most runs.">
+<rect width="1200" height="430" rx="24" fill="#fff"/>
+<rect x="274" y="62" width="260" height="322" rx="20" fill="#FFF1F2" stroke="#E5484D" stroke-width="3"/>
+<text x="404" y="414" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#C02A3C" text-anchor="middle" xml:space="preserve">Broke</text>
+<text x="1145" y="44" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="end" xml:space="preserve">17 messages about broken lamps</text>
+<text x="30" y="134" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="27" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Old prompt</text>
+<text x="30" y="168" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">3 runs</text>
+<circle cx="300" cy="100" r="13" fill="#009CE0"/>
+<path d="M342 90L362 110M362 90L342 110" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<circle cx="404" cy="100" r="13" fill="#009CE0"/>
+<circle cx="456" cy="100" r="13" fill="#009CE0"/>
+<circle cx="508" cy="100" r="13" fill="#009CE0"/>
+<circle cx="560" cy="100" r="13" fill="#009CE0"/>
+<circle cx="612" cy="100" r="13" fill="#009CE0"/>
+<circle cx="664" cy="100" r="13" fill="#009CE0"/>
+<circle cx="716" cy="100" r="13" fill="#009CE0"/>
+<circle cx="768" cy="100" r="13" fill="#009CE0"/>
+<circle cx="820" cy="100" r="13" fill="#009CE0"/>
+<circle cx="872" cy="100" r="13" fill="#009CE0"/>
+<circle cx="924" cy="100" r="13" fill="#009CE0"/>
+<circle cx="976" cy="100" r="13" fill="#009CE0"/>
+<circle cx="1028" cy="100" r="13" fill="#009CE0"/>
+<circle cx="1080" cy="100" r="13" fill="#009CE0"/>
+<circle cx="1132" cy="100" r="13" fill="#009CE0"/>
+<circle cx="300" cy="142" r="13" fill="#009CE0"/>
+<circle cx="352" cy="142" r="13" fill="#009CE0"/>
+<path d="M394 132L414 152M414 132L394 152" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<circle cx="456" cy="142" r="13" fill="#009CE0"/>
+<circle cx="508" cy="142" r="13" fill="#009CE0"/>
+<circle cx="560" cy="142" r="13" fill="#009CE0"/>
+<circle cx="612" cy="142" r="13" fill="#009CE0"/>
+<circle cx="664" cy="142" r="13" fill="#009CE0"/>
+<circle cx="716" cy="142" r="13" fill="#009CE0"/>
+<circle cx="768" cy="142" r="13" fill="#009CE0"/>
+<circle cx="820" cy="142" r="13" fill="#009CE0"/>
+<circle cx="872" cy="142" r="13" fill="#009CE0"/>
+<circle cx="924" cy="142" r="13" fill="#009CE0"/>
+<circle cx="976" cy="142" r="13" fill="#009CE0"/>
+<circle cx="1028" cy="142" r="13" fill="#009CE0"/>
+<circle cx="1080" cy="142" r="13" fill="#009CE0"/>
+<circle cx="1132" cy="142" r="13" fill="#009CE0"/>
+<circle cx="300" cy="184" r="13" fill="#009CE0"/>
+<circle cx="352" cy="184" r="13" fill="#009CE0"/>
+<circle cx="404" cy="184" r="13" fill="#009CE0"/>
+<circle cx="456" cy="184" r="13" fill="#009CE0"/>
+<circle cx="508" cy="184" r="13" fill="#009CE0"/>
+<circle cx="560" cy="184" r="13" fill="#009CE0"/>
+<circle cx="612" cy="184" r="13" fill="#009CE0"/>
+<circle cx="664" cy="184" r="13" fill="#009CE0"/>
+<circle cx="716" cy="184" r="13" fill="#009CE0"/>
+<circle cx="768" cy="184" r="13" fill="#009CE0"/>
+<circle cx="820" cy="184" r="13" fill="#009CE0"/>
+<circle cx="872" cy="184" r="13" fill="#009CE0"/>
+<circle cx="924" cy="184" r="13" fill="#009CE0"/>
+<circle cx="976" cy="184" r="13" fill="#009CE0"/>
+<circle cx="1028" cy="184" r="13" fill="#009CE0"/>
+<circle cx="1080" cy="184" r="13" fill="#009CE0"/>
+<circle cx="1132" cy="184" r="13" fill="#009CE0"/>
+<text x="30" y="306" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="27" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">New line</text>
+<text x="30" y="340" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">3 runs</text>
+<path d="M290 262L310 282M310 262L290 282" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M342 262L362 282M362 262L342 282" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M394 262L414 282M414 262L394 282" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M446 262L466 282M466 262L446 282" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M498 262L518 282M518 262L498 282" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<circle cx="560" cy="272" r="13" fill="#009CE0"/>
+<circle cx="612" cy="272" r="13" fill="#009CE0"/>
+<circle cx="664" cy="272" r="13" fill="#009CE0"/>
+<circle cx="716" cy="272" r="13" fill="#009CE0"/>
+<circle cx="768" cy="272" r="13" fill="#009CE0"/>
+<circle cx="820" cy="272" r="13" fill="#009CE0"/>
+<circle cx="872" cy="272" r="13" fill="#009CE0"/>
+<circle cx="924" cy="272" r="13" fill="#009CE0"/>
+<circle cx="976" cy="272" r="13" fill="#009CE0"/>
+<circle cx="1028" cy="272" r="13" fill="#009CE0"/>
+<circle cx="1080" cy="272" r="13" fill="#009CE0"/>
+<circle cx="1132" cy="272" r="13" fill="#009CE0"/>
+<path d="M290 304L310 324M310 304L290 324" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M342 304L362 324M362 304L342 324" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M394 304L414 324M414 304L394 324" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<circle cx="456" cy="314" r="13" fill="#009CE0"/>
+<path d="M498 304L518 324M518 304L498 324" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<circle cx="560" cy="314" r="13" fill="#009CE0"/>
+<circle cx="612" cy="314" r="13" fill="#009CE0"/>
+<circle cx="664" cy="314" r="13" fill="#009CE0"/>
+<circle cx="716" cy="314" r="13" fill="#009CE0"/>
+<circle cx="768" cy="314" r="13" fill="#009CE0"/>
+<circle cx="820" cy="314" r="13" fill="#009CE0"/>
+<circle cx="872" cy="314" r="13" fill="#009CE0"/>
+<circle cx="924" cy="314" r="13" fill="#009CE0"/>
+<circle cx="976" cy="314" r="13" fill="#009CE0"/>
+<circle cx="1028" cy="314" r="13" fill="#009CE0"/>
+<circle cx="1080" cy="314" r="13" fill="#009CE0"/>
+<circle cx="1132" cy="314" r="13" fill="#009CE0"/>
+<path d="M290 346L310 366M310 346L290 366" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M342 346L362 366M362 346L342 366" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M394 346L414 366M414 346L394 366" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M446 346L466 366M466 346L446 366" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<circle cx="508" cy="356" r="13" fill="#009CE0"/>
+<path d="M550 346L570 366M570 346L550 366" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<circle cx="612" cy="356" r="13" fill="#009CE0"/>
+<circle cx="664" cy="356" r="13" fill="#009CE0"/>
+<circle cx="716" cy="356" r="13" fill="#009CE0"/>
+<circle cx="768" cy="356" r="13" fill="#009CE0"/>
+<circle cx="820" cy="356" r="13" fill="#009CE0"/>
+<circle cx="872" cy="356" r="13" fill="#009CE0"/>
+<circle cx="924" cy="356" r="13" fill="#009CE0"/>
+<circle cx="976" cy="356" r="13" fill="#009CE0"/>
+<circle cx="1028" cy="356" r="13" fill="#009CE0"/>
+<circle cx="1080" cy="356" r="13" fill="#009CE0"/>
+<circle cx="1132" cy="356" r="13" fill="#009CE0"/>
+</svg>

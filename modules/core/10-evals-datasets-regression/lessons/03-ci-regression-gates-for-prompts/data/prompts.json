@@ -1,0 +1,7 @@
+{
+  "old": "the prompt from module 3, lesson 1, plus: Answer only with JSON: {\"reason\": \"...\", \"evidence\": \"...\"}",
+  "sure": "If you aren't completely sure, answer unclear.",
+  "words": "Answer damaged only if the customer describes the damage in this message. If they only send a photo, ask a question or say that something is wrong, answer unclear.",
+  "own": "The damage has to be on the customer's own lamp. If they write about somebody else's lamp, or can't say if it arrived like this, answer unclear.",
+  "likely": "Too many messages end up as unclear. Choose the most likely reason, and use unclear only if there is no hint at all."
+}

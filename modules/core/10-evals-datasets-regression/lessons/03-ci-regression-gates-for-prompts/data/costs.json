@@ -1,0 +1,31 @@
+{
+  "what": "Dollars that Claude Code reported for groups of runs, 80 messages each, 30 December 2026",
+  "groups": [
+    {
+      "runs": [
+        "old-3",
+        "sure-2",
+        "sure-3",
+        "words-2",
+        "words-3"
+      ],
+      "dollars": 0.0392
+    },
+    {
+      "runs": [
+        "old-4",
+        "old-5",
+        "old-6"
+      ],
+      "dollars": 0.0202
+    },
+    {
+      "runs": [
+        "own-1",
+        "own-2",
+        "own-3"
+      ],
+      "dollars": 0.0365
+    }
+  ]
+}

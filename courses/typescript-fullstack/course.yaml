@@ -390,7 +390,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
       - ref: ts/10-ci-eval-harness-ts/01-deterministic-and-judge-eval-suite
         title: "Lab: Building a Two-Tier Eval Harness in TypeScript"
         track: ts

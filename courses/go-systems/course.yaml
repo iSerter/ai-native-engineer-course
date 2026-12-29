@@ -389,7 +389,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
       - ref: go/10-go-test-eval-runner-go/01-parallel-go-test-eval-harness
         title: "Lab: Parallel Table-Driven go test Eval Runner"
         track: go

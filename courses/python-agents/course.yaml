@@ -389,7 +389,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
       - ref: py/10-pytest-evals-and-judges-py/01-pytest-trajectory-and-judge-suite
         title: "Lab: pytest Eval Harness with Deterministic & Judge Checks"
         track: py
