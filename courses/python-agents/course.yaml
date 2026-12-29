@@ -123,7 +123,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
       - ref: py/03-pydantic-extraction-pipelines/01-pydantic-v2-structured-extraction
         title: "Lab: Pydantic v2 Structured Extraction & Model Validators"
         track: py

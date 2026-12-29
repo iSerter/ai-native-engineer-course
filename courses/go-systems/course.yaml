@@ -123,7 +123,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
       - ref: go/03-typed-json-schema-validators/01-go-embed-prompts-and-generic-decoder
         title: "Lab: go:embed Prompts & Generic Struct JSON Schema Decoding"
         track: go

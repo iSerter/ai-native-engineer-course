@@ -14,3 +14,4 @@ learning_objectives:
 lessons:
   - 01-prompts-as-versioned-code
   - 02-schema-contracts-and-constrained-decoding
+  - 03-schema-drift-and-repair-loops

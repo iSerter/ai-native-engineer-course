@@ -1,0 +1,19 @@
+id: core/03-structured-outputs-prompts/03-schema-drift-and-repair-loops
+title: Handling Schema Drift & Self-Healing Validation
+track: core
+kind: concept
+duration_target_sec: 180
+status: in_review
+summary: A new reason ships, but the code that reads replies has the old list. A repair loop rejects the right answer until
+  the model gives a wrong one. Ask again for slips, and fix a mismatch in your own code.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - structured-outputs
+  - validation
+  - retries
+prerequisites:
+  - core/03-structured-outputs-prompts/02-schema-contracts-and-constrained-decoding
