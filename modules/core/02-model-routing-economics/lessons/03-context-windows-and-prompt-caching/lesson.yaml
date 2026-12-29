@@ -1,0 +1,19 @@
+id: core/02-model-routing-economics/03-context-windows-and-prompt-caching
+title: Context Windows, Truncation & Prompt Caching
+track: core
+kind: concept
+duration_target_sec: 180
+status: in_review
+summary: A support chat grows past the context window. The oldest message, with the order number, is dropped without an
+  error, and the model invents one. Decide what goes into every prompt, and order it so that caching works.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - context-window
+  - caching
+  - cost
+prerequisites:
+  - core/02-model-routing-economics/02-tiered-model-routing

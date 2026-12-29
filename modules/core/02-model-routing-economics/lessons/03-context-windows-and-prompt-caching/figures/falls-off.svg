@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-label="At the 16th customer message the whole chat fits. At the 17th, the first message, with order 1043, is dropped.">
+<rect width="1200" height="480" rx="24" fill="#fff"/>
+<text x="40" y="68" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="650" fill="#1D1D1F" text-anchor="start" xml:space="preserve">16th customer message</text>
+<text x="1160" y="68" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="400" fill="#55555B" text-anchor="end" xml:space="preserve">4,051 of 4,096 tokens</text>
+<rect x="41.5" y="90" width="635" height="100" rx="16" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="357.5" y="148" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Policy and products</text>
+<rect x="681.5" y="90" width="125" height="100" rx="16" fill="#EAF8F5" stroke="#12A594" stroke-width="3"/>
+<text x="742.5" y="148" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="600" fill="#0B7567" text-anchor="middle" xml:space="preserve">1043</text>
+<rect x="811.5" y="90" width="335" height="100" rx="16" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="977.5" y="148" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">The rest of the chat</text>
+<text x="40" y="278" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="650" fill="#1D1D1F" text-anchor="start" xml:space="preserve">17th customer message</text>
+<text x="1160" y="278" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="400" fill="#55555B" text-anchor="end" xml:space="preserve">4,129 needed, 4,082 sent</text>
+<rect x="41.5" y="300" width="635" height="100" rx="16" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="357.5" y="358" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Policy and products</text>
+<rect x="811.5" y="300" width="345" height="100" rx="16" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="982.5" y="358" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">The rest of the chat</text>
+<rect x="681.5" y="372" width="125" height="84" rx="16" fill="#FFF1F2" stroke="#E5484D" stroke-width="3"/>
+<text x="744" y="421" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="600" fill="#C02A3C" text-anchor="middle" xml:space="preserve">1043</text>
+<text x="826" y="432" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="600" fill="#C02A3C" text-anchor="start" xml:space="preserve">Dropped without an error</text>
+</svg>

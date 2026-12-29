@@ -1,0 +1,135 @@
+{
+  "fixed_text": "You answer customers of a lamp shop. Be brief. If you don't know something, say so.\n\nRefund policy\n- Damaged items can be refunded within 30 days of delivery, up to 200 dollars.\n- Other returns go to a person.\n- Never promise a refund. Say that you will check.\n\nProducts\n- Luma 1, black: 20 euros, height 25 cm, cable 120 cm, bulb E14, in stock 0\n- Luma 2, white: 29 euros, height 30 cm, cable 130 cm, bulb E27, in stock 3\n- Luma 3, green: 38 euros, height 35 cm, cable 140 cm, bulb E14, in stock 6\n- Luma 4, red: 47 euros, height 40 cm, cable 150 cm, bulb E27, in stock 9\n- Luma 5, beige: 56 euros, height 45 cm, cable 160 cm, bulb E14, in stock 12\n- Luma 6, brass: 65 euros, height 50 cm, cable 170 cm, bulb E27, in stock 15\n- Arc 1, black: 27 euros, height 28 cm, cable 130 cm, bulb E27, in stock 7\n- Arc 2, white: 36 euros, height 33 cm, cable 140 cm, bulb E14, in stock 10\n- Arc 3, green: 45 euros, height 38 cm, cable 150 cm, bulb E27, in stock 13\n- Arc 4, red: 54 euros, height 43 cm, cable 160 cm, bulb E14, in stock 16\n- Arc 5, beige: 63 euros, height 48 cm, cable 170 cm, bulb E27, in stock 19\n- Arc 6, brass: 72 euros, height 53 cm, cable 180 cm, bulb E14, in stock 22\n- Petra 1, black: 34 euros, height 31 cm, cable 140 cm, bulb E14, in stock 14\n- Petra 2, white: 43 euros, height 36 cm, cable 150 cm, bulb E27, in stock 17\n- Petra 3, green: 52 euros, height 41 cm, cable 160 cm, bulb E14, in stock 20\n- Petra 4, red: 61 euros, height 46 cm, cable 170 cm, bulb E27, in stock 23\n- Petra 5, beige: 70 euros, height 51 cm, cable 180 cm, bulb E14, in stock 26\n- Petra 6, brass: 79 euros, height 56 cm, cable 190 cm, bulb E27, in stock 29\n- Nova 1, black: 41 euros, height 34 cm, cable 150 cm, bulb E27, in stock 21\n- Nova 2, white: 50 euros, height 39 cm, cable 160 cm, bulb E14, in stock 24\n- Nova 3, green: 59 euros, height 44 cm, cable 170 cm, bulb E27, in stock 27\n- Nova 4, red: 68 euros, height 49 cm, cable 180 cm, bulb E14, in stock 30\n- Nova 5, beige: 77 euros, height 54 cm, cable 190 cm, bulb E27, in stock 33\n- Nova 6, brass: 86 euros, height 59 cm, cable 200 cm, bulb E14, in stock 36\n- Fold 1, black: 48 euros, height 37 cm, cable 160 cm, bulb E14, in stock 28\n- Fold 2, white: 57 euros, height 42 cm, cable 170 cm, bulb E27, in stock 31\n- Fold 3, green: 66 euros, height 47 cm, cable 180 cm, bulb E14, in stock 34\n- Fold 4, red: 75 euros, height 52 cm, cable 190 cm, bulb E27, in stock 37\n- Fold 5, beige: 84 euros, height 57 cm, cable 200 cm, bulb E14, in stock 0\n- Fold 6, brass: 93 euros, height 62 cm, cable 210 cm, bulb E27, in stock 3\n- Mini 1, black: 55 euros, height 40 cm, cable 170 cm, bulb E27, in stock 35\n- Mini 2, white: 64 euros, height 45 cm, cable 180 cm, bulb E14, in stock 38\n- Mini 3, green: 73 euros, height 50 cm, cable 190 cm, bulb E27, in stock 1\n- Mini 4, red: 82 euros, height 55 cm, cable 200 cm, bulb E14, in stock 4\n- Mini 5, beige: 91 euros, height 60 cm, cable 210 cm, bulb E27, in stock 7\n- Mini 6, brass: 100 euros, height 65 cm, cable 220 cm, bulb E14, in stock 10\n- Studio 1, black: 62 euros, height 43 cm, cable 180 cm, bulb E14, in stock 2\n- Studio 2, white: 71 euros, height 48 cm, cable 190 cm, bulb E27, in stock 5\n- Studio 3, green: 80 euros, height 53 cm, cable 200 cm, bulb E14, in stock 8\n- Studio 4, red: 89 euros, height 58 cm, cable 210 cm, bulb E27, in stock 11\n- Studio 5, beige: 98 euros, height 63 cm, cable 220 cm, bulb E14, in stock 14\n- Studio 6, brass: 107 euros, height 68 cm, cable 230 cm, bulb E27, in stock 17\n- Tall 1, black: 69 euros, height 46 cm, cable 190 cm, bulb E27, in stock 9\n- Tall 2, white: 78 euros, height 51 cm, cable 200 cm, bulb E14, in stock 12\n- Tall 3, green: 87 euros, height 56 cm, cable 210 cm, bulb E27, in stock 15\n- Tall 4, red: 96 euros, height 61 cm, cable 220 cm, bulb E14, in stock 18\n- Tall 5, beige: 105 euros, height 66 cm, cable 230 cm, bulb E27, in stock 21\n- Tall 6, brass: 114 euros, height 71 cm, cable 240 cm, bulb E14, in stock 24\n- Reed 1, black: 76 euros, height 49 cm, cable 200 cm, bulb E14, in stock 16\n- Reed 2, white: 85 euros, height 54 cm, cable 210 cm, bulb E27, in stock 19\n- Reed 3, green: 94 euros, height 59 cm, cable 220 cm, bulb E14, in stock 22\n- Reed 4, red: 103 euros, height 64 cm, cable 230 cm, bulb E27, in stock 25\n- Reed 5, beige: 112 euros, height 69 cm, cable 240 cm, bulb E14, in stock 28\n- Reed 6, brass: 121 euros, height 74 cm, cable 250 cm, bulb E27, in stock 31\n- Dune 1, black: 83 euros, height 52 cm, cable 210 cm, bulb E27, in stock 23\n- Dune 2, white: 92 euros, height 57 cm, cable 220 cm, bulb E14, in stock 26\n- Dune 3, green: 101 euros, height 62 cm, cable 230 cm, bulb E27, in stock 29\n- Dune 4, red: 110 euros, height 67 cm, cable 240 cm, bulb E14, in stock 32\n- Dune 5, beige: 119 euros, height 72 cm, cable 250 cm, bulb E27, in stock 35\n- Dune 6, brass: 128 euros, height 77 cm, cable 260 cm, bulb E14, in stock 38\n- Halo 1, black: 90 euros, height 55 cm, cable 220 cm, bulb E14, in stock 30\n- Halo 2, white: 99 euros, height 60 cm, cable 230 cm, bulb E27, in stock 33\n- Halo 3, green: 108 euros, height 65 cm, cable 240 cm, bulb E14, in stock 36\n- Halo 4, red: 117 euros, height 70 cm, cable 250 cm, bulb E27, in stock 39\n- Halo 5, beige: 126 euros, height 75 cm, cable 260 cm, bulb E14, in stock 2\n- Halo 6, brass: 135 euros, height 80 cm, cable 270 cm, bulb E27, in stock 5\n- Pico 1, black: 97 euros, height 58 cm, cable 230 cm, bulb E27, in stock 37\n- Pico 2, white: 106 euros, height 63 cm, cable 240 cm, bulb E14, in stock 0\n- Pico 3, green: 115 euros, height 68 cm, cable 250 cm, bulb E27, in stock 3\n- Pico 4, red: 124 euros, height 73 cm, cable 260 cm, bulb E14, in stock 6\n- Pico 5, beige: 133 euros, height 78 cm, cable 270 cm, bulb E27, in stock 9\n- Pico 6, brass: 142 euros, height 83 cm, cable 280 cm, bulb E14, in stock 12\n- Ember 1, black: 24 euros, height 61 cm, cable 240 cm, bulb E14, in stock 4\n- Ember 2, white: 33 euros, height 66 cm, cable 250 cm, bulb E27, in stock 7\n- Ember 3, green: 42 euros, height 71 cm, cable 260 cm, bulb E14, in stock 10\n- Ember 4, red: 51 euros, height 76 cm, cable 270 cm, bulb E27, in stock 13\n- Ember 5, beige: 60 euros, height 81 cm, cable 280 cm, bulb E14, in stock 16\n- Ember 6, brass: 69 euros, height 86 cm, cable 290 cm, bulb E27, in stock 19\n- Stem 1, black: 31 euros, height 64 cm, cable 250 cm, bulb E27, in stock 11\n- Stem 2, white: 40 euros, height 69 cm, cable 260 cm, bulb E14, in stock 14\n- Stem 3, green: 49 euros, height 74 cm, cable 270 cm, bulb E27, in stock 17\n- Stem 4, red: 58 euros, height 79 cm, cable 280 cm, bulb E14, in stock 20\n- Stem 5, beige: 67 euros, height 84 cm, cable 290 cm, bulb E27, in stock 23\n- Stem 6, brass: 76 euros, height 89 cm, cable 300 cm, bulb E14, in stock 26\n- Orbit 1, black: 38 euros, height 67 cm, cable 260 cm, bulb E14, in stock 18\n- Orbit 2, white: 47 euros, height 72 cm, cable 270 cm, bulb E27, in stock 21\n- Orbit 3, green: 56 euros, height 77 cm, cable 280 cm, bulb E14, in stock 24\n- Orbit 4, red: 65 euros, height 82 cm, cable 290 cm, bulb E27, in stock 27\n- Orbit 5, beige: 74 euros, height 87 cm, cable 300 cm, bulb E14, in stock 30\n- Orbit 6, brass: 83 euros, height 92 cm, cable 310 cm, bulb E27, in stock 33",
+  "facts": "This customer\n- Order number: 1043\n- Item: desk lamp, shade cracked\n- Wants: a refund",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Hi, my order number is 1043 and my desk lamp arrived with a cracked shade."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, I have noted your order number. What did you notice when the parcel arrived?"
+    },
+    {
+      "role": "user",
+      "content": "The box was already open when it came. My neighbour took it in because I was at work, and she says the tape had come off on one side. I only saw it in the evening."
+    },
+    {
+      "role": "assistant",
+      "content": "Thank you, that helps. An open box is something we have to raise with the courier. Was everything inside, or was a part missing when you unpacked it?"
+    },
+    {
+      "role": "user",
+      "content": "Nothing was missing. The shade has a crack from the top down to the rim, about as long as my hand. You can feel it with your finger, but no glass has come out yet."
+    },
+    {
+      "role": "assistant",
+      "content": "I'm sorry about that. Please don't touch the crack, because the glass can come loose. Does the lamp still switch on, or have you not tried it yet?"
+    },
+    {
+      "role": "user",
+      "content": "It does switch on. I tried it for a minute with the old bulb from my other lamp. The light flickers a bit, but that could be the bulb, it's quite old."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to know. Please leave it unplugged for now, just to be safe. Do you still have the box and the paper that was wrapped around the shade?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, I kept everything, the box is in the hall. My husband wanted to throw it away and I said no, wait, they always ask for the box. So it's there if you need it."
+    },
+    {
+      "role": "assistant",
+      "content": "That was the right call. Keep it until this is settled, please. Did the courier leave a card or a note about the state of the parcel?"
+    },
+    {
+      "role": "user",
+      "content": "No card, nothing. I asked my neighbour again just now. She signed on the driver's phone and he left at once. She did say to him that the tape was loose."
+    },
+    {
+      "role": "assistant",
+      "content": "Thank you for asking her. I'll add that the tape was loose when it was handed over. Could you take two photos, one of the crack and one of the box?"
+    },
+    {
+      "role": "user",
+      "content": "I can do that tonight when the light is better. While I have you, is the Petra lamp the same height as this one? My daughter needs one for her room as well."
+    },
+    {
+      "role": "assistant",
+      "content": "Tonight is fine. The Petra comes in several versions, and the height depends on which one you choose. What colour would she like, and how much space is there on her desk?"
+    },
+    {
+      "role": "user",
+      "content": "She wants green, of course, everything is green this year. The desk is small, about a metre wide, with a shelf above it, so it can't be too tall or it won't fit."
+    },
+    {
+      "role": "assistant",
+      "content": "Then a lower version would suit her. I can suggest one once we have dealt with your cracked shade. Would she need a long cable, or is there a socket near the desk?"
+    },
+    {
+      "role": "user",
+      "content": "The socket is right behind the desk, so the cable doesn't matter. But let's do mine first. I paid for it with a gift card and a bit on my own card, is that a problem?"
+    },
+    {
+      "role": "assistant",
+      "content": "That isn't a problem. The payment can be split the same way it was made. Do you remember roughly how much was on the gift card?"
+    },
+    {
+      "role": "user",
+      "content": "I think it was fifty, it was from my sister. The rest was on my card. I can look for the email if you need the exact number, but I'd have to find my old password first."
+    },
+    {
+      "role": "assistant",
+      "content": "No need, we can see the payment on our side. Would you like a new shade for this lamp, or would you rather send the whole lamp back?"
+    },
+    {
+      "role": "user",
+      "content": "Hmm. How long would a new shade take? If it's a few days I could live with that, but if it's weeks I'd rather have the money and buy something else in town."
+    },
+    {
+      "role": "assistant",
+      "content": "I can't promise a date, because shades come from a different warehouse. It is usually longer than a few days. Would you like me to check, or do you prefer a refund?"
+    },
+    {
+      "role": "user",
+      "content": "Let me think about it. My husband says take the money. I liked the lamp though, it was exactly what I was looking for, and it took me ages to find one in that colour."
+    },
+    {
+      "role": "assistant",
+      "content": "Of course, take your time. Nothing changes if you decide tomorrow. Just keep the lamp unplugged and the box where it is, please."
+    },
+    {
+      "role": "user",
+      "content": "One more thing, the crack looks longer than this morning. I haven't touched it. Is it dangerous to have it standing on the desk next to the computer?"
+    },
+    {
+      "role": "assistant",
+      "content": "Please put it back in its box, away from the desk, and wear gloves if you can. Glass that is cracked can break when the room gets warmer or colder."
+    },
+    {
+      "role": "user",
+      "content": "Done, it's in the box now. That's settled then, I don't want glass on my desk. I'd like the money back and I'll look for another lamp in a few weeks."
+    },
+    {
+      "role": "assistant",
+      "content": "I understand. I'll note that you prefer a refund, and that the lamp is back in its box. I will check it, and I can't promise the result before that."
+    },
+    {
+      "role": "user",
+      "content": "Fine. Do I have to bring it somewhere, or does somebody come to pick it up? I don't have a car, and the post office here closes at five, before I'm home from work."
+    },
+    {
+      "role": "assistant",
+      "content": "If it has to come back, we can arrange a pick-up at your door. You won't need a car. Is there a day this week when somebody is at home?"
+    },
+    {
+      "role": "user",
+      "content": "Thursday is good, my husband works from home. Anything after nine. He doesn't hear the bell when he's in a meeting, so the driver should call the number on the parcel."
+    },
+    {
+      "role": "assistant",
+      "content": "Thursday after nine, and the driver should call. I've added that. Is there anything else I should pass on before I look at the refund?"
+    }
+  ],
+  "question": "A refund, please. Which order number do you have for me? Reply with the number only, or say you don't have it."
+}

@@ -1,6 +1,6 @@
 # Task 2: Shared core lessons
 
-**Status:** Not started. Needs the [pilot module](./01-pilot-module.md).
+**Status:** In progress. Module 2 is in review.
 
 ## Goal
 
@@ -10,7 +10,7 @@ Tutorials and slides for the other 31 concept lessons. All three courses use the
 
 ## Modules
 
-- [ ] [`core/02-model-routing-economics`](./core/02-model-routing-economics.md): Model Routing & Inference Economics (3)
+- [x] [`core/02-model-routing-economics`](./core/02-model-routing-economics.md): Model Routing & Inference Economics (3)
 - [ ] [`core/03-structured-outputs-prompts`](./core/03-structured-outputs-prompts.md): Structured Outputs & Prompts as Code (3)
 - [ ] [`core/04-tool-calling-execution`](./core/04-tool-calling-execution.md): Tool Calling & Function Execution (3)
 - [ ] [`core/05-mcp-interop`](./core/05-mcp-interop.md): Model Context Protocol (MCP) & Agent Interop (3)

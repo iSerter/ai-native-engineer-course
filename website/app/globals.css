@@ -512,12 +512,20 @@ li::marker {
   }
 }
 
+/* What somebody wrote, such as a customer's message */
 .prose blockquote {
   margin-inline: 0;
+  padding: 18px 24px;
+  border-radius: 20px;
+  background: var(--ane-bg-surface);
+  color: var(--ane-text-primary);
+}
+
+/* The takeaway is the one quote in bold */
+.prose blockquote:has(> p > strong:only-child) {
   padding: 24px 28px;
   border: 3px solid var(--ane-deterministic);
-  border-radius: 20px;
-  color: var(--ane-text-primary);
+  background: none;
 }
 
 .code-block {

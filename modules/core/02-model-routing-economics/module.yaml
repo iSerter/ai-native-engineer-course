@@ -1,13 +1,17 @@
 id: core/02-model-routing-economics
 track: core
 title: Model Routing & Inference Economics
-summary: Models retire, cost very different amounts and forget what no longer fits. Keep the provider in one file,
-  choose the model by what a mistake would cost, and know what is in the context window.
+summary: Models retire, cost very different amounts and forget what no longer
+  fits. Keep the provider in one file, choose the model by what a mistake would
+  cost, and know what is in the context window.
 status: drafting
 learning_objectives:
-  - Put every provider behind one interface of your own, and test a new model before you switch to it.
-  - Decide with your own test messages when a small model is cheaper, mistakes included.
+  - Put every provider behind one interface of your own, and test a new model
+    before you switch to it.
+  - Decide with your own test messages when a small model is cheaper, mistakes
+    included.
   - Notice when a prompt no longer fits, and order it so that caching works.
 lessons:
   - 01-provider-agnostic-interfaces
   - 02-tiered-model-routing
+  - 03-context-windows-and-prompt-caching

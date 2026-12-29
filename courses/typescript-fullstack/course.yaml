@@ -86,7 +86,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
       - ref: ts/02-provider-agnostic-router/01-unified-client-ollama-and-cloud
         title: "Lab: Building a Unified Ollama + Cloud Client in TypeScript"
         track: ts
