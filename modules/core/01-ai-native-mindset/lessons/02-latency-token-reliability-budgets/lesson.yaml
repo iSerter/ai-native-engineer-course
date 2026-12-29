@@ -1,0 +1,21 @@
+id: core/01-ai-native-mindset/02-latency-token-reliability-budgets
+title: Latency, Token & Reliability Budgets
+track: core
+kind: concept
+duration_target_sec: 180
+status: in_review
+summary: A refund that worked in testing missed its deadline as soon as one model reply
+  had to be retried. Add up what a call spends, work backwards from the deadline, and
+  write the limits down before the prompt.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - architecture
+  - latency
+  - reliability
+  - cost-control
+prerequisites:
+  - core/01-ai-native-mindset/01-probabilistic-vs-deterministic

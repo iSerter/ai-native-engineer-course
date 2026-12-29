@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="A retry with the long reply passes the 2,500 ms deadline; with the short reply it fits">
+<rect width="1200" height="560" rx="24" fill="#fff"/>
+<path d="M918.594249201278 60L918.594249201278 470" stroke="#E5484D" stroke-width="4" stroke-linecap="round"/>
+<text x="904.594249201278" y="74" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="600" fill="#C02A3C" text-anchor="end" xml:space="preserve">Deadline, 2,500 ms</text>
+<text x="40" y="98" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">80-token reply, one try</text>
+<rect x="41.5" y="118" width="32.14376996805112" height="62" rx="10" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<rect x="76.64376996805112" y="118" width="5.785942492012779" height="62" rx="3" fill="#009CE0" stroke="#009CE0" stroke-width="3"/>
+<rect x="85.4297124600639" y="118" width="471.4408945686901" height="62" rx="22" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="321.15015974440894" y="157" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="500" fill="#6D3FD1" text-anchor="middle" xml:space="preserve">Model, 1,350 ms</text>
+<rect x="560.5734824281151" y="118" width="60.25878594249202" height="62" rx="10" fill="#FFF6E8" stroke="#F08C00" stroke-width="3"/>
+<rect x="623.832268370607" y="118" width="32.14376996805112" height="62" rx="10" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="673.4760383386582" y="158" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="650" fill="#1D1D1F" text-anchor="start" xml:space="preserve">1,757 ms</text>
+<text x="40" y="238" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">80-token reply, two tries</text>
+<rect x="41.5" y="258" width="32.14376996805112" height="62" rx="10" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<rect x="76.64376996805112" y="258" width="5.785942492012779" height="62" rx="3" fill="#009CE0" stroke="#009CE0" stroke-width="3"/>
+<rect x="85.4297124600639" y="258" width="471.4408945686901" height="62" rx="22" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="321.15015974440894" y="297" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="500" fill="#6D3FD1" text-anchor="middle" xml:space="preserve">Model, 1,350 ms</text>
+<rect x="560.5734824281151" y="258" width="471.4408945686901" height="62" rx="22" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="796.2939297124601" y="297" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="500" fill="#6D3FD1" text-anchor="middle" xml:space="preserve">Again, 1,350 ms</text>
+<rect x="1035.7172523961663" y="258" width="60.25878594249202" height="62" rx="10" fill="#FFF6E8" stroke="#F08C00" stroke-width="3"/>
+<rect x="1098.976038338658" y="258" width="32.14376996805112" height="62" rx="10" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="1132.6198083067093" y="238" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="650" fill="#C02A3C" text-anchor="end" xml:space="preserve">3,109 ms</text>
+<text x="40" y="378" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">20-token reply, two tries</text>
+<rect x="41.5" y="398" width="32.14376996805112" height="62" rx="10" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<rect x="76.64376996805112" y="398" width="5.785942492012779" height="62" rx="3" fill="#009CE0" stroke="#009CE0" stroke-width="3"/>
+<rect x="85.4297124600639" y="398" width="207.8626198083067" height="62" rx="22" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="189.36102236421726" y="437" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="500" fill="#6D3FD1" text-anchor="middle" xml:space="preserve">Model, 600 ms</text>
+<rect x="296.9952076677316" y="398" width="207.8626198083067" height="62" rx="22" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="400.926517571885" y="437" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="500" fill="#6D3FD1" text-anchor="middle" xml:space="preserve">Again, 600 ms</text>
+<rect x="508.5607028753994" y="398" width="60.25878594249202" height="62" rx="10" fill="#FFF6E8" stroke="#F08C00" stroke-width="3"/>
+<rect x="571.8194888178914" y="398" width="32.14376996805112" height="62" rx="10" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="621.4632587859425" y="438" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="650" fill="#1D1D1F" text-anchor="start" xml:space="preserve">1,609 ms</text>
+<rect x="41.5" y="502" width="26" height="26" rx="7" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="80" y="523" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">Network</text>
+<rect x="256.5" y="502" width="26" height="26" rx="7" fill="#009CE0" stroke="#009CE0" stroke-width="3"/>
+<text x="295" y="523" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">Load the order</text>
+<rect x="471.5" y="502" width="26" height="26" rx="9" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="510" y="523" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">Model call</text>
+<rect x="686.5" y="502" width="26" height="26" rx="7" fill="#FFF6E8" stroke="#F08C00" stroke-width="3"/>
+<text x="725" y="523" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">Pay and save</text>
+<text x="1160" y="523" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="400" fill="#6E6E73" text-anchor="end" xml:space="preserve">Illustrative timings</text>
+</svg>

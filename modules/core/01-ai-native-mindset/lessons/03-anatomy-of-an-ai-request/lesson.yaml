@@ -1,0 +1,22 @@
+id: core/01-ai-native-mindset/03-anatomy-of-an-ai-request
+title: Anatomy of an AI Request Lifecycle
+track: core
+kind: concept
+duration_target_sec: 180
+status: in_review
+summary: Six customers ask "Where is my refund?" for six different reasons, and only one
+  is the model. Split a request into six named stages, save a record of where each one
+  stopped, and test five of them without a model.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - architecture
+  - request-lifecycle
+  - observability
+  - testing
+prerequisites:
+  - core/01-ai-native-mindset/01-probabilistic-vs-deterministic
+  - core/01-ai-native-mindset/02-latency-token-reliability-budgets

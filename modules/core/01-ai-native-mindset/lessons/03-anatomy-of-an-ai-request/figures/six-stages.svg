@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="Six stages; only the model is a guess, and every path ends in a saved record">
+<rect width="1200" height="500" rx="24" fill="#fff"/>
+<rect x="41.5" y="50" width="156" height="190" rx="18" fill="#fff" stroke="#009CE0" stroke-width="3"/>
+<text x="120" y="104" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="650" fill="#0077AB" text-anchor="middle" xml:space="preserve">Input</text>
+<text x="120" y="152" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">Who is asking,</text>
+<text x="120" y="179" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">and for what?</text>
+<path d="M204 145L224 145M214.1 153.4L224 145L214.1 136.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120 254L120 366M111.6 356.1L120 366L128.4 356.1" fill="none" stroke="#E5484D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="134" y="312" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="500" fill="#C02A3C" text-anchor="start" xml:space="preserve">Sign in</text>
+<rect x="229.5" y="50" width="156" height="190" rx="18" fill="#fff" stroke="#12A594" stroke-width="3"/>
+<text x="308" y="104" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="650" fill="#0B7567" text-anchor="middle" xml:space="preserve">Context</text>
+<text x="308" y="152" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">Load the facts,</text>
+<text x="308" y="179" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">apply the rules</text>
+<path d="M392 145L412 145M402.1 153.4L412 145L402.1 136.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M308 254L308 366M299.6 356.1L308 366L316.4 356.1" fill="none" stroke="#E5484D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="322" y="312" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="500" fill="#C02A3C" text-anchor="start" xml:space="preserve">Not eligible</text>
+<rect x="417.5" y="50" width="156" height="190" rx="48" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="496" y="104" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="650" fill="#6D3FD1" text-anchor="middle" xml:space="preserve">Model</text>
+<text x="496" y="152" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">Read the</text>
+<text x="496" y="179" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">message</text>
+<path d="M580 145L600 145M590.1 153.4L600 145L590.1 136.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M496 254L496 366M487.6 356.1L496 366L504.4 356.1" fill="none" stroke="#E5484D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="510" y="312" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="500" fill="#C02A3C" text-anchor="start" xml:space="preserve">No reply</text>
+<rect x="605.5" y="50" width="156" height="190" rx="18" fill="#fff" stroke="#009CE0" stroke-width="3"/>
+<text x="684" y="104" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="650" fill="#0077AB" text-anchor="middle" xml:space="preserve">Validation</text>
+<text x="684" y="152" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">Can we trust</text>
+<text x="684" y="179" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">this reply?</text>
+<path d="M768 145L788 145M778.1 153.4L788 145L778.1 136.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M684 254L684 366M675.6 356.1L684 366L692.4 356.1" fill="none" stroke="#E5484D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="698" y="312" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="500" fill="#C02A3C" text-anchor="start" xml:space="preserve">Turned down</text>
+<rect x="793.5" y="50" width="156" height="190" rx="18" fill="#fff" stroke="#F08C00" stroke-width="3"/>
+<text x="872" y="104" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="650" fill="#A05000" text-anchor="middle" xml:space="preserve">Action</text>
+<text x="872" y="152" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">Refund, once</text>
+<path d="M956 145L976 145M966.1 153.4L976 145L966.1 136.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M872 254L872 366M863.6 356.1L872 366L880.4 356.1" fill="none" stroke="#E5484D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="886" y="312" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="500" fill="#C02A3C" text-anchor="start" xml:space="preserve">Not paid</text>
+<path d="M981.5 68a18 18 0 0 1 18-18H1142a18 18 0 0 1 18 18V442a18 18 0 0 1-18 18H58a18 18 0 0 1-18-18V398a18 18 0 0 1 18-18H964a18 18 0 0 0 18-18Z" fill="#EAF8F5" stroke="#12A594" stroke-width="3"/>
+<text x="1070" y="104" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="650" fill="#0B7567" text-anchor="middle" xml:space="preserve">State</text>
+<text x="1070" y="152" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">Save what</text>
+<text x="1070" y="179" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">happened</text>
+<text x="72" y="429" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="500" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Every path ends here: one record, with the name of the stage that stopped</text>
+</svg>

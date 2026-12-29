@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anatomy of an AI Request Lifecycle — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    /* 1. Six messages */
+    .note { width: 700px; height: 230px; padding: 36px 44px; border-radius: 20px; display: flex; justify-content: space-between; align-items: baseline; }
+    .note small { font-size: 28px; color: #6e6e73; }
+    .note b { font-size: 48px; font-weight: 650; letter-spacing: -0.04em; line-height: 1; }
+
+    /* 2. The log */
+    .log { left: 120px; top: 262px; width: 1680px; height: 640px; border-radius: 32px; padding: 30px 64px; background: #141416; color: #f5f5f7; }
+    .log div { display: grid; grid-template-columns: 330px 560px 1fr; align-items: center; height: 96.6px; font-size: 42px; letter-spacing: -0.02em; }
+    .log div + div { border-top: 2px solid #29292d; }
+    .log span { color: #98989f; }
+
+    /* 3 to 5. Six columns, 280 apart */
+    .st { position: absolute; width: 252px; border: 5px solid var(--c); border-radius: 26px; background: var(--ane-bg-canvas); display: grid; place-items: center; font-size: 38px; font-weight: 650; letter-spacing: -0.03em; color: var(--c-ink); }
+    .st.is-probabilistic { border-style: dashed; border-radius: 60px; background: var(--c-soft); }
+    .why { position: absolute; width: 246px; font-size: 30px; letter-spacing: -0.02em; line-height: 1.32; color: var(--ane-text-primary); }
+    .why b { display: block; margin-bottom: 18px; font-size: 110px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: var(--ane-guardrail); }
+
+    /* 5. One request */
+    .row { position: absolute; left: 120px; width: 1680px; height: 116px; display: grid; grid-template-columns: 300px 1fr; align-items: center; }
+    .row + .row { border-top: 2px solid var(--ane-border-subtle); }
+    .row .badge { font-size: 34px; font-weight: 600; }
+    .row .mono { font-size: 34px; letter-spacing: -0.03em; white-space: nowrap; color: var(--ane-text-primary); }
+
+    /* 7. The silent failure */
+    .ok { position: absolute; left: 1010px; width: 790px; height: 118px; display: flex; align-items: center; justify-content: space-between; border-top: 2px solid var(--ane-border-subtle); font-size: 38px; color: var(--ane-text-primary); }
+    .ok span { font-weight: 600; color: var(--ane-deterministic-ink); }
+
+    /* 9. Two kinds of test */
+    .kind { position: absolute; border-radius: 40px; padding: 56px 60px; }
+    .kind h3 { font-size: 64px; letter-spacing: -0.04em; line-height: 1.08; }
+    .kind p { margin-top: 30px; font-size: 40px; letter-spacing: -0.015em; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 860px; gap: 36px">
+          <p class="eyebrow">Core Architecture · Lesson 3</p>
+          <h1 style="font-size: 100px">Anatomy of an AI Request Lifecycle</h1>
+          <p class="lead">Monday morning. Six customers, and one question.</p>
+        </header>
+        <div class="slide-visual" data-notes></div>
+        <aside class="notes">
+          Six messages arrived this morning and they all say the same thing: where is my refund? Ask the room what broke. Most people say the model. Hold on to that answer, because we come back to it in two slides.
+        </aside>
+      </section>
+
+      <!-- 2. The log -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head">
+          <h2>The log says all six requests were fine</h2>
+        </header>
+        <div class="slide-visual">
+          <div class="abs log mono" data-log></div>
+        </div>
+        <aside class="notes">
+          This is the log for those six customers. A request came in, a response went out, 200 OK. It is true, and it doesn't help. It says nothing about what happened in between. With only this to go on, people start rewording the prompt.
+        </aside>
+      </section>
+
+      <!-- 3. Six causes -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head">
+          <h2>Six customers, six causes, and only one is the model</h2>
+        </header>
+        <div class="slide-visual">
+          <div data-stages="272" data-height="170"></div>
+          <div class="why step" style="left: 120px; top: 530px"><b>1</b>Session had expired. The page hid the sign-in message.</div>
+          <div class="why step" style="left: 405.6px; top: 530px"><b>2</b>The courier sent no delivery date, so the order looked ineligible.</div>
+          <div class="why step" style="left: 691.2px; top: 530px"><b>3</b>“It came in pieces” was read as a wrong item.</div>
+          <div class="why step" style="left: 976.8px; top: 530px"><b>4</b>A curly apostrophe. The quote check said no match.</div>
+          <div class="why step" style="left: 1262.4px; top: 530px"><b>5</b>The payment service was down. Nobody tried again.</div>
+          <div class="why step" style="left: 1548px; top: 530px"><b>6</b>The refund was paid, but the record wasn't saved.</div>
+        </div>
+        <aside class="notes">
+          Reveal them one at a time and tell each as a short story. For each one, ask: would a better prompt fix this? Only number three. The other five are ordinary bugs with ordinary fixes: show a message, handle a missing date, treat two apostrophes as the same, try the payment again, save the record. You can only see that because each cause has a stage with a name.
+        </aside>
+      </section>
+
+      <!-- 4. The six stages -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head">
+          <h2>Each stage has one job, and a known way to stop</h2>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 1920 1080" aria-hidden="true">
+            <rect x="1548" y="272" width="252" height="270" rx="26" style="fill: var(--ane-bg-canvas); stroke: var(--ane-context); stroke-width: 5" />
+            <path class="step" d="M1548 298a26 26 0 0 1 26-26H1774a26 26 0 0 1 26 26V884a26 26 0 0 1-26 26H146a26 26 0 0 1-26-26V786a26 26 0 0 1 26-26H1522a26 26 0 0 0 26-26Z" style="fill: var(--ane-context-soft); stroke: var(--ane-context); stroke-width: 5" />
+          </svg>
+          <div data-stages="272" data-height="270" data-jobs></div>
+          <p class="abs step" style="left: 172px; top: 804px; font-size: 38px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.6; color: var(--ane-text-primary)">Every path ends here: one saved record, with the name of the stage</p>
+        </div>
+        <aside class="notes">
+          Read left to right. Input: who is asking, and for what. Context: load the facts and apply the rules code can decide. Model: read the message. Validation: can we trust this reply? Action: change something, once. Each of these can stop, and the red arrows say why. Now reveal State. It runs under everything on purpose. Whether the refund was paid or the request stopped at the first check, a record is saved. We also save it once just before paying. If the last save fails, the record still says action, started, and someone knows to look.
+        </aside>
+      </section>
+
+      <!-- 5. One request -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head">
+          <h2>Order #1043: each stage hands on one small thing</h2>
+        </header>
+        <div class="slide-visual">
+          <div class="row step" style="top: 238px"><span class="badge badge-deterministic">Input</span><span class="mono">user 7, order 1043, "…the shade came cracked…"</span></div>
+          <div class="row step" style="top: 354px"><span class="badge badge-context">Context</span><span class="mono">amount_cents = 8900, eligible</span></div>
+          <div class="row step" style="top: 470px"><span class="badge badge-probabilistic">Model</span><span class="mono">{ "reason": "damaged", "evidence": "the shade came cracked" }</span></div>
+          <div class="row step" style="top: 586px"><span class="badge badge-deterministic">Validation</span><span class="mono">shape ok, quote found, reason is "damaged"</span></div>
+          <div class="row step" style="top: 702px"><span class="badge badge-action">Action</span><span class="mono">refund re_1, key "refund:1043"</span></div>
+          <div class="row step" style="top: 818px"><span class="badge badge-context">State</span><span class="mono">order marked as refunded, record saved</span></div>
+        </div>
+        <aside class="notes">
+          Follow the refund down the page. The important thing is how little crosses each line. The model never sees the amount, and the payment never sees the customer's message. Because each handover is small and known, you can test each stage by giving it an example and checking what comes out.
+        </aside>
+      </section>
+
+      <!-- 6. The record -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head">
+          <h2>One record answers customer 4 in a minute</h2>
+        </header>
+        <div class="slide-body" style="grid-template-columns: minmax(0, 1fr) 520px">
+          <figure class="code" data-theme="ink">
+            <figcaption>saved even when a request stops early</figcaption>
+            <pre data-lang="json" data-lines="3-5,9" style="font-size: 30px"><code>
+{
+  "order_id": 1051,
+  "message": "It doesn’t work, the shade is cracked",
+  "stage": "validation",
+  "outcome": "quote not found",
+  "prompt_version": "refund_reason@3",
+  "reply": {
+    "reason": "damaged",
+    "evidence": "It doesn't work"
+  }
+}
+</code></pre>
+          </figure>
+          <div class="code-notes">
+            <div class="step">
+              <h3 style="font-size: 100px; letter-spacing: -0.03em; line-height: 1; white-space: nowrap">doesn<span style="color: var(--ane-guardrail)">’</span>t</h3>
+              <p style="margin-top: 16px">What the customer typed</p>
+            </div>
+            <div class="step">
+              <h3 style="font-size: 100px; letter-spacing: -0.03em; line-height: 1; white-space: nowrap">doesn<span style="color: var(--ane-guardrail)">'</span>t</h3>
+              <p style="margin-top: 16px">What the model quoted</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          Read the highlighted lines. The first is what the customer wrote. The stage says where to look, and the outcome says what happened. The model answered well. Validation turned it down. Now reveal the two words and let people find the difference. The customer typed a curly apostrophe and the model wrote a straight one. The fix is one line in the quote check, and a test that needs no model.
+        </aside>
+      </section>
+
+      <!-- 7. The silent failure -->
+      <section class="slide" data-layout="visual" data-theme="ink">
+        <header class="slide-head">
+          <h2>A wrong reading looks exactly like a right one</h2>
+        </header>
+        <div class="slide-visual">
+          <p class="abs" style="left: 120px; top: 290px; font-size: 32px">Customer 3 wrote</p>
+          <p class="abs" style="left: 120px; top: 344px; width: 760px; font-size: 80px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; color: var(--ane-text-primary)">“It came in pieces”</p>
+          <div class="step">
+            <p class="abs" style="left: 120px; top: 600px; font-size: 32px">The model read</p>
+            <p class="abs" style="left: 120px; top: 654px; width: 760px; font-size: 80px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; color: var(--ane-probabilistic-ink)">wrong item</p>
+          </div>
+          <div class="ok step" style="top: 290px">Matches the schema<span>Yes</span></div>
+          <div class="ok step" style="top: 408px">Reason is on our list<span>Yes</span></div>
+          <div class="ok step" style="top: 526px">Quote is in the message<span>Yes</span></div>
+          <div class="ok step" style="top: 644px; border-bottom: 2px solid var(--ane-border-subtle)">Reading is right<span style="color: var(--ane-guardrail-ink)">Nobody checked</span></div>
+          <p class="abs step" style="left: 1010px; top: 810px; width: 790px; font-size: 34px; line-height: 1.4">Compare saved replies with what customers wrote, and keep the misread ones as examples.</p>
+        </div>
+        <aside class="notes">
+          This is customer 3. The lamp came in pieces, and the model called it a wrong item. Go through the checks: the shape is right, the reason is on the list, the quote is real. Everything passes, and the ticket goes to a person, because only damaged items are refunded automatically. So the record says validation, with the outcome wrong item. The other five stages can tell you when they fail, if you give each failure its own name. Customer 2's record should say delivery date missing, not outside policy. The model can't tell you, so you have to go and look at samples.
+        </aside>
+      </section>
+
+      <!-- 8. Pressed twice -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head">
+          <h2>Pressed twice, paid once</h2>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 1920 1080" aria-hidden="true">
+            <path class="d-line" style="stroke-width: 7" d="M600 390H760C900 390 900 545 1040 545M600 750H760C900 750 900 595 1040 595" />
+            <path class="d-line step" style="stroke-width: 7" d="M1410 570H1500M1474 544l26 26-26 26" />
+          </svg>
+          <div class="abs" style="left: 120px; top: 300px; width: 480px; height: 180px; border: 5px solid var(--ane-deterministic); border-radius: 26px; padding: 34px 38px"><p style="font-size: 38px; font-weight: 600; color: var(--ane-text-primary)">First press</p><p style="margin-top: 6px; font-size: 30px">Order not refunded yet</p></div>
+          <div class="abs" style="left: 120px; top: 660px; width: 480px; height: 180px; border: 5px solid var(--ane-deterministic); border-radius: 26px; padding: 34px 38px"><p style="font-size: 38px; font-weight: 600; color: var(--ane-text-primary)">Second press</p><p style="margin-top: 6px; font-size: 30px">Order not refunded yet</p></div>
+          <div class="abs" style="left: 1040px; top: 440px; width: 370px; height: 260px; border: 5px solid var(--ane-action); border-radius: 26px; background: var(--ane-action-soft); display: grid; place-content: center; text-align: center"><p style="font-size: 32px; color: var(--ane-action-ink); font-weight: 600">Same key</p><p class="mono" style="margin-top: 18px; font-size: 42px; letter-spacing: -0.04em; color: var(--ane-text-primary)">refund:1043</p></div>
+          <p class="abs huge step" style="left: 1530px; top: 510px; font-size: 118px; color: var(--ane-text-primary)">$89</p>
+          <p class="abs step" style="left: 120px; top: 912px; font-size: 32px">With a random key for each try, you may pay twice.</p>
+        </div>
+        <aside class="notes">
+          Remember the customer from the last lesson who saw an error and pressed again? Two requests are now running for one refund. Both load the order before either has paid, so both pass the check. What saves us is the key. It is built from the order, so both requests send the same one, and the payment service treats them as one refund. Stripe calls these idempotency keys. If the first request is still running, the second can be told to wait and try again. If the service answers with a 500, look the refund up first, because you don't know whether the money moved. And keys expire, so keep the refunded check in your query too.
+        </aside>
+      </section>
+
+      <!-- 9. Two kinds of test -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head">
+          <h2>Five stages you test. One you measure.</h2>
+        </header>
+        <div class="slide-visual">
+          <div data-stages="272" data-height="130"></div>
+          <div class="kind step" style="left: 120px; top: 470px; width: 1000px; height: 430px; background: var(--ane-deterministic-soft)">
+            <h3>Test with fixed examples</h3>
+            <p>Expired session, missing date, odd apostrophe, payment down, record not saved. No model needed, so they run on every commit.</p>
+          </div>
+          <div class="kind step" style="left: 1160px; top: 470px; width: 640px; height: 430px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft)">
+            <h3>Measure on many</h3>
+            <p>Real messages with the right answer written down. Count how often it reads them right.</p>
+          </div>
+        </div>
+        <aside class="notes">
+          This is the practical result of naming the stages. Five of them should give the same result or a clear error every time, so they get ordinary tests, and each of our bugs becomes one. The model needs something else: many real messages with the right answer written down, and a count. A later module is all about that.
+        </aside>
+      </section>
+
+      <!-- 10. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 116px; letter-spacing: -0.045em">Name the stage that failed before you change the prompt.</h2>
+          <p class="lead">Next: build it, in the language of your course</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read the sentence once. Then give one task: take the last problem someone blamed on the model, and write down which of the six stages it really happened in. If you can't tell, add the stage name to your record first.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+  <script>
+    // Repeated marks only
+    document.querySelector("[data-notes]").innerHTML = [[1070, -2.2], [1095, 1.6], [1055, -1.2], [1090, 2.2], [1060, -1.8], [1085, 1]]
+      .map(([x, turn], i) => `<div class="paper note" style="left: ${x}px; top: ${110 + i * 126}px; rotate: ${turn}deg"><b>Where is my refund?</b><small>${i + 1}</small></div>`)
+      .join("");
+
+    document.querySelector("[data-log]").innerHTML = ["09:14:07", "09:15:32", "09:21:48", "09:26:10", "09:40:55", "09:52:19"]
+      .map((time) => `<div><span>${time}</span>POST /refunds<b style="font-weight: 400">200 OK</b></div>`)
+      .join("");
+
+    const STAGES = [
+      ["Input", "deterministic", "Who is asking, and for what?", "Sign in"],
+      ["Context", "context", "Load the facts, apply the rules", "Not eligible"],
+      ["Model", "probabilistic", "Read the message", "No reply"],
+      ["Validation", "deterministic", "Can we trust this reply?", "Turned down"],
+      ["Action", "action", "Refund, once", "Not paid"],
+      ["State", "context", "Save what happened", ""],
+    ];
+    document.querySelectorAll("[data-stages]").forEach((el) => {
+      const top = Number(el.dataset.stages);
+      const height = Number(el.dataset.height);
+      const jobs = "jobs" in el.dataset;
+      el.innerHTML = STAGES.map(([name, kind, job, stop], i) => {
+        const left = 120 + i * 285.6;
+        const last = i === 5;
+        const label = jobs ? `<span>${name}<small style="display: block; margin-top: 18px; font-size: 28px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.3; color: var(--ane-text-secondary)">${job}</small></span>` : name;
+        const exit =
+          jobs && !last
+            ? `<svg class="abs" style="left: ${left + 106}px; top: ${top + height + 16}px; width: 40px; height: 186px" viewBox="0 0 40 186"><path d="M20 4V178M5 162l15 17 15-17" fill="none" stroke="var(--ane-guardrail)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+               <p class="abs" style="left: ${left + 148}px; top: ${top + height + 62}px; width: 130px; font-size: 28px; font-weight: 500; line-height: 1.2; color: var(--ane-guardrail-ink)">${stop}</p>`
+            : "";
+        const box = jobs ? "align-items: start; padding: 40px 18px 0; text-align: center;" : "";
+        const quiet = jobs && last ? "border-color: transparent; background: none;" : "";
+        const next = jobs && !last ? `<svg class="abs" style="left: ${left + 257}px; top: ${top + height / 2 - 14}px; width: 24px; height: 28px" viewBox="0 0 24 28"><path d="M7 4l10 10L7 24" fill="none" stroke="var(--ane-text-primary)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg>` : "";
+        return `<div class="st is-${kind}" style="left: ${left}px; top: ${top}px; height: ${height}px; ${box} ${quiet}">${label}</div>${next}${exit}`;
+      }).join("");
+    });
+  </script>
+</body>
+</html>

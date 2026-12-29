@@ -41,13 +41,13 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
       - ref: core/01-ai-native-mindset/03-anatomy-of-an-ai-request
         title: "Anatomy of an AI Request Lifecycle"
         track: core
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
       - ref: py/01-hybrid-architecture-lab/01-refactoring-notebook-to-hybrid-service
         title: "Lab: Refactoring a Notebook Prototype into a Hybrid FastAPI Service"
         track: py

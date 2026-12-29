@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Latency, Token &amp; Reliability Budgets — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    /* 1. The page that gave up */
+    .page { left: 1050px; top: 130px; width: 700px; height: 800px; padding: 64px 60px; border-radius: 28px; rotate: 2.5deg; }
+    .page small { display: block; font-size: 30px; color: #6e6e73; }
+    .page b { display: block; margin-top: 150px; font-size: 76px; font-weight: 700; line-height: 1.04; letter-spacing: -0.045em; }
+    .page em { display: block; margin-top: 30px; font-style: normal; font-size: 32px; color: #55555b; }
+    .page i { display: grid; place-items: center; margin-top: 90px; height: 112px; border-radius: 20px; background: #1d1d1f; color: #fff; font-style: normal; font-size: 38px; font-weight: 600; }
+
+    /* 2, 6 and 7. Time drawn to scale. Slide 2: 1 ms = 0.54 px from left 120. Slide 7: 0.672 px */
+    .t { position: absolute; display: grid; place-items: center; align-content: center; border-radius: 26px; font-size: 40px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; white-space: nowrap; }
+    .t small { font-size: 30px; font-weight: 500; }
+    .t.code { background: var(--ane-deterministic); border-radius: 5px; }
+    .t.model { border: 5px dashed var(--ane-probabilistic); border-radius: 60px; background: var(--ane-probabilistic-soft); color: var(--ane-probabilistic-ink); }
+    .t.trip { border: 5px solid var(--ane-border-strong); border-radius: 14px; background: var(--ane-bg-surface); }
+    .t.pay { border: 5px solid var(--ane-action); background: var(--ane-action-soft); color: var(--ane-action-ink); font-size: 32px; }
+    .deadline { position: absolute; width: 8px; border-radius: 4px; background: var(--ane-guardrail); }
+
+    /* 3. Three budgets */
+    .bud { left: 120px; width: 1680px; height: 220px; display: grid; grid-template-columns: 500px 560px 1fr; align-items: center; border-top: 3px solid var(--ane-border-subtle); }
+    .bud b { font-size: 52px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; color: var(--ane-text-primary); }
+    .bud .huge { font-size: 150px; letter-spacing: -0.035em; color: var(--ane-text-primary); }
+    .bud .bad { color: var(--ane-guardrail-ink); }
+
+    /* 4. A hundred tickets, five calls */
+    .cloud { top: 300px; display: grid; grid-template-columns: repeat(10, 22px); gap: 8px; }
+    .cloud i { width: 22px; height: 22px; border-radius: 50%; background: #a78bfa; }
+    .cloud i.x { background: #f2696f; }
+
+    /* 5. One in twenty, one in four hundred */
+    .sq { display: grid; grid-template-columns: repeat(25, 21px); gap: 8px 7.7px; }
+    .sq i { width: 21px; height: 28px; border-radius: 7px; background: #dcdce3; }
+    .sq i.x { background: var(--ane-guardrail); }
+
+    /* 7. Work backwards */
+    .calc { left: 120px; width: 1680px; height: 150px; }
+    .calc .t { top: 0; height: 150px; }
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 860px; gap: 36px">
+          <p class="eyebrow">Core Architecture · Lesson 2</p>
+          <h1 style="font-size: 100px">Latency, Token &amp; Reliability Budgets</h1>
+          <p class="lead">This refund was paid. The customer saw an error, and pressed the button again.</p>
+        </header>
+        <div class="slide-visual">
+          <div class="paper page">
+            <small>Refund for order #1043</small>
+            <b>Something went wrong</b>
+            <em>We couldn't finish your request.</em>
+            <i>Try again</i>
+          </div>
+        </div>
+        <aside class="notes">
+          Order 1043 is the easy one from the last lesson: a lamp on day six with a cracked shade. The policy says refund it, and the service did. But this is what the customer saw. Ask the room what they would do next. They would press Try again. Don't explain yet why the page gave up.
+        </aside>
+      </section>
+
+      <!-- 2. The failure -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head">
+          <h2>One retry took the refund past its deadline</h2>
+        </header>
+        <div class="slide-visual">
+          <p class="abs" style="left: 120px; top: 268px; font-size: 38px; font-weight: 600; color: var(--ane-text-primary)">One try: 1,757 ms</p>
+          <span class="t trip" style="left: 120.0px; top: 336px; width: 50.0px; height: 170px"></span>
+          <span class="t code" style="left: 174.0px; top: 336px; width: 9.5px; height: 170px"></span>
+          <span class="t model" style="left: 187.5px; top: 336px; width: 725.0px; height: 170px">Model<small>1,350 ms</small></span>
+          <span class="t pay" style="left: 917.6px; top: 336px; width: 93.2px; height: 170px">Pay</span>
+          <span class="t trip" style="left: 1014.8px; top: 336px; width: 50.0px; height: 170px"></span>
+          <div class="step">
+            <p class="abs" style="left: 120px; top: 598px; font-size: 38px; font-weight: 600; color: var(--ane-text-primary)">Connection dropped, so it asked again: 3,109 ms</p>
+            <span class="t trip" style="left: 120.0px; top: 666px; width: 50.0px; height: 170px"></span>
+            <span class="t code" style="left: 174.0px; top: 666px; width: 9.5px; height: 170px"></span>
+            <span class="t model" style="left: 187.5px; top: 666px; width: 725.0px; height: 170px">Model<small>1,350 ms</small></span>
+            <span class="t model" style="left: 917.6px; top: 666px; width: 725.0px; height: 170px">Again<small>1,350 ms</small></span>
+            <span class="t pay" style="left: 1647.7px; top: 666px; width: 93.2px; height: 170px">Pay</span>
+            <span class="t trip" style="left: 1744.9px; top: 666px; width: 50.0px; height: 170px"></span>
+          </div>
+          <span class="deadline" style="left: 1466.0px; top: 262px; height: 392px"></span>
+          <span class="deadline" style="left: 1466.0px; top: 848px; height: 60px"></span>
+          <p class="abs" style="right: 476.0px; top: 264px; text-align: right; font-size: 38px; line-height: 1.2; font-weight: 600; color: var(--ane-guardrail-ink)">The page gives up<br />2,500 ms</p>
+          <p class="abs" style="left: 120px; top: 916px; font-size: 28px; color: var(--ane-text-muted)">Drawn to scale, with the network in grey. Illustrative timings.</p>
+        </div>
+        <aside class="notes">
+          The bars are to scale. One try takes about 1.8 seconds, and the page waits 2.5, so testing looked fine. Now reveal what happened. The connection to the model dropped just before the reply was complete. The service asked again, which was sensible. The second reply was fine and the refund was paid, but the answer came back 609 milliseconds after the page had given up. Nothing here is a prompt problem. Nobody had added up what a second try costs.
+        </aside>
+      </section>
+
+      <!-- 3. Three budgets -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head">
+          <h2>Every model call spends three budgets at once</h2>
+        </header>
+        <div class="slide-visual">
+          <p class="abs" style="left: 620px; top: 232px; font-size: 34px; font-weight: 600; color: var(--ane-text-secondary)">One call</p>
+          <p class="abs step" style="left: 1180px; top: 232px; font-size: 34px; font-weight: 600; color: var(--ane-text-secondary)">Five in a row</p>
+          <div class="abs bud" style="top: 300px"><b>Reliability</b><span class="huge">95%</span><span class="huge bad step">77%</span></div>
+          <div class="abs bud" style="top: 520px"><b>Time</b><span class="huge">0.6 s</span><span class="huge bad step">3 s</span></div>
+          <div class="abs bud" style="top: 740px"><b>Tokens</b><span class="huge">×1</span><span class="huge bad step">×5</span></div>
+        </div>
+        <aside class="notes">
+          Assume one call is right 95 percent of the time and takes 600 milliseconds. Those are example numbers; put in your own. Reveal the five-call column one row at a time and ask for a guess before the first one. Reliability multiplies: 0.95 to the power of five is 77 percent. Time and tokens add up. Three seconds is already past our deadline, before any of our own code has run.
+        </aside>
+      </section>
+
+      <!-- 4. The chain -->
+      <section class="slide" data-layout="visual" data-theme="ink">
+        <header class="slide-head">
+          <h2>Five good steps make a poor chain</h2>
+        </header>
+        <div class="slide-visual" data-chain>
+          <p class="abs" style="left: 120px; top: 916px; font-size: 28px; color: var(--ane-text-muted)">100 tickets. Each call is right 95% of the time, and one mistake anywhere spoils the ticket.</p>
+        </div>
+        <aside class="notes">
+          Each block is the same hundred tickets after one more call. Red ones have gone wrong somewhere. Look at any single step and it seems fine: it only spoils about one ticket in twenty. After five steps, 23 tickets are wrong. This assumes the calls fail independently, which is a simplification. The cheapest fix is a shorter chain. Every rule you move into code, as in lesson one, is a call you don't make.
+        </aside>
+      </section>
+
+      <!-- 5. What a retry buys -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head">
+          <h2>A retry buys reliability with time and tokens</h2>
+        </header>
+        <div class="slide-visual">
+          <div class="abs" style="left: 120px; top: 262px; width: 710px">
+            <div class="sq" data-sq="20"></div>
+          </div>
+          <p class="abs" style="left: 120px; top: 862px; font-size: 40px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; color: var(--ane-text-primary)">One try<br /><span style="font-weight: 400; font-size: 34px; color: var(--ane-text-secondary)">20 failures in 400</span></p>
+          <div class="step">
+            <div class="abs" style="left: 1090px; top: 262px; width: 710px">
+              <div class="sq" data-sq="1"></div>
+            </div>
+            <p class="abs" style="left: 1090px; top: 862px; font-size: 40px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; color: var(--ane-text-primary)">Two tries<br /><span style="font-weight: 400; font-size: 34px; color: var(--ane-text-secondary)">1 in 400, if your code can see the failure</span></p>
+            <svg class="abs" style="left: 900px; top: 500px; width: 120px; height: 70px" viewBox="0 0 120 70"><path class="d-line" style="stroke-width: 7" d="M8 35H110M82 9l28 26-28 26" /></svg>
+          </div>
+        </div>
+        <aside class="notes">
+          Say one call in twenty fails. Try the failures once more and one in twenty of those fails again, which leaves one in four hundred. That is a very good trade, if three things are true. The second try has to fit in the time you have. And your code has to notice the failure: a timeout, or a quote that isn't in the message. The second try also needs a fresh chance. A reply that hit your token limit will probably hit it again. If the model picks the wrong reason and everything looks valid, nothing triggers a retry.
+        </aside>
+      </section>
+
+      <!-- 6. Cut what nobody reads -->
+      <section class="slide" data-layout="visual" data-theme="ink">
+        <header class="slide-head">
+          <h2>Most of the time went on words nobody reads</h2>
+        </header>
+        <div class="slide-visual">
+          <div class="abs mono" style="left: 120px; top: 262px; width: 1680px; font-size: 36px; line-height: 58px; letter-spacing: -0.02em; color: var(--ane-text-primary)">
+            <p style="color: inherit">"reason": "damaged",</p>
+            <p style="color: inherit">"evidence": "the shade came cracked",</p>
+            <p style="color: var(--ane-text-muted)">"explanation": "The customer reports that the shade of the desk lamp was cracked when it arrived, and that support said it would be fine. This is damage in delivery, not a change of mind, and the customer is asking for a full refund."</p>
+          </div>
+          <div class="step">
+            <span class="abs" style="left: 96px; top: 382px; width: 1600px; height: 180px; border-left: 8px solid var(--ane-guardrail)"></span>
+            <p class="abs" style="left: 120px; top: 574px; font-size: 34px; font-weight: 600; color: var(--ane-guardrail-ink)">No code reads this field</p>
+          </div>
+          <div class="step">
+            <p class="abs" style="left: 120px; top: 716px; width: 330px; font-size: 34px; color: var(--ane-text-primary)">With it: 80 tokens</p>
+            <span class="t model" style="left: 480px; top: 690px; width: 1320px; height: 100px">1,000 ms of writing</span>
+            <p class="abs" style="left: 120px; top: 846px; width: 330px; font-size: 34px; color: var(--ane-text-primary)">Without: 20 tokens</p>
+            <span class="t model" style="left: 480px; top: 820px; width: 330px; height: 100px">250 ms</span>
+          </div>
+        </div>
+        <aside class="notes">
+          This is the reply that took 1,350 milliseconds. Ask which of these fields the code uses. The first two. The explanation is polite, and no code reads it. Then reveal the bars. A model writes one token after another, so length is time: at 80 tokens a second, 80 tokens take a second and 20 take a quarter of one. You pay for those tokens too, and output costs five to six times as much as input on the newest models.
+        </aside>
+      </section>
+
+      <!-- 7. Work backwards -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head">
+          <h2>Work backwards from the deadline</h2>
+        </header>
+        <div class="slide-visual">
+          <div class="abs calc" style="top: 268px">
+            <span class="t" style="left: 0; width: 1680px; border: 5px solid var(--ane-guardrail); color: var(--ane-guardrail-ink); font-size: 56px">The page gives up after 2,500 ms</span>
+          </div>
+          <div class="step">
+            <div class="abs calc" style="top: 508px">
+              <span class="t trip" style="left: 0.0px; width: 62.2px"></span>
+              <span class="t code" style="left: 67.2px; width: 11.8px"></span>
+              <span class="t model" style="left: 84.0px; width: 667.0px">First try<small>1,000 ms</small></span>
+              <span class="t model" style="left: 757.3px; width: 667.0px">Retry<small>1,000 ms</small></span>
+              <span class="t pay" style="left: 1430.7px; width: 116.0px">Pay</span>
+              <span class="t trip" style="left: 1551.6px; width: 62.2px"></span>
+            </div>
+            <p class="abs" style="left: 120px; top: 668px; font-size: 28px">Take away 200 ms of network and 209 ms of our own code. Split the rest in two and round down.</p>
+          </div>
+          <div class="step">
+            <p class="abs" style="left: 120px; top: 788px; font-size: 32px; font-weight: 600; line-height: 1.2; color: var(--ane-text-primary)">One<br />attempt</p>
+            <div class="abs calc" style="top: 752px">
+              <span class="t model" style="left: 160px; width: 440px">Wait<small>350 ms</small></span>
+              <span class="t model" style="left: 608px; width: 822px">Writing<small>650 ms at 80 tokens a second</small></span>
+            </div>
+            <p class="abs" style="left: 728px; top: 914px; font-size: 40px; font-weight: 600; letter-spacing: -0.02em; color: var(--ane-text-primary)">Room for 52 tokens, so the limit is 50</p>
+          </div>
+        </div>
+        <aside class="notes">
+          Those were typical times, and a slow call can take much longer. So don't guess a timeout. Start from the deadline. First reveal: the network takes 200 milliseconds there and back, and our own code needs 209 for loading, paying and two checks. Split the rest in two and round down: 1,000 each. Second reveal, one attempt enlarged: 350 to wait for the first token leaves 650 for writing, and at 80 tokens a second that is 52 tokens. Call it 50. The long reply needed 80, so it could never have finished in time. The short one needs 20.
+        </aside>
+      </section>
+
+      <!-- 8. Write it down -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head">
+          <h2>Put the limits where a reviewer will see them</h2>
+        </header>
+        <div class="slide-body" style="grid-template-columns: minmax(0, 1fr) 540px">
+          <figure class="code" data-theme="ink">
+            <figcaption>next to the prompt</figcaption>
+            <pre data-lang="yaml" style="font-size: 38px"><code>
+refund_reason:
+  deadline_ms: 2500
+  attempts: 2
+  attempt_timeout_ms: 1000
+  max_input_tokens: 1000
+  max_output_tokens: 50
+  when_spent: send_to_person
+</code></pre>
+          </figure>
+          <div class="code-notes">
+            <div class="step">
+              <h3 style="font-size: 84px; letter-spacing: -0.045em; line-height: 1">2,409 ms</h3>
+              <p>The longest wait, if the network, loading and paying keep to their times</p>
+            </div>
+            <div class="step">
+              <h3 style="font-size: 84px; letter-spacing: -0.045em; line-height: 1">2,100 tokens</h3>
+              <p>The most one ticket can use, half a cent at $2 in and $10 out per million</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          Seven lines. The point is that you now know the worst case before the first request. Time: two attempts of 1,000, plus 200 of network and our own 209, is 2,409 milliseconds. Tokens: two times 1,000 in and 50 out. When both attempts are spent the ticket goes to a person, and the page can say so in time. Two warnings. The Python SDKs from OpenAI and Anthropic wait ten minutes and retry twice unless you tell them otherwise, so set their retries to zero and put your own time limit around the call. And thinking counts as output: with a limit of 50, use a model that lets you turn it off. Prices are from December 2026; check them before you quote them.
+        </aside>
+      </section>
+
+      <!-- 9. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 88px; letter-spacing: -0.04em">Every model call spends reliability, time and tokens, so set the limits before you write the prompt.</h2>
+          <p class="lead">Next: Anatomy of an AI Request Lifecycle</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read the sentence once. Then give one task: find a model call you already run, look up its timeout and its number of retries, and multiply. If the answer is longer than your user will wait, you have found this bug before they did.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+  <script>
+    // Repeated marks only. A ticket that goes wrong stays wrong, so each block adds to the last.
+    const order = Array.from({ length: 100 }, (_, i) => (i * 37 + 11) % 100);
+    const chain = document.querySelector("[data-chain]");
+    [95, 90, 86, 81, 77].forEach((right, i) => {
+      const wrong = new Set(order.slice(0, 100 - right));
+      const left = 120 + i * 347;
+      chain.insertAdjacentHTML(
+        "beforeend",
+        `<div class="abs cloud" style="left: ${left}px">${order.map((_, n) => (wrong.has(n) ? '<i class="x"></i>' : "<i></i>")).join("")}</div>
+         <p class="abs huge" style="left: ${left - 6}px; top: 640px; font-size: 150px; letter-spacing: -0.035em; color: ${i === 4 ? "var(--ane-guardrail-ink)" : "var(--ane-text-primary)"}">${right}</p>
+         <p class="abs" style="left: ${left}px; top: 806px; font-size: 32px; color: var(--ane-probabilistic-ink)">right after call ${i + 1}</p>`
+      );
+    });
+    document.querySelectorAll("[data-sq]").forEach((el) => {
+      const count = Number(el.dataset.sq);
+      const bad = new Set(Array.from({ length: count }, (_, i) => (i * 173 + 87) % 400));
+      el.innerHTML = Array.from({ length: 400 }, (_, i) => (bad.has(i) ? '<i class="x"></i>' : "<i></i>")).join("");
+    });
+  </script>
+</body>
+</html>

@@ -1,11 +1,18 @@
 id: core/01-ai-native-mindset
 track: core
 title: The AI-Native Architecture Mindset
-summary: Why AI applications fail when treated like standard CRUD—how to separate deterministic rails from probabilistic model islands, budget latency and reliability, and map every stage of an AI request.
+summary: Why AI applications fail when treated like standard CRUD—how to
+  separate deterministic rails from probabilistic model islands, budget latency
+  and reliability, and map every stage of an AI request.
 status: drafting
 learning_objectives:
-  - Separate deterministic business rules, permissions, and state from bounded probabilistic model calls.
-  - Budget compounding step reliability, end-to-end latency, and token spend before writing prompts.
-  - Map any AI feature onto a six-stage request lifecycle with explicit validation and fallback boundaries.
+  - Separate deterministic business rules, permissions, and state from bounded
+    probabilistic model calls.
+  - Budget compounding step reliability, end-to-end latency, and token spend
+    before writing prompts.
+  - Map any AI feature onto a six-stage request lifecycle with explicit
+    validation and fallback boundaries.
 lessons:
   - 01-probabilistic-vs-deterministic
+  - 02-latency-token-reliability-budgets
+  - 03-anatomy-of-an-ai-request
