@@ -161,7 +161,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
       - ref: py/04-typed-tools-and-dry-runs/01-async-tool-registry-and-di
         title: "Lab: Typed Async Tool Registry with Dependency Injection"
         track: py

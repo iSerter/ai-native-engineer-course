@@ -162,7 +162,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
       - ref: ts/04-safe-tool-registry-ts/01-typed-tool-registry-with-zod
         title: "Lab: Typed Tool Registry with Parallel Execution"
         track: ts

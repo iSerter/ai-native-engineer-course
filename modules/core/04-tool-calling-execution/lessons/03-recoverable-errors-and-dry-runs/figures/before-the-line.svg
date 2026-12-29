@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-label="The model prepares, code checks and returns errors that say what to fix, the customer confirms, and only then is the refund paid.">
+<rect width="1200" height="400" rx="24" fill="#fff"/>
+<text x="462" y="38" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Mistakes cost nothing here</text>
+<path d="M42 68V54H882V68" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="80" width="230" height="120" rx="20" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="155" y="148" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Model prepares</text>
+<path d="M286 140L346 140M336.1 148.4L346 140L336.1 131.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="362" y="80" width="200" height="120" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="462" y="148" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Code checks</text>
+<path d="M578 140L638 140M628.1 148.4L638 140L628.1 131.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="608" y="118" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">OK</text>
+<rect x="654" y="80" width="230" height="120" rx="20" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="769" y="134" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Customer reads</text>
+<text x="769" y="165" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">the plan</text>
+<path d="M900 140L976 140M966.1 148.4L976 140L966.1 131.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="938" y="118" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">Yes</text>
+<rect x="992" y="80" width="168" height="120" rx="20" fill="#FFF6E8" stroke="#F08C00" stroke-width="3"/>
+<text x="1076" y="148" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#A05000" text-anchor="middle" xml:space="preserve">Paid</text>
+<path d="M462 216L462 264M453.6 254.1L462 264L470.4 254.1" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="292" y="280" width="340" height="90" rx="20" fill="#FFF1F2" stroke="#E5484D" stroke-width="3"/>
+<text x="462" y="333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#C02A3C" text-anchor="middle" xml:space="preserve">Error: what to fix</text>
+<path d="M276 325H155" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round"/>
+<path d="M155 325L155 216M163.4 225.9L155 216L146.6 225.9" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

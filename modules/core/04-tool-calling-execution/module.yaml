@@ -12,3 +12,4 @@ learning_objectives:
 lessons:
   - 01-designing-atomic-tool-contracts
   - 02-parallel-tools-and-idempotency
+  - 03-recoverable-errors-and-dry-runs

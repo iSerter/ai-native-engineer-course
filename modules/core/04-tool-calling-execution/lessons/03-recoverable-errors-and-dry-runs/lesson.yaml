@@ -1,0 +1,19 @@
+id: core/04-tool-calling-execution/03-recoverable-errors-and-dry-runs
+title: Recoverable Tool Errors & Read/Write Separation
+track: core
+kind: concept
+duration_target_sec: 180
+status: in_review
+summary: A tool answers a wrong order number with a TypeError, and the model has nothing to go on. Write errors that say
+  what to do next, and let the model prepare a refund that only the customer's click can pay.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - tools
+  - error-handling
+  - human-in-the-loop
+prerequisites:
+  - core/04-tool-calling-execution/02-parallel-tools-and-idempotency

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recoverable Tool Errors &amp; Read/Write Separation — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    /* 1 and 2. Errors */
+    .err { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; gap: 18px; border-radius: 36px; color: var(--ane-text-primary); }
+    .err small { font-size: 34px; letter-spacing: -0.02em; }
+    .err.bad { background: var(--ane-guardrail-soft); border: 5px solid var(--ane-guardrail); }
+    .err.good { background: var(--ane-deterministic-soft); border: 5px solid var(--ane-deterministic); }
+    .err p { font-size: 48px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+
+    /* 3. Who can fix it */
+    .r { position: absolute; left: 120px; width: 1680px; height: 160px; display: grid; grid-template-columns: 640px 380px 1fr; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .r.h { height: 70px; border: 0; font-size: 34px; font-weight: 400; }
+    .r .say { font-weight: 400; }
+
+    /* 4. Split */
+    .f { position: absolute; left: 120px; width: 900px; height: 170px; display: flex; align-items: center; padding: 0 48px; border: 5px solid var(--ane-deterministic); border-radius: 30px; background: var(--ane-deterministic-soft); font-size: 54px; font-weight: 600; letter-spacing: -0.05em; color: var(--ane-text-primary); }
+    .f.act { border-color: var(--ane-action); background: var(--ane-action-soft); }
+    .n { position: absolute; left: 1090px; width: 710px; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+
+    /* 5. The plan */
+    .plan { position: absolute; left: 120px; top: 262px; width: 1000px; height: 640px; padding: 56px 64px; border-radius: 44px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .plan .amt { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1.1; }
+    .plan p { font-size: 48px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .btn { position: absolute; bottom: 56px; width: 410px; height: 116px; display: flex; align-items: center; justify-content: center; border-radius: 28px; font-size: 46px; font-weight: 650; letter-spacing: -0.03em; border: 5px solid var(--ane-text-primary); }
+    .btn.act { border-color: var(--ane-action); background: var(--ane-action-soft); }
+
+    /* 6. The line */
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-deterministic); border-radius: 30px; background: var(--ane-deterministic-soft); font-size: 42px; font-weight: 600; line-height: 1.25; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.m { border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); }
+    .bx.c { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .bx.act { border-color: var(--ane-action); background: var(--ane-action-soft); }
+    .bx.e { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); color: var(--ane-guardrail-ink); }
+    .tag { position: absolute; font-size: 36px; letter-spacing: -0.02em; color: var(--ane-text-primary); }
+
+    /* 7. Results */
+    .p { position: absolute; left: 120px; width: 1680px; height: 146px; display: flex; align-items: center; justify-content: space-between; border-top: 2px solid var(--ane-border-subtle); font-size: 50px; font-weight: 600; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .p b { font-size: 64px; }
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 800px; gap: 36px">
+          <p class="eyebrow">Core Architecture · Module 4, lesson 3</p>
+          <h1 style="font-size: 92px">Recoverable Tool Errors &amp; Read/Write Separation</h1>
+        </header>
+        <div class="slide-visual">
+          <div class="err bad" style="left: 1010px; top: 300px; width: 790px; height: 430px"><small>The tool’s answer to the model</small><p class="mono" style="font-size: 42px; letter-spacing: -0.04em">TypeError: Cannot read properties of undefined (reading 'cents')</p></div>
+        </div>
+        <aside class="notes">
+          A customer wants a refund for order ten forty-three. The model swaps two digits and asks about ten thirty-four. Our tool finds nothing, crashes, and sends this back. Ask the room: you are the model, and this is all you can see. What do you change?
+        </aside>
+      </section>
+
+      <!-- 2. Two errors -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>An error should say what to do next</h2></header>
+        <div class="slide-visual">
+          <div class="err bad" style="left: 120px; top: 262px; width: 1680px; height: 230px"><small>Before</small><p class="mono" style="font-size: 42px; letter-spacing: -0.04em">TypeError: Cannot read properties of undefined</p></div>
+          <div class="err good step" style="left: 120px; top: 532px; width: 1680px; height: 310px"><small>After</small><p>This customer has no order 1034.<br /><b>Call list_orders and use a number from there.</b></p></div>
+        </div>
+        <aside class="notes">
+          The first one never says that the order number was wrong, so the model may send the same call again. The second says what was wrong and what to do now. That gives the model something to work with. It doesn't guarantee a good second try, so limit how many tries your loop allows.
+        </aside>
+      </section>
+
+      <!-- 3. Who can fix it -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Ask who can fix it, and say so</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 246px"><span>Problem</span><span>Who can fix it</span><span>What the tool says</span></div><div class="r" style="top: 320px"><span>There is no order 1034</span><span>The model</span><span class="say">Call list_orders</span></div><div class="r" style="top: 480px"><span>The carrier’s site is down</span><span>Time</span><span class="say">Don’t call again. Try later</span></div><div class="r" style="top: 640px; border-bottom: 2px solid var(--ane-border-subtle)"><span>The order is 47 days old</span><span>A person</span><span class="say">Don’t ask again. They know</span></div>
+        </div>
+        <aside class="notes">
+          Only the first one asks for another try. When time is the cure, your code retries first, before the model hears about it. When a person has to decide, say that they already know, so that the model doesn't keep asking. There is a fourth case. If a payment times out, nobody knows yet whether the money moved. Say exactly that, and look the refund up.
+        </aside>
+      </section>
+
+      <!-- 4. Split -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Some mistakes don’t cause an error</h2></header>
+        <div class="slide-visual">
+          <p class="tag" style="left: 120px; top: 240px">Before: the wrong lamp, and $42 is paid</p>
+          <div class="f act mono" style="top: 300px">request_refund</div><p class="n" style="top: 355px">Checks and pays</p>
+          <div class="step"><p class="tag" style="left: 120px; top: 512px">After</p>
+          <div class="f mono" style="top: 572px; width: 780px">prepare_refund</div><p class="n" style="top: 597px">Checks, pays nothing<br />The model can call it</p>
+          <div class="f act mono" style="top: 768px; width: 780px">confirm_refund</div><p class="n" style="top: 793px">Pays<br />The model <b>can’t</b> call it</p></div>
+        </div>
+        <aside class="notes">
+          In the first lesson of this module, the model picked the wrong one of the customer's own orders. Every check passed, and our code paid straight away: forty-two dollars for a lamp that was fine. No error message helps, because there was no error. So we split the tool. The model prepares. Running an action without doing it, to see what would happen, is called a dry run. Keeping the two apart is read/write separation. The second function is not in the model's list of tools. If it were, the model could say yes for the customer.
+        </aside>
+      </section>
+
+      <!-- 5. The plan -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>The customer can see the mistake</h2></header>
+        <div class="slide-visual">
+          <div class="plan"><p>Refund</p><div class="amt">$42.00</div><p>for the <b>table lamp</b>, order 1058?<br />Reason: damaged</p><div class="btn" style="left: 64px">No</div><div class="btn act" style="right: 64px">Yes</div></div>
+          <p class="n step" style="left: 1200px; width: 600px; top: 420px; font-size: 54px; font-weight: 650">“No, it was the desk lamp.”</p>
+          <p class="n step" style="left: 1200px; width: 600px; top: 620px">Nothing was paid</p>
+        </div>
+        <aside class="notes">
+          Our code shows the plan. The amount and the item come from the order, not from the model. The customer reads "table lamp" and says no. That deletes the plan, so nobody can press yes on it later. The model made the same mistake as before, but this time it cost nothing. The customer won't catch everything. A mistake in their favour, such as the wrong reason, may well get a yes, so the limits and checks stay. Ask only before something that is hard to undo. If every look-up needs a yes, people stop reading and press it.
+        </aside>
+      </section>
+
+      <!-- 6. The line -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Everything before “Yes” can go wrong for free</h2></header>
+        <div class="slide-visual">
+          <div class="bx m" style="left: 120px; top: 300px; width: 340px; height: 190px">Model<br />prepares</div><svg class="abs" style="left: 472px; top: 365px; width: 110px; height: 60px; transform: rotate(0deg)" viewBox="0 0 110 60" aria-hidden="true"><path d="M6 30H102M82 12l20 18-20 18" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <div class="bx" style="left: 594px; top: 300px; width: 320px; height: 190px">Code<br />checks</div><svg class="abs" style="left: 926px; top: 365px; width: 110px; height: 60px; transform: rotate(0deg)" viewBox="0 0 110 60" aria-hidden="true"><path d="M6 30H102M82 12l20 18-20 18" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <div class="bx c" style="left: 1048px; top: 300px; width: 340px; height: 190px">Customer<br />reads the plan</div><svg class="abs" style="left: 1402px; top: 365px; width: 110px; height: 60px; transform: rotate(0deg)" viewBox="0 0 110 60" aria-hidden="true"><path d="M6 30H102M82 12l20 18-20 18" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <p class="tag" style="left: 1424px; top: 316px">Yes</p>
+          <div class="bx act" style="left: 1526px; top: 300px; width: 274px; height: 190px; font-size: 52px">Paid</div>
+          <svg class="abs" style="left: 699px; top: 530px; width: 110px; height: 60px; transform: rotate(90deg)" viewBox="0 0 110 60" aria-hidden="true"><path d="M6 30H102M82 12l20 18-20 18" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <div class="bx e" style="left: 514px; top: 630px; width: 480px; height: 150px">Error: what to fix</div>
+          <svg class="abs" style="left: 250px; top: 500px; width: 260px; height: 230px" viewBox="0 0 260 230" aria-hidden="true"><path d="M250 205H40V14M20 36L40 14l20 22" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </div>
+        <aside class="notes">
+          This is the whole design. On the left, the model can try, get an error, and try again. Nothing the customer cares about has changed yet. When they say yes, our code checks again whatever may have changed, such as the age of the order and the amount, and pays with the key from the last lesson.
+        </aside>
+      </section>
+
+      <!-- 7. Results -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>What each one costs now</h2></header>
+        <div class="slide-visual"><div class="p" style="top: 262px"><span>An order that doesn’t exist</span><b>$0</b></div><div class="p" style="top: 408px"><span>An invented quote</span><b>$0</b></div><div class="p" style="top: 554px"><span>The wrong lamp, and the customer says no</span><b>$0</b></div><div class="p" style="top: 700px; border-bottom: 2px solid var(--ane-border-subtle)"><span>The right lamp, and the customer says yes</span><b>$89</b></div>
+        </div>
+        <aside class="notes">
+          We wrote these calls by hand and sent them through both functions. The third row is the mistake that the first lesson couldn't stop. It still happens, but nothing is paid. If the customer presses yes twice, the key and the saved refund make sure that eighty-nine dollars are paid once.
+        </aside>
+      </section>
+
+      <!-- 8. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 96px; letter-spacing: -0.045em">Let the model make its mistakes before the action, and tell it how to fix them.</h2>
+          <p class="lead">Next module: sharing tools between assistants with MCP</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then give one task: find one tool error in your own system, and rewrite it so that somebody without the source code knows what to do next.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>
