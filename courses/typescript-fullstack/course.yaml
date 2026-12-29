@@ -428,7 +428,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
       - ref: ts/11-otel-tracing-and-budgets-ts/01-otel-instrumentation-and-langfuse
         title: "Lab: OpenTelemetry GenAI Spans & Self-Hosted Collector"
         track: ts

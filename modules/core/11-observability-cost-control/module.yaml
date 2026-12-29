@@ -14,3 +14,4 @@ learning_objectives:
 lessons:
   - 01-opentelemetry-genai-conventions
   - 02-debugging-multi-turn-agent-traces
+  - 03-rate-limits-caching-and-token-caps

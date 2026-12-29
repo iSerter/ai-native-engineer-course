@@ -1,0 +1,20 @@
+id: core/11-observability-cost-control/03-rate-limits-caching-and-token-caps
+title: "429 Backoff, Semantic Caching & Per-User Caps"
+track: core
+kind: concept
+duration_target_sec: 180
+status: in_review
+summary: Everyone who is refused waits one second and comes back at the same moment. Add a random part, cache only what is
+  true for everyone, and stop each request and each customer at a limit.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - rate-limits
+  - caching
+  - cost
+prerequisites:
+  - core/11-observability-cost-control/02-debugging-multi-turn-agent-traces
+  - core/08-durable-execution-hitl/03-async-queues-and-background-runs

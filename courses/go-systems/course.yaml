@@ -427,7 +427,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
       - ref: go/11-otel-collector-rate-limits-go/01-otel-go-genai-middleware
         title: "Lab: OpenTelemetry GenAI Tracing & Metrics Middleware in Go"
         track: go
