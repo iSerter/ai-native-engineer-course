@@ -19,7 +19,7 @@ export default function Home() {
         <div>
           <h1>From calling an LLM to shipping software that holds up</h1>
           <p className="lead">
-            Courses for working engineers, in TypeScript, Python and Go. Every lesson teaches one idea in one to
+            Free courses for working engineers, in TypeScript, Python and Go. Every lesson teaches one idea in one to
             five minutes.
           </p>
           <p className="actions">

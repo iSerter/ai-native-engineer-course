@@ -1,6 +1,6 @@
 # AI-Native Engineer Courses
 
-A modular, multi-track engineering curriculum designed to take software engineers from *calling an LLM API* to *shipping reliable, observable, cost-controlled, and well-architected AI-native systems*.
+A free, modular, multi-track engineering curriculum designed to take software engineers from *calling an LLM API* to *shipping reliable, observable, cost-controlled, and well-architected AI-native systems*.
 
 Each lesson is crafted as a focused **1–5 minute micro-lesson** with three synchronized deliverables (plus optional runnable labs):
 1. **Markdown Tutorial** (`tutorial.md`) — concise technical guide with worked examples.
@@ -34,7 +34,7 @@ See [courses/README.md](./courses/README.md) for the cross-course module sharing
 ├── website/                  # Public course website (static Next.js export)
 ├── schemas/                  # JSON Schemas for course.yaml, module.yaml, lesson.yaml
 ├── tooling/                  # Validation, scaffolding, token sync, status & video helpers
-├── tasks/                    # Planned work that is not started yet
+├── tasks/                    # What is left to build, in order
 └── docs/                     # Architecture guides, curriculum blueprints & proposals
 ```
 
@@ -78,3 +78,13 @@ pnpm video:preview templates/lesson/video
 ```
 
 Read the full authoring guide in [docs/architecture/authoring-and-production-workflow.md](./docs/architecture/authoring-and-production-workflow.md).
+
+See [tasks/](./tasks/README.md) for what is being built next.
+
+---
+
+## License
+
+Copyright © 2026 [Ilyas Serter](https://iserter.com). Licensed under the [GNU General Public License v3.0](./LICENSE).
+
+The bundled Inter and JetBrains Mono fonts keep their own SIL Open Font License, included in [packages/design-tokens/fonts/](./packages/design-tokens/fonts/).

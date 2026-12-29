@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "description": "Modular AI-Native Engineer courses (TypeScript Full-Stack, Python Agents, Go Systems + AI Agent SDK Kits) with Markdown tutorials, HTML/CSS slideshows, and HyperFrames motion graphics explainer videos.",
+  "license": "GPL-3.0-only",
+  "author": "Ilyas Serter (https://iserter.com)",
   "type": "module",
   "packageManager": "pnpm@10.34.9",
   "engines": {

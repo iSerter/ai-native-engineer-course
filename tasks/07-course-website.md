@@ -1,4 +1,4 @@
-# Task: Course website
+# Task 7: Course website
 
 **Status:** Built in `website/`, not published yet. See [website/README.md](../website/README.md) for how to run and publish it.
 
@@ -39,8 +39,8 @@ A public website for the courses: read the tutorials, step through the slides an
 - [x] Titles, descriptions, canonical links, social image, sitemap
 - [x] Workflow that builds on every push and can deploy to GitHub Pages
 - [ ] Choose the host and domain, then turn on publishing
-- [ ] Publish the first lessons
-- [ ] Phase 2 and 3: upload videos and add their `youtube_id`
+- [ ] Publish the first lessons, from the [pilot module](./01-pilot-module.md)
+- [ ] Phase 3: add each `youtube_id` as [videos](./06-videos.md) are uploaded
 
 ## Decisions made while building
 
@@ -48,7 +48,8 @@ A public website for the courses: read the tutorials, step through the slides an
 - **Slides are not indexed.** Search engines are sent to the lesson page, which has the tutorial text.
 - **The repository is public**, so GitHub Pages is available for free.
 
-## Open questions
+- **All lessons stay free**, so the site needs no accounts, payments or server.
 
-- Which domain: github.io, a subdomain of sagegrids.com, or a separate one? Only `SITE_URL` changes.
-- Will everything stay free, or will some lessons be gated or paid? Gating needs a server, and the lesson files are already public in this repository.
+## Open question
+
+- Which address: github.io, a subdomain of iserter.com or sagegrids.com, or a separate domain? Only `SITE_URL` changes.

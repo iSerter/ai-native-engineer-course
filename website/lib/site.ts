@@ -1,6 +1,8 @@
 export const SITE_NAME = "AI-Native Engineer";
 export const REPO_URL = "https://github.com/iSerter/ai-native-engineer-course";
 
+export const AUTHOR = { name: "Ilyas Serter", url: "https://iserter.com" };
+
 /** Where the site is published, without a trailing slash. Also sets the base path. */
 export const SITE_URL = (
   process.env.SITE_URL || "https://iserter.github.io/ai-native-engineer-course"
