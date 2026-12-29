@@ -1,0 +1,20 @@
+id: core/08-durable-execution-hitl/02-human-in-the-loop-interrupts
+title: "Human-in-the-Loop Approval Interrupts"
+track: core
+kind: concept
+duration_target_sec: 240
+status: in_review
+summary: A $267 refund needs a person, who may answer tomorrow. Save the question, end the program, and check the order
+  again when the answer comes.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - human-in-the-loop
+  - approvals
+  - durability
+prerequisites:
+  - core/08-durable-execution-hitl/01-checkpointing-and-crash-recovery
+  - core/04-tool-calling-execution/03-recoverable-errors-and-dry-runs

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-label="The first run saves the question and ends at 17:00. Nothing runs for 16 hours. At 9:00 the answer starts a second run, which checks the order again and pays.">
+<rect width="1200" height="400" rx="24" fill="#fff"/>
+<text x="30" y="70" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">First run, 17:00</text>
+<rect x="30" y="110" width="130" height="100" rx="18" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="95" y="169" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Ask</text>
+<path d="M170 160L208 160M198.1 168.4L208 160L198.1 151.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="220" y="110" width="130" height="100" rx="18" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="285" y="169" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Stop</text>
+<path d="M372 160H658" fill="none" stroke="#C7C7CE" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>
+<text x="515" y="130" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">16 hours</text>
+<text x="515" y="204" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">Nothing runs</text>
+<text x="680" y="70" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Second run, 9:00</text>
+<rect x="680" y="110" width="130" height="100" rx="18" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="745" y="169" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Answer</text>
+<path d="M820 160L858 160M848.1 168.4L858 160L848.1 151.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="870" y="110" width="150" height="100" rx="18" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="945" y="169" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Look again</text>
+<path d="M1030 160L1068 160M1058.1 168.4L1068 160L1058.1 151.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1080" y="110" width="90" height="100" rx="18" fill="#FFF6E8" stroke="#F08C00" stroke-width="3"/>
+<text x="1125" y="169" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Pay</text>
+<path d="M95 222V310H208M196 298L208 310L196 322" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="220" y="260" width="800" height="100" rx="18" fill="#EAF8F5" stroke="#12A594" stroke-width="3"/>
+<text x="620" y="319" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Saved: order 1107, $267, damaged, waiting</text>
+<path d="M745 248V222M733 234L745 222L757 234" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
