@@ -459,7 +459,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 240
-        status: planned
+        status: in_review
       - ref: core/12-security-guardrails-prod/03-pii-redaction-and-zero-downtime-rollouts
         title: "PII Redaction, Secret Isolation & Safe Rollouts"
         track: core
