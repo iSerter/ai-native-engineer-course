@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="Three rules move from the prompt into SQL; one question stays with the model">
+<rect width="1200" height="560" rx="24" fill="#fff"/>
+<text x="40" y="66" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#6D3FD1" text-anchor="start" xml:space="preserve">In the prompt</text>
+<text x="540" y="66" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#0077AB" text-anchor="start" xml:space="preserve">In code</text>
+<rect x="40" y="96" width="390" height="72" rx="16" fill="#F5F5F7" stroke="none" stroke-width="3"/>
+<text x="66" y="141" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#6E6E73" text-anchor="start" xml:space="preserve">the customer owns the order</text>
+<path d="M446 132L522 132M512.1 140.4L522 132L512.1 123.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="540" y="96" width="620" height="72" rx="16" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="564" y="140" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="21" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">customer_id = :user_id</text>
+<rect x="40" y="196" width="390" height="72" rx="16" fill="#F5F5F7" stroke="none" stroke-width="3"/>
+<text x="66" y="241" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#6E6E73" text-anchor="start" xml:space="preserve">delivered in the last 30 days</text>
+<path d="M446 232L522 232M512.1 240.4L522 232L512.1 223.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="540" y="196" width="620" height="72" rx="16" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="564" y="240" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="21" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">delivered_at >= NOW() - INTERVAL '30 days'</text>
+<rect x="40" y="296" width="390" height="72" rx="16" fill="#F5F5F7" stroke="none" stroke-width="3"/>
+<text x="66" y="341" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#6E6E73" text-anchor="start" xml:space="preserve">the total is under $200</text>
+<path d="M446 332L522 332M512.1 340.4L522 332L512.1 323.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="540" y="296" width="620" height="72" rx="16" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="564" y="340" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="21" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">amount_cents &lt; 20000</text>
+<rect x="41.5" y="416" width="1117" height="104" rx="52" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="92" y="477" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Why is this customer writing?</text>
+<text x="1108" y="477" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="500" fill="#6D3FD1" text-anchor="end" xml:space="preserve">Stays with the model</text>
+</svg>

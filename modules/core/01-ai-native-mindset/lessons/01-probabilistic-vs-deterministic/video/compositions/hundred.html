@@ -1,0 +1,109 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .hu-t { position: absolute; width: 90px; height: 90px; border-radius: 10px; background: #fff; box-shadow: 0 2px 8px rgba(20, 20, 30, 0.12); }
+    .hu-t::before { content: ""; position: absolute; left: 16px; right: 34px; top: 20px; height: 10px; border-radius: 5px; background: #1d1d1f; }
+    .hu-t::after { content: ""; position: absolute; left: 16px; right: 16px; top: 42px; height: 30px; background: repeating-linear-gradient(#c7c7ce 0 7px, transparent 7px 15px); }
+    #hu-wall { left: 1076px; top: -20px; width: 30px; height: 1120px; background: var(--ane-deterministic); border-radius: 15px; }
+    #hu-num { left: 1180px; top: 200px; font-size: 360px; font-variant-numeric: tabular-nums; color: #1d1d1f; white-space: nowrap; }
+    #hu-lim { left: 1180px; top: 430px; font-size: 190px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: var(--ane-deterministic-ink); white-space: nowrap; }
+    #hu-gt { left: 1190px; top: 585px; font-size: 104px; font-weight: 650; letter-spacing: -0.045em; line-height: 1.08; color: var(--ane-deterministic-ink); }
+    #hu-one { left: 210px; top: 150px; width: 660px; height: 780px; padding: 64px 60px; }
+    .hu-card h3 { font-size: 78px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; }
+    .hu-card p { margin-top: 26px; font-size: 46px; line-height: 1.35; letter-spacing: -0.02em; color: #55555b; }
+    .hu-card b { display: block; margin-top: 34px; font-size: 46px; font-weight: 650; letter-spacing: -0.02em; }
+    #hu-person { left: 1060px; top: 190px; width: 760px; height: 900px; }
+    #hu-ask { left: 1040px; top: 110px; width: 800px; text-align: center; font-size: 72px; font-weight: 650; letter-spacing: -0.04em; }
+
+    #hu-second { left: 610px; top: 50px; width: 700px; height: 940px; padding: 66px 64px; }
+    .hu-tag { position: absolute; left: 64px; right: 64px; height: 108px; border-radius: 26px; display: flex; align-items: center; padding: 0 36px; font-size: 54px; font-weight: 650; letter-spacing: -0.03em; }
+    #hu-g1 { left: 0; top: -40px; width: 40px; height: 1160px; background: var(--ane-deterministic); border-radius: 20px; }
+    #hu-g2 { left: 0; top: -90px; width: 1260px; height: 1260px; }
+    #hu-stamp { left: 410px; top: 735px; padding: 14px 52px 22px; border: 16px solid color-mix(in srgb, var(--ane-action) 62%, var(--ane-action-ink)); border-radius: 30px; background: #fff; color: color-mix(in srgb, var(--ane-action) 62%, var(--ane-action-ink)); font-size: 184px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  </style>
+  <div id="root" data-composition-id="hundred" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="hu-a" class="abs" style="inset: 0">
+        <div id="hu-many"></div>
+        <div id="hu-wall" class="abs"></div>
+        <div id="hu-lim" class="abs">Day 30</div>
+        <div id="hu-num" class="abs big">47</div>
+        <div id="hu-gt" class="abs">is more<br />than 30</div>
+        <div id="hu-one" class="paper hu-card"><h3>Order #1042</h3><p>Desk lamp, $89.00</p><p>"...the shade came cracked."</p><b style="color: #c02a3c">Delivered 47 days ago</b></div>
+        <svg id="hu-person" class="abs" viewBox="0 0 760 900"><circle cx="380" cy="330" r="150" fill="#1d1d1f" /><path d="M40 900C40 680 190 540 380 540S720 680 720 900Z" fill="#1d1d1f" /></svg>
+        <div id="hu-ask" class="abs">A person decides</div>
+      </div>
+      <div id="hu-b" class="abs" style="inset: 0">
+        <svg id="hu-g2" class="abs" viewBox="0 0 900 900"><circle id="hu-ring" cx="450" cy="450" r="430" fill="#f5f1fe" stroke="#8b5cf6" stroke-width="12" stroke-dasharray="38 30" stroke-linecap="round" /></svg>
+        <div id="hu-second" class="paper hu-card">
+          <h3>Order #1043</h3><p>Desk lamp, $89.00</p><b style="color: var(--ane-deterministic-ink)">Delivered 6 days ago</b>
+          <div id="hu-t1" class="hu-tag" style="top: 396px; background: var(--ane-deterministic-soft); border: 5px solid var(--ane-deterministic); color: var(--ane-deterministic-ink)">Eligible</div>
+          <div id="hu-t2" class="hu-tag" style="top: 526px; background: var(--ane-probabilistic-soft); border: 5px dashed var(--ane-probabilistic); color: var(--ane-probabilistic-ink)">Damaged</div>
+        </div>
+        <div id="hu-g1" class="abs"></div>
+        <div id="hu-stamp" class="abs">REFUNDED</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("hundred");
+      const E = film.ease;
+      const wallAt = 1076;
+      // Ten by ten, stacked against the wall. The front column arrives first
+      document.querySelector("#hu-many").innerHTML = Array.from({ length: 100 }, (_, i) => {
+        const col = Math.floor(i / 10), row = i % 10;
+        return `<div class="hu-t" id="hu-m${i}" style="left:${wallAt - 104 - col * 102}px;top:${34 + row * 102}px"></div>`;
+      }).join("");
+      tl.fromTo("#hu-wall", { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.5, ease: E.enter }, 0.05);
+      const go = cue("run", -0.15);
+      const stop = cue("stop", 0);
+      const window_ = Math.max(1.2, stop - go - 0.25);
+      for (let i = 0; i < 100; i++) {
+        const col = Math.floor(i / 10);
+        const at = go + (window_ - 0.45) * ((col + film.noise(i) * 0.9) / 10);
+        tl.fromTo(`#hu-m${i}`, { x: -1250, rotation: (film.noise(i + 7) - 0.5) * 50 }, { x: 0, rotation: 0, duration: 0.45, ease: "power2.in" }, at);
+        tl.to(`#hu-m${i}`, { x: -9, duration: 0.05, yoyo: true, repeat: 1, ease: "power1.out" }, at + 0.45);
+      }
+      tl.to("#hu-wall", { scaleX: 1.7, duration: 0.09, yoyo: true, repeat: 1, ease: "power2.out" }, stop - 0.02);
+      const n = cue("stop", 1.05);
+      tl.fromTo("#hu-lim", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.4, ease: E.enter }, 0.35);
+      tl.to("#hu-lim", { x: 900, duration: 0.35, ease: E.exit }, n - 0.15);
+      tl.fromTo("#hu-num", { x: 900 }, { x: 0, duration: 0.55, ease: E.enter }, n);
+      tl.fromTo("#hu-gt", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, cue("more", -0.1));
+
+      // A hundred identical outcomes are one outcome: they fold into a single ticket for a person
+      const p = cue("person", -0.75);
+      for (let i = 0; i < 100; i++) {
+        const col = Math.floor(i / 10), row = i % 10;
+        tl.to(`#hu-m${i}`, { x: 495 - (wallAt - 104 - col * 102), y: 495 - (34 + row * 102), duration: 0.45, ease: "power3.in" }, p);
+        tl.to(`#hu-m${i}`, { opacity: 0, duration: 0.04, ease: "none" }, p + 0.44);
+      }
+      tl.to("#hu-num, #hu-gt", { x: 900, duration: 0.35, ease: E.exit }, p);
+      tl.to("#hu-wall", { y: -1200, duration: 0.45, ease: E.exit }, p);
+      tl.set("#hu-num, #hu-gt, #hu-lim, #hu-wall", { opacity: 0 }, p + 0.5);
+      tl.fromTo("#hu-one", { scale: 0.12, opacity: 0 }, { scale: 1, opacity: 1, rotation: -2.5, duration: 0.55, ease: E.enter }, p + 0.42);
+      tl.fromTo("#hu-person", { y: 900 }, { y: 0, duration: 0.65, ease: E.enter }, p + 0.45);
+      tl.fromTo("#hu-ask", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, p + 0.8);
+
+      // Day six: the camera follows one ticket while the checks pass over it
+      const s = cue("second", -0.35);
+      tl.to("#hu-a", { x: -1920, duration: 0.6, ease: E.move }, s);
+      tl.fromTo("#hu-b", { x: 1920 }, { x: 0, duration: 0.6, ease: E.move }, s);
+      tl.fromTo("#hu-second", { rotation: 4 }, { rotation: 0, duration: 1, ease: E.enter }, s + 0.3);
+      const e1 = cue("eligible", -0.05), e2 = cue("damaged", -0.05), e3 = cue("refunded", -0.02);
+      tl.fromTo("#hu-g1", { x: 2000 }, { x: -120, duration: 0.8, ease: "power1.inOut" }, e1 - 0.42);
+      tl.fromTo("#hu-t1", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.108, ease: "none" }, e1 - 0.075);
+      tl.fromTo("#hu-g2", { x: 2000 }, { x: 330, duration: 0.6, ease: E.enter }, e2 - 0.35);
+      tl.fromTo("#hu-ring", { rotation: 0, svgOrigin: "450 450" }, { rotation: 90, duration: 5, ease: "none" }, e2 - 0.35);
+      tl.fromTo("#hu-t2", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.25, ease: "none" }, e2);
+      tl.fromTo("#hu-stamp", { scale: 2.6, rotation: 4, opacity: 0 }, { scale: 1, rotation: -6, opacity: 1, duration: 0.2, ease: "power4.in" }, e3 - 0.05);
+      tl.to("#hu-second", { scale: 0.975, duration: 0.07, ease: "none" }, e3 + 0.15);
+      tl.to("#hu-second", { scale: 1, duration: 0.5, ease: "elastic.out(1, 0.5)" }, e3 + 0.22);
+      // The model's ring grows until it is the whole frame: the next scene
+      tl.to("#hu-second, #hu-stamp", { opacity: 0, scale: 0.8, duration: 0.3, ease: E.exit }, end - 0.55);
+      tl.to("#hu-g2", { scale: 2.2, duration: 0.55, ease: "power3.in" }, end - 0.55);
+      window.__timelines["hundred"] = tl;
+    }
+  </script>
+</template>

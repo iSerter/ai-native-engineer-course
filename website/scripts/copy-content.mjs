@@ -10,7 +10,7 @@ import path from "node:path";
 const SITE = path.resolve(import.meta.dirname, "..");
 const REPO = path.resolve(SITE, "..");
 const OUT = path.join(SITE, "public", "content");
-const SHOW_DRAFTS = process.env.SHOW_DRAFTS === "1" || process.env.npm_lifecycle_event === "dev";
+const SHOW_DRAFTS = process.env.SHOW_DRAFTS === "1";
 
 fs.rmSync(OUT, { recursive: true, force: true });
 

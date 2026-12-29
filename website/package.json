@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "content": "node scripts/copy-content.mjs",
-    "dev": "pnpm content && SHOW_DRAFTS=1 next dev",
+    "dev": "SHOW_DRAFTS=1 pnpm content && SHOW_DRAFTS=1 next dev",
     "build": "pnpm content && next build"
   },
   "dependencies": {

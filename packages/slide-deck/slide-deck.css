@@ -174,11 +174,7 @@ body {
   gap: 72px;
 }
 
-.slide[data-layout="title"] .slide .lead {
-  text-wrap: balance;
-}
-
-.slide-head {
+.slide[data-layout="title"] .slide-head {
   gap: 36px;
 }
 
@@ -198,11 +194,7 @@ body {
   justify-content: center;
 }
 
-.slide:is([data-layout="section"], [data-layout="statement"]) .slide .lead {
-  text-wrap: balance;
-}
-
-.slide-head {
+.slide:is([data-layout="section"], [data-layout="statement"]) .slide-head {
   gap: 32px;
 }
 
@@ -225,11 +217,7 @@ body {
   gap: 120px;
 }
 
-.slide[data-layout="takeaway"] .slide .lead {
-  text-wrap: balance;
-}
-
-.slide-head {
+.slide[data-layout="takeaway"] .slide-head {
   gap: 36px;
 }
 
@@ -237,6 +225,24 @@ body {
   font-size: 80px;
   line-height: 1.08;
   letter-spacing: -0.032em;
+}
+
+/* visual: one picture owns the whole canvas; the head sits on top of it.
+   Keep the heading to one line and start the art at y = 230 or lower */
+.slide[data-layout="visual"] > .slide-visual {
+  position: absolute;
+  inset: 0;
+}
+
+.slide[data-layout="visual"] > .slide-visual > svg {
+  width: 1920px;
+  height: 1080px;
+}
+
+.slide[data-layout="visual"] > .slide-head {
+  max-width: none;
+  position: relative;
+  z-index: 1;
 }
 
 /* ── Grids and panels ──────────────────────────────────────────────────────── */
@@ -862,6 +868,7 @@ body {
 .is-overview .slide :is(.step, .link) {
   opacity: 1 !important;
   translate: none !important;
+  transition: none;
 }
 
 /* ── Print: one 16:9 page per slide ────────────────────────────────────────── */

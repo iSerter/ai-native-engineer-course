@@ -41,6 +41,7 @@ pnpm tokens:sync   # after editing tokens.json
 - `core` lessons stay language-neutral: pseudocode, JSON, SQL or diagrams.
 - Replace all scaffolded sample text, including `summary`, `tags` and `prerequisites` in `lesson.yaml`.
 - The takeaway sentence is identical in the tutorial, the last slide and the video.
+- A video is its own film, not an animated slideshow. It shares the lesson's idea, example and visual language, but should use whatever storytelling and motion design teaches the idea best.
 
 **Design**
 - Solid outlines are deterministic code; dashed outlines are the model. Colours carry meaning only, as defined in the workflow guide.

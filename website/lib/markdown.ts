@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { Marked } from "marked";
 import { createCssVariablesTheme, createHighlighter } from "shiki";
 
@@ -11,8 +13,16 @@ const escapeHtml = (text: string) =>
 const slugify = (html: string) =>
   html.replace(/<[^>]+>|&\w+;/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+/** SVG figures are placed in the page itself, so their labels use the site's fonts. */
+function figure(href: string, alt: string, dir: string) {
+  const file = path.resolve(dir, href);
+  if (!href.endsWith(".svg") || !fs.existsSync(file)) throw new Error(`Tutorial figure not found or not an SVG: ${href} in ${dir}`);
+  const svg = fs.readFileSync(file, "utf8").replace(/aria-label="[^"]*"/, () => `aria-label="${escapeHtml(alt).replace(/"/g, "&quot;")}"`);
+  return `<figure class="figure" tabindex="0">${svg}</figure>\n`;
+}
+
 /** Renders a tutorial. Its title and metadata line are dropped: the page header shows both. */
-export async function renderTutorial(source: string) {
+export async function renderTutorial(source: string, dir: string) {
   const { codeToHtml, getLoadedLanguages } = await highlighter;
   const known = new Set<string>(getLoadedLanguages());
   const body = source
@@ -26,6 +36,12 @@ export async function renderTutorial(source: string) {
       heading({ tokens, depth }) {
         const html = this.parser.parseInline(tokens);
         return `<h${depth} id="${slugify(html)}">${html}</h${depth}>\n`;
+      },
+      // An image alone in its paragraph is a figure; <p> can't hold a <figure>
+      paragraph({ tokens }) {
+        const [only] = tokens;
+        if (tokens.length === 1 && only.type === "image") return figure(only.href, only.text, dir);
+        return `<p>${this.parser.parseInline(tokens)}</p>\n`;
       },
       code({ text, lang }) {
         const html =

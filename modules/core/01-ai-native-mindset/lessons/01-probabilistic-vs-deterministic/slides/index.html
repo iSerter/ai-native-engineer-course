@@ -6,248 +6,260 @@
   <title>Probabilistic vs. Deterministic Design — AI-Native Engineer</title>
   <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
   <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .mono { font-family: var(--ane-font-mono); }
+    .desk { background: var(--ane-bg-surface); }
+    .paper { position: absolute; background: #fff; color: #1d1d1f; border-radius: 6px; box-shadow: 0 2px 6px rgb(20 20 30 / 8%), 0 30px 70px rgb(20 20 30 / 14%); }
+    @media print { .paper { box-shadow: 0 0 0 2px #e3e3e8; } }
+    .huge { font-weight: 700; letter-spacing: -0.055em; line-height: 1; white-space: nowrap; }
+    .stamp { position: absolute; border: 10px solid var(--stamp); border-radius: 20px; padding: 8px 32px 14px; color: var(--stamp); background: #fff; font-weight: 800; letter-spacing: -0.02em; line-height: 1; --stamp: color-mix(in srgb, var(--ane-action) 62%, var(--ane-action-ink)); }
+
+    /* 1. Receipt */
+    .receipt { left: 1090px; top: 90px; width: 640px; height: 860px; padding: 60px 58px; rotate: 3deg; }
+    .receipt b { font-size: 32px; font-weight: 600; }
+    .receipt div { display: flex; justify-content: space-between; padding: 24px 0; border-bottom: 3px dashed #d9d9e0; font-size: 28px; line-height: 1; color: #55555b; }
+    .receipt .huge { margin-top: 44px; font-size: 164px; }
+
+    /* 2. Days */
+    .days { left: 120px; top: 610px; display: flex; gap: 11px; }
+    .days i { width: 25px; height: 116px; border-radius: 7px; background: var(--ane-deterministic); }
+    .days i:nth-child(n + 31) { background: var(--ane-guardrail); }
+    .log { left: 0; right: 0; bottom: 0; height: 216px; padding: 40px 120px; display: flex; justify-content: space-between; align-items: flex-start; background: #141416; color: #f5f5f7; font-size: 36px; line-height: 1.4; }
+    .log span { color: #98989f; }
+
+    /* 3. Prompt */
+    .prompt { left: 120px; top: 262px; width: 1090px; font-size: 32px; line-height: 45px; white-space: pre; }
+    .prompt div { padding: 12px 26px; border-radius: 16px; border: 3px solid transparent; margin-left: -26px; }
+    .prompt .p { border: 3px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); }
+    .prompt .c { border-color: var(--ane-context); background: var(--ane-context-soft); margin-top: 14px; }
+
+    /* 4. A hundred replies */
+    .wall { left: 120px; top: 250px; display: grid; grid-template-columns: repeat(20, 72px); gap: 12.6px; }
+    .wall i { height: 124px; border-radius: 14px; display: grid; place-items: center; font: 600 28px var(--ane-font-body); letter-spacing: -0.03em; background: #29292d; color: #bdbdc4; }
+    .wall i.y { background: #e5484d; color: #fff; }
+
+    /* 5. Rules to code */
+    .rule { left: 120px; width: 1680px; height: 142px; display: grid; grid-template-columns: 690px 60px 930px; align-items: center; font-size: 38px; letter-spacing: -0.02em; }
+    .rule > * { height: 100%; display: flex; align-items: center; padding: 0 38px; border-radius: 28px; white-space: nowrap; }
+    .rule .q { border: 4px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-weight: 500; }
+    .rule .a { border: 4px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 32px; letter-spacing: -0.02em; }
+    .rule svg { padding: 0; height: 40px; width: 60px; overflow: visible; }
+
+    /* 6. Reading */
+    .msg { left: 120px; top: 268px; width: 1680px; padding: 48px 56px; font-size: 56px; line-height: 1.42; letter-spacing: -0.03em; }
+    .msg mark { background: #e9defd; color: inherit; border-radius: 12px; padding: 2px 3px 2px 10px; margin: 0 -3px 0 -10px; }
+    .out { left: 120px; top: 640px; width: 1680px; height: 290px; border-radius: 32px; padding: 44px 56px; background: #141416; color: #f5f5f7; display: grid; grid-template-columns: 300px 1fr auto; row-gap: 28px; align-content: center; align-items: baseline; font-size: 42px; letter-spacing: -0.02em; }
+    .out .mono { font-size: 34px; color: #98989f; }
+    .out em { font-style: normal; color: #85858c; margin-left: 30px; }
+
+    /* 7. The service */
+    .st { position: absolute; top: 235px; width: 360px; height: 350px; padding: 38px 36px; border: 5px solid var(--ane-deterministic); border-radius: 32px; background: #fff; }
+    .st h3 { margin: 48px 0 14px; font-size: 40px; }
+    .st p { font-size: 28px; line-height: 1.36; }
+    .st .k { font-size: 28px; font-weight: 600; line-height: 1; color: var(--ane-deterministic-ink); }
+    .st.m { border: 5px dashed var(--ane-probabilistic); border-radius: 90px; padding-left: 52px; background: var(--ane-probabilistic-soft); }
+    .st.m .k { color: var(--ane-probabilistic-ink); }
+    .st.r { border-color: var(--ane-action); }
+    .st.r .k { color: var(--ane-action-ink); }
+    .run { position: absolute; left: 120px; width: 1680px; height: 110px; }
+    .run b { position: absolute; left: 0; top: 0; font-size: 34px; font-weight: 650; line-height: 1; letter-spacing: -0.02em; }
+    .run span { position: absolute; font-size: 30px; line-height: 1; color: var(--ane-text-secondary); white-space: nowrap; }
+    .run svg { position: absolute; left: 0; top: 46px; width: 1680px; height: 60px; overflow: visible; }
+
+    /* 8. Limits, 9. Mark */
+    .lab { position: absolute; font-size: 44px; font-weight: 600; line-height: 1.12; letter-spacing: -0.025em; color: var(--ane-deterministic-ink); }
+  </style>
 </head>
 <body>
   <div class="deck-stage">
     <main class="deck">
 
       <!-- 1. Title -->
-      <section class="slide" data-layout="title">
-        <header class="slide-head">
-          <p class="eyebrow">Core Architecture · Lesson 01</p>
-          <h1>Probabilistic vs. Deterministic Design</h1>
-          <p class="lead">Why AI features break when treated like CRUD, and where code stops and the model begins.</p>
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 860px; gap: 36px">
+          <p class="eyebrow">Core Architecture · Lesson 1</p>
+          <h1 style="font-size: 100px">Probabilistic vs. Deterministic Design</h1>
+          <p class="lead">This refund was paid this morning. It should not have been, and nothing noticed.</p>
         </header>
         <div class="slide-visual">
-          <svg viewBox="0 0 720 620" role="img" aria-label="Solid blue rails of deterministic code framing a dashed violet probabilistic model island. Multiple uncertain paths branch inside; only one schema-checked path exits.">
-            <rect class="d-solid" x="90" y="60" width="500" height="500" rx="44" />
-            <circle class="d-dashed" cx="310" cy="310" r="150" />
-            <path class="d-maybe" d="M172 310C260 310 330 150 520 150M172 310C270 310 350 230 520 230M172 310C270 310 350 390 520 390M172 310C260 310 330 470 520 470" />
-            <path class="d-stop" d="M536 134v32M536 214v32M536 374v32M536 454v32" />
-            <path class="d-line" d="M0 310H717M701 294l16 16-16 16" />
-            <rect class="d-port" x="72" y="292" width="36" height="36" rx="8" />
-            <rect class="d-port" x="572" y="292" width="36" height="36" rx="8" />
-            <text class="d-text d-text-deterministic" x="122" y="112">Deterministic rails</text>
-            <text class="d-text d-text-probabilistic" x="310" y="504" text-anchor="middle">Model island</text>
+          <div class="paper receipt">
+            <b>Refund receipt</b>
+            <div style="margin-top: 26px"><span>Order</span><span class="mono" style="color: #1d1d1f">#1042</span></div>
+            <div><span>Item</span><span style="color: #1d1d1f">Desk lamp</span></div>
+            <div><span>Reason</span><span style="color: #1d1d1f">Shade cracked</span></div>
+            <p class="huge" style="color: #1d1d1f">$89.00</p>
+          </div>
+          <span class="stamp" style="left: 1330px; top: 730px; font-size: 104px; rotate: -7deg">PAID</span>
+        </div>
+        <aside class="notes">
+          Start with the receipt and let people read it. A store paid back 89 dollars for a desk lamp with a cracked shade. Everything on this receipt is true. The problem is something the receipt does not show, and that is the next slide. Don't explain the lesson title yet.
+        </aside>
+      </section>
+
+      <!-- 2. The failure -->
+      <section class="slide desk" data-layout="visual">
+        <header class="slide-head">
+          <h2>The policy allows 30 days. The lamp came 47 days ago.</h2>
+        </header>
+        <div class="slide-visual">
+          <p class="abs huge" style="left: 108px; top: 232px; font-size: 330px; color: var(--ane-guardrail)">47</p>
+          <p class="abs" style="left: 560px; top: 432px; font-size: 44px; line-height: 1.25">days since<br />delivery</p>
+          <div class="abs days" data-fill="47"></div>
+          <p class="abs" style="left: 1106px; top: 748px; font-size: 30px; font-weight: 600; color: var(--ane-deterministic-ink)">Day 30</p>
+          <p class="abs" style="left: 1705px; top: 748px; font-size: 30px; font-weight: 600; color: var(--ane-guardrail-ink)">Day 47</p>
+          <div class="abs log mono step"><div><span>09:14:07</span> POST /refunds</div><div>200 OK</div><div><span>errors</span> 0</div><div><span>alerts</span> 0</div></div>
+        </div>
+        <aside class="notes">
+          The store refunds damaged items for 30 days. This one was delivered 47 days ago, so the refund broke the policy. Now reveal the log. The request succeeded. There were no errors and no alerts. Ask the room: how would you have found out? For most teams the honest answer is, a customer or an accountant would tell us.
+        </aside>
+      </section>
+
+      <!-- 3. The prompt -->
+      <section class="slide" data-layout="visual" data-theme="ink">
+        <header class="slide-head">
+          <h2>One prompt made the decision</h2>
+        </header>
+        <div class="slide-visual">
+          <div class="abs prompt mono"><div>You handle refunds for our store.</div><div class="p">Approve a refund only if:
+- the customer owns the order
+- it was delivered in the last 30 days
+- the total is under $200
+- the item arrived damaged</div><div class="c">Order: #1042, desk lamp, $89.00, day 47</div><div class="c">Message: "My desk lamp arrived last month
+and the shade came cracked. Support told
+me it would be fine. Can I get a refund?"</div><div style="margin-top: 6px">Reply as JSON: { "approve": true or false }</div></div>
+          <div class="abs step" style="left: 1260px; top: 300px; width: 540px">
+            <p class="mono" style="font-size: 44px; letter-spacing: -0.04em; white-space: nowrap; color: var(--ane-text-primary)">{ "approve": true }</p>
+            <p style="margin-top: 60px; font-size: 64px; font-weight: 650; letter-spacing: -0.035em; line-height: 1.1; color: var(--ane-deterministic-ink)">Right shape</p>
+            <p style="margin-top: 12px; font-size: 30px">Valid JSON. It matches the schema.</p>
+          </div>
+          <div class="abs step" style="left: 1260px; top: 650px; width: 540px">
+            <p style="font-size: 64px; font-weight: 650; letter-spacing: -0.035em; line-height: 1.1; color: var(--ane-guardrail-ink)">Wrong decision</p>
+            <p style="margin-top: 12px; font-size: 30px">Day 47 of a 30-day policy.</p>
+          </div>
+        </div>
+        <aside class="notes">
+          This is all the code that approved the refund. The rules are in the dashed box, because in a prompt they are requests, not rules. The order and the message are context. First reveal: the reply. It is perfect JSON, and structured outputs now make that easy to get. Second reveal: it is still the wrong decision. A schema describes the shape of an answer. It says nothing about whether the answer is right.
+        </aside>
+      </section>
+
+      <!-- 4. Run it again -->
+      <section class="slide" data-layout="visual" data-theme="ink">
+        <header class="slide-head">
+          <h2>Same ticket, a hundred times: the answers don't agree</h2>
+        </header>
+        <div class="slide-visual">
+          <div class="abs wall" data-wall></div>
+          <p class="abs" style="left: 120px; top: 948px; font-size: 28px; color: var(--ane-text-muted)">“Should we refund order #1042?” Illustrative, not measured.</p>
+        </div>
+        <aside class="notes">
+          Same ticket, same prompt, same model. The picture is illustrative, so don't quote a rate from it. The point is that there is a spread. Code looks an answer up or works it out. A model samples one. So one good reply tells you very little about the next one. If someone asks about temperature zero: it narrows the spread, but a model can be wrong the same way every time.
+        </aside>
+      </section>
+
+      <!-- 5. The question -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head">
+          <h2>Ask every line of the prompt: could code decide this?</h2>
+        </header>
+        <div class="slide-visual">
+          <div class="abs rule" style="top: 262px"><span class="q">The customer owns the order</span><svg class="step" viewBox="0 0 60 40"><path class="d-line" d="M10 20H50M38 8l12 12-12 12" /></svg><span class="a mono step">customer_id = :user_id</span></div>
+          <div class="abs rule" style="top: 426px"><span class="q">Delivered in the last 30 days</span><svg class="step" viewBox="0 0 60 40"><path class="d-line" d="M10 20H50M38 8l12 12-12 12" /></svg><span class="a mono step">delivered_at &gt;= NOW() - INTERVAL '30 days'</span></div>
+          <div class="abs rule" style="top: 590px"><span class="q">The total is under $200</span><svg class="step" viewBox="0 0 60 40"><path class="d-line" d="M10 20H50M38 8l12 12-12 12" /></svg><span class="a mono step">amount_cents &lt; 20000</span></div>
+          <div class="abs rule" style="top: 754px"><span class="q">The item arrived damaged</span><span></span><span class="step" style="padding-left: 0; font-size: 38px; font-weight: 600; color: var(--ane-probabilistic-ink)">No. A customer wrote it in their own words.</span></div>
+        </div>
+        <aside class="notes">
+          This is the question to take home. Go through the lines one at a time and ask the room before each reveal. Does the customer own the order? Compare two IDs. Is it within thirty days? Compare two dates. Is it under two hundred dollars? Compare two numbers. Three of the four rules never needed a model. The fourth does, because people write "came in pieces", "it's cracked" and "in bits", and no WHERE clause reads all of those.
+        </aside>
+      </section>
+
+      <!-- 6. What is left for the model -->
+      <section class="slide desk" data-layout="visual">
+        <header class="slide-head">
+          <h2>The model gets one job: why is this customer writing?</h2>
+        </header>
+        <div class="slide-visual">
+          <div class="paper msg">"My desk lamp arrived last month and <mark>the shade came cracked</mark>. Support told me it would be fine. Can I get a refund?"</div>
+          <div class="abs out step">
+            <span class="mono">reason</span><span style="grid-column: 2 / 4; white-space: nowrap; color: #c0abfc; font-weight: 600">damaged<em>late</em><em>wrong item</em><em>changed mind</em><em>unclear</em></span>
+            <span class="mono">evidence</span><span>the shade came cracked</span><span class="step" style="font-weight: 600; color: #6ccbf3">Code: quote found</span>
+          </div>
+        </div>
+        <aside class="notes">
+          Notice what is missing: there is no approve field. The model isn't asked to decide, so it can't. It picks a reason from our list, and unclear is on the list so it has an honest way out. It also quotes the customer's words. Then the second reveal: code checks that the quote really is in the message. That catches invented evidence. It does not catch a wrong reading, and we come back to that.
+        </aside>
+      </section>
+
+      <!-- 7. Both orders -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head">
+          <h2>Each decision now has one place to happen</h2>
+        </header>
+        <div class="slide-visual">
+          <div class="st" style="left: 120px"><p class="k">Code</p><h3>Check the order</h3><p>Owner, 30 days, under $200</p></div>
+          <div class="st m" style="left: 560px"><p class="k">Model</p><h3>Read the message</h3><p>A reason and a quote</p></div>
+          <div class="st" style="left: 1000px"><p class="k">Code</p><h3>Check the reply</h3><p>Schema, quote, reason</p></div>
+          <div class="st r" style="left: 1440px"><p class="k">Action</p><h3>Refund $89.00</h3><p>Only if the reason is “damaged”</p></div>
+          <div class="run step" style="top: 650px">
+            <b>#1042, day 47</b>
+            <svg viewBox="0 0 1680 60"><path d="M4 30H352" stroke="var(--ane-guardrail)" stroke-width="10" stroke-linecap="round" fill="none" /><path d="M360 2V58" stroke="var(--ane-guardrail)" stroke-width="10" stroke-linecap="round" /></svg>
+            <span style="left: 392px; top: 61px; font-weight: 600; color: var(--ane-guardrail-ink)">Stops here every time. A person decides. The model is never called.</span>
+          </div>
+          <div class="run step" style="top: 806px">
+            <b>#1043, day 6</b>
+            <svg viewBox="0 0 1680 60"><path d="M4 30H1668M1644 8l26 22-26 22" stroke="var(--ane-deterministic)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg>
+          </div>
+        </div>
+        <aside class="notes">
+          Read the boxes left to right: code, model, code, action. Now run the first order again. Order 1042 stops at the first box. Run it a hundred times and it stops there a hundred times. The model is never called, so it costs nothing either. Second reveal: order 1043 is the same lamp on day six. It is eligible, the model reads the message, code checks the quote, and the refund is paid. Any check that fails sends the ticket to a person.
+        </aside>
+      </section>
+
+      <!-- 8. Limits -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head">
+          <h2>The model can still be wrong. Your code decides how wrong.</h2>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 1920 1080" role="img" aria-label="A dashed circle, one wrong refund, held inside a solid square made of three rules">
+            <rect class="d-solid" x="630" y="270" width="660" height="660" rx="92" style="stroke-width: 14" />
+            <circle class="d-dashed" cx="960" cy="600" r="225" style="stroke-width: 10; stroke-dasharray: 26 21" />
+            <g stroke="var(--ane-deterministic)" stroke-width="7" stroke-linecap="round"><path d="M520 410H620M520 760H620M1300 600H1400" /></g>
           </svg>
+          <p class="abs" style="left: 760px; top: 540px; width: 400px; text-align: center; font-size: 58px; font-weight: 650; line-height: 1.05; letter-spacing: -0.035em; color: var(--ane-text-primary)">One wrong refund</p>
+          <p class="lab" style="left: 120px; top: 385px; width: 380px">One recent order</p>
+          <p class="lab" style="left: 120px; top: 735px; width: 380px">The customer owns it</p>
+          <p class="lab" style="left: 1430px; top: 575px; width: 370px">Under $200</p>
         </div>
         <aside class="notes">
-          Most production failures in AI apps come from one mistake: treating a language model like a deterministic API. Look at the visual on the right—solid blue is code you control, dashed violet is the model. Many outputs are possible inside that island; only one validated path leaves the rails.
+          Be honest about what is left. The model can misread a message, and a customer can say something untrue. What changed is the cost. Before, one bad reply could refund any order. Now the worst case is one refund, under two hundred dollars, on a recent order this customer owns. If that is still too much, lower the cap. It is one number in one query.
         </aside>
       </section>
 
-      <!-- 2. The Failure -->
-      <section class="slide" data-layout="comparison">
-        <header class="slide-head">
-          <p class="eyebrow">Why this matters</p>
-          <h2>The model answered politely. The refund service still crashed.</h2>
-        </header>
-        <div class="slide-body">
-          <div class="grid-2">
-            <div class="model-says">
-              <blockquote>“Sure! Order #1042 was delivered 6 days ago and the lamp shade arrived cracked, so it qualifies for a full refund.”</blockquote>
-              <span class="badge badge-probabilistic">What the model returned</span>
-            </div>
-            <figure class="code step" data-theme="ink">
-              <figcaption>refund-handler</figcaption>
-              <pre><code>
-reply = call_model(ticket_message)
-data  = parse_json(reply)
-if data.refund == true:
-  issue_refund(order_id)
-</code></pre>
-              <p class="code-error">ParseError: expected JSON object, got "Sure! Order #1042..."</p>
-            </figure>
-          </div>
-        </div>
-        <aside class="notes">
-          A customer asks for a refund on order 1042. If you ask a prompt to decide eligibility and return JSON, it works ten times in a row—until request eleven returns friendly prose. The answer is sensible, and the next line of code still crashes.
-        </aside>
-      </section>
-
-      <!-- 3. Core Claim -->
-      <section class="slide" data-layout="statement">
-        <header class="slide-head">
-          <p class="eyebrow">The shift</p>
-          <h2>Models return probability distributions, not guarantees.</h2>
-          <p class="lead">Put a rule in a prompt and it becomes a suggestion. Put it in code or SQL and it becomes a contract.</p>
-        </header>
-        <aside class="notes">
-          A SQL query either returns the row or raises a typed error. An LLM samples tokens. Whenever you put permissions, refund windows, or dollar caps into English instructions, you move hard business contracts onto probabilistic quicksand.
-        </aside>
-      </section>
-
-      <!-- 4. When NOT to Use an LLM -->
-      <section class="slide" data-layout="diagram">
-        <header class="slide-head">
-          <p class="eyebrow">Drawing the boundary</p>
-          <h2>Know when not to use an LLM</h2>
-        </header>
-        <div class="slide-body">
-          <div class="grid-2">
-            <div class="card card-deterministic">
-              <span class="badge badge-deterministic">Keep on deterministic rails</span>
-              <h3>Rules, lookups, and permissions</h3>
-              <ul>
-                <li>Auth, ownership, and RBAC checks</li>
-                <li>SQL queries, exact IDs, and regexes</li>
-                <li>Date windows, pricing math, and caps</li>
-                <li>State transitions and payment writes</li>
-              </ul>
-            </div>
-            <div class="card card-probabilistic step">
-              <span class="badge badge-probabilistic">Isolate in a model island</span>
-              <h3>Ambiguous human language</h3>
-              <ul>
-                <li>Classify unstructured intent</li>
-                <li>Extract typed fields from free text</li>
-                <li>Summarize or draft human replies</li>
-                <li>Never decide final permissions</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">
-          Before calling a model, split the task. Auth, ownership, SQL lookups, 30-day date math, and dollar limits belong strictly in code—they are fast, free, and unit-testable. Give the model only the slice that ordinary code cannot parse: messy human language.
-        </aside>
-      </section>
-
-      <!-- 5. Mental Model -->
-      <section class="slide" data-layout="diagram">
-        <header class="slide-head">
-          <p class="eyebrow">Mental model</p>
-          <h2>One small model island, held inside deterministic rails</h2>
-        </header>
-        <div class="slide-body">
-          <div class="flow">
-            <div class="envelope">
-              <div class="node is-deterministic step">
-                <span class="badge badge-deterministic">Code</span>
-                <h3>Policy &amp; SQL</h3>
-                <p>Verify ownership and 30-day eligibility first</p>
-              </div>
-              <span class="link"></span>
-              <div class="node is-probabilistic step">
-                <span class="badge badge-probabilistic">Model</span>
-                <h3>Extract JSON</h3>
-                <p>Read ticket text into a strict schema</p>
-              </div>
-              <span class="link"></span>
-              <div class="node is-deterministic step">
-                <span class="badge badge-deterministic">Code</span>
-                <h3>Schema gate</h3>
-                <p>Validate fields and check confidence</p>
-              </div>
-              <div class="envelope-frame step"><span class="envelope-label">Deterministic rails</span></div>
-            </div>
-            <span class="link"></span>
-            <div class="node is-action step">
-              <span class="badge badge-action">Action</span>
-              <h3>Safe action</h3>
-              <p>Refund, or hand off to a human</p>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">
-          Reveal left to right. First, SQL verifies the caller owns order 1042 and meets the 30-day, $200 policy. Only then does the dashed model island read the ticket text. Code validates the JSON schema and threshold before any action runs.
-        </aside>
-      </section>
-
-      <!-- 6. Worked Example (Pseudocode) -->
-      <section class="slide" data-layout="code">
-        <header class="slide-head">
-          <p class="eyebrow">Worked example</p>
-          <h2>The model reads the ticket. Code makes the decision.</h2>
-        </header>
-        <div class="slide-body">
-          <figure class="code" data-theme="ink">
-            <figcaption>refund-triage (language-neutral)</figcaption>
-            <pre data-lines="9-13"><code>
-order = query_order_policy(user_id, order_id)
-if order is null: return error(404)
-if not order.auto_eligible:
-  return route_to_human(order_id, "ineligible")
-
-raw  = call_model(message, schema = TicketSchema)
-data = validate_schema(raw, TicketSchema)
-
-if data is invalid:
-  return route_to_human(order_id, "invalid_output")
-if data.reason == "damaged" and data.confidence >= 0.85:
-  return issue_refund(order.id, order.amount_cents)
-return route_to_human(order_id, "needs_review")
-</code></pre>
-          </figure>
-          <div class="code-notes">
-            <div>
-              <h3>Fail closed</h3>
-              <p>If SQL says ineligible, the model never even runs.</p>
-            </div>
-            <div>
-              <h3>Expected fallback</h3>
-              <p>Invalid JSON or low confidence routes safely to a person.</p>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">
-          Focus on the highlighted lines. The model never sees payment credentials, never computes dollar totals, and never overrides eligibility. If the output fails schema validation or falls below 0.85 confidence, the ticket routes cleanly to a human instead of crashing.
-        </aside>
-      </section>
-
-      <!-- 7. Trace -->
-      <section class="slide" data-layout="trace">
-        <header class="slide-head">
-          <p class="eyebrow">One request, end to end</p>
-          <h2>“My desk lamp arrived with a cracked shade — order #1042.”</h2>
-        </header>
-        <div class="slide-body">
-          <ol class="trace">
-            <li class="is-context step">
-              <span class="badge badge-context">Context</span>
-              <p>Check ownership and 30-day window in SQL</p>
-              <code>auto_eligible = true, amount = $89.00</code>
-            </li>
-            <li class="is-probabilistic step">
-              <span class="badge badge-probabilistic">Model</span>
-              <p>Extract structured fields from ticket text</p>
-              <code>{ "reason": "damaged", "confidence": 0.94 }</code>
-            </li>
-            <li class="is-deterministic step">
-              <span class="badge badge-deterministic">Code</span>
-              <p>Validate JSON schema and business gate</p>
-              <code>valid &amp;&amp; reason == "damaged" &amp;&amp; conf &gt;= 0.85</code>
-            </li>
-            <li class="is-action step">
-              <span class="badge badge-action">Action</span>
-              <p>Execute refund or escalate on any failure</p>
-              <code>issue_refund("order_1042", 8900)</code>
-            </li>
-          </ol>
-        </div>
-        <aside class="notes">
-          Trace order 1042 top to bottom. Context loads verified facts from SQL. The dashed model only extracts reason and confidence. Deterministic code enforces the schema and threshold. Only verified data crosses into the refund action.
-        </aside>
-      </section>
-
-      <!-- 8. Takeaway -->
+      <!-- 9. Takeaway -->
       <section class="slide" data-layout="takeaway" data-theme="ink">
         <header class="slide-head">
-          <p class="eyebrow">Key takeaway</p>
-          <h2>Put deterministic code on the rails and keep the model inside a small, schema-checked island.</h2>
-          <p class="lead">Let SQL and code enforce rules, types, and permissions, so the LLM only handles ambiguous language.</p>
+          <h2 style="font-size: 124px; letter-spacing: -0.045em; line-height: 1.12">Let the model read. Let code decide.</h2>
+          <p class="lead">Next: Latency, Token &amp; Reliability Budgets</p>
         </header>
         <div class="slide-visual">
           <svg viewBox="0 0 380 380" aria-hidden="true">
-            <rect class="d-solid" x="3" y="3" width="374" height="374" rx="48" />
-            <circle class="d-dashed" cx="190" cy="190" r="106" />
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
           </svg>
         </div>
         <aside class="notes">
-          Put deterministic code on the rails and keep the model inside a small, schema-checked island. In the next lesson, we'll put numbers on why keeping that island small matters for reliability, latency, and cost.
+          Say the sentence once and stop. Then give one task: open a prompt you already have in production, read it line by line, and ask of each line, could code decide this? Move the first yes into code this week.
         </aside>
       </section>
 
     </main>
   </div>
+  <script>
+    // Repeated marks only: day bars and the wall of replies (the same runs approve in the tutorial figure and the film)
+    document.querySelector("[data-fill]").innerHTML = "<i></i>".repeat(47);
+    const yes = new Set([2, 7, 12, 15, 21, 28, 30, 34, 41, 46, 49, 53, 58, 60, 67, 71, 76, 83, 85, 92, 97]);
+    document.querySelector("[data-wall]").innerHTML = Array.from({ length: 100 }, (_, i) => (yes.has(i) ? '<i class="y">Yes</i>' : "<i>No</i>")).join("");
+  </script>
 </body>
 </html>

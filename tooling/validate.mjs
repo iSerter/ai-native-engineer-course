@@ -13,9 +13,10 @@ import addFormats from "ajv-formats";
 import {
   contrastFailures,
   renderTokensCss,
-  SYNC_HEADER,
+  staleVideoDesign,
   TOKENS_CSS_PATH,
 } from "../packages/design-tokens/build.mjs";
+import { deckTakeaway, tutorialTakeaway } from "./lib/lesson.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -269,6 +270,37 @@ for (const filePath of lessonFiles) {
   }
 }
 
+// 4a. What readers see: figures exist, maths is plain text, and one takeaway is used everywhere
+for (const filePath of lessonFiles) {
+  const dir = path.dirname(filePath);
+  const load = (file) => (fs.existsSync(path.join(dir, file)) ? fs.readFileSync(path.join(dir, file), "utf8") : null);
+  const tutorial = load("tutorial.md");
+  if (!tutorial) continue;
+
+  const prose = tutorial.replace(/^```[\s\S]*?^```/gm, "").replace(/`[^`\n]*`/g, "");
+  if (/\$\$|\$[^$\s][^$\n]*[\\^_][^$\n]*\$/.test(prose)) {
+    errors.push(`${rel(dir)}/tutorial.md: LaTeX maths is not rendered on the site or slides; write it as plain text or code`);
+  }
+  for (const [, target] of prose.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)) {
+    if (!/^https?:/.test(target) && !fs.existsSync(path.resolve(dir, target))) {
+      errors.push(`${rel(dir)}/tutorial.md: missing figure "${target}"`);
+    }
+  }
+
+  const expected = tutorialTakeaway(tutorial);
+  if (!expected) errors.push(`${rel(dir)}/tutorial.md: no takeaway sentence under "## Key Takeaway"`);
+  const deck = load("slides/index.html");
+  const narration = load("video/narration.json");
+  const others = [];
+  if (deck) others.push(["slides/index.html", deckTakeaway(deck)]);
+  if (narration) others.push(["video/narration.json", JSON.parse(narration).takeaway]);
+  for (const [file, actual] of others) {
+    if (expected && actual !== expected) {
+      errors.push(`${rel(dir)}/${file}: takeaway is "${actual}" but the tutorial says "${expected}"`);
+    }
+  }
+}
+
 // 4b. Verify status parity between course.yaml and lesson.yaml
 for (const entry of courseLessonEntries) {
   const actualStatus = lessonStatusById.get(entry.ref);
@@ -281,7 +313,6 @@ for (const entry of courseLessonEntries) {
 
 // 5. Validate design tokens: generated CSS is current (core + every video project) and text stays readable
 const tokensCss = renderTokensCss();
-const expectedSyncedTokens = SYNC_HEADER + tokensCss;
 if (fs.existsSync(TOKENS_CSS_PATH) && fs.readFileSync(TOKENS_CSS_PATH, "utf8") !== tokensCss) {
   errors.push(`${rel(TOKENS_CSS_PATH)}: out of date with tokens.json — run \`pnpm tokens:sync\``);
 }
@@ -291,11 +322,8 @@ const videoDirs = [
   ...findVideoDirs(path.join(REPO_ROOT, "modules")),
 ];
 for (const videoDir of videoDirs) {
-  const videoTokens = path.join(videoDir, "assets", "styles", "tokens.css");
-  if (!fs.existsSync(videoTokens)) {
-    errors.push(`${rel(videoTokens)}: missing synced tokens.css — run \`pnpm tokens:sync\``);
-  } else if (fs.readFileSync(videoTokens, "utf8") !== expectedSyncedTokens) {
-    errors.push(`${rel(videoTokens)}: out of date with tokens.json — run \`pnpm tokens:sync\``);
+  for (const file of staleVideoDesign(videoDir)) {
+    errors.push(`${rel(path.join(videoDir, file))}: missing or out of date — run \`pnpm tokens:sync\``);
   }
 }
 for (const failure of contrastFailures()) {

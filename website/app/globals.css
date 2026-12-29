@@ -489,7 +489,27 @@ li::marker {
   background: var(--ane-bg-surface);
   color: var(--ane-text-primary);
   font: 0.875em var(--ane-font-mono);
+  font-variant-ligatures: none; /* show >= as typed */
   overflow-wrap: anywhere;
+}
+
+/* Figures are drawn 1200 wide: let them out of the text column, and scroll on small screens */
+.prose .figure {
+  margin: 2em 0;
+  overflow-x: auto;
+}
+
+.prose .figure svg {
+  display: block;
+  width: 100%;
+  min-width: 40rem;
+  height: auto;
+}
+
+@media (min-width: 72rem) {
+  .prose .figure {
+    margin-inline: -8rem;
+  }
 }
 
 .prose blockquote {
@@ -522,6 +542,7 @@ li::marker {
   padding: 22px 26px;
   overflow-x: auto;
   font: 0.875rem/1.65 var(--ane-font-mono);
+  font-variant-ligatures: none; /* show >= as typed */
   letter-spacing: 0;
 }
 

@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 export const TOKENS_CSS_PATH = path.join(DIR, "tokens.css");
-export const SYNC_HEADER =
+const SYNC_HEADER =
   "/* AUTO-SYNCED from packages/design-tokens/tokens.css — run `pnpm tokens:sync` to update. */\n\n";
 
 const MIN_CONTRAST = 4.5;
@@ -47,7 +47,8 @@ export function renderTokensCss(t = loadTokens()) {
     " * Per concept: base = strokes and fills, -ink = text, -soft = panel fill, -border = quiet outline.",
     " */",
     "",
-    ":root {",
+    ':root,',
+    '[data-theme="light"] {',
     "  color-scheme: light;",
     ...themeLines(t.themes.light, t.semanticMeaning),
     "",
@@ -74,6 +75,42 @@ export function renderTokensCss(t = loadTokens()) {
     "}",
     "",
   ].join("\n");
+}
+
+/**
+ * The design files a video project carries, as [path inside the project, content].
+ * Fonts travel with the video: the renderer looks families up by literal name, and ours sit
+ * behind CSS variables, so without files a render silently falls back to Arial.
+ */
+export function videoDesignFiles(t = loadTokens()) {
+  const faces = fs
+    .readFileSync(path.join(DIR, "fonts.css"), "utf8")
+    .match(/@font-face \{[^}]*\}/g)
+    .filter((face) => !face.includes("latin-ext"));
+  const fonts = faces.map((face) => face.match(/fonts\/([^"]+)/)[1]);
+  const css = `${SYNC_HEADER}${faces.join("\n\n").replaceAll("./fonts/", "../fonts/")}\n\n${renderTokensCss(t)}`;
+  return [
+    ["assets/styles/tokens.css", Buffer.from(css)],
+    ...fonts.map((name) => [`assets/fonts/${name}`, fs.readFileSync(path.join(DIR, "fonts", name))]),
+  ];
+}
+
+export function syncVideoDesign(videoDir) {
+  for (const [file, content] of videoDesignFiles()) {
+    const out = path.join(videoDir, file);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, content);
+  }
+}
+
+/** Files that are missing or differ from the shared design. */
+export function staleVideoDesign(videoDir) {
+  return videoDesignFiles()
+    .filter(([file, content]) => {
+      const out = path.join(videoDir, file);
+      return !fs.existsSync(out) || !fs.readFileSync(out).equals(content);
+    })
+    .map(([file]) => file);
 }
 
 function luminance(hex) {

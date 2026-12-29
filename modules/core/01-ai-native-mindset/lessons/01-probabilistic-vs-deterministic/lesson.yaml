@@ -4,16 +4,17 @@ track: core
 kind: concept
 duration_target_sec: 180
 status: in_review
-summary: Keep permissions, lookups, and business rules in deterministic code,
-  and isolate the LLM to a small, schema-checked step for unstructured language.
+summary: A refund that broke the policy came back as valid JSON. Ask of every
+  line in a prompt whether code could decide it, move those rules into a query,
+  and leave the model one job it can be checked on.
 deliverables:
   tutorial: true
   slides: true
-  video: false
+  video: true
   lab: false
 tags:
   - architecture
+  - structured-outputs
+  - business-rules
   - reliability
-  - determinism
-  - system-design
 prerequisites: []

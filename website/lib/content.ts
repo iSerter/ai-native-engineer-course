@@ -44,6 +44,8 @@ export interface Course {
 
 export interface Lesson {
   summary: string;
+  /** Absolute path of the lesson folder, for the tutorial's figures */
+  dir: string;
   tutorial: string | null;
   /** Path of the deck under /content, or null */
   deck: string | null;
@@ -99,6 +101,7 @@ export function getLesson(ref: string): Lesson {
   const { deliverables } = manifest;
   return {
     summary: manifest.summary,
+    dir: path.join(REPO, dir),
     tutorial: deliverables.tutorial && has("tutorial.md") ? read(dir, "tutorial.md") : null,
     deck: deliverables.slides && has("slides/index.html") ? `${dir}/slides/index.html` : null,
     youtubeId: manifest.youtube_id ?? null,

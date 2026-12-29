@@ -13,7 +13,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import YAML from "yaml";
-import { renderTokensCss, SYNC_HEADER } from "../packages/design-tokens/build.mjs";
+import { syncVideoDesign } from "../packages/design-tokens/build.mjs";
+import { tutorialTakeaway } from "./lib/lesson.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -71,6 +72,8 @@ function copyTemplateDir(srcDir, destDir, replacements, excludeNames = new Set()
     const destPath = path.join(destDir, entry.name);
     if (entry.isDirectory()) {
       copyTemplateDir(srcPath, destPath, replacements);
+    } else if (/\.(woff2?|png|jpe?g|webp|mp3|wav)$/.test(entry.name)) {
+      fs.copyFileSync(srcPath, destPath);
     } else {
       let content = fs.readFileSync(srcPath, "utf8");
       for (const [token, value] of Object.entries(replacements)) {
@@ -92,17 +95,6 @@ function resolveLessonDir(target) {
     return path.join(REPO_ROOT, "modules", parts[0], parts[1], "lessons", parts[2]);
   }
   return null;
-}
-
-function extractTakeaway(tutorialPath) {
-  if (!fs.existsSync(tutorialPath)) return null;
-  const md = fs.readFileSync(tutorialPath, "utf8");
-  const section = md.split(/^##\s+Key Takeaway\b/m)[1];
-  if (!section) return null;
-  const boldQuote = section.match(/^>\s*\*\*(.+?)\*\*/m);
-  if (boldQuote) return boldQuote[1].trim();
-  const plainQuote = section.match(/^>\s*(.+)$/m);
-  return plainQuote ? plainQuote[1].trim() : null;
 }
 
 function scaffoldModule(opts) {
@@ -267,7 +259,8 @@ function scaffoldVideo(opts, positional) {
   const lesson = lessonDoc.toJS();
   const slug = path.basename(lessonDir);
   const lessonNumber = slug.slice(0, 2);
-  const takeaway = extractTakeaway(path.join(lessonDir, "tutorial.md"));
+  const tutorialPath = path.join(lessonDir, "tutorial.md");
+  const takeaway = fs.existsSync(tutorialPath) ? tutorialTakeaway(fs.readFileSync(tutorialPath, "utf8")) : null;
 
   const replacements = {
     "core/00-template/01-sample-lesson": lesson.id,
@@ -283,10 +276,8 @@ function scaffoldVideo(opts, positional) {
   const templateVideoDir = path.join(REPO_ROOT, "templates", "lesson", "video");
   copyTemplateDir(templateVideoDir, videoDir, replacements);
 
-  // Write fresh synced design tokens so validation passes immediately
-  const tokensOut = path.join(videoDir, "assets", "styles", "tokens.css");
-  fs.mkdirSync(path.dirname(tokensOut), { recursive: true });
-  fs.writeFileSync(tokensOut, SYNC_HEADER + renderTokensCss(), "utf8");
+  // Current tokens and fonts, so validation passes immediately
+  syncVideoDesign(videoDir);
 
   // Update HyperFrames project metadata
   const metaPath = path.join(videoDir, "meta.json");

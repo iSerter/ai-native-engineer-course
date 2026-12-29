@@ -1,0 +1,106 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #rc-paper { left: 500px; top: 60px; width: 920px; height: 1130px; padding: 84px 84px 0; transform-origin: 50% 40%; }
+    /* Torn bottom edge is off frame; the top edge is what we see */
+    #rc-paper h2 { font-size: 38px; font-weight: 600; letter-spacing: -0.02em; }
+    .rc-row { display: flex; justify-content: space-between; font-size: 34px; line-height: 1; padding: 30px 0; border-bottom: 3px dashed #d9d9e0; color: var(--ane-text-secondary); }
+    .rc-row b { font-weight: 500; color: var(--ane-text-primary); }
+    #rc-amount { margin-top: 56px; font-size: 236px; white-space: nowrap; }
+    #rc-amount small { display: block; font-size: 34px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.4; color: var(--ane-text-secondary); }
+    #rc-stamp { left: 330px; top: 850px; padding: 14px 40px 18px; border: 12px solid color-mix(in srgb, var(--ane-action) 62%, var(--ane-action-ink)); border-radius: 22px; color: color-mix(in srgb, var(--ane-action) 62%, var(--ane-action-ink)); font-size: 150px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; mix-blend-mode: multiply; }
+
+    #rc-days { left: 0; top: 0; width: 1920px; height: 1080px; }
+    #rc-num { left: 1010px; top: 170px; width: 800px; font-size: 460px; font-variant-numeric: tabular-nums; text-align: left; }
+    #rc-numlabel { left: 1034px; top: 640px; font-size: 44px; font-weight: 500; color: var(--ane-text-secondary); white-space: nowrap; }
+    .rc-tick { position: absolute; top: 800px; width: 24px; height: 120px; border-radius: 7px; background: #d3d3da; transform-origin: 50% 100%; }
+    .rc-tick i { position: absolute; inset: 0; border-radius: 7px; }
+    #rc-lim { left: 0; top: 728px; font-size: 34px; font-weight: 600; color: var(--ane-deterministic-ink); white-space: nowrap; }
+    #rc-over { left: 0; top: 728px; font-size: 34px; font-weight: 600; color: var(--ane-guardrail-ink); white-space: nowrap; }
+
+    #rc-log { left: 0; top: 1080px; width: 1920px; height: 1080px; background: #141416; color: #f5f5f7; padding: 76px 120px; }
+    .rc-line { display: flex; align-items: baseline; justify-content: space-between; font-size: 62px; line-height: 1; padding: 26px 0; white-space: nowrap; }
+    .rc-line span { color: #98989f; }
+    .rc-line b { font-weight: 600; }
+  </style>
+  <div id="root" data-composition-id="receipt" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div class="world" id="rc-world">
+        <div id="rc-paper" class="paper">
+          <h2>Refund receipt</h2>
+          <div class="rc-row" style="margin-top: 40px"><span>Order</span><b class="mono">#1042</b></div>
+          <div class="rc-row"><span>Item</span><b>Desk lamp</b></div>
+          <div class="rc-row"><span>Reason</span><b>Shade cracked</b></div>
+          <div id="rc-amount" class="big"><small>Paid to customer</small>$89.00</div>
+          <div id="rc-stamp" class="abs">PAID</div>
+        </div>
+      </div>
+      <div id="rc-days" class="abs">
+        <div id="rc-num" class="abs big">0</div>
+        <div id="rc-numlabel" class="abs"><span id="rc-l1" style="display: inline-block">days allowed by the policy</span><span id="rc-l2" class="abs" style="left: 0; top: 0; white-space: nowrap">days since delivery</span></div>
+        <div id="rc-ticks"></div>
+        <div id="rc-lim" class="abs">Day 30</div>
+        <div id="rc-over" class="abs">Day 47</div>
+      </div>
+      <div id="rc-log" class="abs mono">
+        <div class="rc-line" id="rc-g1"><span>09:14:07 &nbsp;POST /refunds</span><b>200 OK</b></div>
+        <div class="rc-line" id="rc-g2"><span>errors</span><b>0</b></div>
+        <div class="rc-line" id="rc-g3"><span>alerts</span><b>0</b></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("receipt");
+      const E = film.ease;
+      const ticks = document.querySelector("#rc-ticks");
+      const X = (d) => 88 + (d - 1) * 37.2;
+      ticks.innerHTML = Array.from({ length: 47 }, (_, i) => `<div class="rc-tick" style="left:${X(i + 1)}px"><i style="background:var(--ane-${i < 30 ? "deterministic" : "guardrail"})"></i></div>`).join("");
+
+      // The stamp lands on "paid"; the paper takes the hit
+      tl.fromTo("#rc-paper", { rotation: -3, scale: 1.16, x: 0, y: -235 }, { rotation: -3, scale: 1.16, x: 0, y: -235, duration: 0.01 }, 0);
+      tl.fromTo("#rc-stamp", { scale: 2.6, rotation: 4, opacity: 0 }, { scale: 1, rotation: -9, opacity: 1, duration: 0.2, ease: "power4.in" }, 0.75);
+      tl.to("#rc-paper", { scale: 1.13, rotation: -3.6, duration: 0.07, ease: "none" }, 0.95);
+      tl.to("#rc-paper", { scale: 1.16, rotation: -3, duration: 0.5, ease: "elastic.out(1, 0.5)" }, 1.02);
+      // Push in on the amount
+      tl.to("#rc-paper", { scale: 1.72, x: 0, y: -640, rotation: -2, duration: 1.0, ease: E.camera }, cue("amount", -0.35));
+
+      // The receipt steps aside for the days
+      const t30 = cue("line2", 0.05);
+      tl.to("#rc-paper", { scale: 0.82, x: -400, y: -390, rotation: -5, duration: 0.85, ease: E.move }, t30);
+      tl.fromTo("#rc-days", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, t30 + 0.35);
+      tl.fromTo(".rc-tick", { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: E.enter, stagger: 0.009 }, t30 + 0.35);
+      tl.fromTo("#rc-num", { x: 70 }, { x: 0, duration: 0.7, ease: E.enter }, t30 + 0.35);
+      const a = cue("thirty", -0.1);
+      film.count(tl, "#rc-num", 0, 30, a - 0.35, 0.6);
+      tl.fromTo(".rc-tick:nth-child(-n+30) i", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none", stagger: 0.016 }, a - 0.35);
+      tl.set("#rc-lim", { x: X(30) - 40 }, 0);
+      tl.fromTo("#rc-lim", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: E.enter }, a + 0.2);
+
+      const b = cue("fortyseven", -0.15);
+      tl.to("#rc-l1", { opacity: 0, duration: 0.15, ease: "none" }, b - 0.5);
+      tl.fromTo("#rc-l2", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, b - 0.38);
+      const n = { v: 30 };
+      const num = document.querySelector("#rc-num");
+      tl.fromTo(n, { v: 30 }, { v: 47, duration: 0.85, ease: "power1.inOut", onUpdate: () => tl.time() >= b && (num.textContent = Math.round(n.v)) }, b);
+      tl.to("#rc-num", { color: "#e5484d", duration: 0.25, ease: "none" }, b + 0.05);
+      tl.fromTo(".rc-tick:nth-child(n+31) i", { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none", stagger: 0.05 }, b);
+      tl.set("#rc-over", { x: X(47) - 92 }, 0);
+      tl.fromTo("#rc-over", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: E.enter }, b + 0.85);
+
+      // The service's own log rises: all is well
+      const c = cue("line3", -0.25);
+      tl.to("#rc-world, #rc-days", { y: -330, duration: 0.7, ease: E.move }, c);
+      tl.fromTo("#rc-log", { y: 0 }, { y: -470, duration: 0.7, ease: E.move }, c);
+      tl.fromTo("#rc-g1", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, cue("broke", -0.12));
+      tl.fromTo("#rc-g2", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, cue("error", -0.05));
+      tl.fromTo("#rc-g3", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, cue("alert", -0.05));
+
+      // The log grows into the next world
+      tl.to("#rc-log", { y: -1080, duration: 0.5, ease: "power3.in" }, end - 0.52);
+      tl.to(".rc-line", { opacity: 0, duration: 0.25, ease: "none" }, end - 0.42);
+      tl.to("#rc-world, #rc-days", { y: -900, duration: 0.5, ease: "power3.in" }, end - 0.52);
+      window.__timelines["receipt"] = tl;
+    }
+  </script>
+</template>

@@ -23,8 +23,10 @@
     python: "and as assert async await break class continue def elif else except False finally for from if import in is lambda match case None nonlocal not or pass raise return True try while with yield",
     go: "break case chan const continue default defer else fallthrough false for func go if import interface map nil package range return select struct switch true type var",
     json: "true false null",
+    sql: "SELECT FROM WHERE AND OR NOT IN IS NULL AS JOIN LEFT RIGHT INNER OUTER ON GROUP BY ORDER LIMIT INSERT INTO VALUES UPDATE SET DELETE CREATE TABLE INDEX INTERVAL NOW TRUE FALSE CASE WHEN THEN ELSE END DISTINCT HAVING",
+    yaml: "true false null yes no",
   };
-  const ALIASES = { js: "ts", tsx: "ts", javascript: "ts", typescript: "ts", py: "python" };
+  const ALIASES = { js: "ts", tsx: "ts", javascript: "ts", typescript: "ts", py: "python", yml: "yaml" };
 
   function escapeHtml(text) {
     return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -33,7 +35,7 @@
   function highlight(source, lang) {
     const words = KEYWORDS[lang];
     if (!words) return escapeHtml(source);
-    const comment = { python: "#[^\\n]*", json: "(?!)" }[lang] || "\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/";
+    const comment = { python: "#[^\\n]*", yaml: "#[^\\n]*", sql: "--[^\\n]*", json: "(?!)" }[lang] || "\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/";
     const triple = lang === "python" ? '"""[\\s\\S]*?"""|' : "";
     const pattern = new RegExp(
       [
@@ -96,6 +98,8 @@
     const frames = slides.map((slide, i) => {
       const frame = document.createElement("div");
       frame.className = "slide-frame";
+      // Named, so a light slide stays light when the page around it is dark
+      slide.dataset.theme ||= "light";
       slide.replaceWith(frame);
       frame.append(slide);
 
@@ -152,8 +156,7 @@
       drawer.querySelector("p").textContent =
         slide.querySelector(".notes")?.textContent.trim().replace(/\s+/g, " ") || "No notes for this slide.";
       // Letterbox bars take the slide's own background
-      if (slide.dataset.theme) body.dataset.theme = slide.dataset.theme;
-      else delete body.dataset.theme;
+      body.dataset.theme = slide.dataset.theme;
       writeHash();
     }
 

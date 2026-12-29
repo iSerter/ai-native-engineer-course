@@ -243,6 +243,20 @@ async def retrieve(query: str, budget: int = 2_000) -> list[Chunk]:
         </div>
       </section>
 
+      <!-- Visual: one picture owns the canvas. Draw in 1920 x 1080 units, below the one-line heading -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head">
+          <h2>One large picture says more than three cards</h2>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 1920 1080" role="img" aria-label="A dashed circle held inside a solid square">
+            <rect class="d-solid" x="630" y="250" width="660" height="660" rx="92" style="stroke-width: 14" />
+            <circle class="d-dashed" cx="960" cy="580" r="225" style="stroke-width: 10; stroke-dasharray: 26 21" />
+          </svg>
+        </div>
+        <aside class="notes">Use this layout when the picture is the argument. The svg fills the whole slide, so its coordinates are slide pixels.</aside>
+      </section>
+
       <!-- takeaway -->
       <section class="slide" data-layout="takeaway" data-theme="ink">
         <header class="slide-head">

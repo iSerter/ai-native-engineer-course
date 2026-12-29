@@ -1,7 +1,6 @@
 /*
  * Self-hosted fonts for slides and web pages (SIL OFL 1.1, licences in ./fonts).
- * Kept apart from tokens.css: HyperFrames resolves both families by name, so video
- * projects need no font files.
+ * `pnpm tokens:sync` copies the Latin files and rules into every video project.
  */
 
 @font-face {

@@ -1,0 +1,98 @@
+{
+  "voice": "Ilyas-Speaking-English",
+  "engine": "chatterbox",
+  "language": "en",
+  "takes": 3,
+  "takeaway": "Let the model read. Let code decide.",
+  "scenes": [
+    {
+      "id": "receipt",
+      "lead": 0.5,
+      "tail": 0.7,
+      "lines": [
+        { "text": "This refund was paid this morning. [amount]Eighty-nine dollars, for a cracked lamp.", "pause": 0.45 },
+        { "text": "The policy allows [thirty]thirty days. This lamp was delivered [fortyseven]forty-seven days ago.", "pause": 0.7 },
+        { "text": "And nothing [broke]broke. No [error]error. No [alert]alert.", "pause": 0 }
+      ]
+    },
+    {
+      "id": "prompt",
+      "lead": 0.35,
+      "tail": 1.9,
+      "lines": [
+        { "text": "One prompt did this. It holds the [ticket]ticket, the [order]order, and the [rules]rules, and it asks the model: [ask]should we refund?", "pause": 0.55 },
+        { "text": "The answer came back as [json]perfect JSON.", "pause": 0.6 },
+        { "text": "The [shape]shape was right. The [decision]decision was wrong.", "pause": 0 }
+      ]
+    },
+    {
+      "id": "again",
+      "lead": 0.3,
+      "tail": 0.8,
+      "lines": [
+        { "text": "So let's run it again. [same]Same ticket, same prompt.", "pause": 0.5 },
+        { "text": "[no1]No. Run it [rerun1]again. [no2]No. Once [rerun2]more. [yes]Yes.", "pause": 0.7 },
+        { "text": "Now run it a [hundred]hundred times.", "pause": 2.6 },
+        { "text": "The answers don't [agree]agree.", "pause": 0.45 },
+        { "text": "No single answer can tell you [which]which kind you got.", "pause": 0.6 },
+        { "text": "A database [lookup]looks up an answer. A model [sample]samples one.", "pause": 0 }
+      ]
+    },
+    {
+      "id": "rules",
+      "lead": 0.4,
+      "tail": 0.8,
+      "lines": [
+        { "text": "So go through the [lines]prompt line by line, and ask one question. Could [code]code decide this?", "pause": 0.7 },
+        { "text": "Does this customer [own]own the order? [own-code]Code can check that.", "pause": 0.55 },
+        { "text": "Was it delivered in the last [days]thirty days? [days-code]Code can check that too.", "pause": 0.55 },
+        { "text": "Is it under [cap]two hundred dollars? [cap-code]Code again.", "pause": 0.8 },
+        { "text": "Each rule leaves the prompt, and becomes a line in a [query]query. Same input, same answer, [every]every time.", "pause": 0 }
+      ]
+    },
+    {
+      "id": "read",
+      "lead": 0.4,
+      "tail": 0.8,
+      "lines": [
+        { "text": "One line is [left]left. Why is this customer writing?", "pause": 0.6 },
+        { "text": "No query can read, [words]the shade came cracked. That is the [job]model's job.", "pause": 0.6 },
+        { "text": "[panel]It picks a [reason]reason, from a list you wrote.", "pause": 0.35 },
+        { "text": "And it [quote]quotes the words that prove it.", "pause": 0.55 },
+        { "text": "Then code [check]checks the quote.", "pause": 0.35 },
+        { "text": "Is it really in the message?", "pause": 0 }
+      ]
+    },
+    {
+      "id": "hundred",
+      "lead": 0.3,
+      "tail": 0.9,
+      "lines": [
+        { "text": "Now run all [run]hundred again.", "pause": 1.6 },
+        { "text": "They all [stop]stop at the same line.", "pause": 0.5 },
+        { "text": "Forty-seven days is [more]more than thirty.", "pause": 0.45 },
+        { "text": "So a [person]person takes a look.", "pause": 0.8 },
+        { "text": "[second]And the lamp that breaks on [six]day six? It's [eligible]eligible. It's [damaged]damaged. It's [refunded]refunded.", "pause": 0 }
+      ]
+    },
+    {
+      "id": "limit",
+      "lead": 0.4,
+      "tail": 0.8,
+      "lines": [
+        { "text": "Can the model still [misread]misread a message? [yes]Yes, it can.", "pause": 0.6 },
+        { "text": "But look at what a mistake can [cost]cost now. One [one]eligible order, [under]under two hundred dollars, that this customer [owns]really owns.", "pause": 0.75 },
+        { "text": "The model can still be [wrong]wrong. Your code decides [how]how wrong.", "pause": 0 }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "lead": 0.7,
+      "tail": 2.6,
+      "lines": [
+        { "text": "Let the model [read]read. Let code [decide]decide.", "pause": 1.5 },
+        { "text": "[next]Next, we look at the cost of calling a model, in reliability, time, and tokens.", "pause": 0 }
+      ]
+    }
+  ]
+}

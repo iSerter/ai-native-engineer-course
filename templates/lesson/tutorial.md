@@ -47,4 +47,4 @@ Instead of asking a model to "handle a support ticket and refund the user", deco
 
 ## Key Takeaway
 
-> **Wrap every probabilistic model call inside deterministic contracts, bounded state, and verifiable actions.**
+> **Wrap every probabilistic model call in deterministic software contracts.**

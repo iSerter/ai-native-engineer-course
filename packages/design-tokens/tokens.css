@@ -5,7 +5,8 @@
  * Per concept: base = strokes and fills, -ink = text, -soft = panel fill, -border = quiet outline.
  */
 
-:root {
+:root,
+[data-theme="light"] {
   color-scheme: light;
   --ane-bg-canvas: #FFFFFF;
   --ane-bg-surface: #F5F5F7;

@@ -25,7 +25,9 @@
     "video:check": "node tooling/video.mjs check",
     "video:lint": "node tooling/video.mjs lint",
     "video:preview": "node tooling/video.mjs preview",
-    "video:snapshot": "node tooling/video.mjs snapshot"
+    "video:snapshot": "node tooling/video.mjs snapshot",
+    "video:voice": "node tooling/voiceover.mjs",
+    "video:music": "node tooling/music.mjs"
   },
   "devDependencies": {
     "ajv": "^8.17.1",

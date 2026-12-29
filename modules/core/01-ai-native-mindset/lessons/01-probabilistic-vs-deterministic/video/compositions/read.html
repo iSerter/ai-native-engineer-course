@@ -1,0 +1,90 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #re-stage { background: #141416; }
+    #re-desk { inset: 0; background: #ececf0; }
+    #re-pill { left: 120px; top: 360px; width: 1680px; height: 360px; border-radius: 180px; border: 7px dashed #a78bfa; background: #271f3f; color: #f5f5f7; }
+    #re-pill div { position: absolute; inset: 0; display: grid; place-items: center; font-size: 116px; font-weight: 650; letter-spacing: -0.04em; white-space: nowrap; }
+    #re-msg { left: 60px; top: 236px; width: 1800px; height: 440px; border-radius: 10px; }
+    .re-line { position: absolute; left: 76px; font-size: 76px; line-height: 1.2; letter-spacing: -0.035em; white-space: nowrap; color: #1d1d1f; }
+    #re-mark { left: 58px; top: 170px; width: 860px; height: 106px; border-radius: 20px; background: #e9defd; }
+    #re-found { inset: -4px; border-radius: 24px; border: 7px solid var(--ane-deterministic); }
+    #re-out { left: 0; top: 730px; width: 1920px; height: 350px; background: #141416; color: #f5f5f7; }
+    .re-key { position: absolute; left: 136px; font-size: 54px; line-height: 90px; color: #98989f; }
+    #re-list { left: 560px; top: 48px; display: flex; gap: 36px; font-size: 52px; line-height: 90px; font-weight: 600; letter-spacing: -0.03em; white-space: nowrap; color: #f5f5f7; }
+    #re-quote { left: 560px; top: 168px; font-size: 62.3px; line-height: 106px; letter-spacing: -0.035em; white-space: nowrap; }
+    #re-chip { left: 620px; top: 898px; height: 106px; padding: 0 18px; border-radius: 20px; font-size: 76px; line-height: 104px; letter-spacing: -0.035em; white-space: nowrap; color: #f5f5f7; }
+    #re-chip i { position: absolute; inset: 0; border-radius: 20px; background: #dff2fc; }
+    #re-chip span { position: relative; }
+    #re-ok { right: 136px; top: 168px; line-height: 106px; font-size: 54px; font-weight: 650; letter-spacing: -0.03em; color: #6ccbf3; }
+  </style>
+  <div id="root" data-composition-id="read" data-width="1920" data-height="1080">
+    <div class="stage" id="re-stage">
+      <div id="re-desk" class="abs"></div>
+      <div id="re-pill" class="abs"><div id="re-p1">the item arrived damaged</div><div id="re-p2">Why is this customer writing?</div></div>
+      <div id="re-msg" class="paper">
+        <div id="re-mark" class="abs"></div>
+        <div class="re-line" style="top: 60px">"My desk lamp arrived last month and</div>
+        <div class="re-line" data-layout-allow-overlap style="top: 176px">the shade came cracked. Support told me it</div>
+        <div class="re-line" style="top: 292px">would be fine. Can I get a refund?"</div>
+      </div>
+      <div id="re-out" class="abs">
+        <div class="re-key mono" style="top: 48px">reason</div>
+        <div class="re-key mono" style="top: 176px">evidence</div>
+        <div id="re-list" class="abs"><span id="re-pick">damaged</span><span class="re-other">late</span><span class="re-other">wrong item</span><span class="re-other">changed mind</span><span class="re-other">unclear</span></div>
+        <div id="re-quote" class="abs">the shade came cracked</div>
+        <div id="re-ok" class="abs">Quote found</div>
+      </div>
+      <div id="re-chip" class="abs" data-layout-allow-overlap><i></i><span>the shade came cracked</span><div id="re-found" class="abs"></div></div>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("read");
+      const E = film.ease;
+      tl.set("#re-desk", { opacity: 0 }, 0);
+      tl.fromTo("#re-pill", { y: 760 }, { y: 0, duration: 0.8, ease: E.enter }, 0.1);
+      // The rule becomes a question
+      const q = cue("left", 0.75);
+      tl.to("#re-p1", { y: -120, opacity: 0, duration: 0.25, ease: E.exit }, q);
+      tl.fromTo("#re-p2", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: E.enter }, q + 0.18);
+
+      const m = cue("words", -1.0);
+      tl.to("#re-pill", { y: -372, scale: 0.6, duration: 0.7, ease: E.move }, m);
+      tl.to("#re-desk", { opacity: 1, duration: 0.5, ease: E.camera }, m + 0.1);
+      tl.to("#re-pill", { backgroundColor: "#f5f1fe", borderColor: "#8b5cf6", color: "#1d1d1f", duration: 0.4, ease: "none" }, m + 0.15);
+      tl.fromTo("#re-msg", { y: 1100, rotation: 5 }, { y: 120, rotation: -0.8, duration: 0.8, ease: E.enter }, m + 0.05);
+      // The model's reading: a dashed-violet highlight over the customer's own words
+      tl.fromTo("#re-mark", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: cue("job") - cue("words") > 1.2 ? 1.0 : 0.7, ease: "power1.inOut" }, cue("words", 0));
+
+      const o = cue("panel", -0.15);
+      tl.fromTo("#re-out", { y: 360 }, { y: 0, duration: 0.6, ease: E.enter }, o);
+      tl.to("#re-msg", { y: 0, duration: 0.6, ease: E.move }, o);
+      tl.to("#re-pill", { y: -424, scale: 0.52, duration: 0.6, ease: E.move }, o);
+      // Our list, and the one the model picks from it
+      const r = Math.max(cue("reason", 0), o + 1.1);
+      tl.to(".re-other", { opacity: 0.32, duration: 0.3, ease: "none" }, r);
+      tl.fromTo("#re-pick", { color: "#f5f5f7" }, { color: "#c0abfc", duration: 0.2, ease: "none" }, r);
+      const c = cue("quote", -0.1);
+      // The words are copied out of the message…
+      tl.fromTo("#re-chip i", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      tl.fromTo("#re-chip", { x: -502, y: -481, scale: 1, rotation: -0.8, opacity: 0, transformOrigin: "0% 50%" }, { opacity: 1, duration: 0.08, ease: "none" }, c);
+      tl.fromTo("#re-chip", { color: "#1d1d1f" }, { color: "#f5f5f7", duration: 0.35, ease: "none" }, c + 0.2);
+      tl.to("#re-chip", { x: -75, y: 0, scale: 0.82, rotation: 0, duration: 0.65, ease: E.move }, c + 0.05);
+      tl.set("#re-quote", { opacity: 0 }, 0);
+      tl.set("#re-quote", { opacity: 1 }, c + 0.72);
+
+      // …and code puts them back on top to see if they match
+      const k = cue("check", -0.05);
+      tl.to("#re-chip", { x: -502, y: -481, scale: 1, rotation: -0.8, color: "#1d1d1f", duration: 0.75, ease: E.move }, k);
+      tl.to("#re-chip i", { opacity: 1, duration: 0.3, ease: "none" }, k);
+      tl.fromTo("#re-found", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.35, ease: E.land }, k + 0.72);
+      tl.fromTo("#re-ok", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.4, ease: E.enter }, k + 0.85);
+
+      tl.to("#re-out", { y: 360, duration: 0.35, ease: E.exit }, end - 0.5);
+      tl.to("#re-pill", { y: -760, duration: 0.35, ease: E.exit }, end - 0.5);
+      tl.to("#re-msg, #re-chip", { x: "-=1950", duration: 0.45, ease: E.exit }, end - 0.47);
+      window.__timelines["read"] = tl;
+    }
+  </script>
+</template>

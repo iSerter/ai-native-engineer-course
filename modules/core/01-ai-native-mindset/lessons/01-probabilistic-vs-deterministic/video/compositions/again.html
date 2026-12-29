@@ -1,0 +1,163 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #ag-stage { background: #141416; perspective: 2200px; }
+    #ag-desk { inset: 0; }
+    #ag-ticket { left: 90px; top: 160px; width: 680px; height: 760px; padding: 62px 60px; color: #1d1d1f; }
+    #ag-ticket h3 { font-size: 72px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; }
+    #ag-ticket p { margin-top: 30px; font-size: 45px; line-height: 1.38; letter-spacing: -0.015em; color: #55555b; }
+    #ag-ticket b { position: absolute; left: 60px; bottom: 58px; font-size: 42px; font-weight: 600; color: #c02a3c; }
+    #ag-ghosts .paper { left: 90px; top: 160px; width: 680px; height: 760px; background: #fff; }
+    #ag-model { left: 830px; top: 370px; width: 340px; height: 340px; }
+    .ag-ans { left: 1230px; top: 160px; width: 600px; height: 760px; border-radius: 44px; display: grid; place-items: center; font-size: 260px; font-weight: 750; letter-spacing: -0.05em; }
+    .ag-no { background: #29292d; color: #f5f5f7; }
+    .ag-yes { background: #e5484d; color: #fff; }
+
+    #ag-wall { left: 60px; top: 54px; width: 1800px; height: 972px; transform-style: preserve-3d; }
+    .ag-tile { position: absolute; width: 78px; height: 180px; border-radius: 16px; display: grid; place-items: center; font-size: 33px; font-weight: 700; letter-spacing: -0.03em; }
+    #ag-note { left: 114px; bottom: 32px; font-size: 48px; line-height: 1; font-weight: 600; letter-spacing: -0.02em; color: #c7c7cc; }
+    #ag-spot { font-size: 420px; font-weight: 750; left: 0; top: 0; width: 1920px; height: 1080px; display: grid; place-items: center; }
+    #ag-which { left: 660px; top: 170px; width: 600px; height: 740px; border-radius: 60px; background: #29292d; display: grid; place-items: center; font-size: 250px; font-weight: 750; letter-spacing: -0.05em; color: #f5f5f7; }
+    #ag-q { left: 1330px; top: 380px; font-size: 330px; font-weight: 750; color: #98989f; line-height: 1; }
+
+    .ag-lane { left: 0; width: 1920px; height: 540px; }
+    #ag-l1 { top: 0; background: #ececf0; color: #1d1d1f; }
+    #ag-l2 { top: 540px; background: #141416; color: #f5f5f7; }
+    .ag-lane h3 { position: absolute; left: 120px; top: 64px; font-size: 80px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+    .ag-lane svg { position: absolute; inset: 0; width: 1920px; height: 540px; }
+  </style>
+  <div id="root" data-composition-id="again" data-width="1920" data-height="1080">
+    <div class="stage" id="ag-stage">
+      <div id="ag-desk" class="abs">
+        <div id="ag-ghosts"></div>
+        <div id="ag-ticket" class="paper">
+          <h3>Order #1042</h3>
+          <p>"My desk lamp arrived last month and the shade came cracked. Support told me it would be fine. Can I get a refund?"</p>
+          <b>Delivered 47 days ago</b>
+        </div>
+        <div id="ag-model" class="abs"><svg viewBox="0 0 340 340"><circle id="ag-ring" cx="170" cy="170" r="160" fill="#271f3f" stroke="#a78bfa" stroke-width="8" stroke-dasharray="24 20" stroke-linecap="round" /></svg></div>
+        <div id="ag-a1" class="abs ag-ans ag-no">No</div>
+        <div id="ag-a2" class="abs ag-ans ag-no">No</div>
+        <div id="ag-a3" class="abs ag-ans ag-yes">Yes</div>
+      </div>
+      <div id="ag-wall" class="abs"></div>
+      <div id="ag-note" class="abs">An illustration, not a measurement</div>
+      <div id="ag-which" class="abs">No</div>
+      <div id="ag-q" class="abs">?</div>
+      <div id="ag-l1" class="abs ag-lane"><h3>Look up</h3><svg viewBox="0 0 1920 540" id="ag-s1"></svg></div>
+      <div id="ag-l2" class="abs ag-lane"><h3>Sample</h3><svg viewBox="0 0 1920 540" id="ag-s2"></svg></div>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("again");
+      const E = film.ease;
+      const $ = (s) => document.querySelector(s);
+
+      // The same ticket is sent three times. Each send: a copy leaves the page, the model answers
+      $("#ag-ghosts").innerHTML = [1, 2, 3].map((n) => `<div class="paper" id="ag-g${n}"></div>`).join("");
+      tl.fromTo("#ag-ticket", { x: -760, rotation: -14 }, { x: 0, rotation: -2.5, duration: 0.75, ease: E.enter }, 0.08);
+      tl.fromTo("#ag-model", { scale: 0 }, { scale: 1, duration: 0.7, ease: E.land }, 0.4);
+      tl.fromTo("#ag-ring", { rotation: 0, svgOrigin: "170 170" }, { rotation: 200, duration: 14, ease: "none" }, 0);
+      const answers = [["#ag-a1", "no1", 0], ["#ag-a2", "no2", 1], ["#ag-a3", "yes", 2]];
+      answers.forEach(([id, name, i]) => {
+        const at = cue(name, -0.08);
+        tl.set(`#ag-g${i + 1}`, { opacity: 0 }, 0);
+        tl.set(`#ag-g${i + 1}`, { opacity: 1 }, at - 0.62);
+        tl.fromTo(`#ag-g${i + 1}`, { x: 0, y: 0, scale: 1, rotation: -2.5 }, { x: 550, y: 10, scale: 0.1, rotation: 8, duration: 0.42, ease: "power3.in" }, at - 0.62);
+        tl.set(`#ag-g${i + 1}`, { opacity: 0 }, at - 0.2);
+        tl.fromTo("#ag-model svg", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.16, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: i === 0 }, at - 0.2);
+        tl.fromTo(id, { x: -560, scale: 0.05, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: 0.42, ease: E.enter }, at);
+        if (i) tl.to(answers[i - 1][0], { y: 60 * -1, x: 26, scale: 0.9, opacity: 0, duration: 0.3, ease: "power2.out" }, at);
+      });
+
+      // Pull out: the three replies turn out to be the first of a hundred
+      const h = cue("hundred", -0.45);
+      const wall = $("#ag-wall");
+      const place = (i) => [(i % 20) * 90 + 6, Math.floor(i / 20) * 196];
+      wall.innerHTML = Array.from({ length: 100 }, (_, i) => {
+        const [x, y] = place(i);
+        const yes = film.yes.has(i);
+        return `<div class="ag-tile ${yes ? "ag-yes ag-odd" : "ag-no ag-even"}" id="ag-t${i}" style="left:${x}px;top:${y}px">${yes ? "Yes" : "No"}</div>`;
+      }).join("");
+      tl.to("#ag-ticket, #ag-model", { x: "-=900", opacity: 0, duration: 0.5, ease: E.exit }, h);
+      tl.to("#ag-a3", { x: -1000, y: -400, scale: 0.16, duration: 0.6, ease: E.move }, h);
+      tl.to("#ag-a3", { opacity: 0, duration: 0.05, ease: "none" }, h + 0.58);
+      tl.fromTo("#ag-wall", { rotationX: 46, rotationZ: -9, scale: 2.3, x: 1050, y: 560, z: 0 }, { rotationX: 0, rotationZ: 0, scale: 0.94, x: 0, y: -44, duration: 2.7, ease: "power3.inOut" }, h + 0.15);
+      // Dealt slowly at first, then in a rush
+      // in a diagonal wave, so the wall grows in every direction
+      const wave = (i) => (i % 20) + 3 * Math.floor(i / 20);
+      for (let i = 0; i < 100; i++) {
+        const at = h + 0.1 + 2.5 * Math.pow(wave(i) / 31, 0.62) + 0.05 * film.noise(i);
+        tl.fromTo(`#ag-t${i}`, { opacity: 0, scale: 0.2, y: 60 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: E.land }, at);
+      }
+      tl.fromTo("#ag-note", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, h + 1.9);
+
+      const a = cue("agree", -0.25);
+      tl.to(".ag-even", { opacity: 0.28, duration: 0.35, ease: "none" }, a);
+      tl.to(".ag-odd", { scale: 1.16, duration: 0.45, ease: E.land, stagger: 0.012 }, a);
+
+      // From where you stand, you only ever see one of them
+      const w = cue("which", -1.15);
+      tl.to(".ag-tile", { opacity: 0, duration: 0.3, ease: "none", stagger: { each: 0.002, from: "center" } }, w);
+      tl.to("#ag-note", { opacity: 0, duration: 0.2, ease: "none" }, w);
+      tl.fromTo("#ag-which", { scale: 0.13, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.65, ease: E.enter }, w + 0.1);
+      tl.to("#ag-which", { x: -240, duration: 0.5, ease: E.move }, cue("which", -0.15));
+      tl.fromTo("#ag-q", { opacity: 0, x: -160 }, { opacity: 1, x: -130, duration: 0.4, ease: E.enter }, cue("which", 0.1));
+
+      // Look up against sample: the same question asked five times
+      const lanes = { x0: 560, x1: 1640, y: 300 };
+      const slots = [-150, -75, 0, 75, 150];
+      const slot = (y, on, c) => `<rect x="${lanes.x1}" y="${lanes.y + y - 27}" width="160" height="54" rx="14" fill="${on ? c : "none"}" stroke="${c}" stroke-width="4"/>`;
+      $("#ag-s1").innerHTML =
+        `<path id="ag-p1" d="M${lanes.x0} ${lanes.y}H${lanes.x1 - 20}" pathLength="1000" stroke-dasharray="1000" fill="none" stroke="#009ce0" stroke-width="8" stroke-linecap="round"/>` +
+        slots.map((y) => `<g opacity="${y ? 0.3 : 1}">${slot(y, false, "#009ce0")}</g>`).join("") + `<g id="ag-hit">${slot(0, true, "#009ce0")}</g>` +
+        [0, 1, 2, 3, 4].map((n) => `<circle class="ag-b1" cx="0" cy="0" r="22" fill="#0077ab"/>`).join("") + `<circle cx="${lanes.x0}" cy="${lanes.y}" r="34" fill="#1d1d1f"/>`;
+      const pick = [1, 3, 1, 4, 2];
+      const curve = (y) => `M${lanes.x0} ${lanes.y}C${lanes.x0 + 420} ${lanes.y} ${lanes.x0 + 560} ${lanes.y + y} ${lanes.x1 - 20} ${lanes.y + y}`;
+      $("#ag-s2").innerHTML =
+        slots.map((y) => `<path class="ag-fan" d="${curve(y)}" fill="none" stroke="#a78bfa" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round"/>${slot(y, false, "#a78bfa")}`).join("") +
+        pick.map((s, n) => `<g class="ag-land" id="ag-land${n}">${slot(slots[s], true, "#a78bfa")}</g>`).join("") +
+        pick.map(() => `<circle class="ag-b2" cx="0" cy="0" r="22" fill="#c0abfc"/>`).join("") + `<circle cx="${lanes.x0}" cy="${lanes.y}" r="34" fill="#f5f5f7"/>`;
+
+      const l = cue("lookup", -0.75);
+      const s = cue("sample", -0.6);
+      tl.fromTo("#ag-l1", { y: -540 }, { y: 0, duration: 0.6, ease: E.move }, l);
+      tl.fromTo("#ag-l2", { y: 540 }, { y: 0, duration: 0.6, ease: E.move }, l + 0.05);
+      tl.fromTo("#ag-l1 h3", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, cue("lookup", -0.1));
+      tl.fromTo("#ag-l2 h3", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, cue("sample", -0.1));
+      tl.fromTo("#ag-p1", { strokeDashoffset: 1000 }, { strokeDashoffset: 0, duration: 0.45, ease: E.move }, l + 0.45);
+      tl.fromTo(".ag-fan", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none", stagger: 0.05 }, s);
+      tl.fromTo("#ag-hit", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, l + 1.25);
+      document.querySelectorAll(".ag-b1").forEach((ball, n) => {
+        const at = l + 0.75 + n * 0.34;
+        tl.fromTo(ball, { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, at);
+        tl.fromTo(ball, { x: lanes.x0, y: lanes.y }, { x: lanes.x1 + 80, duration: 0.55, ease: "power1.in" }, at);
+        tl.to(ball, { opacity: 0, duration: 0.05, ease: "none" }, at + 0.53);
+      });
+      document.querySelectorAll(".ag-b2").forEach((ball, n) => {
+        const at = s + 0.3 + n * 0.34;
+        const y = slots[pick[n]];
+        const p = { t: 0 };
+        tl.fromTo(ball, { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, at);
+        tl.fromTo(p, { t: 0 }, {
+          t: 1, duration: 0.55, ease: "power1.in",
+          onUpdate: () => {
+            const u = p.t, v = 1 - u;
+            const X = [lanes.x0, lanes.x0 + 420, lanes.x0 + 560, lanes.x1 + 80], Y = [0, 0, y, y];
+            const b = (P) => v * v * v * P[0] + 3 * v * v * u * P[1] + 3 * v * u * u * P[2] + u * u * u * P[3];
+            ball.setAttribute("transform", `translate(${b(X)} ${lanes.y + b(Y)})`);
+          },
+        }, at);
+        tl.to(ball, { opacity: 0, duration: 0.05, ease: "none" }, at + 0.53);
+        tl.fromTo(`#ag-land${n}`, { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, at + 0.53);
+        if (n < 4) tl.to(`#ag-land${n}`, { opacity: 0.35, duration: 0.25, ease: "none" }, at + 0.8);
+      });
+      // The light lane takes over the frame
+      tl.to("#ag-l2", { y: 540, duration: 0.45, ease: E.exit }, end - 0.45);
+      tl.to("#ag-l1", { scaleY: 2.02, transformOrigin: "50% 0%", duration: 0.45, ease: E.exit }, end - 0.45);
+      tl.to("#ag-l1 h3, #ag-l1 svg", { opacity: 0, duration: 0.2, ease: "none" }, end - 0.45);
+      window.__timelines["again"] = tl;
+    }
+  </script>
+</template>

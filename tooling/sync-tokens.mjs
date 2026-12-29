@@ -1,14 +1,13 @@
 #!/usr/bin/env node
 /**
- * Generates packages/design-tokens/tokens.css from tokens.json, then syncs it into templates/lesson/video/assets/styles/tokens.css
- * and every existing lesson's video/assets/styles/tokens.css so HyperFrames projects stay
- * 100% self-contained while sharing the exact same visual design system.
+ * Generates packages/design-tokens/tokens.css from tokens.json, then copies the tokens and
+ * fonts into the video template and every lesson's video, so each project renders on its own.
  */
 
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { renderTokensCss, SYNC_HEADER, TOKENS_CSS_PATH } from "../packages/design-tokens/build.mjs";
+import { renderTokensCss, syncVideoDesign, TOKENS_CSS_PATH } from "../packages/design-tokens/build.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -16,7 +15,6 @@ const REPO_ROOT = path.resolve(__dirname, "..");
 const css = renderTokensCss();
 fs.writeFileSync(TOKENS_CSS_PATH, css, "utf8");
 console.log(`✓ Generated ${path.relative(REPO_ROOT, TOKENS_CSS_PATH)}`);
-const content = SYNC_HEADER + css;
 
 function findVideoDirs(dir, results = []) {
   if (!fs.existsSync(dir)) return results;
@@ -42,10 +40,8 @@ const targets = [
 ];
 
 for (const videoDir of targets) {
-  const outPath = path.join(videoDir, "assets", "styles", "tokens.css");
-  fs.mkdirSync(path.dirname(outPath), { recursive: true });
-  fs.writeFileSync(outPath, content, "utf8");
-  console.log(`✓ Synced ${path.relative(REPO_ROOT, outPath)}`);
+  syncVideoDesign(videoDir);
+  console.log(`✓ Synced ${path.relative(REPO_ROOT, videoDir)}`);
 }
 
 console.log(`\nSynced design tokens to ${targets.length} HyperFrames video project(s).`);

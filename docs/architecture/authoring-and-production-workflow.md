@@ -41,13 +41,13 @@ pnpm new:lesson \
   --duration 180
 ```
 
-Pass `--lab` (or `--kind lab`) for hands-on language lessons to automatically create `lab/starter/` and `lab/solution/`.
+Pass `--lab` (or `--kind lab`) for hands-on language lessons to automatically create `lab/starter/` and `lab/solution/`. Phase 1 lessons scaffold with `deliverables.video: false` and no `video/` folder; add the video scaffold in Phase 2 with `pnpm new:video`.
 
 ### Step 2: Author the Markdown Tutorial (`tutorial.md`)
 Keep `tutorial.md` focused and readable in 3–6 minutes:
 - **Why This Matters:** Ground the lesson in a concrete failure mode or engineering bottleneck.
 - **Mental Model:** One crisp diagram or request-flow map.
-- **Worked Example:** Follow one real input end-to-end (code snippet or architecture trace).
+- **Worked Example:** Follow one real input end-to-end (language-neutral pseudocode, JSON, or SQL for `core` lessons; runnable code for track labs).
 - **Common Pitfalls:** 2–4 real production traps to avoid.
 - **Key Takeaway:** One memorable sentence (reused verbatim in the closing slide and closing video scene).
 
@@ -69,35 +69,57 @@ Distill `tutorial.md` into **6–10 visual slides**:
 - Add `data-theme="ink"` to make a slide dark. Keep it for openings, section breaks and the takeaway.
 - Write sizes in `px` for the 1920×1080 canvas, never `vw`: body text at least 28px, labels at least 22px.
 - Use `.step` classes for progressive reveals rather than dropping dense walls of text at once. A `.link` appears with the node it points at.
-- Add concise `<aside class="notes">...</aside>` speaker notes per slide—these directly seed your video narration script.
-- Preview with `pnpm slides:dev`, or just open the file in a browser, and inspect keyboard flow, overview grid (`O`), speaker notes (`N`), and print-to-PDF layout.
+- In `data-layout="code"` slides, count blank lines when setting `data-lines="..."` so highlights start on code, not empty separator lines. `slide-deck.js` highlights `ts`, `python`, `go`, `json`, `sql`, and `yaml`.
+- Avoid unspaced em-dashes in short `.lead` lines where line-wrapping can strand a leading `—` on the next line; prefer commas or spaced dashes.
+- Add concise `<aside class="notes">...</aside>` speaker notes per slide; they are for presenting the deck, and the video gets its own script.
+- Preview with `pnpm slides:dev`, or just open the file in a browser, and inspect every slide at full 1920×1080 with `.all` steps revealed, plus overview grid (`O`), speaker notes (`N`), and print-to-PDF layout.
 
 ### Step 4: Storyboard & Compose the HyperFrames Video (`video/`)
-Follow the HyperFrames explainer contract:
+**The video is a film, not an animated slideshow.** It keeps the lesson's one idea, worked example, colour meanings and takeaway. Everything else is open: choose the storyline, pictures, camera and sound that teach the idea best, and use the full range of motion design and HyperFrames. If a scene looks like a slide with fades, redesign it.
+
+When a lesson's tutorial and slides are approved, scaffold its `video/` project first:
+
+```bash
+pnpm new:video core/01-ai-native-mindset/01-probabilistic-vs-deterministic
+```
+
+This copies `templates/lesson/video/`, injects the lesson title and takeaway, writes synced `tokens.css`, and flips `deliverables.video: true` in `lesson.yaml`. Then follow the HyperFrames explainer contract:
 1. **Write `video/SPEC.md` first:** Define the exact shot sheet, narration beats (~19 spoken words per scene when narrated, or concise on-screen lines up to ~10 words when silent), and concrete visual metaphor (one diagram that grows, before/after flip, or worked example trace).
 2. **Author modular scenes under `video/compositions/`:**
    - One scene per `<template>` file with matching host `id`, `data-composition-id`, and `window.__timelines["<id>"]`.
    - Use `fromTo` tweens (never `from`), animate inner elements (never `display`/`visibility`/`autoAlpha` on `.clip`), keep text inside the 80% title-safe box, and use the bundled fonts (`Inter`, `JetBrains Mono`).
    - To draw a line on, use `pathLength="1000"` and tween `strokeDashoffset` from 1000 to 0. With `pathLength="1"` the line pops in at the end instead.
-   - Keep all asset paths local (`assets/...`). Run `pnpm tokens:sync` if design tokens change.
-3. **Verify before rendering:**
+   - Keep all asset paths local (`assets/...`). `pnpm tokens:sync` copies the design tokens and both fonts into every video project; run it if either changes. Text measured for a mark or mask needs `font-optical-sizing: none`, as in the pilot film.
+3. **Voice, timing and sound come from three files in `video/`:**
+   - `narration.json` is the script. `[ticket]ticket` names the moment a word is spoken, and scenes ask for `cue("ticket")` instead of a number. `pnpm video:voice <lesson>` makes several takes of each line with local Voicebox, keeps the one that best matches the script, and writes `assets/cues.js`, `captions.vtt` and the clips in `index.html`. Change a line, run it again, and the film retimes itself.
+   - `sound.json` is the music and effects plan, placed by the same cues. `STABLE_AUDIO_DIR=<checkout> pnpm video:music <lesson>` makes the sounds with local Stable Audio 3. Every effect needs a visible cause.
+   - Audio files are not in git. Back up `assets/audio/` with the rendered video, because a new take never sounds the same.
+   - **Licence:** Stable Audio 3 uses the [Stability AI Community License](https://stability.ai/community-license-agreement). Commercial use is free under US$1M in annual revenue but needs registration with Stability AI. You own what you generate. Read the current terms before a commercial release.
+4. **Verify before rendering:**
    ```bash
    pnpm video:check modules/<track>/<module>/lessons/<lesson>/video
    pnpm video:snapshot modules/<track>/<module>/lessons/<lesson>/video --at 2,8,14
    pnpm video:preview modules/<track>/<module>/lessons/<lesson>/video
    ```
-4. **Render when approved:**
+5. **Render when approved:**
    ```bash
    npx --yes hyperframes render modules/<track>/<module>/lessons/<lesson>/video --quality delivery -o out.mp4
    ```
    *(Rendered `.mp4` files are `.gitignore`d by default; distribute via releases or object storage.)*
+6. **Check the rendered file, not only the preview.** Look at frames taken from the MP4 (fonts can differ from snapshots), transcribe it against `narration.json`, and measure it: −16 to −14 LUFS, true peak at or below −1 dB.
 
 ### Step 5: Validate & Update Course Status
-Update `status` in `lesson.yaml` and the corresponding `courses/*/course.yaml` entries (`planned` → `drafting` → `in_review` → `published`), then run:
+Update `status` across `lesson.yaml` and every matching `courses/*/course.yaml` entry in one command (`planned` → `drafting` → `in_review` → `published`), then validate:
 
 ```bash
+pnpm lesson:status core/01-ai-native-mindset/01-probabilistic-vs-deterministic in_review
+# Or update a whole module at once:
+pnpm lesson:status core/01-ai-native-mindset published
+
 pnpm validate
 pnpm status
 ```
+
+`pnpm validate` checks JSON schemas, deliverable files, relative asset links inside `slides/index.html`, `course.yaml` ↔ `lesson.yaml` status parity, and synced `tokens.css` across both the template and every lesson's `video/` project.
 
 The website shows a lesson once its status in `course.yaml` **and** `lesson.yaml` is `published`. After uploading a video to YouTube, add its id to `lesson.yaml` as `youtube_id` and the lesson page embeds it. See [website/README.md](../../website/README.md).

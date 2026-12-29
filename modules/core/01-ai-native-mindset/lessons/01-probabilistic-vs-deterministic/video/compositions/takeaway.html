@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #tk-stage { background: #141416; }
+    /* Same place and size as the last frame of "limit" */
+    #tk-mark { left: 580px; top: 160px; width: 760px; height: 760px; }
+    #tk-frame { position: absolute; inset: 0; border-radius: 106px; border: 16px solid #2fb4ec; }
+    #tk-circle { overflow: visible; position: absolute; left: 120px; top: 120px; width: 520px; height: 520px; }
+    .tk-line { left: 120px; font-size: 150px; font-weight: 700; letter-spacing: -0.052em; line-height: 1; color: #f5f5f7; white-space: nowrap; }
+    .tk-line span { display: inline-block; }
+    #tk-next { left: 124px; top: 850px; font-size: 44px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.35; color: #bdbdc4; }
+    #tk-next b { font-weight: 600; color: #f5f5f7; }
+  </style>
+  <div id="root" data-composition-id="takeaway" data-width="1920" data-height="1080">
+    <div class="stage" id="tk-stage">
+      <div id="tk-mark" class="abs">
+        <div id="tk-frame"></div>
+        <svg id="tk-circle" viewBox="0 0 440 440"><circle id="tk-ring" cx="220" cy="220" r="210" fill="#271f3f" stroke="#a78bfa" stroke-width="11" stroke-dasharray="30 24" stroke-linecap="round" /></svg>
+      </div>
+      <div class="abs tk-line" id="tk-a" style="top: 330px"><span>Let</span> <span>the</span> <span>model</span><br /><span id="tk-read" style="color: #c0abfc">read.</span></div>
+      <div class="abs tk-line" id="tk-b" style="top: 330px"></div>
+      <div id="tk-next" class="abs">Next lesson<br /><b>Latency, Token &amp; Reliability Budgets</b></div>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("takeaway");
+      const E = film.ease;
+      document.querySelector("#tk-a").innerHTML = `<span>Let the model</span> <span id="tk-read" style="color:#c0abfc">read.</span>`;
+      document.querySelector("#tk-b").innerHTML = `<span>Let code</span> <span id="tk-decide" style="color:#6ccbf3">decide.</span>`;
+      tl.set("#tk-a", { y: 0 }, 0);
+      tl.set("#tk-b", { y: 190 }, 0);
+      tl.fromTo("#tk-ring", { rotation: 100, svgOrigin: "220 220" }, { rotation: 220, duration: 14, ease: "none" }, 0);
+      tl.to("#tk-mark", { x: 670, scale: 0.54, duration: 0.8, ease: E.move }, 0.05);
+      const word = (sel, at) => tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, at);
+      word("#tk-a span:first-child", cue("line1", -0.05));
+      word("#tk-read", cue("read", -0.08));
+      word("#tk-b span:first-child", cue("read", 0.55) < cue("decide", -0.3) ? cue("decide", -0.65) : cue("decide", -0.4));
+      word("#tk-decide", cue("decide", -0.08));
+      // Each half of the mark answers its line
+      tl.fromTo("#tk-circle", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.12, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }, cue("read"));
+      tl.to("#tk-frame", { boxShadow: "0 0 0 18px #2fb4ec", duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }, cue("decide"));
+      tl.fromTo("#tk-next", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: E.enter }, cue("next", -0.05));
+      tl.to({}, { duration: 0.01 }, end - 0.01);
+      window.__timelines["takeaway"] = tl;
+    }
+  </script>
+</template>

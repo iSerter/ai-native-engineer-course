@@ -1,0 +1,49 @@
+{
+  "music": {
+    "prompt": "Minimal warm underscore for a calm documentary, 90 BPM, soft felt piano pulse, muted plucked synth, gentle round bass, light brushed percussion, sparse, steady, curious, instrumental, no vocals, clean mix",
+    "seconds": 175,
+    "seed": 42,
+    "under": 0.2,
+    "open": 0.42,
+    "gap": 1.1,
+    "fadeIn": 0.3,
+    "fadeOut": 2.6,
+    "moments": [
+      { "from": "receipt.broke-0.2", "to": "receipt.end-0.1", "v": 0.05 },
+      { "from": "prompt.decision-0.1", "to": "prompt.voiceEnd", "v": 0.06 }
+    ]
+  },
+  "effects": {
+    "stamp": { "prompt": "single heavy rubber stamp thump on paper on a wooden desk, close microphone, dry", "seconds": 3, "seed": 3, "keep": 0.7 },
+    "tick": { "prompt": "single short soft mechanical counter click, dry, close microphone", "seconds": 2, "seed": 5, "keep": 0.25 },
+    "paper": { "prompt": "single quick paper sheet slide across a desk, short whoosh, dry foley", "seconds": 3, "seed": 8, "keep": 0.6, "attack": 0.12 },
+    "suck": { "prompt": "short soft reverse whoosh ending abruptly, clean, no reverb tail", "seconds": 3, "seed": 11, "keep": 0.8, "attack": 0.35 },
+    "wrong": { "prompt": "single low muted wooden thud, dull, short, dry, tense", "seconds": 3, "seed": 13, "keep": 0.7 },
+    "deal": { "prompt": "deck of playing cards riffle shuffle, fast flutter, dry close microphone", "seconds": 4, "seed": 17, "keep": 2.6, "attack": 0.1 },
+    "flip": { "prompt": "single wooden tile flipping over and clicking into place, crisp, dry", "seconds": 2, "seed": 19, "keep": 0.45 },
+    "snap": { "prompt": "single clean latch click, small metal lock closing, crisp, dry", "seconds": 2, "seed": 23, "keep": 0.45 },
+    "wall": { "prompt": "many small cards hitting a solid board one after another, soft patter, dry foley", "seconds": 4, "seed": 29, "keep": 2.4, "attack": 0.1 },
+    "close": { "prompt": "single deep soft vault door closing thump, short, controlled low end, dry", "seconds": 3, "seed": 31, "keep": 1.0 }
+  },
+  "hits": [
+    { "at": "receipt.start+0.95", "effect": "stamp", "volume": 0.6 },
+    { "at": "receipt.line2+0.15", "effect": "paper", "volume": 0.28 },
+    { "at": "receipt.fortyseven+0.7", "effect": "wrong", "volume": 0.42 },
+    { "at": "prompt.ask-0.15", "effect": "suck", "volume": 0.32 },
+    { "at": "prompt.shape", "effect": "snap", "volume": 0.34 },
+    { "at": "prompt.decision", "effect": "wrong", "volume": 0.42 },
+    { "at": "again.no1", "effect": "flip", "volume": 0.3 },
+    { "at": "again.no2", "effect": "flip", "volume": 0.3 },
+    { "at": "again.yes", "effect": "wrong", "volume": 0.4 },
+    { "at": "again.hundred-0.3", "effect": "deal", "volume": 0.34 },
+    { "at": "rules.own-code+0.2", "effect": "snap", "volume": 0.36 },
+    { "at": "rules.days-code+0.2", "effect": "snap", "volume": 0.36 },
+    { "at": "rules.cap-code+0.2", "effect": "snap", "volume": 0.36 },
+    { "at": "read.reason+0.35", "effect": "flip", "volume": 0.28 },
+    { "at": "read.check+0.75", "effect": "snap", "volume": 0.38 },
+    { "at": "hundred.run+0.3", "effect": "wall", "volume": 0.34 },
+    { "at": "hundred.refunded+0.13", "effect": "stamp", "volume": 0.6 },
+    { "at": "limit.line2+0.95", "effect": "close", "volume": 0.42 },
+    { "at": "limit.wrong+0.15", "effect": "wrong", "volume": 0.34 }
+  ]
+}

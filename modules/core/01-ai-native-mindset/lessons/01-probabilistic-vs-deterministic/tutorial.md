@@ -4,139 +4,146 @@
 
 ## Why This Matters
 
-Most production bugs in AI features happen because engineers call an LLM the same way they call a database or a REST service. A SQL query either returns the exact row or raises a typed error. A language model samples from a probability distribution: given the same prompt twice, it can return valid JSON on Monday and a polite paragraph on Tuesday.
+A support service refunded $89.00 this morning for a desk lamp with a cracked shade, order #1042. The store refunds damaged items for 30 days. This lamp was delivered 47 days ago.
 
-Imagine an e-commerce support service that processes refund tickets. A customer writes:
-
-> "My desk lamp arrived with a cracked shade — order #1042. Can I get a refund?"
-
-If you hand that message, the customer's order history, and your refund policy to a single prompt and tell the model *"decide whether to refund and return JSON"*, the prototype works ten times in a row. Then on request eleven, the model returns:
+Nothing broke. There was no exception, no failed request and no alert. The code that approved it was one prompt:
 
 ```text
-Sure! Order #1042 was delivered 6 days ago and the shade arrived cracked, so it qualifies for a full refund.
+You handle refunds for our store. Approve a refund only if:
+- the customer owns the order
+- the order was delivered in the last 30 days
+- the total is under $200
+- the item arrived damaged
+
+Order: #1042, desk lamp, $89.00, delivered 47 days ago
+Message: "My desk lamp arrived last month and the shade came cracked.
+Support told me it would be fine. Can I get a refund?"
+
+Reply as JSON: { "approve": true or false }
 ```
 
-The answer is polite and accurate—and the downstream `JSON.parse()` call still throws an exception. Worse, even when the JSON parses, nothing stopped the model from misreading a 30-day return window or approving a refund for an order that belongs to another user.
+The model replied `{ "approve": true }`. That is valid JSON, it matches the schema, and it is the wrong decision.
+
+Most providers can now hold a reply to a JSON Schema, which solves a real problem: your parser rarely sees surprises. But a schema describes the shape of an answer, not whether the answer is right. OpenAI's guide says your application still has to [validate any business rules that the schema does not express](https://developers.openai.com/api/docs/guides/structured-outputs.md).
 
 ---
 
 ## Mental Model
 
-Build AI features as a **split pipeline**: deterministic code forms the rails, and the LLM sits inside one small, schema-checked island.
+Send the same ticket again and you may get a different answer. Send it a hundred times and you get a spread.
 
-```text
-┌──────────────────────────── Deterministic Rails (Code) ────────────────────────────┐
-│                                                                                    │
-│  [Auth & SQL Lookup] ──▶ ╭─── Probabilistic Island (LLM) ───╮ ──▶ [Schema & Gate] │ ──▶ [Refund / Handoff]
-│  order + policy rules    │  Read messy text, extract JSON   │     validate + check │     idempotent action
-│                          ╰──────────────────────────────────╯                      │
-└────────────────────────────────────────────────────────────────────────────────────┘
-```
+![One refund ticket sent a hundred times to the same prompt. Most replies refuse the refund and some approve it. The spread is illustrative.](./figures/run-it-again.svg)
 
-- **Deterministic rails (solid blue):** Authentication, ownership checks, database queries, date arithmetic, schema validation, branching logic, and side effects. Same input, same result, every time.
-- **Probabilistic island (dashed violet):** Only the slice of work that requires interpreting unstructured language—classifying intent, extracting structured fields, or drafting human-readable text.
+This is the difference that matters:
 
-### When NOT to Use an LLM
+- **Deterministic code** looks an answer up or works it out. The same input gives the same output, so one test tells you how it behaves.
+- **A probabilistic model** samples an answer. The same input can give different outputs, so one good reply tells you very little about the next one.
 
-Before adding a model call to any request path, test whether ordinary code already solves the sub-problem:
+Setting the temperature to 0 narrows the spread, but it doesn't make the answer correct. A model can be wrong the same way every time, and rewording the message can still change the result.
 
-| Sub-problem | Use deterministic code | Use a probabilistic model |
+So for each thing you ask of a model, ask one question first: **could code decide this?**
+
+| Line in the prompt | Could code decide it? | Where it belongs |
 | :--- | :--- | :--- |
-| **Authorization & policy** | Check JWT claims, order ownership, 30-day window, and dollar caps in code and SQL. | Never ask a prompt to enforce permissions or financial limits. |
-| **Exact lookups & arithmetic** | Query order status, compute tax or totals, match exact SKUs or regex patterns. | Models approximate math and hallucinate IDs under pressure. |
-| **Ambiguous natural language** | Brittle keyword lists break on phrasing like *"came in pieces"* or *"broken out of the box"*. | Classify intent, map free text to an enum, or extract fields into a [JSON Schema](https://json-schema.org/draft/2020-12/json-schema-core). |
+| The customer owns the order | Yes, compare two IDs | SQL |
+| Delivered in the last 30 days | Yes, compare two dates | SQL |
+| The total is under $200 | Yes, compare two numbers | SQL |
+| The item arrived damaged | No, it is written in the customer's own words | Model |
 
-If a rule can be expressed as a SQL `WHERE` clause, an `if` statement, or a regular expression, keep it out of the prompt. It will be faster, cheaper, testable with unit tests, and 100% reproducible.
+![Three rules leave the prompt and become conditions in a SQL query. One question stays with the model: why is the customer writing?](./figures/rules-to-code.svg)
+
+Three of the four rules never needed a model. The fourth does: customers write "came in pieces", "the shade is cracked" and "it's in bits", and no `WHERE` clause can read all of those.
 
 ---
 
 ## Worked Example
 
-Let's refactor the refund triage service for `order_1042` into deterministic rails around one bounded model call.
+Here is the same refund service with each decision in its place.
 
-### 1. Deterministic Rails: Load Facts and Policy First
-
-Never let the model guess whether an order is eligible. Compute eligibility in SQL before the model ever runs:
+### 1. Code decides what it can
 
 ```sql
 SELECT
-  id,
   amount_cents,
-  status,
   (
     status = 'delivered'
     AND refunded_at IS NULL
     AND delivered_at >= NOW() - INTERVAL '30 days'
-    AND amount_cents <= 20000
-  ) AS auto_eligible
+    AND amount_cents < 20000
+  ) AS auto_refundable
 FROM orders
-WHERE id = 'order_1042'
-  AND customer_id = :authenticated_user_id;
+WHERE id = :order_id
+  AND customer_id = :user_id;
 ```
 
-If no row returns, fail closed with `404`—the model is never called. If `auto_eligible` is `false`, route straight to the standard support queue without spending tokens on an auto-refund path.
+No row means this customer has no such order, so the service returns "not found". For order #1042, `auto_refundable` is `false`: 47 days is more than 30. The ticket goes to a person, and the model is never called.
 
-### 2. Probabilistic Island: Extract Only What Code Cannot Parse
+### 2. The model reads what code can't
 
-The only ambiguous part of the request is the customer's free-text message. Narrow the model's job to returning a strict JSON contract:
+Order #1043 is the same lamp, delivered 6 days ago, so it passes the query. Now there is something worth asking a model: why is this customer writing?
 
 ```json
 {
   "type": "object",
-  "required": ["reason", "item_damaged", "confidence"],
-  "additionalProperties": false,
   "properties": {
-    "reason": { "enum": ["damaged", "late", "wrong_item", "other"] },
-    "item_damaged": { "type": "boolean" },
-    "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
-  }
+    "reason": {
+      "enum": ["damaged", "late", "wrong_item", "changed_mind", "unclear"]
+    },
+    "evidence": { "type": "string" }
+  },
+  "required": ["reason", "evidence"],
+  "additionalProperties": false
 }
 ```
 
-For `"My desk lamp arrived with a cracked shade — order #1042. Can I get a refund?"`, the model returns:
+There is no `approve` field. The model isn't asked to decide anything, so it can't. `unclear` gives it an honest way out, and `evidence` asks for the customer's exact words:
 
 ```json
-{
-  "reason": "damaged",
-  "item_damaged": true,
-  "confidence": 0.94
-}
+{ "reason": "damaged", "evidence": "the shade came cracked" }
 ```
 
-### 3. Deterministic Gate: Validate, Decide, and Act
-
-Your code validates the payload against the schema, applies the business threshold, and triggers the side effect—or hands off cleanly to a human agent:
+### 3. Code checks the reading, then acts
 
 ```text
-function handle_refund_ticket(user_id, order_id, message):
-  order = query_order_with_policy(user_id, order_id)     // SQL rail
-  if order is null: return error(404)
-  if not order.auto_eligible: return route_to_human(order_id, "ineligible")
+function handle_refund(user_id, order_id, message):
+  order = query_order(user_id, order_id)
+  if order is none:
+    return not_found()
+  if not order.auto_refundable:
+    return send_to_person("outside policy")
 
-  raw = call_model(extract_prompt(message), schema = TicketExtraction)
-  extraction = validate_schema(raw, TicketExtraction)    // deterministic gate
-  if extraction is invalid:
-    return route_to_human(order_id, "invalid_model_output")
+  reply = call_model(read_prompt, message, schema = RefundReason)
+  if not matches_schema(reply):
+    return send_to_person("no usable reply")
+  if not quote_in(reply.evidence, message):
+    return send_to_person("quote not found")
 
-  if extraction.reason == "damaged" and extraction.confidence >= 0.85:
-    return issue_refund(order.id, order.amount_cents)    // action layer
-  else:
-    return route_to_human(order_id, "low_confidence_or_non_damage")
+  if reply.reason == "damaged":
+    return issue_refund(order_id, order.amount_cents)
+  return send_to_person(reply.reason)
 ```
 
-Notice what the model **never** touches: database credentials, refund policy thresholds, dollar amounts, or the payment API. Even if the model returns nonsense or gets tricked by hostile text in the ticket, the worst possible outcome is routing the ticket to a human reviewer.
+`quote_in` ignores case and spacing, and rejects quotes shorter than two words. The schema check stays even with structured outputs, because a [refusal or a reply cut off by the token limit](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting) might not match your schema.
+
+![The finished service. A query checks the order, the model reads the message, code checks the quote, then the refund is issued. Every check can send the ticket to a person instead.](./figures/pipeline.svg)
+
+Run order #1042 through this a hundred times and it stops at the same line a hundred times.
+
+### What can still go wrong
+
+The model can still misread a message, and a customer can still say something untrue. The quote check catches invented evidence, not a wrong interpretation. What changed is the cost of a mistake. Before, one bad reply could refund any order. Now the worst case is one refund, under $200, on a recent order that this customer really owns. The model can be wrong, and your code decides how wrong.
 
 ---
 
 ## Common Pitfalls
 
-- **Hiding policy rules inside a system prompt.** Writing *"Only approve refunds under $200 within 30 days"* in English turns a hard financial rule into a polite suggestion. Enforce thresholds in SQL and code.
-- **Letting the model parse IDs or compute totals.** Extract `order_id` from structured request parameters (or validate any extracted ID against the authenticated user's orders in the database) rather than trusting raw model text.
-- **Treating schema failure as a crash instead of a state.** Because model output is probabilistic, invalid JSON or low confidence is an expected branch—always wire a deterministic fallback such as a bounded retry or human queue.
-- **Reaching for an LLM when a regex or lookup table suffices.** Every unnecessary model call adds hundreds of milliseconds of latency, ongoing token cost, and non-deterministic failure modes.
+- **Writing a rule in the prompt and calling it enforced.** "Only approve orders under $200" is a request. `amount_cents < 20000` is a rule. If breaking it costs money or leaks data, it belongs in code.
+- **Asking the model how sure it is.** A field like `"confidence": 0.94` is more generated text. Models [tend to be overconfident](https://arxiv.org/abs/2306.13063) when they state their own confidence. Ask for evidence that code can check.
+- **Testing once.** One correct reply shows that a correct reply is possible. Run the same input many times and count.
+- **Treating a bad reply as a crash.** Refusals, cut-off replies and failed checks are normal events. Give each one a route, such as a person or a single retry.
 
 ---
 
 ## Key Takeaway
 
-> **Put deterministic code on the rails and keep the model inside a small, schema-checked island.**
+> **Let the model read. Let code decide.**

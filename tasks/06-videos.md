@@ -8,8 +8,10 @@ One 1–5 minute explainer per lesson, uploaded to YouTube. The three courses ne
 
 ## Decide with the first video
 
-- [ ] **Voice:** Ilyas, a generated voice, or silent with on-screen text. Suggestion: narrated, because three minutes of silent text is hard to follow. Your own voice builds the most trust; a generated one is much easier to correct when a library changes.
-- [ ] **Music and sound effects:** which, if any, and under what licence.
+- [x] **Voice:** Ilyas's cloned voice, `Ilyas-Speaking-English`, from local Voicebox. `pnpm video:voice` reads the script from `video/narration.json`, looks the voice up by name and keeps the best of several takes of each line.
+- [ ] **A clearer voice clone.** The current one comes from one short sample. Ilyas will record a longer one. Then regenerate the pilot video's voice and render it again before it is published.
+- [x] **Music and sound effects:** Both, from local Stable Audio 3 with `pnpm video:music`, planned in `video/sound.json`. A quiet bed that ducks under the voice, and effects only where something visible causes them. Commercial use needs registration with Stability AI first.
+- [ ] **Backup:** choose where rendered videos and `video/assets/audio/` are kept, since neither is in git.
 - [ ] **YouTube:** channel, playlists (one per course), title format and thumbnail template.
 - [ ] **Lab videos:** motion graphics suit concepts. Labs may work better as code walkthroughs or screen recordings.
 
@@ -22,8 +24,8 @@ Only start a video when its tutorial and slides are approved. Changing a script 
 
 ## For each video
 
-- [ ] `video/SPEC.md` with the shot sheet and script, based on the speaker notes
-- [ ] Scenes built from the lesson's own diagram, matching its slides
+- [ ] `video/SPEC.md` with the storyline and shot sheet, and the script in `video/narration.json`
+- [ ] Designed as a film in its own right, not an animated copy of the slides: same idea, example, colours and takeaway, but its own storyline, pictures and motion
 - [ ] `pnpm video:check` has no errors, and snapshots have been looked at
 - [ ] Ilyas has approved the preview
 - [ ] Rendered, watched from start to finish, and uploaded with captions

@@ -5,7 +5,7 @@ import { renderTutorial } from "@/lib/markdown";
 import { REPO_URL } from "@/lib/site";
 
 export async function LessonPage({ course, lesson }: { course: Course; lesson: CourseLesson }) {
-  const { summary, tutorial, deck, youtubeId, lab } = getLesson(lesson.ref);
+  const { summary, dir, tutorial, deck, youtubeId, lab } = getLesson(lesson.ref);
   const mod = course.modules.find((m) => m.lessons.includes(lesson))!;
   const ready = allLessons(course).filter(isVisible);
   const index = ready.indexOf(lesson);
@@ -38,7 +38,7 @@ export async function LessonPage({ course, lesson }: { course: Course; lesson: C
         </div>
       )}
       {deck && <Deck path={deck} title={lesson.title} />}
-      {tutorial && <div className="prose" dangerouslySetInnerHTML={{ __html: await renderTutorial(tutorial) }} />}
+      {tutorial && <div className="prose" dangerouslySetInnerHTML={{ __html: await renderTutorial(tutorial, dir) }} />}
       {lab && (
         <p className="lab">
           This lesson has a lab. <a href={`${REPO_URL}/tree/main/${lab}`}>Get the starter code</a>

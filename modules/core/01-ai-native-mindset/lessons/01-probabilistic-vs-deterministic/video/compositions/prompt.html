@@ -1,0 +1,81 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #pr-stage { background: #141416; color: #f5f5f7; }
+    #pr-page { left: 120px; top: 66px; width: 1680px; font-size: 45px; line-height: 66px; white-space: pre; color: #f5f5f7; transform-origin: 0 0; }
+    .pr-l { position: relative; height: 66px; }
+    .pr-gap { height: 40px; }
+    .pr-block { position: relative; }
+    .pr-mark { position: absolute; inset: -10px -28px; border-radius: 18px; }
+    .pr-tag { position: absolute; right: -8px; top: 50%; margin-top: -30px; font-family: var(--ane-font-body); font-size: 44px; font-weight: 600; line-height: 60px; letter-spacing: -0.02em; }
+    .pr-dim { color: #98989f; }
+
+    #pr-model { left: 660px; top: 240px; width: 600px; height: 600px; }
+    #pr-model .ring { position: absolute; inset: 0; }
+    #pr-ask { left: 0; top: 500px; width: 1920px; text-align: center; font-size: 84px; font-weight: 650; letter-spacing: -0.035em; line-height: 1; }
+
+    #pr-json { left: 0; top: 330px; width: 1920px; text-align: center; font-size: 138px; font-weight: 600; line-height: 1.2; white-space: pre; letter-spacing: -0.05em; }
+    #pr-json span { display: inline-block; }
+    #pr-frame { left: 150px; top: 270px; width: 1620px; height: 290px; border: 7px solid #2fb4ec; border-radius: 40px; }
+    .pr-verdict { left: 0; top: 640px; width: 1920px; text-align: center; font-size: 84px; font-weight: 650; letter-spacing: -0.035em; line-height: 1.1; }
+    #pr-why { left: 0; top: 760px; width: 1920px; text-align: center; font-size: 50px; font-weight: 500; letter-spacing: -0.02em; color: #bdbdc4; }
+  </style>
+  <div id="root" data-composition-id="prompt" data-width="1920" data-height="1080">
+    <div class="stage" id="pr-stage" data-theme="ink">
+      <div id="pr-page" class="abs mono"><div class="pr-l pr-type">You handle refunds for our store.</div><div class="pr-gap" style="height: 24px"></div><div class="pr-block" id="pr-rules"><i class="pr-mark" style="border: 4px dashed #a78bfa; background: rgba(139, 92, 246, 0.16)"></i><div class="pr-l pr-type">Approve a refund only if:</div><div class="pr-l pr-type">- the customer owns the order</div><div class="pr-l pr-type">- it was delivered in the last 30 days</div><div class="pr-l pr-type">- the total is under $200</div><div class="pr-l pr-type">- the item arrived damaged</div><b class="pr-tag" style="color: #c0abfc">The rules</b></div><div class="pr-gap"></div><div class="pr-block" id="pr-order"><i class="pr-mark" style="border: 4px solid #2cc4b1; background: rgba(44, 196, 177, 0.13)"></i><div class="pr-l pr-type">Order: #1042, desk lamp, $89.00, day 47</div><b class="pr-tag" style="color: #66d9ca">The order</b></div><div class="pr-gap"></div><div class="pr-block" id="pr-ticket"><i class="pr-mark" style="border: 4px solid #2cc4b1; background: rgba(44, 196, 177, 0.13)"></i><div class="pr-l pr-type">Message: "My desk lamp arrived last month</div><div class="pr-l pr-type">and the shade came cracked. Support told</div><div class="pr-l pr-type">me it would be fine. Can I get a refund?"</div><b class="pr-tag" style="color: #66d9ca">The ticket</b></div><div class="pr-gap"></div><div class="pr-l pr-type">Reply as JSON: { "approve": true or false }</div></div>
+
+      <div id="pr-model" class="abs">
+        <svg class="ring" viewBox="0 0 600 600"><circle id="pr-ring" cx="300" cy="300" r="280" fill="#271f3f" stroke="#a78bfa" stroke-width="9" stroke-dasharray="30 24" stroke-linecap="round" /></svg>
+      </div>
+      <div id="pr-ask" class="abs">Should we refund?</div>
+
+      <div id="pr-frame" class="abs"></div>
+      <div id="pr-json" class="abs mono"><span>{ "approve": </span><span id="pr-true" data-layout-allow-overlap>true</span><span> }</span></div>
+      <div id="pr-v1" class="abs pr-verdict" style="color: #6ccbf3">Right shape</div>
+      <div id="pr-v2" class="abs pr-verdict" style="color: #f8979c">Wrong decision</div>
+      <div id="pr-why" class="abs">Day 47 of a 30-day policy</div>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("prompt");
+      const E = film.ease;
+      // The prompt prints line by line, then the camera drifts nowhere: it has to be read
+      tl.fromTo(".pr-type", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.28, ease: "none", stagger: 0.075 }, 0.05);
+      for (const [id, name] of [["#pr-ticket", "ticket"], ["#pr-order", "order"], ["#pr-rules", "rules"]]) {
+        const t = cue(name, -0.12);
+        tl.fromTo(`${id} .pr-mark`, { opacity: 0, scaleX: 0.97 }, { opacity: 1, scaleX: 1, duration: 0.3, ease: E.enter }, t);
+        tl.fromTo(`${id} .pr-tag`, { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.4, ease: E.enter }, t);
+      }
+      // Everything is swallowed by the model
+      const m = cue("ask", -0.75);
+      tl.to("#pr-page", { scale: 0.04, x: 830, y: 470, duration: 0.6, ease: "power3.in" }, m);
+      tl.to("#pr-page", { opacity: 0, duration: 0.12, ease: "none" }, m + 0.5);
+      tl.fromTo("#pr-model", { scale: 0, opacity: 0 }, { scale: 1.5, opacity: 1, duration: 0.7, ease: E.enter }, m + 0.35);
+      tl.fromTo("#pr-ring", { rotation: 0, svgOrigin: "300 300" }, { rotation: 70, duration: 6, ease: "none" }, m + 0.35);
+      tl.fromTo("#pr-ask", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "none" }, cue("ask", -0.05));
+
+      // The reply bursts out of it
+      const j = cue("json", -0.3);
+      tl.to("#pr-ask", { opacity: 0, duration: 0.12, ease: "none" }, j - 0.12);
+      tl.to("#pr-model", { scale: 5, opacity: 0, duration: 0.45, ease: "power2.in" }, j - 0.12);
+      tl.fromTo("#pr-json", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: E.enter }, j + 0.1);
+
+      const s = cue("shape", -0.1);
+      tl.fromTo("#pr-frame", { scaleX: 1.12, scaleY: 1.5, opacity: 0 }, { scaleX: 1, scaleY: 1, opacity: 1, duration: 0.38, ease: E.enter }, s);
+      tl.fromTo("#pr-v1", { clipPath: "inset(0 50% 0 50%)" }, { clipPath: "inset(0 0% 0 0%)", duration: 0.4, ease: E.enter }, s + 0.12);
+
+      const d = cue("decision", -0.05);
+      tl.to("#pr-v1", { y: -60, opacity: 0, duration: 0.2, ease: E.exit }, d - 0.05);
+      tl.to("#pr-frame", { opacity: 0.25, duration: 0.3, ease: "none" }, d);
+      tl.fromTo("#pr-true", { color: "#f5f5f7", scale: 1 }, { color: "#f2696f", scale: 1.15, duration: 0.35, ease: E.land }, d);
+      tl.fromTo("#pr-v2", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: E.enter }, d + 0.1);
+      tl.fromTo("#pr-why", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, d + 0.4);
+
+      // The reply shrinks to the size of a card; the next scene deals it
+      tl.to("#pr-v2, #pr-why, #pr-frame", { opacity: 0, duration: 0.16, ease: "none" }, end - 0.42);
+      tl.to("#pr-json", { scale: 0.1, y: 130, opacity: 0, duration: 0.4, ease: E.exit }, end - 0.4);
+      window.__timelines["prompt"] = tl;
+    }
+  </script>
+</template>
