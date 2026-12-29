@@ -535,6 +535,8 @@ li::marker {
   --shiki-token-string-expression: var(--ane-syntax-string);
   --shiki-token-constant: var(--ane-syntax-number);
   --shiki-token-comment: var(--ane-syntax-comment);
+  --shiki-token-inserted: var(--ane-syntax-string);
+  --shiki-token-deleted: var(--ane-syntax-removed);
   --shiki-token-function: var(--ane-syntax-plain);
   --shiki-token-parameter: var(--ane-syntax-plain);
   --shiki-token-punctuation: var(--ane-syntax-plain);

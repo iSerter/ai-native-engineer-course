@@ -75,6 +75,7 @@
   --ane-syntax-string: #A9D3A4;
   --ane-syntax-number: #E0C795;
   --ane-syntax-comment: #98989F;
+  --ane-syntax-removed: #F2A6A1;
 
   /* Type (px values are for the 1920x1080 canvas) */
   --ane-font-display: "Inter", sans-serif;
