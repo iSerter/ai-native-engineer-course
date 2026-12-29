@@ -1,0 +1,20 @@
+id: core/11-observability-cost-control/02-debugging-multi-turn-agent-traces
+title: "Debugging Multi-Turn Traces vs. Single-Span Latency"
+track: core
+kind: concept
+duration_target_sec: 180
+status: in_review
+summary: No model call failed or took very long, but the whole request used 77,451 tokens. Read the trace with two questions, what
+  was done twice and what was carried along, and fix the tools.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - observability
+  - tracing
+  - agents
+prerequisites:
+  - core/11-observability-cost-control/01-opentelemetry-genai-conventions
+  - core/04-tool-calling-execution/03-recoverable-errors-and-dry-runs

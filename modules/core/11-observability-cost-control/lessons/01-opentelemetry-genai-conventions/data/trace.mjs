@@ -16,6 +16,8 @@ import { join } from "node:path";
 export const requests = JSON.parse(readFileSync(join(import.meta.dirname, "steps.json"), "utf8"));
 const MODEL = "claude-haiku-5-5";
 const hex = (text, length) => createHash("sha256").update(text).digest("hex").slice(0, length);
+/** Arguments can hold personal data, so they are off by default. These two tools only get an order number or an item. */
+const SAFE_ARGUMENTS = ["list_orders", "delivery_status"];
 /** Anthropic counts cached tokens apart. The conventions want all of them in one number. */
 export const tokens_in = (step) => step.in + step.cache_read + step.cache_write;
 
@@ -40,7 +42,7 @@ export function to_spans(request) {
       ...(step.cache_write && { "gen_ai.usage.cache_write.input_tokens": step.cache_write }),
       "gen_ai.usage.output_tokens": step.out,
     });
-    if (step.reply.tool) add(`execute_tool ${step.reply.tool}`, step.tool_ms, { "gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": step.reply.tool, "app.order.id": step.reply.arguments?.order_id });
+    if (step.reply.tool) add(`execute_tool ${step.reply.tool}`, step.tool_ms, { "gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": step.reply.tool, ...(SAFE_ARGUMENTS.includes(step.reply.tool) && { "gen_ai.tool.call.arguments": JSON.stringify(step.reply.arguments ?? {}) }) });
   }
   const chats = spans.filter((span) => span.attributes["gen_ai.operation.name"] === "chat");
   const sum = (key) => chats.reduce((total, span) => total + span.attributes[key], 0);
@@ -69,6 +71,6 @@ if (process.argv[1] === import.meta.filename) {
 
   const hotel = day.find(([root]) => root.attributes["user.id"] === "31");
   console.log("\nWhat happened in it?");
-  for (const span of hotel) console.log(`  ${String(span.start_ms).padStart(5)} ms  +${String(span.duration_ms).padStart(4)} ms  ${span.parent_span_id ? "  " : ""}${span.name}${span.attributes["app.order.id"] ? ` ${span.attributes["app.order.id"]}` : ""}  ${span.attributes["gen_ai.usage.input_tokens"] ? n(span.attributes["gen_ai.usage.input_tokens"]) + " tokens in" : ""}`);
+  for (const span of hotel) console.log(`  ${String(span.start_ms).padStart(5)} ms  +${String(span.duration_ms).padStart(4)} ms  ${span.parent_span_id ? "  " : ""}${span.name}${span.attributes["gen_ai.tool.call.arguments"] ? ` ${span.attributes["gen_ai.tool.call.arguments"]}` : ""}  ${span.attributes["gen_ai.usage.input_tokens"] ? n(span.attributes["gen_ai.usage.input_tokens"]) + " tokens in" : ""}`);
   console.log(`\nIts second call, as a span:\n${JSON.stringify(hotel.filter((span) => span.name.startsWith("chat"))[1], null, 2)}`);
 }

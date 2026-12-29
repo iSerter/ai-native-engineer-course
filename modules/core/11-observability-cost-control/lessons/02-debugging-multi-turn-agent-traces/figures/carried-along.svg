@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-label="Input tokens of five model calls. The first is short. Each of the other four carries the same long list of orders.">
+<rect width="1200" height="430" rx="24" fill="#fff"/>
+<text x="30" y="63" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Look up the orders</text>
+<rect x="440" y="30" width="36.578551025707604" height="48" rx="8" fill="#F5F5F7" stroke="#6E6E73" stroke-width="3"/>
+<text x="416" y="63" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#1D1D1F" text-anchor="end" xml:space="preserve">992</text>
+<text x="30" y="129" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Ask the carrier</text>
+<rect x="440" y="96" width="36.578551025707604" height="48" rx="8" fill="#F5F5F7" stroke="#6E6E73" stroke-width="3"/>
+<rect x="476.5785510257076" y="96" width="663.8712022851207" height="48" rx="8" fill="#EAF8F5" stroke="#12A594" stroke-width="3"/>
+<text x="808.514152168268" y="129" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="600" fill="#0B7567" text-anchor="middle" xml:space="preserve">240 orders</text>
+<text x="416" y="129" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#1D1D1F" text-anchor="end" xml:space="preserve">18,996</text>
+<text x="30" y="195" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Ask the carrier again</text>
+<rect x="440" y="162" width="36.578551025707604" height="48" rx="8" fill="#F5F5F7" stroke="#6E6E73" stroke-width="3"/>
+<rect x="476.5785510257076" y="162" width="663.8712022851207" height="48" rx="8" fill="#EAF8F5" stroke="#12A594" stroke-width="3"/>
+<text x="808.514152168268" y="195" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="600" fill="#0B7567" text-anchor="middle" xml:space="preserve">240 orders</text>
+<text x="416" y="195" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#1D1D1F" text-anchor="end" xml:space="preserve">19,068</text>
+<text x="30" y="261" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Prepare the refund</text>
+<rect x="440" y="228" width="36.578551025707604" height="48" rx="8" fill="#F5F5F7" stroke="#6E6E73" stroke-width="3"/>
+<rect x="476.5785510257076" y="228" width="663.8712022851207" height="48" rx="8" fill="#EAF8F5" stroke="#12A594" stroke-width="3"/>
+<text x="808.514152168268" y="261" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="600" fill="#0B7567" text-anchor="middle" xml:space="preserve">240 orders</text>
+<text x="416" y="261" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#1D1D1F" text-anchor="end" xml:space="preserve">19,140</text>
+<text x="30" y="327" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Answer</text>
+<rect x="440" y="294" width="36.578551025707604" height="48" rx="8" fill="#F5F5F7" stroke="#6E6E73" stroke-width="3"/>
+<rect x="476.5785510257076" y="294" width="663.8712022851207" height="48" rx="8" fill="#EAF8F5" stroke="#12A594" stroke-width="3"/>
+<text x="808.514152168268" y="327" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="600" fill="#0B7567" text-anchor="middle" xml:space="preserve">240 orders</text>
+<text x="416" y="327" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#1D1D1F" text-anchor="end" xml:space="preserve">19,255</text>
+<rect x="440" y="376" width="26" height="26" rx="6" fill="#F5F5F7" stroke="#6E6E73" stroke-width="3"/>
+<text x="478" y="397" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">Instructions, message and earlier steps</text>
+<text x="416" y="397" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#55555B" text-anchor="end" xml:space="preserve">Input tokens</text>
+</svg>

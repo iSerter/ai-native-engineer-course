@@ -1,8 +1,9 @@
 id: core/11-observability-cost-control
 track: core
 title: Observability, Tracing & Cost Control
-summary: One customer's request used far more tokens than the others. Find it with
-  a trace, see why it happened, and set limits so that it can't happen again.
+summary: One customer's request used far more tokens than the others. Find it
+  with a trace, see why it happened, and set limits so that it can't happen
+  again.
 status: drafting
 learning_objectives:
   - Record each step of a request in a standard form, so that any tracing tool
@@ -12,3 +13,4 @@ learning_objectives:
     give every customer a limit.
 lessons:
   - 01-opentelemetry-genai-conventions
+  - 02-debugging-multi-turn-agent-traces

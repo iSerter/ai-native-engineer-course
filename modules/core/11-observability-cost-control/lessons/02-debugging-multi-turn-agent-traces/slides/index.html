@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Debugging Multi‑Turn Traces vs. Single‑Span Latency — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.bad, .bad { color: var(--ane-guardrail-ink); }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-text-primary); border-radius: 30px; font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bx.teal { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.gray { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .r { position: absolute; left: 120px; width: 1680px; display: grid; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { border: 0; font-size: 36px; font-weight: 400; }
+    .r.last { border-bottom: 2px solid var(--ane-border-subtle); }
+    .r .soft { font-weight: 400; }
+    .big { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .msg { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg p { font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: pre; }
+
+    .mono { font-family: var(--ane-font-mono); letter-spacing: -0.04em; }
+    .bx.violet { border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); }
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 820px; gap: 36px">
+          <p class="eyebrow">Core Architecture · Module 11, lesson 2</p>
+          <h1 style="font-size: 80px">Debugging Multi‑Turn Traces vs. Single‑Span Latency</h1>
+        </header>
+        <div class="slide-visual">
+          <p class="n " style="left: 1060px; top: 210px; width: 740px;font-size: 46px; font-weight: 600">Hotel Noord, five model calls</p><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><rect x="1060" y="310" width="120" height="50" rx="10" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="4" stroke-dasharray="12 10"/><text x="1200" y="348" font-size="38" fill="#1d1d1f">0.6 s</text><rect x="1060" y="386" width="540" height="50" rx="10" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="4" stroke-dasharray="12 10"/><text x="1620" y="424" font-size="38" fill="#1d1d1f">2.7 s</text><rect x="1060" y="462" width="160" height="50" rx="10" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="4" stroke-dasharray="12 10"/><text x="1240" y="500" font-size="38" fill="#1d1d1f">0.8 s</text><rect x="1060" y="538" width="360" height="50" rx="10" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="4" stroke-dasharray="12 10"/><text x="1440" y="576" font-size="38" fill="#1d1d1f">1.8 s</text><rect x="1060" y="614" width="540" height="50" rx="10" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="4" stroke-dasharray="12 10"/><text x="1620" y="652" font-size="38" fill="#1d1d1f">2.7 s</text></svg><p class="n " style="left: 1060px; top: 740px; width: 740px;font-size: 54px; font-weight: 700">Which one is the problem?</p>
+        </div>
+        <aside class="notes">
+          In the last lesson one query showed us where the tokens went. Hotel Noord used seventy seven thousand, more than all the others together. These are its five model calls. Two of them are the slowest of the day, but only just: another customer had a call of two and a half seconds. Which one is the problem? None of them. You have to look at the whole.
+        </aside>
+      </section>
+
+      <!-- 2. Everything again -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Each call sends everything again</h2></header>
+        <div class="slide-visual">
+          <div class="bx violet" style="left: 120px; top: 250px; width: 400px; height: 150px;font-size: 50px">Call 1</div><div class="bx gray" style="left: 560px; top: 250px; width: 290px; height: 150px;font-size: 36px">instructions,<br />message</div><div class="bx violet" style="left: 120px; top: 440px; width: 400px; height: 150px;font-size: 50px">Call 2</div><div class="bx gray" style="left: 560px; top: 440px; width: 290px; height: 150px;font-size: 36px">instructions,<br />message</div><div class="bx teal" style="left: 870px; top: 440px; width: 290px; height: 150px;font-size: 36px">result 1</div><div class="bx violet" style="left: 120px; top: 630px; width: 400px; height: 150px;font-size: 50px">Call 3</div><div class="bx gray" style="left: 560px; top: 630px; width: 290px; height: 150px;font-size: 36px">instructions,<br />message</div><div class="bx teal" style="left: 870px; top: 630px; width: 290px; height: 150px;font-size: 36px">result 1</div><div class="bx teal" style="left: 1180px; top: 630px; width: 290px; height: 150px;font-size: 36px">result 2</div><p class="n step" style="left: 120px; top: 850px; width: 1680px;font-size: 54px; font-weight: 600">A result from step 1 is paid for in every later step.</p>
+        </div>
+        <aside class="notes">
+          An agent works in turns, and the model remembers nothing between them. So each call sends everything so far again: the instructions, the message, and every tool result. That is why a single step can look fine while the whole request doesn't.
+        </aside>
+      </section>
+
+      <!-- 3. Two questions -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Read the whole trace with two questions</h2></header>
+        <div class="slide-visual">
+          <div class="bx blue" style="left: 120px; top: 280px; width: 810px; height: 420px;font-size: 88px; line-height: 1.15">What was<br />done twice?</div><div class="bx teal" style="left: 990px; top: 280px; width: 810px; height: 420px;font-size: 88px; line-height: 1.15">What was<br />carried along?</div>
+        </div>
+        <aside class="notes">
+          These two questions find most of the waste in an agent's trace. First: was the same work done twice? Second: which data came in early, and was carried along through every later call?
+        </aside>
+      </section>
+
+      <!-- 4. Done twice -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Done twice: the same tool, the same order</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 1160px 1fr"><span class="">delivery_status for one order</span><span class=""></span></div><div class="r " style="top: 306px; height: 104px; grid-template-columns: 1160px 1fr"><span class="">Customer 11</span><span class="">3 times</span></div><div class="r " style="top: 410px; height: 104px; grid-template-columns: 1160px 1fr"><span class="">Customer 15</span><span class="">3 times</span></div><div class="r " style="top: 514px; height: 104px; grid-template-columns: 1160px 1fr"><span class="">Customer 18</span><span class="">3 times</span></div><div class="r last" style="top: 618px; height: 104px; grid-template-columns: 1160px 1fr"><span class="">Hotel Noord</span><span class="">2 times</span></div><div class="msg step" style="left: 120px; top: 790px; width: 1680px; height: 140px"><p style="font-size: 46px">“Still asking the carrier. <b>Call again</b> in a moment.”</p></div>
+        </div>
+        <aside class="notes">
+          Look for the same tool with the same arguments in one trace. It isn't only the hotel. Everyone with a parcel on its way is in this list. And here is why. The tool said: call again in a moment. The model did what it was told. In four more runs of the hotel's message it asked three to five times.
+        </aside>
+      </section>
+
+      <!-- 5. Carried along -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Carried along: 240 orders, four times</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 78px; top: 235px; width: 1764px; height: 632px" viewBox="0 0 1200 430" aria-hidden="true">
+<text x="30" y="63" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Look up the orders</text>
+<rect x="440" y="30" width="36.578551025707604" height="48" rx="8" fill="#F5F5F7" stroke="#6E6E73" stroke-width="3"/>
+<text x="416" y="63" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#1D1D1F" text-anchor="end" xml:space="preserve">992</text>
+<text x="30" y="129" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Ask the carrier</text>
+<rect x="440" y="96" width="36.578551025707604" height="48" rx="8" fill="#F5F5F7" stroke="#6E6E73" stroke-width="3"/>
+<rect x="476.5785510257076" y="96" width="663.8712022851207" height="48" rx="8" fill="#EAF8F5" stroke="#12A594" stroke-width="3"/>
+<text x="808.514152168268" y="129" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="600" fill="#0B7567" text-anchor="middle" xml:space="preserve">240 orders</text>
+<text x="416" y="129" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#1D1D1F" text-anchor="end" xml:space="preserve">18,996</text>
+<text x="30" y="195" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Ask the carrier again</text>
+<rect x="440" y="162" width="36.578551025707604" height="48" rx="8" fill="#F5F5F7" stroke="#6E6E73" stroke-width="3"/>
+<rect x="476.5785510257076" y="162" width="663.8712022851207" height="48" rx="8" fill="#EAF8F5" stroke="#12A594" stroke-width="3"/>
+<text x="808.514152168268" y="195" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="600" fill="#0B7567" text-anchor="middle" xml:space="preserve">240 orders</text>
+<text x="416" y="195" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#1D1D1F" text-anchor="end" xml:space="preserve">19,068</text>
+<text x="30" y="261" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Prepare the refund</text>
+<rect x="440" y="228" width="36.578551025707604" height="48" rx="8" fill="#F5F5F7" stroke="#6E6E73" stroke-width="3"/>
+<rect x="476.5785510257076" y="228" width="663.8712022851207" height="48" rx="8" fill="#EAF8F5" stroke="#12A594" stroke-width="3"/>
+<text x="808.514152168268" y="261" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="600" fill="#0B7567" text-anchor="middle" xml:space="preserve">240 orders</text>
+<text x="416" y="261" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#1D1D1F" text-anchor="end" xml:space="preserve">19,140</text>
+<text x="30" y="327" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Answer</text>
+<rect x="440" y="294" width="36.578551025707604" height="48" rx="8" fill="#F5F5F7" stroke="#6E6E73" stroke-width="3"/>
+<rect x="476.5785510257076" y="294" width="663.8712022851207" height="48" rx="8" fill="#EAF8F5" stroke="#12A594" stroke-width="3"/>
+<text x="808.514152168268" y="327" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="600" fill="#0B7567" text-anchor="middle" xml:space="preserve">240 orders</text>
+<text x="416" y="327" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#1D1D1F" text-anchor="end" xml:space="preserve">19,255</text>
+<rect x="440" y="376" width="26" height="26" rx="6" fill="#F5F5F7" stroke="#6E6E73" stroke-width="3"/>
+<text x="478" y="397" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">Instructions, message and earlier steps</text>
+<text x="416" y="397" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#55555B" text-anchor="end" xml:space="preserve">Input tokens</text>
+</svg>
+        </div>
+        <aside class="notes">
+          Now go through the calls and look for a jump. The first call has about a thousand input tokens. The second has nineteen thousand. In between, one tool returned all two hundred and forty orders of the hotel, with every field. The list was fetched once and paid for four times. And each needless question to the carrier sends it once more.
+        </aside>
+      </section>
+
+      <!-- 6. Fix the tools -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Fix the tools, not the prompt</h2></header>
+        <div class="slide-visual">
+          <p class="n mono" style="left: 120px; top: 236px; width: 800px;font-size: 44px">list_orders</p><p class="n mono" style="left: 1000px; top: 236px; width: 800px;font-size: 44px">delivery_status</p><div class="bx red" style="left: 120px; top: 320px; width: 800px; height: 200px;font-size: 54px">all 240 orders</div><div class="bx blue" style="left: 120px; top: 600px; width: 800px; height: 250px;font-size: 52px">the 5 newest,<br />or the 5 newest desk lamps</div><div class="bx red" style="left: 1000px; top: 320px; width: 800px; height: 200px;font-size: 54px">“Call again in a moment.”</div><div class="bx blue" style="left: 1000px; top: 600px; width: 800px; height: 250px;font-size: 52px">“Don’t call again. Tell the<br />customer to look later.”</div><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M520 532V584M504 568L520 584L536 568M1400 532V584M1384 568L1400 584L1416 568" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <aside class="notes">
+          Both causes are in the tools. The list now returns the five newest orders, or the five newest with a certain item, and says how many more there are. And when the carrier doesn't answer, the tool says what to do next. That is the rule from module four.
+        </aside>
+      </section>
+
+      <!-- 7. Before and after -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>The same twelve messages again</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 1000px 380px 1fr"><span class=""></span><span class="">Before</span><span class="">After</span></div><div class="r " style="top: 306px; height: 100px; grid-template-columns: 1000px 380px 1fr"><span class="">Hotel Noord, input tokens</span><span class="">77,451</span><span class="">7,731</span></div><div class="r " style="top: 406px; height: 100px; grid-template-columns: 1000px 380px 1fr"><span class="">Customer 11, model calls</span><span class="">4</span><span class="">2</span></div><div class="r " style="top: 506px; height: 100px; grid-template-columns: 1000px 380px 1fr"><span class="">Customer 11, time</span><span class="">5.0 s</span><span class="">1.7 s</span></div><div class="r " style="top: 606px; height: 100px; grid-template-columns: 1000px 380px 1fr"><span class="">All twelve, input tokens</span><span class="">112,400</span><span class="">37,074</span></div><div class="r last" style="top: 706px; height: 100px; grid-template-columns: 1000px 380px 1fr"><span class="">Median time of a single call</span><span class="">1.0 s</span><span class="">0.9 s</span></div><p class="n step" style="left: 120px; top: 860px; width: 1680px;font-size: 50px; font-weight: 600">The median call hardly changed.</p>
+        </div>
+        <aside class="notes">
+          The hotel uses a tenth of the tokens. Customer eleven gets the answer in under two seconds. And now look at the last row. If you watch only the median time of a call, almost nothing happened. We ran the hotel's message several times. The old version used between seventy seven thousand and one hundred thirty six thousand tokens, the new one always about eight thousand.
+        </aside>
+      </section>
+
+      <!-- 8. Not the cache -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>A cache makes it cheaper, not smaller</h2></header>
+        <div class="slide-visual">
+          <div class="bx red" style="left: 120px; top: 260px; width: 810px; height: 300px;font-size: 46px; line-height: 1.5"><span><span class="big" style="font-size: 110px">$0.97</span><br />96,778 cached tokens</span></div><div class="bx blue" style="left: 990px; top: 260px; width: 810px; height: 300px;font-size: 46px; line-height: 1.5"><span><span class="big" style="font-size: 110px">$0.77</span><br />7,731 tokens, no cache</span></div><p class="n " style="left: 120px; top: 610px; width: 1680px;font-size: 42px">Input for 1,000 requests, Claude Haiku 5.5, December 2026</p><p class="n step" style="left: 120px; top: 760px; width: 1680px;font-size: 56px; font-weight: 600">And this is the cache at its best.</p>
+        </div>
+        <aside class="notes">
+          Can't the cache fix this? Claude Haiku five point five reads cached tokens at a tenth of the price. But the old request, with everything from the cache, still costs more than the new one without any cache. And this was the best case, because we had just sent the same message. The first run found nothing in the cache, and paid extra to fill it.
+        </aside>
+      </section>
+
+      <!-- 9. Your biggest customer -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Test with your biggest customer</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><rect x="120" y="330" width="14" height="130" rx="6" fill="#A1A1A8"/><rect x="120" y="580" width="1680" height="130" rx="16" fill="#E5484D"/></svg><p class="n " style="left: 170px; top: 360px; width: 1400px;font-size: 52px; font-weight: 600">Eleven customers: 1 or 2 orders each</p><p class="n " style="left: 120px; top: 500px; width: 1400px;font-size: 52px; font-weight: 600">Hotel Noord: 240 orders</p><p class="n step" style="left: 120px; top: 790px; width: 1680px;font-size: 54px; font-weight: 600">For the small ones, the tool was fine.</p>
+        </div>
+        <aside class="notes">
+          Why did nobody notice? Eleven of our twelve customers have one or two orders. For them, a tool that returns every order is fine. So put your biggest customer into the test set. And don't look at averages: sort by the total of each trace, and open the top ten.
+        </aside>
+      </section>
+
+      <!-- 10. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 72px; letter-spacing: -0.045em">When a request is slow or expensive, read the whole trace, and look for work that was done twice and for data that was carried along.</h2>
+          <p class="lead">Next: make sure that it can’t happen again</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then give one task: open the most expensive trace of last week in your own system. Which tool result is the largest, and how many later calls carried it?
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>
