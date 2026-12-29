@@ -1,0 +1,19 @@
+id: core/01-ai-native-mindset/01-probabilistic-vs-deterministic
+title: Probabilistic vs. Deterministic Design
+track: core
+kind: concept
+duration_target_sec: 180
+status: in_review
+summary: Keep permissions, lookups, and business rules in deterministic code,
+  and isolate the LLM to a small, schema-checked step for unstructured language.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - architecture
+  - reliability
+  - determinism
+  - system-design
+prerequisites: []

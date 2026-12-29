@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Probabilistic vs. Deterministic Design — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide" data-layout="title">
+        <header class="slide-head">
+          <p class="eyebrow">Core Architecture · Lesson 01</p>
+          <h1>Probabilistic vs. Deterministic Design</h1>
+          <p class="lead">Why AI features break when treated like CRUD, and where code stops and the model begins.</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 720 620" role="img" aria-label="Solid blue rails of deterministic code framing a dashed violet probabilistic model island. Multiple uncertain paths branch inside; only one schema-checked path exits.">
+            <rect class="d-solid" x="90" y="60" width="500" height="500" rx="44" />
+            <circle class="d-dashed" cx="310" cy="310" r="150" />
+            <path class="d-maybe" d="M172 310C260 310 330 150 520 150M172 310C270 310 350 230 520 230M172 310C270 310 350 390 520 390M172 310C260 310 330 470 520 470" />
+            <path class="d-stop" d="M536 134v32M536 214v32M536 374v32M536 454v32" />
+            <path class="d-line" d="M0 310H717M701 294l16 16-16 16" />
+            <rect class="d-port" x="72" y="292" width="36" height="36" rx="8" />
+            <rect class="d-port" x="572" y="292" width="36" height="36" rx="8" />
+            <text class="d-text d-text-deterministic" x="122" y="112">Deterministic rails</text>
+            <text class="d-text d-text-probabilistic" x="310" y="504" text-anchor="middle">Model island</text>
+          </svg>
+        </div>
+        <aside class="notes">
+          Most production failures in AI apps come from one mistake: treating a language model like a deterministic API. Look at the visual on the right—solid blue is code you control, dashed violet is the model. Many outputs are possible inside that island; only one validated path leaves the rails.
+        </aside>
+      </section>
+
+      <!-- 2. The Failure -->
+      <section class="slide" data-layout="comparison">
+        <header class="slide-head">
+          <p class="eyebrow">Why this matters</p>
+          <h2>The model answered politely. The refund service still crashed.</h2>
+        </header>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="model-says">
+              <blockquote>“Sure! Order #1042 was delivered 6 days ago and the lamp shade arrived cracked, so it qualifies for a full refund.”</blockquote>
+              <span class="badge badge-probabilistic">What the model returned</span>
+            </div>
+            <figure class="code step" data-theme="ink">
+              <figcaption>refund-handler</figcaption>
+              <pre><code>
+reply = call_model(ticket_message)
+data  = parse_json(reply)
+if data.refund == true:
+  issue_refund(order_id)
+</code></pre>
+              <p class="code-error">ParseError: expected JSON object, got "Sure! Order #1042..."</p>
+            </figure>
+          </div>
+        </div>
+        <aside class="notes">
+          A customer asks for a refund on order 1042. If you ask a prompt to decide eligibility and return JSON, it works ten times in a row—until request eleven returns friendly prose. The answer is sensible, and the next line of code still crashes.
+        </aside>
+      </section>
+
+      <!-- 3. Core Claim -->
+      <section class="slide" data-layout="statement">
+        <header class="slide-head">
+          <p class="eyebrow">The shift</p>
+          <h2>Models return probability distributions, not guarantees.</h2>
+          <p class="lead">Put a rule in a prompt and it becomes a suggestion. Put it in code or SQL and it becomes a contract.</p>
+        </header>
+        <aside class="notes">
+          A SQL query either returns the row or raises a typed error. An LLM samples tokens. Whenever you put permissions, refund windows, or dollar caps into English instructions, you move hard business contracts onto probabilistic quicksand.
+        </aside>
+      </section>
+
+      <!-- 4. When NOT to Use an LLM -->
+      <section class="slide" data-layout="diagram">
+        <header class="slide-head">
+          <p class="eyebrow">Drawing the boundary</p>
+          <h2>Know when not to use an LLM</h2>
+        </header>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card card-deterministic">
+              <span class="badge badge-deterministic">Keep on deterministic rails</span>
+              <h3>Rules, lookups, and permissions</h3>
+              <ul>
+                <li>Auth, ownership, and RBAC checks</li>
+                <li>SQL queries, exact IDs, and regexes</li>
+                <li>Date windows, pricing math, and caps</li>
+                <li>State transitions and payment writes</li>
+              </ul>
+            </div>
+            <div class="card card-probabilistic step">
+              <span class="badge badge-probabilistic">Isolate in a model island</span>
+              <h3>Ambiguous human language</h3>
+              <ul>
+                <li>Classify unstructured intent</li>
+                <li>Extract typed fields from free text</li>
+                <li>Summarize or draft human replies</li>
+                <li>Never decide final permissions</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          Before calling a model, split the task. Auth, ownership, SQL lookups, 30-day date math, and dollar limits belong strictly in code—they are fast, free, and unit-testable. Give the model only the slice that ordinary code cannot parse: messy human language.
+        </aside>
+      </section>
+
+      <!-- 5. Mental Model -->
+      <section class="slide" data-layout="diagram">
+        <header class="slide-head">
+          <p class="eyebrow">Mental model</p>
+          <h2>One small model island, held inside deterministic rails</h2>
+        </header>
+        <div class="slide-body">
+          <div class="flow">
+            <div class="envelope">
+              <div class="node is-deterministic step">
+                <span class="badge badge-deterministic">Code</span>
+                <h3>Policy &amp; SQL</h3>
+                <p>Verify ownership and 30-day eligibility first</p>
+              </div>
+              <span class="link"></span>
+              <div class="node is-probabilistic step">
+                <span class="badge badge-probabilistic">Model</span>
+                <h3>Extract JSON</h3>
+                <p>Read ticket text into a strict schema</p>
+              </div>
+              <span class="link"></span>
+              <div class="node is-deterministic step">
+                <span class="badge badge-deterministic">Code</span>
+                <h3>Schema gate</h3>
+                <p>Validate fields and check confidence</p>
+              </div>
+              <div class="envelope-frame step"><span class="envelope-label">Deterministic rails</span></div>
+            </div>
+            <span class="link"></span>
+            <div class="node is-action step">
+              <span class="badge badge-action">Action</span>
+              <h3>Safe action</h3>
+              <p>Refund, or hand off to a human</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          Reveal left to right. First, SQL verifies the caller owns order 1042 and meets the 30-day, $200 policy. Only then does the dashed model island read the ticket text. Code validates the JSON schema and threshold before any action runs.
+        </aside>
+      </section>
+
+      <!-- 6. Worked Example (Pseudocode) -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head">
+          <p class="eyebrow">Worked example</p>
+          <h2>The model reads the ticket. Code makes the decision.</h2>
+        </header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>refund-triage (language-neutral)</figcaption>
+            <pre data-lines="9-13"><code>
+order = query_order_policy(user_id, order_id)
+if order is null: return error(404)
+if not order.auto_eligible:
+  return route_to_human(order_id, "ineligible")
+
+raw  = call_model(message, schema = TicketSchema)
+data = validate_schema(raw, TicketSchema)
+
+if data is invalid:
+  return route_to_human(order_id, "invalid_output")
+if data.reason == "damaged" and data.confidence >= 0.85:
+  return issue_refund(order.id, order.amount_cents)
+return route_to_human(order_id, "needs_review")
+</code></pre>
+          </figure>
+          <div class="code-notes">
+            <div>
+              <h3>Fail closed</h3>
+              <p>If SQL says ineligible, the model never even runs.</p>
+            </div>
+            <div>
+              <h3>Expected fallback</h3>
+              <p>Invalid JSON or low confidence routes safely to a person.</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          Focus on the highlighted lines. The model never sees payment credentials, never computes dollar totals, and never overrides eligibility. If the output fails schema validation or falls below 0.85 confidence, the ticket routes cleanly to a human instead of crashing.
+        </aside>
+      </section>
+
+      <!-- 7. Trace -->
+      <section class="slide" data-layout="trace">
+        <header class="slide-head">
+          <p class="eyebrow">One request, end to end</p>
+          <h2>“My desk lamp arrived with a cracked shade — order #1042.”</h2>
+        </header>
+        <div class="slide-body">
+          <ol class="trace">
+            <li class="is-context step">
+              <span class="badge badge-context">Context</span>
+              <p>Check ownership and 30-day window in SQL</p>
+              <code>auto_eligible = true, amount = $89.00</code>
+            </li>
+            <li class="is-probabilistic step">
+              <span class="badge badge-probabilistic">Model</span>
+              <p>Extract structured fields from ticket text</p>
+              <code>{ "reason": "damaged", "confidence": 0.94 }</code>
+            </li>
+            <li class="is-deterministic step">
+              <span class="badge badge-deterministic">Code</span>
+              <p>Validate JSON schema and business gate</p>
+              <code>valid &amp;&amp; reason == "damaged" &amp;&amp; conf &gt;= 0.85</code>
+            </li>
+            <li class="is-action step">
+              <span class="badge badge-action">Action</span>
+              <p>Execute refund or escalate on any failure</p>
+              <code>issue_refund("order_1042", 8900)</code>
+            </li>
+          </ol>
+        </div>
+        <aside class="notes">
+          Trace order 1042 top to bottom. Context loads verified facts from SQL. The dashed model only extracts reason and confidence. Deterministic code enforces the schema and threshold. Only verified data crosses into the refund action.
+        </aside>
+      </section>
+
+      <!-- 8. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <p class="eyebrow">Key takeaway</p>
+          <h2>Put deterministic code on the rails and keep the model inside a small, schema-checked island.</h2>
+          <p class="lead">Let SQL and code enforce rules, types, and permissions, so the LLM only handles ambiguous language.</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="3" y="3" width="374" height="374" rx="48" />
+            <circle class="d-dashed" cx="190" cy="190" r="106" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Put deterministic code on the rails and keep the model inside a small, schema-checked island. In the next lesson, we'll put numbers on why keeping that island small matters for reliability, latency, and cost.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

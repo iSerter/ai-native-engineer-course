@@ -71,6 +71,24 @@ function findFilesNamed(dir, filename, results = []) {
   return results.sort();
 }
 
+function findVideoDirs(dir, results = []) {
+  if (!fs.existsSync(dir)) return results;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === "node_modules" || entry.name === ".git" || entry.name === ".hyperframes") {
+      continue;
+    }
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === "video" && fs.existsSync(path.join(full, "index.html"))) {
+        results.push(full);
+      } else {
+        findVideoDirs(full, results);
+      }
+    }
+  }
+  return results.sort();
+}
+
 function refToLessonDir(lessonRef) {
   const [track, modSlug, lessonSlug] = lessonRef.split("/");
   return path.join(REPO_ROOT, "modules", track, modSlug, "lessons", lessonSlug);
@@ -104,6 +122,7 @@ if (fs.existsSync(templateLessonPath)) {
 // 2. Validate courses/*/course.yaml
 const courseFiles = findFilesNamed(path.join(REPO_ROOT, "courses"), "course.yaml");
 const courseIds = new Set();
+const courseLessonEntries = [];
 
 for (const filePath of courseFiles) {
   counts.courses++;
@@ -149,6 +168,12 @@ for (const filePath of courseFiles) {
         );
       }
 
+      courseLessonEntries.push({
+        filePath,
+        ref: lesson.ref,
+        status: lesson.status,
+      });
+
       if (lesson.status !== "planned") {
         const dir = refToLessonDir(lesson.ref);
         if (!fs.existsSync(path.join(dir, "lesson.yaml"))) {
@@ -192,6 +217,7 @@ for (const filePath of moduleFiles) {
 // 4. Validate modules/**/lessons/*/lesson.yaml
 const lessonFiles = findFilesNamed(path.join(REPO_ROOT, "modules"), "lesson.yaml");
 const lessonIds = new Set();
+const lessonStatusById = new Map();
 
 for (const filePath of lessonFiles) {
   counts.lessons++;
@@ -207,14 +233,28 @@ for (const filePath of lessonFiles) {
     errors.push(`${rel(filePath)}: duplicate lesson id "${lesson.id}"`);
   }
   lessonIds.add(lesson.id);
+  lessonStatusById.set(lesson.id, lesson.status);
 
   if (lesson.status !== "planned") {
     const dir = path.dirname(filePath);
     if (lesson.deliverables.tutorial && !fs.existsSync(path.join(dir, "tutorial.md"))) {
       errors.push(`${rel(filePath)}: missing tutorial.md`);
     }
-    if (lesson.deliverables.slides && !fs.existsSync(path.join(dir, "slides", "index.html"))) {
-      errors.push(`${rel(filePath)}: missing slides/index.html`);
+    if (lesson.deliverables.slides) {
+      const slidesPath = path.join(dir, "slides", "index.html");
+      if (!fs.existsSync(slidesPath)) {
+        errors.push(`${rel(filePath)}: missing slides/index.html`);
+      } else {
+        const html = fs.readFileSync(slidesPath, "utf8");
+        for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+          const target = match[1];
+          if (/^(https?:|data:|#)/.test(target)) continue;
+          const resolved = path.resolve(path.dirname(slidesPath), target.split(/[?#]/)[0]);
+          if (!fs.existsSync(resolved)) {
+            errors.push(`${rel(slidesPath)}: broken relative asset link "${target}"`);
+          }
+        }
+      }
     }
     if (lesson.deliverables.video) {
       for (const vf of ["video/index.html", "video/hyperframes.json", "video/SPEC.md"]) {
@@ -229,15 +269,33 @@ for (const filePath of lessonFiles) {
   }
 }
 
-// 5. Validate design tokens: generated CSS is current and text stays readable
+// 4b. Verify status parity between course.yaml and lesson.yaml
+for (const entry of courseLessonEntries) {
+  const actualStatus = lessonStatusById.get(entry.ref);
+  if (actualStatus !== undefined && actualStatus !== entry.status) {
+    errors.push(
+      `${rel(entry.filePath)}: lesson "${entry.ref}" has status "${entry.status}" but lesson.yaml has "${actualStatus}" — run \`pnpm lesson:status ${entry.ref} ${actualStatus}\``
+    );
+  }
+}
+
+// 5. Validate design tokens: generated CSS is current (core + every video project) and text stays readable
 const tokensCss = renderTokensCss();
-const templateTokens = path.join(REPO_ROOT, "templates/lesson/video/assets/styles/tokens.css");
-for (const [file, expected] of [
-  [TOKENS_CSS_PATH, tokensCss],
-  [templateTokens, SYNC_HEADER + tokensCss],
-]) {
-  if (fs.existsSync(file) && fs.readFileSync(file, "utf8") !== expected) {
-    errors.push(`${rel(file)}: out of date with tokens.json — run \`pnpm tokens:sync\``);
+const expectedSyncedTokens = SYNC_HEADER + tokensCss;
+if (fs.existsSync(TOKENS_CSS_PATH) && fs.readFileSync(TOKENS_CSS_PATH, "utf8") !== tokensCss) {
+  errors.push(`${rel(TOKENS_CSS_PATH)}: out of date with tokens.json — run \`pnpm tokens:sync\``);
+}
+
+const videoDirs = [
+  ...findVideoDirs(path.join(REPO_ROOT, "templates")),
+  ...findVideoDirs(path.join(REPO_ROOT, "modules")),
+];
+for (const videoDir of videoDirs) {
+  const videoTokens = path.join(videoDir, "assets", "styles", "tokens.css");
+  if (!fs.existsSync(videoTokens)) {
+    errors.push(`${rel(videoTokens)}: missing synced tokens.css — run \`pnpm tokens:sync\``);
+  } else if (fs.readFileSync(videoTokens, "utf8") !== expectedSyncedTokens) {
+    errors.push(`${rel(videoTokens)}: out of date with tokens.json — run \`pnpm tokens:sync\``);
   }
 }
 for (const failure of contrastFailures()) {

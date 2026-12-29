@@ -1,6 +1,6 @@
 # Task 1: Pilot module
 
-**Status:** Not started
+**Status:** In progress
 
 ## Goal
 
@@ -14,9 +14,9 @@ Titles, lengths and visual ideas are in the [core modules plan](../docs/curricul
 
 ## Fix the tooling first
 
-- [ ] **Stop scaffolding the sample video into every lesson.** `pnpm new:lesson` copies the template's video, so phase 1 lessons would all carry an unrelated one. Scaffold with `video: false` and no `video/` folder, and add `pnpm new:video` to create it in phase 2.
-- [ ] **Add a command that sets a lesson's status everywhere.** Today that means editing `lesson.yaml` and up to three `course.yaml` files by hand.
-- [ ] **Keep video tokens in sync.** `pnpm validate` checks the template's copy of `tokens.css` but not the copies inside lessons.
+- [x] **Stop scaffolding the sample video into every lesson.** `pnpm new:lesson` copies the template's video, so phase 1 lessons would all carry an unrelated one. Scaffold with `video: false` and no `video/` folder, and add `pnpm new:video` to create it in phase 2.
+- [x] **Add a command that sets a lesson's status everywhere.** Today that means editing `lesson.yaml` and up to three `course.yaml` files by hand.
+- [x] **Keep video tokens in sync.** `pnpm validate` checks the template's copy of `tokens.css` but not the copies inside lessons.
 
 ## Work
 
