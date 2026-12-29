@@ -1,6 +1,6 @@
 # Core module 2: Model Routing & Inference Economics
 
-**Status:** Lesson 1 is in review; lessons 2 and 3 are being written. Follows the [pilot module](../01-pilot-module.md).
+**Status:** Lessons 1 and 2 are in review; lesson 3 is being written. Follows the [pilot module](../01-pilot-module.md).
 
 ## Lessons
 

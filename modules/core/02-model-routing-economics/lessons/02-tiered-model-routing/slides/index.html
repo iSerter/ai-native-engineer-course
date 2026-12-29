@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tiered Model Routing (Small vs. Frontier) — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    /* 1. Two cents against 534 dollars */
+    .sum { position: absolute; left: 1060px; width: 740px; }
+    .sum p { font-size: 36px; letter-spacing: -0.02em; }
+
+    /* 2. One square is one small-model message */
+    .sq { position: absolute; display: grid; gap: 16px; }
+    .sq i { width: 118px; height: 118px; border-radius: 24px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); }
+
+    /* 3. Everything passes */
+    .ok { position: absolute; left: 1010px; width: 790px; height: 118px; display: flex; align-items: center; justify-content: space-between; border-top: 2px solid var(--ane-border-subtle); font-size: 38px; color: var(--ane-text-primary); }
+    .ok span { font-weight: 600; color: var(--ane-deterministic-ink); }
+
+    /* 4. The route */
+    .bx { position: absolute; display: grid; place-content: center; text-align: center; border: 5px solid var(--ane-deterministic); border-radius: 28px; background: var(--ane-bg-canvas); font-size: 40px; font-weight: 650; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .bx small { display: block; margin-top: 12px; font-size: 30px; font-weight: 400; letter-spacing: -0.01em; color: var(--ane-text-secondary); }
+    .bx.m { border: 5px dashed var(--ane-probabilistic); border-radius: 100px; background: var(--ane-probabilistic-soft); }
+
+    /* 5. Five rules */
+    .rule { position: absolute; left: 120px; width: 1680px; height: 124px; display: grid; grid-template-columns: 640px 340px 340px 1fr; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 38px; letter-spacing: -0.02em; color: var(--ane-text-primary); }
+    .rule b { font-size: 80px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: var(--ane-guardrail); }
+    .rule b.good { color: var(--ane-text-primary); }
+    .rule small { display: block; font-size: 28px; letter-spacing: -0.01em; color: var(--ane-text-secondary); }
+    .rule.top { border: 0; height: 90px; font-size: 30px; font-weight: 600; }
+    .rule.pick { margin: 0 -28px; padding: 0 28px; width: 1736px; border-color: transparent; border-radius: 24px; background: var(--ane-deterministic-soft); }
+
+    /* 6. What it doesn't know */
+    .who { position: absolute; left: 120px; top: 290px; display: grid; grid-template-columns: repeat(8, 104px); gap: 22px; }
+    .who i { width: 104px; height: 104px; border-radius: 28px; border: 6px solid var(--ane-guardrail); }
+    .who i.said { border: 6px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); }
+
+    /* 8. Is it worth it? */
+    .bill { position: absolute; top: 262px; width: 820px; height: 620px; border-radius: 40px; padding: 56px 60px; background: var(--ane-bg-surface); }
+    .bill h3 { font-size: 44px; letter-spacing: -0.03em; }
+    .bill .huge { margin: 64px 0 40px; font-size: 220px; color: var(--ane-text-primary); }
+    .bill p { font-size: 38px; line-height: 1.35; letter-spacing: -0.015em; }
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 860px; gap: 36px">
+          <p class="eyebrow">Core Architecture · Module 2, lesson 2</p>
+          <h1 style="font-size: 88px">Tiered Model Routing<br />(Small vs. Frontier)</h1>
+          <p class="lead">We gave 40 messages to a smaller model.</p>
+        </header>
+        <div class="slide-visual">
+          <p class="abs" style="left: 120px; top: 846px; width: 860px; font-size: 28px; line-height: 1.4">Tested on two open models, granite4:3b and gemma4:12b.<br />Costs use the prices of cloud models.</p>
+          <div class="sum" style="top: 236px">
+            <p>Saved on the model</p>
+            <div class="huge" style="margin-top: 14px; font-size: 190px; color: var(--ane-text-primary)">$0.02</div>
+          </div>
+          <div class="sum step" style="top: 560px">
+            <p>Paid out in refunds, too soon</p>
+            <div class="huge" style="margin-top: 14px; font-size: 290px; color: var(--ane-guardrail)">$445</div>
+          </div>
+        </div>
+        <aside class="notes">
+          Every refund message goes to a large model, even the ones a child could read. So we moved forty test messages to a small one. It saved two cents. Then reveal the second number. The small model also approved five refunds that should have gone to a person first. At eighty-nine dollars for each lamp, that is four hundred and forty-five dollars. We wrote the messages, and the replies are real. The model is granite4, three billion parameters, on a laptop. We haven't tested the cloud models on the next slide, so don't blame them for this.
+        </aside>
+      </section>
+
+      <!-- 2. The price -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head">
+          <h2>The large model costs twenty times as much</h2>
+        </header>
+        <div class="slide-visual">
+          <div class="sq" data-squares="1" style="left: 120px; top: 300px"></div>
+          <p class="abs" style="left: 120px; top: 470px; width: 480px; font-size: 44px; font-weight: 650; letter-spacing: -0.03em; color: var(--ane-text-primary)">Small</p>
+          <p class="abs" style="left: 120px; top: 536px; width: 480px; font-size: 34px; line-height: 1.4">$0.10 in, $0.50 out<br />Claude Haiku 5.5<br />GPT-6 Luna</p>
+          <div class="sq" data-squares="20" style="left: 780px; top: 300px; grid-template-columns: repeat(7, 118px)"></div>
+          <p class="abs" style="left: 780px; top: 720px; width: 800px; font-size: 44px; font-weight: 650; letter-spacing: -0.03em; color: var(--ane-text-primary)">Large</p>
+          <p class="abs" style="left: 780px; top: 786px; width: 900px; font-size: 34px; line-height: 1.4">$2 in, $10 out<br />Claude Sonnet 5, GPT-6 Sol</p>
+          <p class="abs" style="left: 120px; top: 862px; width: 560px; font-size: 28px">Dollars per million tokens, December 2026</p>
+        </div>
+        <aside class="notes">
+          Providers sell models in tiers. These are the prices for a million tokens in December 2026, and both providers charge the same in these two tiers. One square on the left, twenty on the right. So it is tempting to move everything to the left. There are even larger models than these, and the same thinking applies to them.
+        </aside>
+      </section>
+
+      <!-- 3. It passes -->
+      <section class="slide" data-layout="visual" data-theme="ink">
+        <header class="slide-head">
+          <h2>The wrong answer passes every check</h2>
+        </header>
+        <div class="slide-visual">
+          <p class="abs" style="left: 120px; top: 290px; font-size: 32px">The customer wrote</p>
+          <p class="abs" style="left: 120px; top: 346px; width: 780px; font-size: 64px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.14; color: var(--ane-text-primary)">“Is it supposed to look like this? I've attached a photo.”</p>
+          <div class="step">
+            <p class="abs" style="left: 120px; top: 660px; font-size: 32px">The small model read</p>
+            <p class="abs" style="left: 120px; top: 714px; width: 780px; font-size: 80px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; color: var(--ane-probabilistic-ink)">damaged</p>
+          </div>
+          <div class="ok step" style="top: 290px">Matches the schema<span>Yes</span></div>
+          <div class="ok step" style="top: 408px">Reason is on our list<span>Yes</span></div>
+          <div class="ok step" style="top: 526px">Quote is in the message<span>Yes</span></div>
+          <div class="ok step" style="top: 644px; border-bottom: 2px solid var(--ane-border-subtle)">Refund paid<span style="color: var(--ane-guardrail-ink)">$89</span></div>
+        </div>
+        <aside class="notes">
+          This is one of the five. Ask the room what is wrong with the lamp. Nobody can know: there is a photo, and the model can't see it. The honest answer is unclear. The small model said damaged and quoted the whole message, so the quote check passes too. The large model said unclear.
+        </aside>
+      </section>
+
+      <!-- 4. The question -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head">
+          <h2>Don't ask how hard it is. Ask what a mistake costs.</h2>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 1920 1080" aria-hidden="true">
+            <path class="d-line" style="stroke-width: 6" d="M486 370H566M544 348l22 22-22 22M1146 370H1210M1188 348l22 22-22 22" />
+            <path class="d-line" style="stroke-width: 6" d="M856 484V640M834 618l22 22 22-22M1056 762H1210M1188 740l22 22-22 22" />
+          </svg>
+          <div class="bx m" style="left: 120px; top: 270px; width: 350px; height: 200px">Small model<small>Reads everything</small></div>
+          <div class="bx" style="left: 582px; top: 270px; width: 548px; height: 200px">What would a mistake cost?<small>Code looks at the reply</small></div>
+          <div class="bx" style="left: 1226px; top: 270px; width: 574px; height: 200px; border-color: var(--ane-border-strong); background: var(--ane-bg-surface)">Little: keep the reply<small>A person handles the ticket</small></div>
+          <p class="abs" style="left: 890px; top: 512px; width: 640px; font-size: 34px; font-weight: 600; line-height: 1.35; color: var(--ane-action-ink)">Money: it says damaged,<br />or a check failed</p>
+          <div class="bx m" style="left: 672px; top: 662px; width: 368px; height: 200px">Large model<small>Reads it again</small></div>
+          <div class="bx" style="left: 1226px; top: 662px; width: 574px; height: 200px; border-color: var(--ane-action); background: var(--ane-action-soft)">Refund, if it agrees<small>Otherwise, a person</small></div>
+        </div>
+        <aside class="notes">
+          You can't know how hard a message is before you have read it. But once the small model has answered, code can see what that answer would cause. If it says late, the ticket goes to a person, who will notice a mistake. If it says damaged, money moves. That is the only answer worth paying to read twice. Failed checks go the same way.
+        </aside>
+      </section>
+
+      <!-- 5. Five rules -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head">
+          <h2>Wrong refunds, with five ways to choose</h2>
+        </header>
+        <div class="slide-visual">
+          <div class="rule top" style="top: 206px"><span>Send to the large model</span><span>First 40 messages</span><span class="step">40 new messages</span><span>Cost per 100,000</span></div>
+          <div class="rule" style="top: 296px"><span>Nothing</span><b>5</b><b class="step">11</b><span>$3</span></div>
+          <div class="rule" style="top: 420px"><span>When it says “unclear”<small>or a check failed</small></span><b>5</b><b class="step">11</b><span>$7</span></div>
+          <div class="rule" style="top: 544px"><span>Over 20 words</span><b>2</b><b class="step">7</b><span>$23</span></div>
+          <div class="rule pick" style="top: 668px"><span>When it says “damaged”<small>or a check failed</small></span><b class="good">0</b><b class="good step">1</b><span>$29</span></div>
+          <div class="rule" style="top: 792px; border-color: transparent"><span>Everything</span><b class="good">0</b><b class="good step">1</b><span>$61</span></div>
+        </div>
+        <aside class="notes">
+          Read the first column with the new messages still hidden. Sending up the unsure ones does nothing, and the next slide shows why. Sending up long messages looks quite good. Sending up damaged pays no wrong refunds. Now ask: do we trust this? We chose these rules after looking at those forty messages. So we wrote forty more and ran it once. Reveal the column. The length rule falls apart. It only worked because most of our first tricky messages were long. The damaged rule does as well as the large model, for half the price. Both pay one wrong refund, for a customer who wrote: see the pictures, I think they speak for themselves. These are two open models on a laptop, and the costs use cloud prices. Your numbers will differ.
+        </aside>
+      </section>
+
+      <!-- 6. It doesn't know -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head">
+          <h2>The expensive mistakes sound sure</h2>
+        </header>
+        <div class="slide-visual">
+          <div class="who" data-who></div>
+          <p class="abs" style="left: 120px; top: 720px; width: 980px; font-size: 34px; line-height: 1.4">23 messages that were really unclear.<br />Violet: the small model said so. Red: it didn't.</p>
+          <div class="abs huge" style="left: 1270px; top: 290px; font-size: 300px; color: var(--ane-text-primary)">4</div>
+          <p class="abs" style="left: 1280px; top: 600px; width: 520px; font-size: 44px; line-height: 1.3; letter-spacing: -0.02em; color: var(--ane-text-primary)">of 23 times this small model said “unclear”</p>
+        </div>
+        <aside class="notes">
+          This is why the unsure rule did nothing. A reply that says unclear was never going to pay anyone. The replies that cost money are the ones that say damaged and sound sure. Unclear was on the list, with a description, and this small model used it four times out of twenty-three. The large one got nineteen of the same twenty-three. So don't wait for the model to ask for help. Look at what its answer would do.
+        </aside>
+      </section>
+
+      <!-- 7. The code -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head">
+          <h2>The whole router is one if</h2>
+        </header>
+        <div class="slide-body" style="grid-template-columns: minmax(0, 1fr) 480px">
+          <figure class="code" data-theme="ink">
+            <figcaption>read_with calls call_model with one route</figcaption>
+            <pre data-lang="text" data-lines="3" style="font-size: 30px"><code>
+function read_message(message):
+  reading = read_with(small, message)
+  if no reading or reading.reason == "damaged":
+    reading = read_with(large, message)
+  return reading
+</code></pre>
+          </figure>
+          <div class="code-notes">
+            <div class="step">
+              <h3>The large model wins</h3>
+              <p>If they disagree, its reading counts.</p>
+            </div>
+            <div class="step">
+              <h3>Both attempts are used</h3>
+              <p>If the large model is down, a person takes the ticket.</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          Read with calls the function from the last lesson with one route, and turns the reply into a reason and a quote. No second model to choose the model, no classifier, one if. Remember the budget: we have time for two attempts. A message that is sent up has used both, so there is no retry left. That is fine, because we already have a place for it to go.
+        </aside>
+      </section>
+
+      <!-- 8. The other mistake -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head">
+          <h2>Then count the other mistake</h2>
+        </header>
+        <div class="slide-visual">
+          <div class="bill" style="left: 120px">
+            <h3>The “damaged” rule saves</h3>
+            <div class="huge">$32</div>
+            <p>on the model bill, for every 100,000 messages</p>
+          </div>
+          <div class="bill step" style="left: 980px; background: var(--ane-guardrail-soft)">
+            <h3>And it creates</h3>
+            <div class="huge" style="color: var(--ane-guardrail)">2,500</div>
+            <p>extra tickets for people. It misread 2 damaged lamps in our 80 messages.</p>
+          </div>
+        </div>
+        <aside class="notes">
+          We stopped the wrong refunds. But there is a second kind of mistake: a genuine claim that nobody pays. The large model paid all seventeen. Our rule paid fifteen. The small model read the other two as a wrong item, which pays nothing, so nothing read them again and a person got the ticket. Two in eighty is twenty-five hundred in a hundred thousand. Ask the room: can a person handle a ticket for one cent? If not, the large model is the cheap one. Our messages are tricky on purpose, so real traffic should do better, but it would have to do very much better. So here we use the large model for everything. Routing pays when the small model's mistakes are rare, or cost almost nothing.
+        </aside>
+      </section>
+
+      <!-- 9. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 116px; letter-spacing: -0.045em">Choose the model by what a mistake would cost.</h2>
+          <p class="lead">Next: what happens when the prompt gets long</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then give one task: take one feature that calls a model, and write down its most expensive wrong answer. Count how often that one happens, separately from everything else.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+  <script>
+    // Repeated marks only
+    document.querySelectorAll("[data-squares]").forEach((el) => (el.innerHTML = "<i></i>".repeat(Number(el.dataset.squares))));
+    document.querySelector("[data-who]").innerHTML = Array.from({ length: 23 }, (_, i) => `<i class="${i < 4 ? "said" : ""}"></i>`).join("");
+  </script>
+</body>
+</html>

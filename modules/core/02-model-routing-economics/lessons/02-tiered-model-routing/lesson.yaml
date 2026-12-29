@@ -1,0 +1,19 @@
+id: core/02-model-routing-economics/02-tiered-model-routing
+title: Tiered Model Routing (Small vs. Frontier)
+track: core
+kind: concept
+duration_target_sec: 240
+status: in_review
+summary: A small model costs a twentieth of a large one. On our test messages it also paid refunds too soon, and every
+  check passed. Compare five routing rules, and put a price on each kind of mistake before you choose.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - routing
+  - cost
+  - evaluation
+prerequisites:
+  - core/02-model-routing-economics/01-provider-agnostic-interfaces
