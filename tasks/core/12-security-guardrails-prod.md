@@ -1,6 +1,6 @@
 # Core module 12: Security, Guardrails & Production Deployment
 
-**Status:** Not started. Follows [`core/11-observability-cost-control`](./11-observability-cost-control.md).
+**Status:** In progress. Lesson 1 is in review. Follows [`core/11-observability-cost-control`](./11-observability-cost-control.md).
 
 ## Lessons
 

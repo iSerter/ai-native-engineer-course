@@ -1,0 +1,14 @@
+id: core/12-security-guardrails-prod
+track: core
+title: Security, Guardrails & Production Deployment
+summary: A message tells the assistant to break the rules, a colleague claims to
+  be the manager, and a new prompt goes to everyone at once. Limit the damage
+  of each in code.
+status: drafting
+learning_objectives:
+  - Limit in code what an assistant can do when its model obeys an attacker.
+  - Check who is asking and what they may do in the tool, never in the prompt.
+  - Keep personal data and secrets out of prompts and logs, and change a running
+    assistant in small steps.
+lessons:
+  - 01-prompt-and-indirect-injection-defense

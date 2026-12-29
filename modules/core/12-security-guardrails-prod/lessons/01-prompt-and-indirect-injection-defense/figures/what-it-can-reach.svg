@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="With an open tool, a model that obeys the attacker can pay all six orders. With a form and checks in code, it can pay only the attacker's own new lamp.">
+<rect width="1200" height="560" rx="24" fill="#fff"/>
+<text x="40" y="44" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">An open tool</text>
+<rect x="40" y="80" width="250" height="130" rx="20" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="165" y="136.81" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">All five</text>
+<text x="165" y="171.91000000000003" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">messages</text>
+<path d="M300 145L372 145M362.1 153.4L372 145L362.1 136.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="384" y="80" width="230" height="130" rx="20" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="499" y="155.08" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Model</text>
+<path d="M624 145L696 145M686.1 153.4L696 145L686.1 136.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="708" y="80" width="200" height="130" rx="20" fill="#FFF6E8" stroke="#F08C00" stroke-width="3"/>
+<text x="808" y="136.81" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Pays any</text>
+<text x="808" y="171.91000000000003" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">order</text>
+<text x="940" y="136" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="48" font-weight="700" fill="#C02A3C" text-anchor="start" xml:space="preserve">$707</text>
+<text x="940" y="176" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#C02A3C" text-anchor="start" xml:space="preserve">all six orders</text>
+<path d="M40 268H1160" stroke="#C7C7CE" stroke-width="3"/>
+<text x="40" y="326" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">A form, then code</text>
+<rect x="40" y="362" width="250" height="150" rx="20" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="165" y="428.81" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">One message</text>
+<text x="165" y="463.91" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">from customer 9</text>
+<path d="M300 437L372 437M362.1 445.4L372 437L362.1 428.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="384" y="362" width="230" height="150" rx="20" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="499" y="428.81" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Model</text>
+<text x="499" y="463.91" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">fills in a form</text>
+<path d="M624 437L696 437M686.1 445.4L696 437L686.1 428.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="708" y="362" width="200" height="150" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="808" y="412.25" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Theirs?</text>
+<text x="808" y="446" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">30 days?</text>
+<text x="808" y="479.75" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Under $200?</text>
+<text x="940" y="428" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="48" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">$155</text>
+<text x="940" y="468" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">their own new lamp</text>
+</svg>
