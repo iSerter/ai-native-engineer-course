@@ -1,6 +1,6 @@
 # Core module 4: Tool Calling & Function Execution
 
-**Status:** Not started. Follows [`core/03-structured-outputs-prompts`](./03-structured-outputs-prompts.md).
+**Status:** In progress. Lesson 1 is in review; lesson 2 is being written. Follows [`core/03-structured-outputs-prompts`](./03-structured-outputs-prompts.md).
 
 ## Lessons
 

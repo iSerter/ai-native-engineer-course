@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Designing Clean, Atomic Tool Interfaces — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    /* 1. The call */
+    .call { left: 980px; top: 270px; width: 820px; height: 470px; padding: 52px 56px; border: 5px dashed var(--ane-probabilistic); border-radius: 36px; background: var(--ane-probabilistic-soft); font-size: 44px; line-height: 1.7; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+
+    /* 2. The amount */
+    .half { position: absolute; top: 262px; width: 820px; height: 600px; border-radius: 40px; padding: 56px 60px; background: var(--ane-bg-surface); }
+    .half h3 { font-size: 44px; letter-spacing: -0.03em; }
+    .half .huge { margin: 90px 0 50px; font-size: 210px; color: var(--ane-text-primary); }
+    .half p { font-size: 38px; line-height: 1.35; letter-spacing: -0.02em; }
+
+    /* 3. Who knows */
+    .q, .a { position: absolute; height: 132px; display: flex; align-items: center; border-radius: 28px; font-size: 46px; font-weight: 600; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .q { left: 120px; width: 700px; padding: 0 44px; background: var(--ane-bg-surface); }
+    .a { left: 970px; width: 830px; padding: 0 44px; justify-content: space-between; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .a.m { border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); }
+    .a span { font-size: 34px; font-weight: 400; }
+
+    /* 4. Before and after */
+    .sig { position: absolute; left: 120px; width: 1680px; height: 200px; display: flex; align-items: center; gap: 24px; padding: 0 52px; border-radius: 32px; background: var(--ane-bg-surface); font-size: 50px; letter-spacing: -0.04em; color: var(--ane-text-primary); }
+    .sig s { color: var(--ane-guardrail-ink); text-decoration-thickness: 5px; }
+    .lb { position: absolute; left: 120px; font-size: 34px; letter-spacing: -0.02em; color: var(--ane-text-primary); }
+
+    /* 5. The same mistakes */
+    .r { position: absolute; left: 120px; width: 1680px; height: 138px; display: grid; grid-template-columns: 800px 420px 1fr; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .r.h { height: 70px; border: 0; font-size: 34px; font-weight: 400; }
+    .r .bad { color: var(--ane-guardrail-ink); }
+
+    /* 6. Where to split */
+    .t { position: absolute; left: 120px; width: 1000px; height: 160px; display: flex; align-items: center; padding: 0 48px; border: 5px solid var(--ane-deterministic); border-radius: 30px; background: var(--ane-deterministic-soft); font-size: 50px; font-weight: 600; letter-spacing: -0.04em; color: var(--ane-text-primary); }
+    .t.act { border-color: var(--ane-action); background: var(--ane-action-soft); }
+    .does { position: absolute; left: 1190px; width: 610px; font-size: 42px; line-height: 1.3; letter-spacing: -0.025em; color: var(--ane-text-primary); }
+
+    /* 7. The description */
+    .d { position: absolute; left: 120px; width: 1680px; height: 148px; display: grid; grid-template-columns: 560px 1fr; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 44px; letter-spacing: -0.025em; line-height: 1.3; color: var(--ane-text-primary); }
+    .d b { font-weight: 650; }
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 800px; gap: 36px">
+          <p class="eyebrow">Core Architecture · Module 4, lesson 1</p>
+          <h1 style="font-size: 96px">Designing Clean, Atomic Tool Interfaces</h1>
+        </header>
+        <div class="slide-visual">
+          <div class="abs call mono"><b>manage_order</b>({<br />&nbsp;&nbsp;"action": "refund",<br />&nbsp;&nbsp;"order_id": 1043,<br />&nbsp;&nbsp;"amount": 8900<br />})</div>
+        </div>
+        <aside class="notes">
+          In a support chat the model needs more freedom than one question and one answer. So we give it a tool: a function it can ask our code to run. This one does everything. A customer's lamp arrived cracked, and this is the call. We wrote it by hand to show the problem. Ask the room: is anything wrong with it?
+        </aside>
+      </section>
+
+      <!-- 2. The amount -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>A valid call that costs a hundred times too much</h2></header>
+        <div class="slide-visual">
+          <div class="half" style="left: 120px"><h3>The lamp cost</h3><div class="huge">$89</div><p class="mono">amount_cents: 8900</p></div>
+          <div class="half step" style="left: 980px; background: var(--ane-guardrail-soft)"><h3>The tool pays</h3><div class="huge" style="color: var(--ane-guardrail-ink)">$8,900</div><p>It expects dollars, and 8900 is a number</p></div>
+        </div>
+        <aside class="notes">
+          The model looked up the order and saw eighty-nine hundred cents. It passed that on. The tool expects dollars. The schema says the amount is a number, and it is. No real model made this call, but nothing in the design would stop one that did.
+        </aside>
+      </section>
+
+      <!-- 3. Who knows -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Every argument is a question. Who can answer it?</h2></header>
+        <div class="slide-visual"><div class="q" style="top: 250px">Who is the customer?</div><svg class="abs" style="left: 840px; top: 286px; width: 110px; height: 60px" viewBox="0 0 110 60" aria-hidden="true"><path d="M6 30H102M82 12l20 18-20 18" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg><div class="a" style="top: 250px"><b>Our code</b><span>from the sign-in</span></div><div class="q" style="top: 408px">How much did it cost?</div><svg class="abs" style="left: 840px; top: 444px; width: 110px; height: 60px" viewBox="0 0 110 60" aria-hidden="true"><path d="M6 30H102M82 12l20 18-20 18" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg><div class="a" style="top: 408px"><b>Our code</b><span>from the database</span></div><div class="q" style="top: 566px">Which order do they mean?</div><svg class="abs" style="left: 840px; top: 602px; width: 110px; height: 60px" viewBox="0 0 110 60" aria-hidden="true"><path d="M6 30H102M82 12l20 18-20 18" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg><div class="a m" style="top: 566px"><b>Only the model</b><span>from their message</span></div><div class="q" style="top: 724px">Why are they writing?</div><svg class="abs" style="left: 840px; top: 760px; width: 110px; height: 60px" viewBox="0 0 110 60" aria-hidden="true"><path d="M6 30H102M82 12l20 18-20 18" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg><div class="a m" style="top: 724px"><b>Only the model</b><span>from their message</span></div></div>
+        <aside class="notes">
+          A tool call is a form that the model fills in, and it can get every field wrong. So take each question and ask who knows the answer already. The customer is signed in. The price is in the database. That leaves two questions that only a reader of the message can answer: which order, and why.
+        </aside>
+      </section>
+
+      <!-- 4. The new tool -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Drop the amount, and put the action in the name</h2></header>
+        <div class="slide-visual">
+          <p class="lb" style="top: 252px">Before</p>
+          <div class="sig mono" style="top: 308px"><span>manage_order(<s>action</s>, order_id, <s>amount</s>)</span></div>
+          <div class="step"><p class="lb" style="top: 572px">After</p>
+          <div class="sig mono" style="top: 628px; background: var(--ane-action-soft); border: 5px solid var(--ane-action)"><span><b>request_refund</b>(order_id, reason, evidence)</span></div></div>
+        </div>
+        <aside class="notes">
+          The amount is gone, because our code knows it. The action is gone because the name says it now. And look at the name: request. The model can ask for a refund, but it can't pay one. Our code takes the customer from the sign-in, loads the order, and runs the same checks the refund service has always had. A tool is a new way in, not a way around the rules.
+        </aside>
+      </section>
+
+      <!-- 5. The same mistakes -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>The same mistakes, sent to both tools</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 240px"><span></span><span class="mono">manage_order</span><span class="mono">request_refund</span></div><div class="r" style="top: 320px"><span>Cents given as dollars</span><span class="bad">Pays $8,900</span><span class="ok">Can’t happen</span></div><div class="r" style="top: 458px"><span>Another customer’s order</span><span class="bad">Pays $155</span><span class="ok">Stopped by a check</span></div><div class="r" style="top: 596px"><span>An order that is too old</span><span class="bad">Pays $89</span><span class="ok">Stopped by a check</span></div><div class="r" style="top: 734px; border-bottom: 2px solid var(--ane-border-subtle)"><span>The wrong one of their own orders</span><span class="bad">Pays $42</span><span class="bad">Pays $42</span></div>
+        </div>
+        <aside class="notes">
+          These come from the script in the data folder. Only the first row is fixed by the new arguments. The next two are stopped by checks that either tool needs, and the first one had none. You could check the amount too, but then you have to look up the right one, and you don't need the model's. No design removes the last mistake. Only the model can say which order the customer means, so it can still say the wrong one. Each call can reach only one recent order, under two hundred dollars, that this customer owns. Asking the customer to confirm makes it rarer.
+        </aside>
+      </section>
+
+      <!-- 6. How many -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Split tools where a mistake starts to cost more</h2></header>
+        <div class="slide-visual">
+          <div class="t mono" style="top: 262px">list_orders()</div><p class="does" style="top: 314px">A wrong call changes nothing</p>
+          <div class="t mono" style="top: 452px">check_delivery(order_id)</div><p class="does" style="top: 504px">A wrong call changes nothing</p>
+          <div class="t act mono step" style="top: 682px">request_refund(…)</div><p class="does step" style="top: 734px; font-weight: 650">Money may move</p>
+        </div>
+        <aside class="notes">
+          Atomic doesn't mean as many small tools as possible. Every extra tool is one more to confuse with another. OpenAI suggests starting with fewer than twenty. Anthropic even advises grouping related operations into one tool with an action argument, the shape we started with. That works when the actions carry a similar risk. Ours didn't. The first two here could be one tool, and little would change. Checking a delivery still needs the ownership check, or a wrong number shows somebody else's. The third stays on its own, so you can log it, limit it or switch it off without touching the others.
+        </aside>
+      </section>
+
+      <!-- 7. The description -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>The model chooses a tool by reading its description</h2></header>
+        <div class="slide-visual">
+          <div class="d" style="top: 262px"><b>What it does</b><span>Asks for a refund on one of this customer’s orders</span></div>
+          <div class="d" style="top: 410px"><b>When to use it</b><span>They want their money back</span></div>
+          <div class="d" style="top: 558px"><b>When not to</b><span>To cancel a refund, or before the order arrives</span></div>
+          <div class="d" style="top: 706px; border-bottom: 2px solid var(--ane-border-subtle)"><b>What comes back</b><span>What our system decided</span></div>
+        </div>
+        <aside class="notes">
+          One line isn't enough. Say these four things. The third one is easy to forget, and here it covers the customer from the last module who wanted to cancel a refund. The same care goes into what a tool returns. A whole order record is how eighty-nine hundred got into our call. Return the few fields that the next step needs, with clear units.
+        </aside>
+      </section>
+
+      <!-- 8. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 96px; letter-spacing: -0.045em">Every tool argument is a question for the model. Ask only what it alone can answer.</h2>
+          <p class="lead">Next: the model asks for the same refund twice</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then give one task: take one tool or function you would give a model, and cross out every argument your code could fill in. What is left?
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

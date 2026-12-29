@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" role="img" aria-label="Our code knows who the customer is and what the order cost. Only the model can say which order they mean and why.">
+<rect width="1200" height="470" rx="24" fill="#fff"/>
+<text x="40" y="50" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">The question</text>
+<text x="640" y="50" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">Who can answer it</text>
+<rect x="40" y="74" width="480" height="78" rx="18" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="68" y="122" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Who is the customer?</text>
+<path d="M538 113L622 113M612.1 121.4L622 113L612.1 104.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="640" y="74" width="520" height="78" rx="18" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="668" y="122" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Our code</text>
+<text x="1132" y="122" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#55555B" text-anchor="end" xml:space="preserve">from the sign-in</text>
+<rect x="40" y="168" width="480" height="78" rx="18" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="68" y="216" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">How much did it cost?</text>
+<path d="M538 207L622 207M612.1 215.4L622 207L612.1 198.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="640" y="168" width="520" height="78" rx="18" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="668" y="216" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Our code</text>
+<text x="1132" y="216" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#55555B" text-anchor="end" xml:space="preserve">from the database</text>
+<rect x="40" y="262" width="480" height="78" rx="18" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="68" y="310" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Which order do they mean?</text>
+<path d="M538 301L622 301M612.1 309.4L622 301L612.1 292.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="640" y="262" width="520" height="78" rx="18" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="668" y="310" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Only the model</text>
+<text x="1132" y="310" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#55555B" text-anchor="end" xml:space="preserve">from their message</text>
+<rect x="40" y="356" width="480" height="78" rx="18" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="68" y="404" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Why are they writing?</text>
+<path d="M538 395L622 395M612.1 403.4L622 395L612.1 386.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="640" y="356" width="520" height="78" rx="18" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="668" y="404" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Only the model</text>
+<text x="1132" y="404" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#55555B" text-anchor="end" xml:space="preserve">from their message</text>
+</svg>

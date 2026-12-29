@@ -1,0 +1,19 @@
+id: core/04-tool-calling-execution/01-designing-atomic-tool-contracts
+title: Designing Clean, Atomic Tool Interfaces
+track: core
+kind: concept
+duration_target_sec: 180
+status: in_review
+summary: A model fills in a refund tool with 8900 where dollars were expected, and an $89 lamp costs $8,900. Design tools
+  that ask the model only what it alone can answer.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - tools
+  - api-design
+  - reliability
+prerequisites:
+  - core/03-structured-outputs-prompts/02-schema-contracts-and-constrained-decoding

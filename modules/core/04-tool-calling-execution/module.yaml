@@ -1,0 +1,13 @@
+id: core/04-tool-calling-execution
+track: core
+title: Tool Calling & Function Execution
+summary: A tool call is a request from the model, and your code decides what
+  happens to it. Ask the model only what it alone can answer, make every call
+  safe to repeat, and return errors it can act on.
+status: drafting
+learning_objectives:
+  - Design tools that never ask the model for something your code already knows.
+  - Run several tool calls at once without doing the same thing twice.
+  - Separate looking from acting, and return errors that say what to change.
+lessons:
+  - 01-designing-atomic-tool-contracts
