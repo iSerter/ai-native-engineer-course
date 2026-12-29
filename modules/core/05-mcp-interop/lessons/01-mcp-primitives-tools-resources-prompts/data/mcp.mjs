@@ -9,9 +9,9 @@ const META = "io.modelcontextprotocol/";
 export const FRESH = { ttlMs: 300_000, cacheScope: "public" }; // the same list for everybody, good for five minutes
 
 export class RpcError extends Error {
-  constructor(code, message, { status = 400, data } = {}) {
+  constructor(code, message, { status = 400, data, headers = {} } = {}) {
     super(message);
-    Object.assign(this, { code, status, data });
+    Object.assign(this, { code, status, data, headers });
   }
 }
 
@@ -37,8 +37,11 @@ const without = (item, key) => Object.fromEntries(Object.entries(item).filter(([
 /**
  * offer = { name, tools: [{ ..., run }], resources: [{ ..., read }], prompts: [{ ..., get }] }
  * `run`, `read` and `get` are our functions. Clients see everything else.
+ *
+ * Lesson 3 adds `authorize(headers, message)`. It returns who is asking, which `run` gets as its
+ * second argument, or throws. `sign_in` tells clients where to get a token.
  */
-export function mcp_server({ name: server_name, tools = [], resources = [], prompts = [] }) {
+export function mcp_server({ name: server_name, tools = [], resources = [], prompts = [], authorize, sign_in }) {
   const find = (list, key, value, kind) => {
     const item = list.find((one) => one[key] === value);
     if (!item) throw new RpcError(-32602, `Unknown ${kind}: ${value}`);
@@ -51,11 +54,11 @@ export function mcp_server({ name: server_name, tools = [], resources = [], prom
       ...FRESH,
     }),
     "tools/list": () => ({ tools: tools.map((tool) => without(tool, "run")), ...FRESH }),
-    "tools/call": ({ name, arguments: args = {} }) => {
+    "tools/call": ({ name, arguments: args = {} }, user) => {
       const tool = find(tools, "name", name, "tool");
       if (args === null || typeof args !== "object" || Array.isArray(args)) throw new RpcError(-32602, "arguments must be an object");
       const problem = problem_with(args, tool.inputSchema);
-      const { text, isError = false } = problem ? { text: problem, isError: true } : tool.run(args);
+      const { text, isError = false } = problem ? { text: problem, isError: true } : tool.run(args, user);
       return { content: [{ type: "text", text }], isError };
     },
     "resources/list": () => ({ resources: resources.map((resource) => without(resource, "read")), ...FRESH }),
@@ -69,7 +72,7 @@ export function mcp_server({ name: server_name, tools = [], resources = [], prom
     }),
   };
 
-  function answer(message, headers) {
+  function answer(message, headers, user) {
     const { method, params } = message;
     if (method === "initialize") throw new RpcError(-32602, `This server speaks MCP ${VERSION}, which has no handshake`);
     // Everything the server needs to know about the client is in this one request.
@@ -82,15 +85,17 @@ export function mcp_server({ name: server_name, tools = [], resources = [], prom
       throw new RpcError(-32022, "Unsupported protocol version", { data: { supported: [VERSION], requested: version } });
     if (!Object.hasOwn(methods, method)) throw new RpcError(-32601, "Method not found", { status: 404 });
     const _meta = { [`${META}serverInfo`]: { name: server_name, version: "1.0.0" } };
-    return { resultType: "complete", ...methods[method](params), _meta };
+    return { resultType: "complete", ...methods[method](params, user), _meta };
   }
 
   return http.createServer(async (request, response) => {
     if (request.headers.origin) return response.writeHead(403).end(); // no web page should call this
+    if (sign_in && request.method === "GET" && request.url === "/.well-known/oauth-protected-resource/mcp")
+      return response.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify(sign_in));
     if (request.method !== "POST") return response.writeHead(405).end();
     let id;
-    const send = (status, body) =>
-      response.writeHead(status, { "content-type": "application/json" }).end(JSON.stringify({ jsonrpc: "2.0", id, ...body }));
+    const send = (status, body, headers = {}) =>
+      response.writeHead(status, { "content-type": "application/json", ...headers }).end(JSON.stringify({ jsonrpc: "2.0", id, ...body }));
     try {
       let text = "";
       for await (const chunk of request) text += chunk;
@@ -102,30 +107,38 @@ export function mcp_server({ name: server_name, tools = [], resources = [], prom
       }
       if (message?.jsonrpc !== "2.0" || typeof message.method !== "string") throw new RpcError(-32600, "This isn't a request");
       id = message.id;
-      send(200, { result: answer(message, request.headers) });
+      send(200, { result: answer(message, request.headers, authorize?.(request.headers, message)) });
     } catch (error) {
       if (!(error instanceof RpcError)) console.error(error); // for our logs, not for the client
-      const { status, code, message, data } = error instanceof RpcError ? error : new RpcError(-32603, "Something went wrong", { status: 500 });
-      send(status, { error: { code, message, data } });
+      const { status, code, message, data, headers } = error instanceof RpcError ? error : new RpcError(-32603, "Something went wrong", { status: 500 });
+      send(status, { error: { code, message, data } }, headers);
     }
   });
 }
 
 /** The client half. Nothing in it knows what a server offers. */
-export async function ask(url, method, params = {}, version = VERSION) {
-  const _meta = { [`${META}protocolVersion`]: version, [`${META}clientCapabilities`]: {} };
+export async function ask(url, method, params = {}, { version = VERSION, token } = {}) {
+  const _meta = {
+    [`${META}protocolVersion`]: version,
+    [`${META}clientInfo`]: { name: "phone-app", version: "1.0.0" },
+    [`${META}clientCapabilities`]: {},
+  };
   const headers = {
     "content-type": "application/json",
     accept: "application/json, text/event-stream",
     "mcp-protocol-version": version,
     "mcp-method": method,
+    ...(token && { authorization: `Bearer ${token}` }),
   };
   const named = params.name ?? params.uri;
   if (named) headers["mcp-name"] = named;
   const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method, params: { ...params, _meta } });
   const response = await fetch(url, { method: "POST", headers, body });
   const { result, error } = await response.json();
-  if (error) throw new RpcError(error.code, error.message, { status: response.status, data: error.data });
+  if (error) {
+    const { status, headers } = response;
+    throw new RpcError(error.code, error.message, { status, data: error.data, headers: Object.fromEntries(headers) });
+  }
   return result;
 }
 

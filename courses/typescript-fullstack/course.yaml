@@ -194,7 +194,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 240
-        status: planned
+        status: in_review
       - ref: core/05-mcp-interop/03-mcp-auth-oauth-and-scoped-permissions
         title: "Hardening MCP Auth: OAuth 2.1 & Scoped Tokens"
         track: core

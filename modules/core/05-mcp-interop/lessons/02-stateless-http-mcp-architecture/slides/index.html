@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stateless HTTP&#8209;Native MCP &amp; Capability Discovery — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-action); border-radius: 30px; background: var(--ane-action-soft); font-size: 48px; font-weight: 600; line-height: 1.25; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.t { border-color: var(--ane-context); background: var(--ane-context-soft); border-radius: 22px; font-size: 42px; }
+    .bx.db { border-color: var(--ane-text-primary); background: none; align-items: flex-start; padding-top: 40px; }
+    .bx.off { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); font-weight: 400; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.big { font-size: 54px; font-weight: 650; }
+    .tag { position: absolute; font-size: 36px; letter-spacing: -0.02em; color: var(--ane-text-primary); }
+
+    /* 4. The message */
+    .msg { position: absolute; left: 120px; width: 1080px; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); }
+    .msg p { color: var(--ane-text-primary); font-size: inherit; line-height: inherit; letter-spacing: inherit; }
+
+    /* 6. Results */
+    .r { position: absolute; left: 120px; width: 1680px; height: 160px; display: grid; grid-template-columns: 800px 460px 1fr; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { height: 70px; border: 0; font-size: 34px; font-weight: 400; }
+    .r .bad { color: var(--ane-guardrail-ink); }
+    .r .ok { font-weight: 400; }
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 860px; gap: 36px">
+          <p class="eyebrow">Core Architecture · Module 5, lesson 2</p>
+          <h1 style="font-size: 92px">Stateless HTTP&#8209;Native MCP &amp; Capability Discovery</h1>
+        </header>
+        <div class="slide-visual">
+          <p class="n " style="left: 1080px; top: 300px; width: 720px">“What’s happening with my refund?”</p>
+          <div class="abs" style="left: 1080px; top: 460px; width: 720px; height: 260px; display: flex; align-items: center; padding: 0 52px; border: 5px solid var(--ane-guardrail); border-radius: 36px; background: var(--ane-guardrail-soft); font-size: 54px; font-weight: 600; line-height: 1.25; letter-spacing: -0.03em; color: var(--ane-text-primary)">No open plan with that ID.</div>
+        </div>
+        <aside class="notes">
+          The phone app has just prepared a refund for order ten forty-three. A moment later the customer asks what is happening with it, and our server says there is no open plan. The model tells the customer that there is no refund. Nothing crashed. Ask the room: where did the plan go?
+        </aside>
+      </section>
+
+      <!-- 2. Two copies -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Copy A made the plan. Copy B got the question.</h2></header>
+        <div class="slide-visual">
+          <p class="tag" style="left: 120px; top: 338px">prepare_refund</p><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M400 362L560 362M540 379L560 362L540 345" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M400 682L560 682M540 699L560 682L540 665" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg><div class="bx " style="left: 580px; top: 262px; width: 480px; height: 200px;">Copy A</div><div class="bx t" style="left: 1120px; top: 302px; width: 240px; height: 120px;">Plan</div><p class="tag" style="left: 120px; top: 658px">refund_status</p><div class="bx " style="left: 580px; top: 582px; width: 480px; height: 200px;">Copy B</div><p class="n big step" style="left: 1120px; top: 646px; width: 680px; color: var(--ane-guardrail-ink)">“No open plan”</p>
+        </div>
+        <aside class="notes">
+          The server was popular, so we started a second copy. A load balancer sends each request to one of the two. Copy A made the plan and kept it in its own memory. The next question went to copy B, which has never heard of it.
+        </aside>
+      </section>
+
+      <!-- 3. Same copy -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Always using the same copy only hides it</h2></header>
+        <div class="slide-visual">
+          <div class="bx " style="left: 120px; top: 262px; width: 760px; height: 200px;">Every request goes to copy A</div><p class="n " style="left: 960px; top: 322px; width: 840px">Works</p><div class="step"><div class="bx off" style="left: 120px; top: 522px; width: 760px; height: 200px;">Copy A is switched off<br />for a new version</div><p class="n " style="left: 960px; top: 556px; width: 840px"><b>Every plan is gone</b><br />Even if you run only one copy</p></div>
+        </div>
+        <aside class="notes">
+          The usual quick fix is called sticky sessions: send each client to the same copy every time. It works until that copy is switched off, and that happens every time you release a new version. So this is not only a problem of scale. A single copy that keeps plans in memory loses all of them on the next release.
+        </aside>
+      </section>
+
+      <!-- 4. The request -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>First: every request introduces itself</h2></header>
+        <div class="slide-visual">
+          <div class="msg mono" style="top: 262px; height: 560px"><p>method: tools/call<br />name: refund_status<br />arguments: plan_id<br /><br />protocolVersion: 2026-07-28<br />clientInfo: phone-app<br />clientCapabilities: { }</p></div><p class="n " style="left: 1290px; top: 330px; width: 510px">What it wants</p><p class="n step" style="left: 1290px; top: 590px; width: 510px">Which version it speaks, its name, and what it can handle</p>
+        </div>
+        <aside class="notes">
+          Older versions of MCP began with a handshake. The client introduced itself, and the server could start a session and remember it. If the next request reached another copy, that copy did not know the session. The version from July twenty twenty-six removed the handshake and the sessions. Now every request says which version it speaks and which optional features the client can handle. An S D K can write this for you, but check which version it speaks. When we tried the official TypeScript client, it still started with the old handshake unless we set an option.
+        </aside>
+      </section>
+
+      <!-- 5. The database -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Then: move your own work to a database</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M620 352L860 450M835 458L860 450L848 427" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M620 692L860 600M847 623L860 600L835 591" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg><div class="bx " style="left: 120px; top: 262px; width: 480px; height: 180px;">Copy A</div><div class="bx " style="left: 120px; top: 602px; width: 480px; height: 180px;">Copy B</div><div class="bx db" style="left: 880px; top: 362px; width: 480px; height: 320px;">Database</div><div class="bx t" style="left: 1000px; top: 500px; width: 240px; height: 120px;">Plan</div><p class="n " style="left: 1430px; top: 455px; width: 370px">Either copy can find it</p><p class="n step" style="left: 120px; top: 820px; width: 900px">The next call brings the plan’s ID</p>
+        </div>
+        <aside class="notes">
+          The protocol is stateless now, but our own code still was not. We have to move the plans ourselves. The model gets the plan's ID in one result and sends it back in the next call. The ID is only a name, not a password. On every call the server still checks that the plan belongs to this customer.
+        </aside>
+      </section>
+
+      <!-- 6. Results -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Now it doesn’t matter who answers</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 246px"><span>Who gets the question</span><span>Plans in memory</span><span>Plans in one table</span></div><div class="r" style="top: 320px"><span>The copy that made the plan</span><span class="ok">Finds it</span><span class="ok">Finds it</span></div><div class="r" style="top: 480px"><span>The other copy</span><span class="bad">No open plan</span><span class="ok">Finds it</span></div><div class="r" style="top: 640px; border-bottom: 2px solid var(--ane-border-subtle)"><span>The other copy, with the first one off</span><span class="bad">No open plan</span><span class="ok">Finds it</span></div>
+        </div>
+        <aside class="notes">
+          We sent the same calls to two servers in one test program, first with separate memories and then with one shared table. An object in memory stood in for the database. We wrote the calls by hand, and no model was involved. In the last row, copy A had been switched off completely.
+        </aside>
+      </section>
+
+      <!-- 7. Discovery -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Ask what it offers, and keep the answer</h2></header>
+        <div class="slide-visual">
+          <p class="tag mono" style="left: 120px; top: 246px">tools/list</p><div class="msg mono" style="top: 312px; height: 390px"><p>tools: [ … ]<br />ttlMs: 300000<br />cacheScope: public</p></div><p class="n " style="left: 1290px; top: 477px; width: 510px">Good for <b>5 minutes</b></p><p class="n " style="left: 1290px; top: 547px; width: 510px">The same for everybody</p><p class="n step" style="left: 120px; top: 760px; width: 1680px">200 new chats in five minutes: ask once, not 200 times</p>
+        </div>
+        <aside class="notes">
+          Without a handshake, how does a client learn what a server can do? It asks, when it wants to. Server discover returns the versions and features, and tools list returns the tools. Each answer says how long it can be kept. That has a price: when you change a tool, some clients use the old list for up to five more minutes. Be careful with the last field. If the list depends on who is asking, mark it private, or a shared cache may give it to somebody else.
+        </aside>
+      </section>
+
+      <!-- 8. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 96px; letter-spacing: -0.045em">Keep nothing about a client in the server's memory, so that any copy can answer any request.</h2>
+          <p class="lead">Next: who is asking, and what they may do</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then give one task: look for a variable in one of your own servers that outlives a request and belongs to one user. Say what happens to it on the next release.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

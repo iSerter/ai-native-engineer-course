@@ -1,0 +1,19 @@
+id: core/05-mcp-interop/02-stateless-http-mcp-architecture
+title: Stateless HTTP-Native MCP & Capability Discovery
+track: core
+kind: concept
+duration_target_sec: 240
+status: in_review
+summary: A second copy of the refunds server tells a customer that their refund doesn't exist, because the first copy
+  kept it in memory. Put what a request needs in the request, and the work in a database, so that any copy can answer.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - mcp
+  - scaling
+  - statelessness
+prerequisites:
+  - core/05-mcp-interop/01-mcp-primitives-tools-resources-prompts
