@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Agency Ladder: Call → Chain → Router → Graph — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.bad, .bad { color: var(--ane-guardrail-ink); }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-text-primary); border-radius: 30px; font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bx.teal { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.gray { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .r { position: absolute; left: 120px; width: 1680px; display: grid; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { border: 0; font-size: 36px; font-weight: 400; }
+    .r.last { border-bottom: 2px solid var(--ane-border-subtle); }
+    .r .soft { font-weight: 400; }
+    .big { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .msg { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg p { font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: pre; }
+
+    .bx.violet { border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); }
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 820px; gap: 36px">
+          <p class="eyebrow">Core Architecture · Module 7, lesson 1</p>
+          <h1 style="font-size: 84px">The Agency Ladder: Call → Chain → Router → Graph</h1>
+        </header>
+        <div class="slide-visual">
+          <p class="n" style="left: 1080px; top: 300px; width: 720px; font-size: 54px; font-weight: 600">“Why did returns go up in December?”</p><div class="bx gray" style="left: 1080px; top: 520px; width: 340px; height: 170px;font-size: 56px">Nov: 32</div><div class="bx gray" style="left: 1460px; top: 520px; width: 340px; height: 170px;font-size: 56px">Dec: 48</div>
+        </div>
+        <aside class="notes">
+          The manager of the lamp shop asks this, and wants an answer like it every month. A developer reaches for an agent. Ask the room: how would you build it?
+        </aside>
+      </section>
+
+      <!-- 2. An agent for Monday -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>The agent has to choose four times</h2></header>
+        <div class="slide-visual">
+          <div class="bx violet" style="left: 120px; top: 250px; width: 1100px; height: 108px;justify-content: flex-start; padding-left: 48px">Get November’s returns</div><div class="bx violet" style="left: 120px; top: 380px; width: 1100px; height: 108px;justify-content: flex-start; padding-left: 48px">Get December’s returns</div><div class="bx violet" style="left: 120px; top: 510px; width: 1100px; height: 108px;justify-content: flex-start; padding-left: 48px">Get the number of lamps sent out</div><div class="bx violet" style="left: 120px; top: 640px; width: 1100px; height: 108px;justify-content: flex-start; padding-left: 48px">Stop, count 80 messages, write the answer</div><div class="step"><p class="n big" style="left: 1320px; top: 330px; width: 480px">81%</p><p class="n " style="left: 1320px; top: 500px; width: 480px;">all four right, if each is right 95% of the time</p></div><p class="n step" style="left: 120px; top: 800px; width: 1680px;font-size: 48px; font-weight: 600">These are the steps every month. We knew them before the model did.</p>
+        </div>
+        <aside class="notes">
+          The agent decides for itself what to look up next. It can ask for the first three in one reply, but they are still choices. Four choices, each right ninety five percent of the time: all four are right eighty one percent of the time. The ninety five is an assumption, not a measurement. Then it still has to count the reasons in eighty messages by itself. But look at the list. It is the same every month.
+        </aside>
+      </section>
+
+      <!-- 3. The ladder -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Five ways to build with a model</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 80px; top: 230px; width: 1560px; height: 740px" viewBox="0 10 1200 569" aria-hidden="true">
+<text x="30" y="69" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="29" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Agent</text>
+<circle cx="262" cy="60" r="31" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/>
+<path d="M306 48L440 48M430.1 56.4L440 48L430.1 39.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M440 72L306 72M315.9 63.6L306 72L315.9 80.4" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="455" y="32" width="74" height="56" rx="12" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<rect x="543" y="32" width="74" height="56" rx="12" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<rect x="631" y="32" width="74" height="56" rx="12" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="790" y="68" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">The model picks every step</text>
+<text x="30" y="194" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="29" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Graph</text>
+<rect x="225" y="157" width="74" height="56" rx="12" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<path d="M305 185L337 185M327.1 193.4L337 185L327.1 176.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="377" cy="185" r="31" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/>
+<path d="M415 185L447 185M437.1 193.4L447 185L437.1 176.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="455" y="157" width="74" height="56" rx="12" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<path d="M535 185L567 185M557.1 193.4L567 185L557.1 176.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="575" y="157" width="74" height="56" rx="12" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<path d="M492 149V135Q492 123 480 123H389Q377 123 377 135V145M368 136L377 147L386 136" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="790" y="193" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">Code picks, and can go back</text>
+<text x="30" y="319" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="29" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Router</text>
+<circle cx="262" cy="310" r="31" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/>
+<path d="M304 298L440 268M432.1 278.3L440 268L428.5 262.0" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M304 310L440 310M430.1 318.4L440 310L430.1 301.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M304 322L440 352M428.5 358.0L440 352L432.1 341.7" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="455" y="244" width="250" height="36" rx="12" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<rect x="455" y="292" width="250" height="36" rx="12" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<rect x="455" y="340" width="250" height="36" rx="12" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="790" y="318" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">The model picks one path</text>
+<text x="30" y="439" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="29" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Chain</text>
+<rect x="225" y="402" width="74" height="56" rx="12" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<path d="M305 430L337 430M327.1 438.4L337 430L327.1 421.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="377" cy="430" r="31" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/>
+<path d="M415 430L447 430M437.1 438.4L447 430L437.1 421.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="455" y="402" width="74" height="56" rx="12" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<path d="M535 430L567 430M557.1 438.4L567 430L557.1 421.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="607" cy="430" r="31" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/>
+<text x="790" y="438" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">Code runs fixed steps</text>
+<text x="30" y="534" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="29" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Call</text>
+<circle cx="262" cy="525" r="31" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/>
+<text x="790" y="533" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">One step</text>
+</svg>
+        </div>
+        <aside class="notes">
+          Blue boxes are code. Dashed circles are the model. From the bottom: a call is one step. A chain is fixed steps, run by code. In a router, the model picks one path from a short list. A graph has branches and loops, and code decides about them. In an agent, the model picks every step. Start at the bottom of the ladder, and go up only when you have a case that needs it.
+        </aside>
+      </section>
+
+      <!-- 4. Write the steps down -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>You can write it down? Then it’s a chain</h2></header>
+        <div class="slide-visual">
+          <div class="bx blue" style="left: 120px; top: 400px; width: 372px; height: 210px;padding: 0 30px">Get the returns</div><p class="n " style="left: 120px; top: 640px; width: 372px;text-align: center">Code</p><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M502 505L546 505M528 487L546 505L528 523" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="bx violet" style="left: 556px; top: 400px; width: 372px; height: 210px;padding: 0 30px">Read each message</div><p class="n " style="left: 556px; top: 640px; width: 372px;text-align: center">Model</p><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M938 505L982 505M964 487L982 505L964 523" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="bx blue" style="left: 992px; top: 400px; width: 372px; height: 210px;padding: 0 30px">Count the reasons</div><p class="n " style="left: 992px; top: 640px; width: 372px;text-align: center">Code</p><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1374 505L1418 505M1400 487L1418 505L1400 523" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="bx violet" style="left: 1428px; top: 400px; width: 372px; height: 210px;padding: 0 30px">Write two sentences</div><p class="n " style="left: 1428px; top: 640px; width: 372px;text-align: center">Model</p><p class="n step" style="left: 120px; top: 790px; width: 1680px;font-size: 48px; font-weight: 600">The model reads and writes. Code fetches and counts.</p>
+        </div>
+        <aside class="notes">
+          If you can write the steps down before you see the data, code can run them. The model does what only a model can do. It labels each message with a reason. It never counts.
+        </aside>
+      </section>
+
+      <!-- 5. The counts -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Damaged lamps, and one warehouse</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 246px; height: 70px; grid-template-columns: 720px 300px 300px 1fr"><span class="">Reason</span><span class="">Nov</span><span class="">Dec</span><span class="">Dec, from RTM-2</span></div><div class="r " style="top: 320px; height: 110px; grid-template-columns: 720px 300px 300px 1fr"><span class="">Damaged</span><span class="">4</span><span class="bad">14</span><span class="bad">11</span></div><div class="r " style="top: 430px; height: 110px; grid-template-columns: 720px 300px 300px 1fr"><span class="">Late</span><span class="">7</span><span class="">6</span><span class="">4</span></div><div class="r " style="top: 540px; height: 110px; grid-template-columns: 720px 300px 300px 1fr"><span class="">Wrong item</span><span class="">4</span><span class="">6</span><span class="">2</span></div><div class="r " style="top: 650px; height: 110px; grid-template-columns: 720px 300px 300px 1fr"><span class="">Changed mind</span><span class="">8</span><span class="">10</span><span class="">5</span></div><div class="r last" style="top: 760px; height: 110px; grid-template-columns: 720px 300px 300px 1fr"><span class="">Unclear, or no valid reply</span><span class="">9</span><span class="">12</span><span class="">5</span></div><p class="n " style="left: 120px; top: 900px; width: 1680px;font-size: 34px">Real readings. We made up the months, warehouses and shipments.</p>
+        </div>
+        <aside class="notes">
+          These are real replies from a model, for the eighty messages of module two. Damaged lamps went from four to fourteen, and eleven of them were packed in one warehouse. Both warehouses send out about the same number of lamps. A careful person who reads the same messages counts three and fourteen, and the same eleven. We made up the months and the warehouses.
+        </aside>
+      </section>
+
+      <!-- 6. Compare the designs -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>The chain is the most expensive</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 246px; height: 70px; grid-template-columns: 720px 340px 300px 1fr"><span class=""></span><span class="">One call</span><span class="">Chain</span><span class="">Agent, best case</span></div><div class="r " style="top: 320px; height: 105px; grid-template-columns: 720px 340px 300px 1fr"><span class="">Model calls</span><span class="">1</span><span class="">81</span><span class="">2</span></div><div class="r " style="top: 425px; height: 105px; grid-template-columns: 720px 340px 300px 1fr"><span class="">Input tokens, in all</span><span class="">3,149</span><span class="">10,645</span><span class="">3,450</span></div><div class="r " style="top: 530px; height: 105px; grid-template-columns: 720px 340px 300px 1fr"><span class="">Longest prompt</span><span class="">3,149</span><span class="">275</span><span class="">3,310</span></div><div class="r " style="top: 635px; height: 105px; grid-template-columns: 720px 340px 300px 1fr"><span class="">Choices about the steps</span><span class="">0</span><span class="">0</span><span class="">4</span></div><div class="r last" style="top: 740px; height: 105px; grid-template-columns: 720px 340px 300px 1fr"><span class="">Who counts</span><span class="">Model</span><span class="">Code</span><span class="">Model</span></div><p class="n step" style="left: 120px; top: 875px; width: 1680px;font-size: 48px; font-weight: 700">About 5 cents, for a count you can check</p>
+        </div>
+        <aside class="notes">
+          The chain sends the reading instructions eighty times, so it uses the most tokens. With the eighty replies, a report costs about five cents. The other two stay under one cent. For five cents you get short prompts, a count you can check, and the same steps every month. The agent here never makes a wrong turn. Every wrong turn sends everything again. It even asks for everything in one reply. We added these up. We did not run the agent.
+        </aside>
+      </section>
+
+      <!-- 7. Go up one step -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Go up one step when you must</h2></header>
+        <div class="slide-visual">
+          <div class="bx gray" style="left: 120px; top: 480px; width: 330px; height: 160px;">Message</div><div class="bx violet" style="left: 600px; top: 480px; width: 400px; height: 160px;">Pick a topic</div><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M462 560L588 560M570 542L588 560L570 578" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M1012 515L1188 325" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round"/><path d="M1163 327L1188 325L1188 350" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M1012 545L1188 482" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round"/><path d="M1165 472L1188 482L1177 504" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M1012 575L1188 639" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round"/><path d="M1177 617L1188 639L1165 649" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M1012 605L1188 796" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round"/><path d="M1188 771L1188 796L1163 794" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="bx blue" style="left: 1200px; top: 265px; width: 600px; height: 120px;">Refund steps</div><div class="bx blue" style="left: 1200px; top: 422px; width: 600px; height: 120px;">Spare part search</div><div class="bx blue" style="left: 1200px; top: 579px; width: 600px; height: 120px;">Look up the parcel</div><div class="bx gray" style="left: 1200px; top: 736px; width: 600px; height: 120px;">Other: a person</div>
+        </div>
+        <aside class="notes">
+          A customer message can be about a refund, a spare part or a parcel. One chain can not do that. So we add one choice. The model picks, once, from our list. Don't forget other. If a message fits no path, the model needs a way to say so. You can test this with a list of messages and the right topic for each.
+        </aside>
+      </section>
+
+      <!-- 8. Go down again -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Go down again when you can</h2></header>
+        <div class="slide-visual">
+          <div class="bx violet" style="left: 120px; top: 300px; width: 760px; height: 170px;font-size: 48px">You don’t know the steps</div><p class="n " style="left: 120px; top: 510px; width: 760px;">Use an agent. Limit its steps, and save them.</p><div class="step"><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M900 385L1020 385M1002 367L1020 385L1002 403" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="bx blue" style="left: 1040px; top: 300px; width: 760px; height: 170px;font-size: 48px">It’s the same steps every time</div><p class="n " style="left: 1040px; top: 510px; width: 760px;">Now you know them. Write a chain.</p></div><p class="n step" style="left: 120px; top: 740px; width: 1680px;font-size: 48px; font-weight: 600">Keep the agent for the cases that are really different.</p>
+        </div>
+        <aside class="notes">
+          Sometimes you really don't know the steps, and an agent is right. Give it a limit, and save the steps it takes. Then read them. If it takes the same steps nearly every time, you have found your chain.
+        </aside>
+      </section>
+
+      <!-- 9. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 80px; letter-spacing: -0.045em">If you can write the steps down in advance, let code run them, and let the model choose only what you can't know.</h2>
+          <p class="lead">Next: do slow steps at the same time, and stop every loop</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then give one task: take one agent you know, and write down the steps it took the last three times. Were they the same?
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

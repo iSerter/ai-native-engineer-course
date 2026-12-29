@@ -1,0 +1,14 @@
+id: core/07-stateful-agent-orchestration
+track: core
+title: Stateful Workflows & Agent Orchestration
+summary: Some jobs take more than one model call. Let code run the steps it can
+  know in advance, do slow steps at the same time, stop every loop, and pass
+  named fields from step to step.
+status: drafting
+learning_objectives:
+  - Choose between one call, fixed steps, a router, a graph and an agent.
+  - Run many model calls at once, and handle the ones that fail.
+  - Give every loop a check that can pass and a limit that always holds.
+  - Keep the state of a job in named fields, not in a list of messages.
+lessons:
+  - 01-choosing-the-right-abstraction

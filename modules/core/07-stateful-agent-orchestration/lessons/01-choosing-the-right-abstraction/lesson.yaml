@@ -1,0 +1,19 @@
+id: core/07-stateful-agent-orchestration/01-choosing-the-right-abstraction
+title: "The Agency Ladder: Call → Chain → Router → Graph"
+track: core
+kind: concept
+duration_target_sec: 240
+status: in_review
+summary: Every month the shop asks the same question, and somebody builds an agent for it. The steps are always the
+  same, so code can run them. Let the model choose steps only when you can't know them in advance.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - agents
+  - workflows
+  - orchestration
+prerequisites:
+  - core/04-tool-calling-execution/01-designing-atomic-tool-contracts

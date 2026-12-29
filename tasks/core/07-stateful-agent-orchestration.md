@@ -1,6 +1,6 @@
 # Core module 7: Stateful Workflows & Agent Orchestration
 
-**Status:** Not started. Follows [`core/06-context-engineering-rag`](./06-context-engineering-rag.md).
+**Status:** In progress. Lesson 1 is in review; lesson 2 is being written. Follows [`core/06-context-engineering-rag`](./06-context-engineering-rag.md).
 
 ## Lessons
 
