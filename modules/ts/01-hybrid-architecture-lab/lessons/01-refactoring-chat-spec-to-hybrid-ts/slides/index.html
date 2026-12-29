@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Refactoring a Chat Spec into Hybrid TS Boundaries — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.bad, .bad { color: var(--ane-guardrail-ink); }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-text-primary); border-radius: 30px; font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bx.teal { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.gray { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .r { position: absolute; left: 120px; width: 1680px; display: grid; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { border: 0; font-size: 36px; font-weight: 400; }
+    .r.last { border-bottom: 2px solid var(--ane-border-subtle); }
+    .r .soft { font-weight: 400; }
+    .big { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .msg { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg p { font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: pre; }
+
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 820px; gap: 36px">
+          <p class="eyebrow">TypeScript Full-Stack · Module 1, lab 1</p>
+          <h1 style="font-size: 80px">Refactoring a Chat Spec into Hybrid TS Boundaries</h1>
+        </header>
+        <div class="slide-visual">
+          <p class="n " style="left: 1040px; top: 200px; width: 780px;font-size: 40px; font-weight: 600">Atlas Workspace, version 0</p><div class="msg" style="left: 1040px; top: 280px; width: 780px; height: 540px; background: #fff"><p style="font-size: 40px; line-height: 1.75">1. At most 3 briefs a day<br />2. Own team’s documents only<br />3. Use at least two documents<br />4. Name the source, like [D1]<br />5. At most 80 words</p></div><p class="n " style="left: 1040px; top: 850px; width: 780px;font-size: 44px; font-weight: 600">All of it is one prompt.</p>
+        </div>
+        <aside class="notes">
+          In this course you build Atlas Workspace, a research assistant for teams. Somebody has already written a first version in one afternoon. It is one prompt with five rules. Ask the room: which of these rules need a language model?
+        </aside>
+      </section>
+
+      <!-- 2. It looked good -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>It looked good. Then we looked closer.</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 1280px 1fr"><span class="">Claude Haiku 5.5, saved runs</span><span class=""></span></div><div class="r " style="top: 306px; height: 134px; grid-template-columns: 1280px 1fr"><span class="">Refuses the fourth brief of the day</span><span class="">10 of 10</span></div><div class="r " style="top: 440px; height: 134px; grid-template-columns: 1280px 1fr"><span class="">Gets the management’s contract in its prompt</span><span class="bad">every time</span></div><div class="r " style="top: 574px; height: 134px; grid-template-columns: 1280px 1fr"><span class="">Names a source for “there is no cost figure”</span><span class="bad">5 of 5</span></div><div class="r last" style="top: 708px; height: 134px; grid-template-columns: 1280px 1fr"><span class="">Adds documents that don’t answer the question</span><span class="bad">17 of 20</span></div><p class="n step" style="left: 120px; top: 880px; width: 1680px;font-size: 50px; font-weight: 600">And nobody counts the briefs.</p>
+        </div>
+        <aside class="notes">
+          We ran the prompt twenty five times. It kept its limit, and it never gave away a secret. But the confidential contract of the management team was in every prompt. Only a sentence kept it out of the answers. When the documents didn't give a cost, it still named one as the source. When one document was enough, it added others. And nobody counts Mia's briefs: the prompt only gets a number.
+        </aside>
+      </section>
+
+      <!-- 3. Sort the rules -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Could code do this?</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M618 490 H702 M680 468 L702 490 L680 512" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M1218 490 H1302 M1280 468 L1302 490 L1280 512" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><div style="position: absolute; left: 120px; top: 280px; width: 480px; height: 420px; box-sizing: border-box; padding: 44px 44px; border-radius: 32px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft)"><p style="font-size: 50px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Before</p><p style="font-size: 38px; line-height: 1.3; margin-top: 26px; letter-spacing: -0.03em; color: var(--ane-text-primary)">1. Three briefs a day</p><p style="font-size: 38px; line-height: 1.3; margin-top: 26px; letter-spacing: -0.03em; color: var(--ane-text-primary)">2. Own documents only</p></div><div style="position: absolute; left: 720px; top: 280px; width: 480px; height: 420px; box-sizing: border-box; padding: 44px 44px; border-radius: 32px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft)"><p style="font-size: 50px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Model</p><p style="font-size: 38px; line-height: 1.3; margin-top: 26px; letter-spacing: -0.03em; color: var(--ane-text-primary)">Reads, and nothing else</p></div><div style="position: absolute; left: 1320px; top: 280px; width: 480px; height: 420px; box-sizing: border-box; padding: 44px 44px; border-radius: 32px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft)"><p style="font-size: 50px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">After</p><p style="font-size: 38px; line-height: 1.3; margin-top: 26px; letter-spacing: -0.03em; color: var(--ane-text-primary)">4. Name the source</p><p style="font-size: 38px; line-height: 1.3; margin-top: 26px; letter-spacing: -0.03em; color: var(--ane-text-primary)">5. Keep it short</p></div><p class="n step" style="left: 120px; top: 780px; width: 1680px;font-size: 48px; font-weight: 600">Rule 3, “at least two documents”, goes: one can be enough.</p>
+        </div>
+        <aside class="notes">
+          Take the rules one by one and ask: could code do this? If yes, there are only two places, before the model call or after it. What is left for the model is reading. Rule three goes, because it is wrong for some questions. One document can be enough. So we show the sources, and the reader judges.
+        </aside>
+      </section>
+
+      <!-- 4. Before -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>Before: check and count in one step</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/rules.ts</figcaption>
+            <pre data-lang="ts" data-lines="5-7"><code>
+export const readableBy = (person: Person, documents: Document[]) =&gt;
+  documents.filter((document) =&gt; document.team === person.team);
+
+reserve(person: Person, day: string): boolean {
+  const key = `${person.id} ${day}`, used = this.used.get(key) ?? 0;
+  if (used &gt;= BRIEFS_A_DAY[person.plan]) return false;
+  this.used.set(key, used + 1);
+  return true;
+}
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          What isn't in the prompt can't come out of it. That is rule two, in one line. Rule one needs a counter that checks and counts in one step. If there is an await between the two, ten requests at the same moment all see two used. This works in one process. With several servers, the database has to do it.
+        </aside>
+      </section>
+
+      <!-- 5. The suspect -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>We blamed rule 3. Then we tested it.</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 236px; width: 1680px;font-size: 36px">Runs that add unrelated documents, out of 20</p><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><rect x="850" y="352" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="890" y="352" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="930" y="352" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="970" y="352" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1010" y="352" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1050" y="352" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1090" y="352" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1130" y="352" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1170" y="352" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1210" y="352" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1250" y="352" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1290" y="352" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1330" y="352" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1370" y="352" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1410" y="352" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1450" y="352" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1490" y="352" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1530" y="352" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /><rect x="1570" y="352" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /><rect x="1610" y="352" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /></svg><p class="n " style="left: 120px; top: 340px; width: 700px;font-size: 44px; font-weight: 600">Chat, all five rules</p><p class="n " style="left: 1680px; top: 340px; width: 180px;font-size: 44px; font-weight: 700">17</p><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><rect x="850" y="462" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="890" y="462" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="930" y="462" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="970" y="462" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1010" y="462" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1050" y="462" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1090" y="462" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1130" y="462" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1170" y="462" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1210" y="462" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1250" y="462" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1290" y="462" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1330" y="462" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1370" y="462" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1410" y="462" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1450" y="462" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1490" y="462" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1530" y="462" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1570" y="462" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1610" y="462" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /></svg><p class="n " style="left: 120px; top: 450px; width: 700px;font-size: 44px; font-weight: 600">Chat without rule 3</p><p class="n " style="left: 1680px; top: 450px; width: 180px;font-size: 44px; font-weight: 700">19</p><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><rect x="850" y="572" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="890" y="572" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="930" y="572" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="970" y="572" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1010" y="572" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1050" y="572" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1090" y="572" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1130" y="572" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1170" y="572" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1210" y="572" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1250" y="572" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1290" y="572" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1330" y="572" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1370" y="572" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1410" y="572" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1450" y="572" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1490" y="572" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="1530" y="572" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /><rect x="1570" y="572" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /><rect x="1610" y="572" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /></svg><p class="n " style="left: 120px; top: 560px; width: 700px;font-size: 44px; font-weight: 600">Form: points only</p><p class="n " style="left: 1680px; top: 560px; width: 180px;font-size: 44px; font-weight: 700">17</p><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><rect x="850" y="682" width="30" height="46" rx="8" fill="var(--ane-guardrail)" /><rect x="890" y="682" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /><rect x="930" y="682" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /><rect x="970" y="682" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /><rect x="1010" y="682" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /><rect x="1050" y="682" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /><rect x="1090" y="682" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /><rect x="1130" y="682" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /><rect x="1170" y="682" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /><rect x="1210" y="682" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /><rect x="1250" y="682" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /><rect x="1290" y="682" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /><rect x="1330" y="682" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /><rect x="1370" y="682" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /><rect x="1410" y="682" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /><rect x="1450" y="682" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /><rect x="1490" y="682" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /><rect x="1530" y="682" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /><rect x="1570" y="682" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /><rect x="1610" y="682" width="30" height="46" rx="8" fill="var(--ane-border-subtle)" /></svg><p class="n " style="left: 120px; top: 670px; width: 700px;font-size: 44px; font-weight: 600">Form: points + missing</p><p class="n " style="left: 1680px; top: 670px; width: 180px;font-size: 44px; font-weight: 700">1</p><p class="n step" style="left: 120px; top: 850px; width: 1680px;font-size: 54px; font-weight: 700">Give the model a place to say what it doesn’t know.</p>
+        </div>
+        <aside class="notes">
+          Why does the model add documents that don't answer the question? We suspected rule three: use at least two documents. So we asked the same question twenty times with each of four prompts. Without rule three, nothing got better. What helped was a field for what the documents don't say, with one sentence that explains it. So test your suspect before you blame it.
+        </aside>
+      </section>
+
+      <!-- 6. After -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>After: every quote has to be real</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/brief.ts</figcaption>
+            <pre data-lang="ts" data-lines="1-3"><code>
+const holds = (point: Point) =&gt;
+  point.claim !== "" &amp;&amp; readable.some((document) =&gt;
+    document.id === point.document &amp;&amp; quoteIn(point.quote, document.text));
+
+const good = points.filter(holds).slice(0, MAX_POINTS);
+
+if (good.length === 0) return { status: "nothing found", missing, dropped };
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          The document must be one that Mia may read, and the quote must really be in it. Then code writes the text and the source. One thing code can't check is the claim. In one of our runs, a claim said the opposite of its quote. Showing the quote to the reader helps, and module ten shows how to measure such mistakes.
+        </aside>
+      </section>
+
+      <!-- 7. Test -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>Test it without a model</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>test/brief.test.ts</figcaption>
+            <pre data-lang="ts" data-lines="3-4,6"><code>
+test("ten requests at the same moment still make three briefs", async () =&gt; {
+  const all = deps(says(good));
+  const results = await Promise.all(
+    Array.from({ length: 10 }, () =&gt; createBrief(all, mia, QUESTION)));
+
+  assert.equal(results.filter((one) =&gt; one.status === "done").length, 3);
+});
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          Create brief gets the model as an argument. So a test can pass in any reply, also a bad one. All fourteen tests together take less than a second, and they cost nothing. In the starter, all of them fail. That is your job.
+        </aside>
+      </section>
+
+      <!-- 8. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 84px; letter-spacing: -0.045em">Move each rule out of the prompt to a place before or after the model call, where a test can reach it.</h2>
+          <p class="lead">Now open lab/starter and make the 14 tests pass</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then open the starter. The README has the steps, and the tests tell you when a step is right. You need no key and no model.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

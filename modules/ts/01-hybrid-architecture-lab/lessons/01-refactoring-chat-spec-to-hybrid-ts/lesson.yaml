@@ -1,0 +1,19 @@
+id: ts/01-hybrid-architecture-lab/01-refactoring-chat-spec-to-hybrid-ts
+title: "Lab: Refactoring a Chat Spec into Hybrid TS Boundaries"
+track: ts
+kind: lab
+duration_target_sec: 240
+status: in_review
+summary: The first version of Atlas Workspace keeps all its rules in one prompt. Move each rule into TypeScript, before or
+  after the model call, and prove it with 14 tests that need no model.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - architecture
+  - testing
+prerequisites:
+  - core/01-ai-native-mindset/01-probabilistic-vs-deterministic

@@ -1,0 +1,18 @@
+{
+  "model": "claude-haiku-5-5",
+  "recorded": "2026-12-30",
+  "replies": [
+    {
+      "question": "What do our customers say about delivery?",
+      "reply": "In November, 41 of 180 customer messages were about late parcels, mostly from floor lamp orders [D1]. In week 47 calls, three customers said they would order again if the delivery date had been right [D2]. One customer asked for deliveries on Saturdays [D2]."
+    },
+    {
+      "question": "What do late parcels cost us, and what are we doing about it?",
+      "reply": "Late parcels were the largest complaint in November, with 41 of 180 customer messages about them, mostly from floor lamp buyers [D1]. In week 47 calls, three customers said they would reorder if delivery dates were right, and one asked for Saturday deliveries [D2]. The support records I can access don't include a cost figure for late parcels [D1]. They also don't describe any current actions to fix delivery timing [D2]."
+    },
+    {
+      "question": "Why do customers send lamps back?",
+      "reply": "**Brief: Why lamps come back**\n\nIn November, 22 lamps were returned. Nine had a cracked shade, seven were too tall, and six were the wrong item. [D3] Late parcels were a separate, frequent complaint, with 41 of 180 November messages about them, mostly from floor lamp buyers. [D1]"
+    }
+  ]
+}

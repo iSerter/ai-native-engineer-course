@@ -54,7 +54,7 @@ modules:
         track: ts
         kind: lab
         duration_target_sec: 240
-        status: planned
+        status: in_review
       - ref: ts/01-hybrid-architecture-lab/02-bootstrapping-atlas-workspace
         title: "Lab: Bootstrapping Atlas Workspace & Request Envelopes"
         track: ts
