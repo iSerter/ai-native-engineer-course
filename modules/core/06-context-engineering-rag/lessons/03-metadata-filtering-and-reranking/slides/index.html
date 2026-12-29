@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Metadata Filtering &amp; Cross&#8209;Encoder Reranking — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.bad, .bad { color: var(--ane-guardrail-ink); }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-text-primary); border-radius: 30px; font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bx.teal { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.gray { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .r { position: absolute; left: 120px; width: 1680px; display: grid; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { border: 0; font-size: 36px; font-weight: 400; }
+    .r.last { border-bottom: 2px solid var(--ane-border-subtle); }
+    .r .soft { font-weight: 400; }
+    .big { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .msg { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg p { font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: pre; }
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 820px; gap: 36px">
+          <p class="eyebrow">Core Architecture · Module 6, lesson 3</p>
+          <h1 style="font-size: 84px">Metadata Filtering &amp; Cross&#8209;Encoder Reranking</h1>
+        </header>
+        <div class="slide-visual">
+          <p class="n" style="left: 1080px; top: 300px; width: 720px; font-size: 54px; font-weight: 600">“My Arden is broken. Which shade do I need?”</p><div class="bx blue" style="left: 1080px; top: 520px; width: 720px; height: 170px;font-size: 50px">The order says 2026</div>
+        </div>
+        <aside class="notes">
+          The customer doesn't say which year the lamp is from. Most customers won't think of it. Ask the room: who in this story knows the answer? The customer, the model, the search, or our own database?
+        </aside>
+      </section>
+
+      <!-- 2. Four shades -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Four shades for an Arden. One fits.</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 246px; height: 70px; grid-template-columns: 760px 460px 1fr"><span class="">Shades the search found</span><span class="">Made for</span><span class="">The order says 2026</span></div><div class="r " style="top: 320px; height: 130px; grid-template-columns: 760px 460px 1fr"><span class="">Shade SH-2537</span><span class="">Arden, 2023</span><span class="bad">Doesn’t fit</span></div><div class="r " style="top: 450px; height: 130px; grid-template-columns: 760px 460px 1fr"><span class="">Shade SH-6438</span><span class="">Arden, 2024</span><span class="bad">Doesn’t fit</span></div><div class="r " style="top: 580px; height: 130px; grid-template-columns: 760px 460px 1fr"><span class="">Shade SH-4471</span><span class="">Arden, 2025</span><span class="bad">Doesn’t fit</span></div><div class="r last" style="top: 710px; height: 130px; grid-template-columns: 760px 460px 1fr"><span class="">Shade SH-4417</span><span class="">Arden, 2026</span><span class="">Fits</span></div>
+        </div>
+        <aside class="notes">
+          The search did well. These are all shades, all for an Arden. But the customer didn't say which year, and the search can't know. If the model picks one of the first three, the customer gets a shade that doesn't fit. The shop does know: the customer is signed in, and the order says twenty twenty six.
+        </aside>
+      </section>
+
+      <!-- 3. The funnel -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Narrow it down in steps</h2></header>
+        <div class="slide-visual">
+          <div class="bx gray" style="left: 120px; top: 260px; width: 280px; height: 560px;font-size: 84px; font-weight: 700">423</div><p class="n " style="left: 60px; top: 840px; width: 400px;text-align: center; font-size: 40px">texts</p><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M420 540L540 540M522 522L542 540L522 558" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="n " style="left: 380px; top: 450px; width: 200px;text-align: center; font-size: 38px; font-weight: 600">Filter</p><div class="bx blue" style="left: 560px; top: 340px; width: 280px; height: 400px;font-size: 84px; font-weight: 700">26</div><p class="n " style="left: 500px; top: 840px; width: 400px;text-align: center; font-size: 40px">can fit this lamp</p><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M860 540L980 540M962 522L982 540L962 558" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="n " style="left: 820px; top: 450px; width: 200px;text-align: center; font-size: 38px; font-weight: 600">Search</p><div class="bx blue" style="left: 1000px; top: 400px; width: 280px; height: 280px;font-size: 84px; font-weight: 700">20</div><p class="n " style="left: 940px; top: 840px; width: 400px;text-align: center; font-size: 40px">found, at most</p><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1300 540L1420 540M1402 522L1422 540L1402 558" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="n " style="left: 1260px; top: 450px; width: 200px;text-align: center; font-size: 38px; font-weight: 600">Sort</p><div class="bx teal" style="left: 1440px; top: 440px; width: 280px; height: 200px;font-size: 84px; font-weight: 700">5</div><p class="n " style="left: 1380px; top: 840px; width: 400px;text-align: center; font-size: 40px">for the model</p>
+        </div>
+        <aside class="notes">
+          The filter is exact, because it uses facts our code already has. The two searches are fast and rough, because they compare things that were prepared earlier. The slower model reads the question and each text together.
+        </aside>
+      </section>
+
+      <!-- 4. Store the facts -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Store the facts next to the text</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 246px; height: 70px; grid-template-columns: 1000px 340px 1fr"><span class="">Text</span><span class="">Lamp</span><span class="">Year</span></div><div class="r " style="top: 320px; height: 130px; grid-template-columns: 1000px 340px 1fr"><span class="">Shade SH-4417</span><span class="">Arden</span><span class="">2026</span></div><div class="r " style="top: 450px; height: 130px; grid-template-columns: 1000px 340px 1fr"><span class="">Shade SH-4471</span><span class="">Arden</span><span class="">2025</span></div><div class="r last" style="top: 580px; height: 130px; grid-template-columns: 1000px 340px 1fr"><span class="">Changing the bulb</span><span class="soft">Empty</span><span class="soft">Empty</span></div><p class="n step" style="left: 120px; top: 770px; width: 1680px;font-size: 48px">Empty means “for every lamp”. Don’t filter those out.</p>
+        </div>
+        <aside class="notes">
+          The lamp and the year are in the text, where only a reader can use them. Store them in columns too. This is called metadata. Be careful with the empty ones. Nineteen of our twenty three help pages are about every lamp, and a simple filter would hide them all.
+        </aside>
+      </section>
+
+      <!-- 5. Filter first -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Filter with what the order says</h2></header>
+        <div class="slide-visual">
+          <div class="msg mono" style="left: 120px; top: 250px; width: 1680px; height: 250px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft)"><p>WHERE lamp IS NULL
+   OR (lamp = :order_lamp AND year = :order_year)</p></div><p class="n " style="left: 120px; top: 560px; width: 760px;">No filter</p><p class="n big" style="left: 120px; top: 640px; width: 900px">150</p><p class="n " style="left: 120px; top: 810px; width: 860px;">of 172 have the right part in the best five</p><div class="step"><p class="n " style="left: 1000px; top: 560px; width: 760px;">With the filter</p><p class="n big" style="left: 1000px; top: 640px; width: 800px">172</p><p class="n " style="left: 1000px; top: 810px; width: 800px;">of 172, and no part for the wrong year</p></div>
+        </div>
+        <aside class="notes">
+          The lamp and the year come from the signed in customer's order. The model doesn't choose them. We asked this question for every lamp, year and kind of part in the shop. Without the filter, every part we showed was for the right lamp, but more than two thirds were for the wrong year. With it, none are, because the filter takes them out.
+        </aside>
+      </section>
+
+      <!-- 6. The question beats the order -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>What the customer writes beats the order</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 262px; width: 1680px;font-size: 56px; font-weight: 600">“I dropped my lamp, do you still have SH-4471?”</p><p class="n " style="left: 120px; top: 360px; width: 1680px;">A part for the 2025 model. The order says 2026.</p><p class="n " style="left: 120px; top: 520px; width: 760px;">Filter always on</p><p class="n big bad" style="left: 120px; top: 600px; width: 900px">6</p><p class="n " style="left: 120px; top: 770px; width: 760px;">of 400 parts found by number</p><div class="step"><p class="n " style="left: 1000px; top: 520px; width: 800px;">No filter if the question has a part number, or another lamp or year</p><p class="n big" style="left: 1000px; top: 660px; width: 800px">400</p><p class="n " style="left: 1000px; top: 830px; width: 760px;">of 400</p></div>
+        </div>
+        <aside class="notes">
+          The same customer asks for a part by its number. Maybe it is for a friend. Our filter hides it, together with three hundred and ninety three other parts. So look at the question first. If it has a part number, or names another lamp or another year, search everything.
+        </aside>
+      </section>
+
+      <!-- 7. Sort with a slower model -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Let a slower model sort the rest</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 262px; width: 760px;font-weight: 700; font-size: 48px">Search by meaning</p><div class="bx gray" style="left: 120px; top: 350px; width: 340px; height: 130px;">Question</div><div class="bx gray" style="left: 540px; top: 350px; width: 340px; height: 130px;">Text</div><p class="n " style="left: 120px; top: 520px; width: 760px;">Reads each one alone. The texts are prepared once, before anybody asks.</p><p class="n " style="left: 1040px; top: 262px; width: 760px;font-weight: 700; font-size: 48px">Slower model</p><div class="bx gray" style="left: 1040px; top: 350px; width: 760px; height: 130px;">Question + text</div><p class="n " style="left: 1040px; top: 520px; width: 760px;">Reads both together, once for every text</p><div class="step"><p class="n " style="left: 1040px; top: 680px; width: 360px;font-size: 52px">20 texts<br /><b>0.05 s</b></p><p class="n " style="left: 1440px; top: 680px; width: 360px;font-size: 52px">423 texts<br /><b>1.2 s</b></p></div>
+        </div>
+        <aside class="notes">
+          The embedding model never sees the question and the text together. This one does. It is called a cross encoder, and sorting again is called reranking. It needs one run for every text. On our laptop, twenty texts took a twentieth of a second, and all four hundred and twenty three took over a second. With a million texts, it would be most of an hour. So it only sorts what the searches have found.
+        </aside>
+      </section>
+
+      <!-- 8. Measure it -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Sorting doesn’t always help</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 246px; height: 70px; grid-template-columns: 1000px 340px 1fr"><span class="">Right text in the best...</span><span class="">Before</span><span class="">After</span></div><div class="r " style="top: 320px; height: 105px; grid-template-columns: 1000px 340px 1fr"><span class="">five, 400 part numbers</span><span class="">400</span><span class="">400</span></div><div class="r " style="top: 425px; height: 105px; grid-template-columns: 1000px 340px 1fr"><span class="">three, 400 part numbers</span><span class="">247</span><span class="">400</span></div><div class="r " style="top: 530px; height: 105px; grid-template-columns: 1000px 340px 1fr"><span class="">five, 23 in the customer’s words</span><span class="">18</span><span class="">19</span></div><div class="r last" style="top: 635px; height: 105px; grid-template-columns: 1000px 340px 1fr"><span class="">three, 23 in the customer’s words</span><span class="">17</span><span class="">18</span></div><div class="step"><p class="n " style="left: 120px; top: 790px; width: 1680px;font-size: 48px; font-weight: 600">“it isn’t steady on my desk” <span class="bad">fell from 1st place to 10th</span></p></div>
+        </div>
+        <aside class="notes">
+          If we give the model five texts, sorting changes almost nothing. If we want to give it only three, sorting makes that possible for part numbers. For the customers' own words, seven questions got a better place and five got a worse one. This is a small general model, and it doesn't know your shop. Count before and after, and leave this step out if it doesn't help.
+        </aside>
+      </section>
+
+      <!-- 9. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 92px; letter-spacing: -0.045em">Filter by the facts your code already knows, then let a slower model sort the few texts that are left.</h2>
+          <p class="lead">Next: what goes into the prompt, and what stays out</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then give one task: list the facts your code knows about a user before they type anything. Which of them could narrow your search?
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

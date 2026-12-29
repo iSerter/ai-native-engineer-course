@@ -1,0 +1,19 @@
+id: core/06-context-engineering-rag/03-metadata-filtering-and-reranking
+title: "Metadata Filtering & Cross-Encoder Reranking"
+track: core
+kind: concept
+duration_target_sec: 240
+status: in_review
+summary: The search finds four shades for the right lamp, and only one of them fits. Filter by what the customer's order
+  already says, then let a slower model sort the few texts that are left.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - rag
+  - reranking
+  - metadata
+prerequisites:
+  - core/06-context-engineering-rag/02-hybrid-retrieval-bm25-and-vectors

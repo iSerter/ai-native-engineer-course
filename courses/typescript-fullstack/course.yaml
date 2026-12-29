@@ -238,7 +238,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 240
-        status: planned
+        status: in_review
       - ref: core/06-context-engineering-rag/04-context-budgeting-and-memory-pruning
         title: "Context Budgeting, Deduplication & Tool Pruning"
         track: core
