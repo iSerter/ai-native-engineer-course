@@ -1,0 +1,7 @@
+adapter: ollama
+model: gemma4:12b-it-qat
+thinking: false
+temperature: 0
+seed: 0
+window: 4096
+max_output: 50

@@ -112,7 +112,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
       - ref: core/03-structured-outputs-prompts/02-schema-contracts-and-constrained-decoding
         title: "JSON Schemas & Constrained Decoding"
         track: core

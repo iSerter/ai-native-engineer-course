@@ -1,6 +1,6 @@
 # Core module 3: Structured Outputs & Prompts as Code
 
-**Status:** Not started. Follows [`core/02-model-routing-economics`](./02-model-routing-economics.md).
+**Status:** Lesson 1 is in review; lesson 2 is being written. Follows [`core/02-model-routing-economics`](./02-model-routing-economics.md).
 
 ## Lessons
 

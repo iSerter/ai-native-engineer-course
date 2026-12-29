@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Treating Prompts as Versioned Code Assets — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    /* 1. The dashboard */
+    .dash { left: 1000px; top: 150px; width: 800px; height: 720px; border-radius: 36px; background: #fff; box-shadow: 0 2px 6px rgb(20 20 30 / 8%), 0 30px 80px rgb(20 20 30 / 12%); padding: 48px 56px; }
+    .dash .lbl { margin: 0 0 14px; font-size: 28px; color: var(--ane-text-secondary); }
+    .dash .field { border: 3px solid var(--ane-border-strong); border-radius: 18px; padding: 24px 30px; font-size: 32px; line-height: 1.4; letter-spacing: -0.02em; color: var(--ane-text-primary); }
+    .dash .field.on { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .dash .save { margin-top: 40px; display: flex; justify-content: space-between; align-items: center; font-size: 30px; color: var(--ane-text-secondary); }
+    .dash .save b { padding: 20px 48px; border-radius: 18px; background: #1d1d1f; color: #fff; font-size: 34px; font-weight: 600; }
+
+    /* 2 and 6. Two halves */
+    .half { position: absolute; top: 262px; width: 820px; height: 620px; border-radius: 40px; padding: 52px 60px; background: var(--ane-bg-surface); }
+    .half.bad { background: var(--ane-guardrail-soft); }
+    .half h3 { font-size: 40px; letter-spacing: -0.03em; }
+    .half .mono { margin-top: 8px; font-size: 30px; }
+    .half .huge { margin: 48px 0 28px; font-size: 250px; color: var(--ane-text-primary); }
+    .half.bad .huge { color: var(--ane-guardrail); }
+    .half p.say { font-size: 38px; line-height: 1.35; letter-spacing: -0.02em; }
+
+    /* 3. The empty diff */
+    .term { left: 120px; top: 262px; width: 1680px; height: 250px; border-radius: 32px; padding: 52px 64px; background: #141416; color: #f5f5f7; font-size: 42px; line-height: 1.7; letter-spacing: -0.02em; }
+    .term span { color: #98989f; }
+    .q { position: absolute; top: 580px; width: 520px; padding-top: 32px; border-top: 5px solid var(--ane-guardrail); font-size: 46px; font-weight: 650; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .q small { display: block; margin-top: 20px; font-size: 32px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.4; color: var(--ane-text-secondary); }
+
+    /* 4 and 5. The release */
+    .file { position: absolute; left: 120px; width: 880px; height: 176px; display: grid; align-content: center; padding: 0 52px; border: 5px solid var(--ane-deterministic); border-radius: 30px; background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 600; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .file small { display: block; margin-top: 6px; font-family: var(--ane-font-body); font-size: 32px; font-weight: 400; letter-spacing: -0.01em; color: var(--ane-text-secondary); }
+    .ver { position: absolute; display: grid; place-content: center; border-radius: 36px; background: var(--ane-deterministic-ink); color: #fff; font-weight: 600; letter-spacing: -0.03em; }
+
+    /* 6. The query */
+    .row { position: absolute; left: 120px; width: 1680px; height: 168px; display: grid; grid-template-columns: 700px 1fr 1fr; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 52px; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .row b { font-size: 104px; letter-spacing: -0.05em; line-height: 1; }
+
+    /* 7. The check */
+    .chk { position: absolute; left: 120px; width: 1680px; height: 180px; display: grid; grid-template-columns: 800px 1fr 1fr; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .chk b { font-size: 108px; letter-spacing: -0.05em; line-height: 1; }
+    .chk.h { height: 70px; border: 0; font-size: 34px; font-weight: 400; }
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 800px; gap: 36px">
+          <p class="eyebrow">Core Architecture · Module 3, lesson 1</p>
+          <h1 style="font-size: 96px">Treating Prompts as Versioned Code Assets</h1>
+        </header>
+        <div class="slide-visual">
+          <div class="abs dash">
+            <p class="lbl">Prompt</p>
+            <div class="field">You read messages from customers of our store who ask for a refund. Say why this customer is writing, and copy the exact words…</div>
+            <p class="lbl" style="margin-top: 36px">Model</p>
+            <div class="field on mono" style="font-size: 34px">granite4:3b ▾</div>
+            <div class="save"><span>Friday, 16:52</span><b>Save</b></div>
+          </div>
+        </div>
+        <aside class="notes">
+          The refund service reads its prompt from a dashboard, so that anyone can improve it. On Friday afternoon someone picks a cheaper model from the menu and presses Save. Nobody touches the words. Ask the room: is this a code change?
+        </aside>
+      </section>
+
+      <!-- 2. Before and after -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Same prompt, word for word</h2></header>
+        <div class="slide-visual">
+          <div class="half" style="left: 120px">
+            <h3>Before Friday</h3><p class="mono">gemma4:12b-it-qat</p>
+            <div class="huge">1</div>
+            <p class="say">wrong refund, from 80 messages</p>
+          </div>
+          <div class="half bad step" style="left: 980px">
+            <h3>After Friday</h3><p class="mono">granite4:3b</p>
+            <div class="huge">16</div>
+            <p class="say">wrong refunds, from the same 80</p>
+          </div>
+        </div>
+        <aside class="notes">
+          These are real counts. We replayed that Friday with the eighty test messages from the routing lesson, which we had already sent to both models with one prompt. Before: eighteen refunds, one of them wrong. After: thirty-one refunds, sixteen of them wrong. Both are small open models on a laptop.
+        </aside>
+      </section>
+
+      <!-- 3. Monday -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>On Monday, the prompt shows no change</h2></header>
+        <div class="slide-visual">
+          <div class="abs term mono">diff thursday/prompt.md monday/prompt.md<br /><span># no differences</span></div>
+          <div class="step">
+            <div class="q" style="left: 120px">What changed?<small>The dashboard only shows what the settings are now</small></div>
+            <div class="q" style="left: 700px">Which refunds?<small>Nothing links a refund to the settings behind it</small></div>
+            <div class="q" style="left: 1280px">How do we go back?<small>Nobody wrote down the old settings</small></div>
+          </div>
+        </div>
+        <aside class="notes">
+          Everyone's first idea is to compare the prompt with an old copy. It is identical. Then the three questions come, and this team can't answer any of them. The rest of the lesson answers them one at a time.
+        </aside>
+      </section>
+
+      <!-- 4. Three files -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Three files shape a reply, so they are one release</h2></header>
+        <div class="slide-visual">
+          <div class="file mono" style="top: 262px">prompt.md<small>What we ask</small></div>
+          <div class="file mono" style="top: 468px">schema.json<small>The shape of the reply</small></div>
+          <div class="file mono" style="top: 674px">route.yaml<small>The model and its settings</small></div>
+          <div class="step">
+            <svg class="abs" style="left: 1020px; top: 516px; width: 150px; height: 80px" viewBox="0 0 150 80" aria-hidden="true"><path d="M8 40H138M116 18l24 22-24 22" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <p class="abs" style="left: 1200px; top: 390px; width: 600px; text-align: center; font-size: 36px">Its version</p>
+            <div class="ver mono" style="left: 1200px; top: 456px; width: 600px; height: 200px; font-size: 92px">1bafc04f</div>
+          </div>
+        </div>
+        <aside class="notes">
+          A prompt is part of the program. But the text is only one of the things that shape a reply. The schema is another, and so is the route: which model, with which settings. Keep the three in one folder in your repository, and change them together. The version is the start of a hash of their contents. Code works it out, because people forget. You can't turn a hash back into files, so also save each new version with its files in a small releases table.
+        </aside>
+      </section>
+
+      <!-- 5. One line -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>What changed? Now git can say</h2></header>
+        <div class="slide-visual">
+          <div class="abs term mono" style="height: 620px; width: 980px; padding: 40px 64px; font-size: 38px; line-height: 60px">
+            <span>refund_reason/route.yaml</span><br />
+            &nbsp; adapter: ollama<br />
+            <b style="font-weight: 600; color: var(--ane-syntax-removed)">- model: gemma4:12b-it-qat</b><br />
+            <b style="font-weight: 600; color: var(--ane-syntax-string)">+ model: granite4:3b</b><br />
+            &nbsp; thinking: false<br />
+            &nbsp; temperature: 0<br />
+            &nbsp; seed: 0<br />
+            &nbsp; window: 4096<br />
+            &nbsp; max_output: 50
+          </div>
+          <div class="step">
+            <div class="ver mono" style="left: 1200px; top: 262px; width: 600px; height: 200px; font-size: 92px; background: var(--ane-bg-surface); color: var(--ane-text-secondary)">1bafc04f</div>
+            <svg class="abs" style="left: 1460px; top: 498px; width: 80px; height: 150px" viewBox="0 0 80 150" aria-hidden="true"><path d="M40 8V138M18 116l22 24 22-24" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <div class="ver mono" style="left: 1200px; top: 682px; width: 600px; height: 200px; font-size: 92px">ebc032aa</div>
+          </div>
+        </div>
+        <aside class="notes">
+          This is Friday's change as a commit. One line, in a file that isn't the prompt. Git knows who changed it, and when. And because the version covers all three files, it changes too. These are the real hashes of the files in the lesson's data folder.
+        </aside>
+      </section>
+
+      <!-- 6. Stamp every reply -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Which refunds? Every reply carries its version</h2></header>
+        <div class="slide-visual">
+          <p class="abs mono" style="left: 120px; top: 232px; font-size: 36px; line-height: 1.6; color: var(--ane-text-primary)">SELECT version, COUNT(*) AS messages, SUM(refunded) AS refunds<br />FROM readings GROUP BY version ORDER BY refunds</p>
+          <div class="row" style="top: 396px; height: 76px; border: 0; font-size: 34px"><span>version</span><span>messages</span><span>refunds</span></div>
+          <div class="row" style="top: 476px"><span class="mono">1bafc04f</span><b>80</b><b>18</b></div>
+          <div class="row" style="top: 644px; border-bottom: 2px solid var(--ane-border-subtle)"><span class="mono">ebc032aa</span><b>80</b><b style="color: var(--ane-guardrail)">31</b></div>
+        </div>
+        <aside class="notes">
+          Add one column to the table that stores what the model said. On Monday this query shows that something is different, and which version did it. A second query lists the orders: thirty-one refunds to look at again. Without the column, somebody has to check every refund. If you have a second model to fall back on, save which one answered as well.
+        </aside>
+      </section>
+
+      <!-- 7. The check -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Better still, stop it on Friday</h2></header>
+        <div class="slide-visual">
+          <div class="chk h" style="top: 246px"><span></span><span>Live now</span><span>This change</span></div>
+          <div class="chk" style="top: 326px"><span>Right reason, real quote, of 80</span><b>72</b><b style="color: var(--ane-guardrail)">47</b></div>
+          <div class="chk" style="top: 506px; border-bottom: 2px solid var(--ane-border-subtle)"><span>Wrong refunds</span><b>1</b><b style="color: var(--ane-guardrail)">16</b></div>
+          <p class="abs step" style="left: 120px; top: 756px; width: 1680px; font-size: 44px; font-weight: 600; line-height: 1.4; letter-spacing: -0.03em; color: var(--ane-text-primary)">How do we go back? Deploy the previous commit.<br />The prompt, the schema and the model return together.</p>
+        </div>
+        <aside class="notes">
+          Files in a repository can be tested. When a pull request touches this folder, send the labelled messages through both versions and put the counts in the review. Nobody merges this one. If a bad change gets through anyway, going back is a normal deploy. You can keep a dashboard if it does the same jobs: history, a version for the model and schema too, a test before saving, and a version on each reply.
+        </aside>
+      </section>
+
+      <!-- 8. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 104px; letter-spacing: -0.045em">Ship a prompt like code, and stamp every reply with its version.</h2>
+          <p class="lead">Next: what a schema can and can’t promise</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then give one task: pick one model reply that your product stored last month. Can you find the exact prompt, schema, model and settings that produced it?
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

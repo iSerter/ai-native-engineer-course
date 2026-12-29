@@ -1,0 +1,15 @@
+id: core/03-structured-outputs-prompts
+track: core
+title: Structured Outputs & Prompts as Code
+summary: A prompt, its schema and its model are one release. Version them
+  together, know what a schema can and can't promise, and keep working when the
+  list of answers changes.
+status: drafting
+learning_objectives:
+  - Version everything that shapes a reply, and find every reply that one
+    version produced.
+  - Say what a schema guarantees about a reply, and what your own code still has
+    to check.
+  - Add a new answer to a schema without breaking the code that reads it.
+lessons:
+  - 01-prompts-as-versioned-code

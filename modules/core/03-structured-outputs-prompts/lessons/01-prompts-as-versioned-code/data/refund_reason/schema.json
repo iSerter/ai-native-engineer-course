@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "reason": { "enum": ["damaged", "late", "wrong_item", "changed_mind", "unclear"] },
+    "evidence": { "type": "string" }
+  },
+  "required": ["reason", "evidence"],
+  "additionalProperties": false
+}
