@@ -24,6 +24,15 @@ The blueprint's visual ideas are suggestions. Replace one if you have a clearer 
 
 Build it as a small script outside the repo. Run the failure, the fix, the edge cases and every sum. Write down the real output. Check each API, price, default and limit in the official docs, and keep the links. If a run surprises you, that surprise usually belongs in the lesson.
 
+Reviews keep finding the same gaps here:
+
+- **Port the pseudocode as printed**, with the functions, limits and timeouts of the earlier lessons it builds on. Most bugs were in what the sketch left out: errors nobody caught, a retry on top of a retry, a field the earlier function never returned.
+- **Test a rule on examples written after you chose it.** One rule in module 2 looked good on the first 40 messages and failed on the next 40.
+- **Price every kind of mistake**, including the extra work for people, before you say that something saves money.
+- **Name what you measured:** the model, the settings, how many runs. Never let a cloud model take the blame for a result from a laptop model.
+- **Keep it light on the machine.** Ilyas works on a laptop with limited memory, so don't run batches or large models in local Ollama. Reuse saved replies, such as the 80 in module 2's routing lesson, or use a stand-in server with fixed replies. If a lesson needs new model output, ask first.
+- Save test inputs, replies and a small script in the lesson's `data/` folder, and link to it on GitHub, so readers can check your numbers.
+
 ## 4. Write the tutorial
 
 - `pnpm new:lesson`, then fill in the template's five headings.
