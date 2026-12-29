@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkpointing State for Crash Recovery — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.bad, .bad { color: var(--ane-guardrail-ink); }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-text-primary); border-radius: 30px; font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bx.teal { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.gray { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .r { position: absolute; left: 120px; width: 1680px; display: grid; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { border: 0; font-size: 36px; font-weight: 400; }
+    .r.last { border-bottom: 2px solid var(--ane-border-subtle); }
+    .r .soft { font-weight: 400; }
+    .big { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .msg { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg p { font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: pre; }
+
+    .bx.violet { border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); }
+    .bx.amber { border-color: var(--ane-action); background: var(--ane-action-soft); }
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 820px; gap: 36px">
+          <p class="eyebrow">Core Architecture · Module 8, lesson 1</p>
+          <h1 style="font-size: 88px">Checkpointing State for Crash Recovery</h1>
+        </header>
+        <div class="slide-visual">
+          <p class="n" style="left: 1080px; top: 270px; width: 720px; font-size: 54px; font-weight: 600">Ten customers get a letter. At the seventh, the server restarts.</p><div class="bx blue" style="left: 1080px; top: 560px; width: 128px; height: 100px;font-size: 42px; border-radius: 18px">1</div><div class="bx blue" style="left: 1228px; top: 560px; width: 128px; height: 100px;font-size: 42px; border-radius: 18px">2</div><div class="bx blue" style="left: 1376px; top: 560px; width: 128px; height: 100px;font-size: 42px; border-radius: 18px">3</div><div class="bx blue" style="left: 1524px; top: 560px; width: 128px; height: 100px;font-size: 42px; border-radius: 18px">4</div><div class="bx blue" style="left: 1672px; top: 560px; width: 128px; height: 100px;font-size: 42px; border-radius: 18px">5</div><div class="bx blue" style="left: 1080px; top: 680px; width: 128px; height: 100px;font-size: 42px; border-radius: 18px">6</div><div class="bx red" style="left: 1228px; top: 680px; width: 128px; height: 100px;font-size: 42px; border-radius: 18px">7</div><div class="bx gray" style="left: 1376px; top: 680px; width: 128px; height: 100px;font-size: 42px; border-radius: 18px">8</div><div class="bx gray" style="left: 1524px; top: 680px; width: 128px; height: 100px;font-size: 42px; border-radius: 18px">9</div><div class="bx gray" style="left: 1672px; top: 680px; width: 128px; height: 100px;font-size: 42px; border-radius: 18px">10</div>
+        </div>
+        <aside class="notes">
+          Warehouse RTM two packed some lamps without enough foam. Ten customers have one and haven't written yet, so we write first. A model writes each letter, and our code sends it. Then the server restarts. Ask the room: what happens when the job starts again?
+        </aside>
+      </section>
+
+      <!-- 2. Seven got two letters -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>It starts again. Seven people get two letters.</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 262px; width: 1680px;">Letters for each customer, after the second start</p><div class="bx red" style="left: 120px; top: 340px; width: 141px; height: 170px;font-size: 50px; border-radius: 22px">2</div><div class="bx red" style="left: 291px; top: 340px; width: 141px; height: 170px;font-size: 50px; border-radius: 22px">2</div><div class="bx red" style="left: 462px; top: 340px; width: 141px; height: 170px;font-size: 50px; border-radius: 22px">2</div><div class="bx red" style="left: 633px; top: 340px; width: 141px; height: 170px;font-size: 50px; border-radius: 22px">2</div><div class="bx red" style="left: 804px; top: 340px; width: 141px; height: 170px;font-size: 50px; border-radius: 22px">2</div><div class="bx red" style="left: 975px; top: 340px; width: 141px; height: 170px;font-size: 50px; border-radius: 22px">2</div><div class="bx red" style="left: 1146px; top: 340px; width: 141px; height: 170px;font-size: 50px; border-radius: 22px">2</div><div class="bx gray" style="left: 1317px; top: 340px; width: 141px; height: 170px;font-size: 50px; border-radius: 22px">1</div><div class="bx gray" style="left: 1488px; top: 340px; width: 141px; height: 170px;font-size: 50px; border-radius: 22px">1</div><div class="bx gray" style="left: 1659px; top: 340px; width: 141px; height: 170px;font-size: 50px; border-radius: 22px">1</div><div class="step"><p class="n " style="left: 120px; top: 600px; width: 1680px;font-size: 50px; font-weight: 600">And the two letters aren’t the same, because a model wrote them.</p></div>
+        </div>
+        <aside class="notes">
+          The job died at customer seven, right after the mail. Nothing was saved, so the second start begins at customer one. This is a real run: we killed the process and started it again, with a stand-in for the model and for the mail service.
+        </aside>
+      </section>
+
+      <!-- 3. Where it dies -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>If the job dies now, what does the next start know?</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 78px; top: 250px; width: 1764px; height: 660px" viewBox="0 25 1200 449" aria-hidden="true">
+<rect x="30" y="40" width="100" height="80" rx="16" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="80" y="90" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="145" y="40" width="100" height="80" rx="16" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="195" y="90" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">2</text>
+<rect x="260" y="40" width="100" height="80" rx="16" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="310" y="90" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">3</text>
+<rect x="375" y="40" width="100" height="80" rx="16" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="425" y="90" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">4</text>
+<rect x="490" y="40" width="100" height="80" rx="16" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="540" y="90" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">5</text>
+<rect x="605" y="40" width="100" height="80" rx="16" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="655" y="90" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">6</text>
+<rect x="720" y="40" width="100" height="80" rx="16" fill="#FFF1F2" stroke="#E5484D" stroke-width="3"/>
+<text x="770" y="90" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">7</text>
+<rect x="835" y="40" width="100" height="80" rx="16" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="885" y="90" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">8</text>
+<rect x="950" y="40" width="100" height="80" rx="16" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="1000" y="90" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">9</text>
+<rect x="1065" y="40" width="100" height="80" rx="16" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="1115" y="90" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">10</text>
+<path d="M720 134L30 226M820 134L1170 226" fill="none" stroke="#C7C7CE" stroke-width="3" stroke-linecap="round"/>
+<rect x="30" y="250" width="200" height="100" rx="50" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="130" y="309" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Write</text>
+<path d="M240 300L288 300M278.1 308.4L288 300L278.1 291.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="300" y="250" width="220" height="100" rx="18" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="410" y="309" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Save the mail</text>
+<path d="M530 300L578 300M568.1 308.4L578 300L568.1 291.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="590" y="250" width="220" height="100" rx="18" fill="#FFF6E8" stroke="#F08C00" stroke-width="3"/>
+<text x="700" y="309" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Send with a key</text>
+<path d="M820 300L938 300M928.1 308.4L938 300L928.1 291.6" fill="none" stroke="#E5484D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="950" y="250" width="220" height="100" rx="18" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="1060" y="309" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Save “sent”</text>
+<path d="M890 244L866 296H894L870 352" fill="none" stroke="#E5484D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="880" y="400" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#C02A3C" text-anchor="middle" xml:space="preserve">The job dies here</text>
+<text x="880" y="434" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">The mail is out, and nobody wrote it down</text>
+</svg>
+        </div>
+        <aside class="notes">
+          Saving where you are is called a checkpoint. After a restart, the job reads the checkpoints and continues. But look at the gap. The mail service and our database are two systems. If the job dies between them, the mail is out, and nobody wrote it down. No checkpoint can close that gap.
+        </aside>
+      </section>
+
+      <!-- 4. Save each customer -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Save each customer when they are done</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 262px; width: 1680px;">Letters for each customer, after the second start</p><div class="bx blue" style="left: 120px; top: 340px; width: 141px; height: 170px;font-size: 50px; border-radius: 22px">1</div><div class="bx blue" style="left: 291px; top: 340px; width: 141px; height: 170px;font-size: 50px; border-radius: 22px">1</div><div class="bx blue" style="left: 462px; top: 340px; width: 141px; height: 170px;font-size: 50px; border-radius: 22px">1</div><div class="bx blue" style="left: 633px; top: 340px; width: 141px; height: 170px;font-size: 50px; border-radius: 22px">1</div><div class="bx blue" style="left: 804px; top: 340px; width: 141px; height: 170px;font-size: 50px; border-radius: 22px">1</div><div class="bx blue" style="left: 975px; top: 340px; width: 141px; height: 170px;font-size: 50px; border-radius: 22px">1</div><div class="bx red" style="left: 1146px; top: 340px; width: 141px; height: 170px;font-size: 50px; border-radius: 22px">2</div><div class="bx gray" style="left: 1317px; top: 340px; width: 141px; height: 170px;font-size: 50px; border-radius: 22px">1</div><div class="bx gray" style="left: 1488px; top: 340px; width: 141px; height: 170px;font-size: 50px; border-radius: 22px">1</div><div class="bx gray" style="left: 1659px; top: 340px; width: 141px; height: 170px;font-size: 50px; border-radius: 22px">1</div><div class="step"><p class="n " style="left: 120px; top: 600px; width: 1680px;font-size: 50px; font-weight: 600">Better. But customer 7 was in the gap: sent, and not saved.</p></div>
+        </div>
+        <aside class="notes">
+          The first six are skipped now. Customer seven still gets two letters, because the job died after the mail and before the save. So we need help from the mail service.
+        </aside>
+      </section>
+
+      <!-- 5. A key is not enough -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>The same key, but another letter</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 262px; width: 300px;">First start</p><div class="bx amber" style="left: 440px; top: 240px; width: 1360px; height: 110px;font-size: 46px">recall-rtm2/1107 + “Letter 7”</div><p class="n " style="left: 120px; top: 422px; width: 300px;">Second start</p><div class="bx amber" style="left: 440px; top: 400px; width: 1360px; height: 110px;font-size: 46px">recall-rtm2/1107 + “Letter 8”</div><div class="step"><div class="bx red" style="left: 120px; top: 610px; width: 1680px; height: 150px;font-size: 52px">409 invalid_idempotent_request</div><p class="n bad" style="left: 120px; top: 810px; width: 1680px;font-size: 48px; font-weight: 600">The job is stuck. Customers 8, 9 and 10 get nothing.</p></div>
+        </div>
+        <aside class="notes">
+          We know keys from module four. A service that has seen the key does not do the work again. But after the restart, the model writes a new letter. The key is the same and the text is not, so the service refuses. It keeps refusing until it forgets the key, and then the second letter goes out. This is how Resend, a mail service, documents it, and our stand-in does the same.
+        </aside>
+      </section>
+
+      <!-- 6. Save the mail first -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Save the mail before you send it</h2></header>
+        <div class="slide-visual">
+          <div class="bx violet" style="left: 120px; top: 340px; width: 372px; height: 210px;padding: 0 20px; font-size: 44px">Write the letter</div><p class="n " style="left: 120px; top: 580px; width: 372px;text-align: center">Model</p><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M502 445L546 445M528 427L546 445L528 463" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="bx blue" style="left: 556px; top: 340px; width: 372px; height: 210px;padding: 0 20px; font-size: 44px">Save the mail</div><p class="n " style="left: 556px; top: 580px; width: 372px;text-align: center">Our database</p><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M938 445L982 445M964 427L982 445L964 463" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="bx amber" style="left: 992px; top: 340px; width: 372px; height: 210px;padding: 0 20px; font-size: 44px">Send with a key</div><p class="n " style="left: 992px; top: 580px; width: 372px;text-align: center">Mail service</p><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1374 445L1418 445M1400 427L1418 445L1400 463" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="bx blue" style="left: 1428px; top: 340px; width: 372px; height: 210px;padding: 0 20px; font-size: 44px">Save “sent”</div><p class="n " style="left: 1428px; top: 580px; width: 372px;text-align: center">Our database</p><p class="n step" style="left: 120px; top: 740px; width: 1680px;font-size: 50px; font-weight: 600">The second start sends the same mail with the same key.</p>
+        </div>
+        <aside class="notes">
+          A model's reply is a result like any other, so save it as soon as you have it. Save the whole mail, with the address and the subject, because a new version of our code could change those too. Now the second start sends exactly the same mail with the same key. If the first mail went out, nothing happens. If it did not, it goes out now. And we don't pay twice for the letter.
+        </aside>
+      </section>
+
+      <!-- 7. Kill it everywhere -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Kill it after each step, for every customer</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 246px; height: 70px; grid-template-columns: 1160px 1fr"><span class="">What the job saves</span><span class="">Everyone got exactly one</span></div><div class="r " style="top: 320px; height: 125px; grid-template-columns: 1160px 1fr"><span class="">Nothing</span><span class="bad">2 of 40</span></div><div class="r " style="top: 445px; height: 125px; grid-template-columns: 1160px 1fr"><span class="">Each finished customer</span><span class="bad">20 of 40</span></div><div class="r " style="top: 570px; height: 125px; grid-template-columns: 1160px 1fr"><span class="">Each finished customer, mail with a key</span><span class="bad">20 of 40</span></div><div class="r last" style="top: 695px; height: 125px; grid-template-columns: 1160px 1fr"><span class="">Each step, mail with a key</span><span class="">50 of 50</span></div><p class="n step" style="left: 120px; top: 870px; width: 1680px;font-size: 46px">A real process, killed and started again 170 times</p>
+        </div>
+        <aside class="notes">
+          Don't trust a design like this because it looks right. We killed a real process after each step, and also while a mail was being sent, for every customer. Then we started it again. In the third row, the twenty bad runs are stuck with the error we just saw. The last design has one more step, so it has ten more moments to die in.
+        </aside>
+      </section>
+
+      <!-- 8. Keys expire -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>A key doesn’t live for ever</h2></header>
+        <div class="slide-visual">
+          <div class="bx red" style="left: 120px; top: 330px; width: 480px; height: 180px;font-size: 48px">Friday:<br />the job dies</div><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M620 420L700 420M682 402L700 420L682 438" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="bx gray" style="left: 720px; top: 330px; width: 480px; height: 180px;font-size: 48px">Saturday:<br />the key expires</div><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1220 420L1300 420M1282 402L1300 420L1282 438" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="bx red" style="left: 1320px; top: 330px; width: 480px; height: 180px;font-size: 48px">Monday:<br />it starts again</div><div class="step"><p class="n " style="left: 120px; top: 640px; width: 1680px;font-size: 50px; font-weight: 600">A mail saved more than a day ago, and not marked as sent? A person looks it up.</p></div>
+        </div>
+        <aside class="notes">
+          Resend keeps a key for twenty four hours. Stripe may remove one after the same time. So if the job starts again on Monday, the key does not protect us any more. That is why the job saves the time with each mail. Tools such as Temporal and LangGraph can save each step for you. They can not close the gap between two systems either. The key is still your job.
+        </aside>
+      </section>
+
+      <!-- 9. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 72px; letter-spacing: -0.045em">Save the result of each step before the next one starts, and give every outside action a key, so that doing it again changes nothing.</h2>
+          <p class="lead">Next: a step that waits for a person, maybe until tomorrow</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then give one task: find a job in your own system that sends or pays something. What happens if you kill it right after that?
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>
