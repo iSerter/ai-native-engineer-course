@@ -163,6 +163,10 @@ function auditSlide() {
 
 if (!target) fail("Usage: pnpm look <lesson | deck.html | http://page> [--width 500]");
 const isUrl = /^https?:/.test(target);
+if (isUrl) {
+  const status = await fetch(target).then((r) => r.status, () => 0);
+  if (status !== 200) fail(status ? `${target} answered ${status}. A lesson added after the dev server started needs a restart of pnpm site:dev` : `Nothing answers at ${target}. Is pnpm site:dev running?`);
+}
 const deck = isUrl ? null : deckFile(target);
 if (!isUrl && !deck) fail(`No deck found for "${target}"`);
 
