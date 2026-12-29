@@ -1,0 +1,15 @@
+id: core/08-durable-execution-hitl
+track: core
+title: Durable Execution & Human-in-the-Loop (HITL)
+summary: Long jobs meet crashes, slow people and impatient browsers. Save each
+  step, make every action safe to repeat, wait for a person without a running
+  program, and move slow work to the background.
+status: drafting
+learning_objectives:
+  - Continue a job after a crash without doing anything twice.
+  - Wait hours or days for a person's answer, and check again before acting.
+  - Run slow jobs in the background, and show how far they are.
+lessons:
+  - 01-checkpointing-and-crash-recovery
+  - 02-human-in-the-loop-interrupts
+  - 03-async-queues-and-background-runs

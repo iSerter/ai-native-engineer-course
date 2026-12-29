@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-label="The browser asks, and the web server answers at once with job 1. The job waits in the table. A worker takes it and saves each step, and the web server reads how far it is.">
+<rect width="1200" height="400" rx="24" fill="#fff"/>
+<rect x="30" y="90" width="210" height="220" rx="22" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="135" y="185" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Browser</text>
+<text x="135" y="227" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">Eva</text>
+<rect x="340" y="90" width="210" height="220" rx="22" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="445" y="185" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Web server</text>
+<text x="445" y="227" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">Answers at once</text>
+<rect x="650" y="90" width="210" height="220" rx="22" fill="#EAF8F5" stroke="#12A594" stroke-width="3"/>
+<text x="755" y="185" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Jobs</text>
+<text x="755" y="227" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">Job 1: 6 of 10</text>
+<rect x="960" y="90" width="210" height="220" rx="22" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="1065" y="185" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Worker</text>
+<text x="1065" y="227" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">Does the work</text>
+<path d="M250 160L328 160M318.1 168.4L328 160L318.1 151.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330 240L252 240M261.9 231.6L252 240L261.9 248.4" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560 160L638 160M628.1 168.4L638 160L628.1 151.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M640 240L562 240M571.9 231.6L562 240L571.9 248.4" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M870 160L948 160M938.1 168.4L948 160L938.1 151.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M950 240L872 240M881.9 231.6L872 240L881.9 248.4" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="290" y="62" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">“Write”</text>
+<text x="290" y="350" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">“Job 1”</text>
+<text x="600" y="62" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">Add job 1</text>
+<text x="600" y="350" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">6 of 10</text>
+<text x="910" y="62" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">Take job 1</text>
+<text x="910" y="350" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">Save each step</text>
+</svg>

@@ -1,0 +1,19 @@
+id: core/08-durable-execution-hitl/03-async-queues-and-background-runs
+title: "Decoupling Slow Agent Runs onto Async Queues"
+track: core
+kind: concept
+duration_target_sec: 180
+status: in_review
+summary: Ten letters take 35 seconds, and the browser hears "failed" after 30. Answer at once with a job number, let a
+  worker do the work, and show how far it is.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - queues
+  - background-jobs
+  - durability
+prerequisites:
+  - core/08-durable-execution-hitl/01-checkpointing-and-crash-recovery

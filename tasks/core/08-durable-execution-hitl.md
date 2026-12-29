@@ -1,6 +1,6 @@
 # Core module 8: Durable Execution & Human-in-the-Loop (HITL)
 
-**Status:** Not started. Follows [`core/07-stateful-agent-orchestration`](./07-stateful-agent-orchestration.md).
+**Status:** All three lessons are in review. Follows [`core/07-stateful-agent-orchestration`](./07-stateful-agent-orchestration.md).
 
 ## Lessons
 
