@@ -13,3 +13,4 @@ learning_objectives:
   - Add a new answer to a schema without breaking the code that reads it.
 lessons:
   - 01-prompts-as-versioned-code
+  - 02-schema-contracts-and-constrained-decoding

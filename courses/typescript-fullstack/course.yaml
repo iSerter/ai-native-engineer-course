@@ -118,7 +118,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 240
-        status: planned
+        status: in_review
       - ref: core/03-structured-outputs-prompts/03-schema-drift-and-repair-loops
         title: "Handling Schema Drift & Self-Healing Validation"
         track: core

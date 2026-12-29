@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JSON Schemas &amp; Constrained Decoding — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    /* 1. The message and the reply */
+    .say { position: absolute; padding: 36px 44px; border-radius: 36px; font-size: 42px; line-height: 1.32; letter-spacing: -0.02em; background: #fff; color: #1d1d1f; box-shadow: 0 2px 6px rgb(20 20 30 / 8%), 0 20px 50px rgb(20 20 30 / 10%); }
+    .say.reply { border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); box-shadow: none; font-size: 34px; line-height: 1.5; letter-spacing: -0.03em; }
+
+    /* 2, 7. Checks */
+    .chk { position: absolute; left: 120px; width: 1680px; height: 152px; display: grid; grid-template-columns: 110px 1fr auto; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 52px; font-weight: 600; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .chk svg { width: 60px; height: 60px; }
+    .chk span:last-child { font-size: 36px; font-weight: 400; }
+
+    /* 3 and 4. One step */
+    .w { position: absolute; left: 120px; height: 66px; line-height: 66px; font-size: 42px; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .w.out { color: var(--ane-guardrail-ink); } .w.ch { font-weight: 700; }
+    .bar { position: absolute; left: 620px; height: 66px; border: 5px dashed var(--ane-probabilistic); border-radius: 16px; background: var(--ane-probabilistic-soft); }
+    .bar.out { border: 5px solid var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bar.out::after { content: ""; position: absolute; left: -26px; right: -26px; top: 25px; height: 7px; border-radius: 4px; background: var(--ane-guardrail); }
+    .bar.ch { border-width: 9px; }
+    .pc { position: absolute; height: 66px; line-height: 66px; font-size: 38px; color: var(--ane-text-primary); }
+    .nt { position: absolute; right: 120px; height: 66px; line-height: 66px; font-size: 38px; font-weight: 650; letter-spacing: -0.02em; }
+
+    /* 5. Promises */
+    .col { position: absolute; top: 250px; width: 800px; }
+    .col h3 { padding-bottom: 28px; font-size: 44px; letter-spacing: -0.03em; }
+    .col p { padding: 34px 0; border-top: 2px solid var(--ane-border-subtle); font-size: 42px; line-height: 1.3; letter-spacing: -0.025em; color: var(--ane-text-primary); }
+
+    /* 6. Eighty replies */
+    .deck i { position: absolute; width: 70px; height: 70px; border-radius: 14px; border: 4px solid var(--ane-border-strong); background: var(--ane-bg-surface); }
+    .deck i.g { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .deck i.b { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .n { position: absolute; top: 650px; font-size: 38px; line-height: 1.3; letter-spacing: -0.02em; color: var(--ane-text-primary); }
+    .n b { display: block; font-size: 160px; font-weight: 700; letter-spacing: -0.06em; line-height: 1.05; }
+
+    /* 8. The list */
+    .opt { position: absolute; height: 116px; display: grid; place-content: center; border: 5px solid var(--ane-deterministic); border-radius: 26px; background: var(--ane-deterministic-soft); font-size: 42px; font-weight: 600; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .opt.new { border-width: 9px; }
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 800px; gap: 36px">
+          <p class="eyebrow">Core Architecture · Module 3, lesson 2</p>
+          <h1 style="font-size: 100px">JSON Schemas &amp; Constrained Decoding</h1>
+        </header>
+        <div class="slide-visual">
+          <div class="say" style="left: 980px; top: 210px; width: 820px">Please <b>cancel</b> the refund I asked for yesterday, my husband has fixed it.</div>
+          <div class="say reply mono step" style="left: 980px; top: 470px; width: 820px">{<br />&nbsp;&nbsp;"reason": <b style="color: var(--ane-guardrail-ink)">"damaged"</b>,<br />&nbsp;&nbsp;"evidence": "Please cancel the refund I asked for…"<br />}</div>
+        </div>
+        <aside class="notes">
+          Read the message aloud. Ask what the service should do. Then reveal the reply. This is a real reply from the small model in the routing lesson, with the quote shortened to fit. The service now pays a refund to someone who asked us not to.
+        </aside>
+      </section>
+
+      <!-- 2. Every check passes -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Every check passes, and the answer is wrong</h2></header>
+        <div class="slide-visual">
+          <div class="chk" style="top: 250px"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M10 32l14 14 26-32" fill="none" stroke="var(--ane-context)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Valid JSON</span><span>It parses</span></div><div class="chk" style="top: 402px"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M10 32l14 14 26-32" fill="none" stroke="var(--ane-context)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></svg><span>The reason is on our list</span><span>damaged</span></div><div class="chk" style="top: 554px"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M10 32l14 14 26-32" fill="none" stroke="var(--ane-context)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></svg><span>The quote is in the message</span><span>word for word</span></div>
+          <div class="chk step" style="top: 706px; border-bottom: 2px solid var(--ane-border-subtle)"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M12 12l36 36M48 12L12 48" fill="none" stroke="var(--ane-guardrail)" stroke-width="8" stroke-linecap="round" /></svg><span style="color: var(--ane-guardrail-ink)">The reason is right</span><span>No check for this</span></div>
+        </div>
+        <aside class="notes">
+          Go through them one at a time. The JSON parses. The reason is on the list. The quote is really in the message. Then the last one, the only one the customer cares about, and nothing checks it. To see how this can happen, look at how a reply gets written.
+        </aside>
+      </section>
+
+      <!-- 3. One step -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>A model scores every possible next word</h2></header>
+        <div class="slide-visual">
+          <p class="abs mono" style="left: 120px; top: 214px; font-size: 42px; color: var(--ane-text-primary)">{"reason": "</p><p class="abs" style="left: 1400px; top: 220px; width: 400px; text-align: right; font-size: 30px">Made-up scores</p>
+          <p class="w mono" style="top: 300px">cancel_refund</p><div class="bar" style="top: 300px; width: 605px"></div><p class="pc" style="top: 300px; left: 1269px">55%</p><p class="w mono" style="top: 396px">damaged</p><div class="bar" style="top: 396px; width: 231px"></div><p class="pc" style="top: 396px; left: 895px">21%</p><p class="w mono" style="top: 492px">unclear</p><div class="bar" style="top: 492px; width: 176px"></div><p class="pc" style="top: 492px; left: 840px">16%</p><p class="w mono" style="top: 588px">changed_mind</p><div class="bar" style="top: 588px; width: 55px"></div><p class="pc" style="top: 588px; left: 719px">5%</p><p class="w mono" style="top: 684px">late</p><div class="bar" style="top: 684px; width: 22px"></div><p class="pc" style="top: 684px; left: 686px">2%</p><p class="w mono" style="top: 780px">wrong_item</p><div class="bar" style="top: 780px; width: 22px"></div><p class="pc" style="top: 780px; left: 686px">1%</p>
+        </div>
+        <aside class="notes">
+          A model writes one token at a time, a word or a piece of one. At each step every possible next token gets a score. Here the reply has reached the reason. We can't see the real scores, so these are made up. Each reason is shown as one token, to keep it readable. This imaginary model has understood the message well: its favourite word is cancel refund. Nothing on our list says that.
+        </aside>
+      </section>
+
+      <!-- 4. Crossed out -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>The server crosses out what the schema forbids</h2></header>
+        <div class="slide-visual">
+          <p class="abs mono" style="left: 120px; top: 214px; font-size: 42px; color: var(--ane-text-primary)">{"reason": "</p><p class="abs" style="left: 1400px; top: 220px; width: 400px; text-align: right; font-size: 30px">Made-up scores</p>
+          <p class="w mono out" style="top: 300px">cancel_refund</p><div class="bar out" style="top: 300px; width: 605px"></div><p class="pc" style="top: 300px; left: 1269px">55%</p><p class="nt" style="top: 300px; color: var(--ane-guardrail-ink)">Not in the schema</p><p class="w mono ch" style="top: 396px">damaged</p><div class="bar ch" style="top: 396px; width: 231px"></div><p class="pc" style="top: 396px; left: 895px">21%</p><p class="nt" style="top: 396px; color: var(--ane-probabilistic-ink)">Highest score left</p><p class="w mono" style="top: 492px">unclear</p><div class="bar" style="top: 492px; width: 176px"></div><p class="pc" style="top: 492px; left: 840px">16%</p><p class="w mono" style="top: 588px">changed_mind</p><div class="bar" style="top: 588px; width: 55px"></div><p class="pc" style="top: 588px; left: 719px">5%</p><p class="w mono" style="top: 684px">late</p><div class="bar" style="top: 684px; width: 22px"></div><p class="pc" style="top: 684px; left: 686px">2%</p><p class="w mono" style="top: 780px">wrong_item</p><div class="bar" style="top: 780px; width: 22px"></div><p class="pc" style="top: 780px; left: 686px">1%</p>
+        </div>
+        <aside class="notes">
+          This is constrained decoding. Before a token is chosen, the server crosses out everything that would break the schema, and the model picks from what is left. The reply stays on our list. But a true answer that our code can't read became a false one that it can. The right answer left was unclear. The schema allows both unclear and damaged, and can't tell which is true. The script in the lesson's data folder runs this rule.
+        </aside>
+      </section>
+
+      <!-- 5. Promises -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>What a schema promises, and what it can’t</h2></header>
+        <div class="slide-visual">
+          <div class="col" style="left: 120px"><h3>A finished reply will</h3><p>be valid JSON</p><p>have your fields, and no others</p><p>use a reason from your list</p></div>
+          <div class="col step" style="left: 1000px"><h3 style="color: var(--ane-guardrail-ink)">It may still</h3><p>give the wrong reason</p><p>quote words nobody wrote</p><p>pick a reason because nothing better was allowed</p></div>
+          <p class="abs" style="left: 120px; top: 800px; width: 1680px; font-size: 36px; line-height: 1.4">Cut off or refused? The status is still 200, and the reply may not fit the schema.</p>
+        </div>
+        <aside class="notes">
+          The left side is worth a lot: your parser rarely sees a surprise. The word finished matters. A reply that hits the token limit, or a refusal, also comes back with status two hundred, and may not match. So read the JSON only if the model stopped for the normal reason. Compare the reason without looking at capitals, because some Claude models can change them. The right side is your job.
+        </aside>
+      </section>
+
+      <!-- 6. Eighty replies -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>79 of 80 replies fit the schema. 30 of them are wrong.</h2></header>
+        <div class="slide-visual">
+          <i class="g" style="left: 120.0px; top: 250px"></i><i class="g" style="left: 204.4px; top: 250px"></i><i class="g" style="left: 288.8px; top: 250px"></i><i class="g" style="left: 373.2px; top: 250px"></i><i class="g" style="left: 457.6px; top: 250px"></i><i class="g" style="left: 542.0px; top: 250px"></i><i class="g" style="left: 626.4px; top: 250px"></i><i class="g" style="left: 710.8px; top: 250px"></i><i class="g" style="left: 795.2px; top: 250px"></i><i class="g" style="left: 879.6px; top: 250px"></i><i class="g" style="left: 964.0px; top: 250px"></i><i class="g" style="left: 1048.4px; top: 250px"></i><i class="g" style="left: 1132.8px; top: 250px"></i><i class="g" style="left: 1217.2px; top: 250px"></i><i class="g" style="left: 1301.6px; top: 250px"></i><i class="g" style="left: 1386.0px; top: 250px"></i><i class="g" style="left: 1470.4px; top: 250px"></i><i class="g" style="left: 1554.8px; top: 250px"></i><i class="g" style="left: 1639.2px; top: 250px"></i><i class="g" style="left: 1723.6px; top: 250px"></i><i class="g" style="left: 120.0px; top: 338px"></i><i class="g" style="left: 204.4px; top: 338px"></i><i class="g" style="left: 288.8px; top: 338px"></i><i class="g" style="left: 373.2px; top: 338px"></i><i class="g" style="left: 457.6px; top: 338px"></i><i class="g" style="left: 542.0px; top: 338px"></i><i class="g" style="left: 626.4px; top: 338px"></i><i class="g" style="left: 710.8px; top: 338px"></i><i class="g" style="left: 795.2px; top: 338px"></i><i class="g" style="left: 879.6px; top: 338px"></i><i class="g" style="left: 964.0px; top: 338px"></i><i class="g" style="left: 1048.4px; top: 338px"></i><i class="g" style="left: 1132.8px; top: 338px"></i><i class="g" style="left: 1217.2px; top: 338px"></i><i class="g" style="left: 1301.6px; top: 338px"></i><i class="g" style="left: 1386.0px; top: 338px"></i><i class="g" style="left: 1470.4px; top: 338px"></i><i class="g" style="left: 1554.8px; top: 338px"></i><i class="g" style="left: 1639.2px; top: 338px"></i><i class="g" style="left: 1723.6px; top: 338px"></i><i class="g" style="left: 120.0px; top: 426px"></i><i class="g" style="left: 204.4px; top: 426px"></i><i class="g" style="left: 288.8px; top: 426px"></i><i class="g" style="left: 373.2px; top: 426px"></i><i class="g" style="left: 457.6px; top: 426px"></i><i class="g" style="left: 542.0px; top: 426px"></i><i class="g" style="left: 626.4px; top: 426px"></i><i class="b" style="left: 710.8px; top: 426px"></i><i class="b" style="left: 795.2px; top: 426px"></i><i class="b" style="left: 879.6px; top: 426px"></i><i class="b" style="left: 964.0px; top: 426px"></i><i class="b" style="left: 1048.4px; top: 426px"></i><i class="b" style="left: 1132.8px; top: 426px"></i><i class="b" style="left: 1217.2px; top: 426px"></i><i class="b" style="left: 1301.6px; top: 426px"></i><i class="b" style="left: 1386.0px; top: 426px"></i><i class="b" style="left: 1470.4px; top: 426px"></i><i class="b" style="left: 1554.8px; top: 426px"></i><i class="b" style="left: 1639.2px; top: 426px"></i><i class="b" style="left: 1723.6px; top: 426px"></i><i class="b" style="left: 120.0px; top: 514px"></i><i class="b" style="left: 204.4px; top: 514px"></i><i class="b" style="left: 288.8px; top: 514px"></i><i class="b" style="left: 373.2px; top: 514px"></i><i class="b" style="left: 457.6px; top: 514px"></i><i class="b" style="left: 542.0px; top: 514px"></i><i class="b" style="left: 626.4px; top: 514px"></i><i class="b" style="left: 710.8px; top: 514px"></i><i class="b" style="left: 795.2px; top: 514px"></i><i class="b" style="left: 879.6px; top: 514px"></i><i class="b" style="left: 964.0px; top: 514px"></i><i class="b" style="left: 1048.4px; top: 514px"></i><i class="b" style="left: 1132.8px; top: 514px"></i><i class="b" style="left: 1217.2px; top: 514px"></i><i class="b" style="left: 1301.6px; top: 514px"></i><i class="b" style="left: 1386.0px; top: 514px"></i><i class="b" style="left: 1470.4px; top: 514px"></i><i class="" style="left: 1554.8px; top: 514px"></i><i class="" style="left: 1639.2px; top: 514px"></i><i class="" style="left: 1723.6px; top: 514px"></i>
+          <p class="n" style="left: 120px"><b style="color: var(--ane-context-ink)">47</b>right</p>
+          <p class="n" style="left: 620px"><b style="color: var(--ane-guardrail-ink)">30</b>wrong, and pass every check</p>
+          <p class="abs" style="left: 120px; top: 880px; font-size: 28px">granite4:3b on a laptop, messages tricky on purpose</p>
+          <p class="n" style="left: 1370px"><b>3</b>stopped by the checks</p>
+        </div>
+        <aside class="notes">
+          These are real counts: the small model, eighty test messages. Both models ran on a laptop, and many of these messages are tricky on purpose. One reply was cut off. Two failed the quote check: one quote was invented, and one was a single word. Both of those had the right reason. All thirty wrong reasons passed both the schema and the quote check, and sixteen of them said damaged, so they would have paid. The large model had five wrong ones, and one of those would have paid.
+        </aside>
+      </section>
+
+      <!-- 7. What catches them -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Three things help with the other 30</h2></header>
+        <div class="slide-visual">
+          <div class="chk" style="top: 262px; height: 200px; grid-template-columns: 1fr 760px"><span style="font-size: 52px">A better model</span><span>30 wrong reasons became 5</span></div>
+          <div class="chk" style="top: 462px; height: 200px; grid-template-columns: 1fr 760px"><span style="font-size: 52px">A count before each release</span><span>80 messages with known answers</span></div>
+          <div class="chk" style="top: 662px; height: 200px; grid-template-columns: 1fr 760px; border-bottom: 2px solid var(--ane-border-subtle)"><span style="font-size: 52px">Limits in code</span><span>One order, under $200, that this customer owns</span></div>
+        </div>
+        <aside class="notes">
+          Nothing is wrong with the shape of these replies, so no schema can catch them. You have met all three of these in earlier lessons. A better model makes fewer mistakes. A count tells you how many before customers do. And limits in code decide how much one wrong reply can cost.
+        </aside>
+      </section>
+
+      <!-- 8. An honest answer -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Leave the model an honest answer</h2></header>
+        <div class="slide-visual">
+          <div class="opt mono" style="left: 120px; top: 270px; width: 400px">damaged</div><div class="opt mono" style="left: 550px; top: 270px; width: 300px">late</div><div class="opt mono" style="left: 880px; top: 270px; width: 420px">wrong_item</div><div class="opt mono" style="left: 1330px; top: 270px; width: 470px">changed_mind</div>
+          <div class="opt mono" style="left: 120px; top: 440px; width: 400px">unclear</div>
+          <p class="abs" style="left: 560px; top: 458px; width: 1240px; font-size: 38px; line-height: 1.35">A way out, but not an order. The small model used it<br />for 4 of the 23 unclear messages.</p>
+          <div class="step">
+            <div class="opt new mono" style="left: 120px; top: 640px; width: 560px; height: 150px; font-size: 52px">cancel_refund</div>
+            <p class="abs" style="left: 730px; top: 688px; width: 1070px; font-size: 42px; font-weight: 600; line-height: 1.3; letter-spacing: -0.025em; color: var(--ane-text-primary)">If customers write this, it belongs on the list.</p>
+          </div>
+        </div>
+        <aside class="notes">
+          Read the messages your model gets wrong, and ask whether the right answer was on the list at all. Keep unclear, but don't expect too much of it. The large model used it for nineteen of the twenty-three. Then add what people really write. Look in your own messages: only one of our eighty asks to cancel. We haven't measured what this new reason does, so it needs a count, like any release. And it has a side effect: code that only knows five reasons is about to receive a sixth.
+        </aside>
+      </section>
+
+      <!-- 9. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 108px; letter-spacing: -0.045em">A schema limits what a model can say, not whether it is true.</h2>
+          <p class="lead">Next: the day a sixth reason arrives</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then give one task: take a schema you use today and find a message whose true answer isn't in it. What does the model say?
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

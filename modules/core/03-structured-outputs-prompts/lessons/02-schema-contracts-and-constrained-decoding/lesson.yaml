@@ -1,0 +1,19 @@
+id: core/03-structured-outputs-prompts/02-schema-contracts-and-constrained-decoding
+title: JSON Schemas & Constrained Decoding
+track: core
+kind: concept
+duration_target_sec: 240
+status: in_review
+summary: A customer asks to cancel a refund, and the model answers "damaged", in perfect JSON. See how a schema keeps a
+  model to your list, why the answer can still be wrong, and what your own code has to check.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - structured-outputs
+  - json-schema
+  - validation
+prerequisites:
+  - core/03-structured-outputs-prompts/01-prompts-as-versioned-code
