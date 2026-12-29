@@ -1,0 +1,12 @@
+id: core/02-model-routing-economics
+track: core
+title: Model Routing & Inference Economics
+summary: Models retire, cost very different amounts and forget what no longer fits. Keep the provider in one file, send
+  each request to the cheapest model that passes your checks, and know what is in the context window.
+status: drafting
+learning_objectives:
+  - Put every provider behind one interface of your own, and test a new model before you switch to it.
+  - Send easy requests to a small model, and pass on the ones it can't handle.
+  - Notice when a prompt no longer fits, and order it so that caching works.
+lessons:
+  - 01-provider-agnostic-interfaces

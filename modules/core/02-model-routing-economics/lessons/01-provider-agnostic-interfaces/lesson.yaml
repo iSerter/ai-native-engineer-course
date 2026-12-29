@@ -1,0 +1,19 @@
+id: core/02-model-routing-economics/01-provider-agnostic-interfaces
+title: Provider-Agnostic APIs & Local/Cloud Parity
+track: core
+kind: concept
+duration_target_sec: 180
+status: in_review
+summary: A retired model takes the refund service down, and changing its name isn't enough. Put each provider behind one
+  function of your own, fall back when a model is unavailable, and test the next model before you need it.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - architecture
+  - reliability
+  - providers
+prerequisites:
+  - core/01-ai-native-mindset/02-latency-token-reliability-budgets

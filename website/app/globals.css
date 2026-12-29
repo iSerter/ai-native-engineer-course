@@ -582,6 +582,11 @@ li::marker {
   padding-right: 0;
 }
 
+/* Columns grow to fit a code name instead of breaking it; the table scrolls if it has to */
+.prose td code {
+  overflow-wrap: normal;
+}
+
 .prose th {
   color: var(--ane-text-primary);
 }
