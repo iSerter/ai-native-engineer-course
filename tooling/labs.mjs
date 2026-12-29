@@ -10,11 +10,12 @@
  *   pnpm labs:check ts/01            only labs whose name contains "ts/01"
  *   pnpm labs:check --files          only compare files, install and run nothing
  *
- * lab/lab.json: { "from": "ts/<module>/<lesson>" or null, "changed": ["src/file.ts", "src/new-folder/"] }
+ * lab/lab.json: { "from": "ts/<module>/<lesson>" or null, "changed": ["src/file.ts", "src/new-folder/"], "serves": true if `npm start` is a server }
  */
-import { execFile } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
+import net from "node:net";
 import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -80,6 +81,41 @@ async function install(cwd) {
   return result;
 }
 
+const servers = new Set();
+/** Ends npm and the server that it started, which share a process group. */
+function signal(child, name) {
+  try { process.kill(-child.pid, name); } catch (error) { if (error.code !== "ESRCH") throw error; }
+}
+for (const [name, code] of [["SIGINT", 130], ["SIGTERM", 143]]) process.on(name, () => process.exit(code));
+process.on("exit", () => servers.forEach((child) => signal(child, "SIGKILL")));
+
+/** Starts a server on a free port, waits up to 20 seconds for any answer, and stops it again. */
+async function startServer(cwd) {
+  const port = await new Promise((resolve) => {
+    const probe = net.createServer().listen(0, "127.0.0.1", () => { const { port } = probe.address(); probe.close(() => resolve(port)); });
+  });
+  const child = spawn("npm", ["run", "-s", "start"], { cwd, env: { ...process.env, PORT: String(port), OLLAMA_MODEL: "" }, detached: true });
+  servers.add(child);
+  let output = "", exited = false;
+  const gone = new Promise((resolve) => {
+    const done = () => { exited = true; servers.delete(child); resolve(); };
+    child.on("exit", done).on("error", (error) => { output += error.message; done(); });
+  });
+  for (const stream of [child.stdout, child.stderr]) stream.on("data", (part) => (output += part));
+  let ok = false;
+  for (let i = 0; i < 200 && !ok && !exited; i++) {
+    ok = await fetch(`http://127.0.0.1:${port}/`, { signal: AbortSignal.timeout(1000) }).then(() => true, () => false);
+    if (!ok) await new Promise((next) => setTimeout(next, 100));
+  }
+  if (!exited) {
+    signal(child, "SIGTERM");
+    const force = setTimeout(() => signal(child, "SIGKILL"), 3000);
+    await gone;
+    clearTimeout(force);
+  }
+  return { ok, output };
+}
+
 async function runLab(name) {
   const problems = [], tail = (text) => text.trim().split("\n").slice(-12).join("\n      ");
   for (const part of ["starter", "solution"]) {
@@ -88,13 +124,13 @@ async function runLab(name) {
     if (!installed.ok) { problems.push(`${part}: npm ci failed\n      ${tail(installed.output)}`); continue; }
     const types = await run("npm", ["run", "-s", "typecheck"], cwd);
     if (!types.ok) problems.push(`${part}: type check failed\n      ${tail(types.output)}`);
-    const tests = await run("npm", ["test"], cwd);
+    const tests = await run("npm", ["test", "--", "--test-reporter=spec"], cwd);
     const failed = Number(tests.output.match(/^ℹ fail (\d+)/m)?.[1] ?? NaN), passed = Number(tests.output.match(/^ℹ pass (\d+)/m)?.[1] ?? 0);
     if (part === "solution" && (!tests.ok || !passed)) problems.push(`solution: tests failed\n      ${tail(tests.output)}`);
     if (part === "starter" && !(failed > 0)) problems.push("starter: no test fails, so there is nothing to do");
-    const { check } = JSON.parse(fs.readFileSync(path.join(labDir(name), "lab.json"), "utf8"));
-    const start = await run("npm", ["run", "-s", ...(check ?? ["start"])], cwd);
-    if (!start.ok) problems.push(`${part}: npm run ${(check ?? ["start"]).join(" ")} failed\n      ${tail(start.output)}`);
+    const { serves } = JSON.parse(fs.readFileSync(path.join(labDir(name), "lab.json"), "utf8"));
+    const start = await (serves ? startServer(cwd) : run("npm", ["run", "-s", "start"], cwd));
+    if (!start.ok) problems.push(`${part}: npm start failed\n      ${tail(start.output)}`);
   }
   return problems;
 }
