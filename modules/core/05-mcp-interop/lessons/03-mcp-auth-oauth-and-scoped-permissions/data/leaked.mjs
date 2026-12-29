@@ -81,7 +81,7 @@ export const stock = mcp_server({
   tools: [tool("set_stock", "Set how many we have.", { item: { type: "string" }, count: { type: "integer" } }, ({ item, count }) => ({ text: `${item}: ${count} left.` }))],
 });
 
-if (import.meta.main) {
+if (process.argv[1] === import.meta.filename) {
   const [refunds_url, stock_url] = await Promise.all([refunds, stock].map(listen));
   const call = (url, token, name, args) =>
     ask(url, "tools/call", { name, arguments: args }, { token }).then(

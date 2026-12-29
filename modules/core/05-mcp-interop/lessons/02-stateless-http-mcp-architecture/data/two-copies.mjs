@@ -92,7 +92,7 @@ async function story(copies) {
   return site;
 }
 
-if (import.meta.main) {
+if (process.argv[1] === import.meta.filename) {
   console.log("Each copy keeps its plans in its own memory");
   (await story([copy(new Map()), copy(new Map())])).stop();
 

@@ -82,7 +82,7 @@ export const server = mcp_server({
 const words = (s) => s.toLowerCase().trim().split(/\s+/).join(" ");
 const quote_in = (quote, chat) => words(quote).includes(" ") && words(chat).includes(words(quote));
 
-if (import.meta.main) {
+if (process.argv[1] === import.meta.filename) {
   const url = await listen(server);
   const say = (text) => console.log("  " + text.replaceAll("\n", "\n  "));
   const error = ({ code, message }) => say(`${code} ${message}`);
