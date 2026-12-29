@@ -13,3 +13,4 @@ learning_objectives:
 lessons:
   - 01-mcp-primitives-tools-resources-prompts
   - 02-stateless-http-mcp-architecture
+  - 03-mcp-auth-oauth-and-scoped-permissions

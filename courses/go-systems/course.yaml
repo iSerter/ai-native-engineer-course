@@ -199,7 +199,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
       - ref: go/05-high-perf-mcp-server-go/01-stateless-http-mcp-server-go
         title: "Lab: Single-Binary Stateless HTTP MCP Server in Go"
         track: go

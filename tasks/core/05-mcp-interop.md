@@ -1,6 +1,6 @@
 # Core module 5: Model Context Protocol (MCP) & Agent Interop
 
-**Status:** In progress. Lessons 1 and 2 are in review; lesson 3 is being written. Follows [`core/04-tool-calling-execution`](./04-tool-calling-execution.md).
+**Status:** All three lessons are in review. Follows [`core/04-tool-calling-execution`](./04-tool-calling-execution.md).
 
 ## Lessons
 

@@ -200,7 +200,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
       - ref: ts/05-stateless-mcp-server-ts/01-building-http-mcp-server-ts
         title: "Lab: Stateless HTTP MCP Server with Official TS SDK"
         track: ts

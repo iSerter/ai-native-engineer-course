@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-label="A key works for everybody, everywhere, for every job and for ever. A token has a limit on each of the four.">
+<rect width="1200" height="400" rx="24" fill="#fff"/>
+<text x="40" y="158" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">Who</text>
+<text x="40" y="220" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">Where</text>
+<text x="40" y="282" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">What</text>
+<text x="40" y="344" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">Until</text>
+<rect x="170" y="30" width="440" height="340" rx="24" fill="#FFF1F2" stroke="#E5484D" stroke-width="3"/>
+<text x="204" y="84" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">The key</text>
+<text x="204" y="158" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#C02A3C" text-anchor="start" xml:space="preserve">Everybody</text>
+<text x="204" y="220" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#C02A3C" text-anchor="start" xml:space="preserve">Every server</text>
+<text x="204" y="282" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#C02A3C" text-anchor="start" xml:space="preserve">Every job</text>
+<text x="204" y="344" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#C02A3C" text-anchor="start" xml:space="preserve">For ever</text>
+<rect x="660" y="30" width="500" height="340" rx="24" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="694" y="84" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">The token</text>
+<text x="694" y="158" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Customer 7</text>
+<text x="694" y="220" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">The refunds server</text>
+<text x="694" y="282" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Reading refunds</text>
+<text x="694" y="344" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">15 minutes from now</text>
+</svg>

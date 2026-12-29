@@ -1,0 +1,19 @@
+id: core/05-mcp-interop/03-mcp-auth-oauth-and-scoped-permissions
+title: "Hardening MCP Auth: OAuth 2.1 & Scoped Tokens"
+track: core
+kind: concept
+duration_target_sec: 180
+status: in_review
+summary: An assistant that only looks up refunds holds a key that can do everything. Replace the key with a token for
+  one person, one server and one job, and see what is left when it leaks.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - mcp
+  - security
+  - oauth
+prerequisites:
+  - core/05-mcp-interop/02-stateless-http-mcp-architecture
