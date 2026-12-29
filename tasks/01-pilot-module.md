@@ -1,6 +1,6 @@
 # Task 1: Pilot module
 
-**Status:** In progress
+**Status:** In review. All three lessons are written; publishing waits for Ilyas.
 
 ## Goal
 
@@ -21,8 +21,9 @@ Titles, lengths and visual ideas are in the [core modules plan](../docs/curricul
 ## Work
 
 - [x] Write and review lesson 1: tutorial, then slides
-- [ ] Update the templates and workflow guide with what lesson 1 taught us
-- [ ] Write and review lessons 2 and 3
+- [x] Update the templates and workflow guide with what lesson 1 taught us, and add skills for the next lessons
+- [x] Write lessons 2 and 3, and fix what a fresh reviewer found in them
+- [ ] Ilyas reviews lessons 2 and 3
 - [ ] Make the video for lesson 1 (made; needs a new voice take once the clearer clone is ready) and settle the open questions in [the video task](./06-videos.md)
 - [ ] Set the three lessons to `published`
 

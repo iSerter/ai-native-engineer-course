@@ -8,6 +8,8 @@ Free courses for software engineers building reliable AI systems, in TypeScript,
 2. [Workflow guide](./docs/architecture/authoring-and-production-workflow.md): how to write tutorials, slides and videos.
 3. [Core modules plan](./docs/curriculum/core-modules-plan.md): titles, lengths and visual ideas for the shared lessons.
 
+Skills for the main jobs are in `.agents/skills/`: `write-lesson`, `make-lesson-video` and `review-lesson`. Claude Code and Antigravity both load them.
+
 Copy from `templates/lesson/` (a sample lesson) and `packages/slide-deck/reference/slides/index.html` (every slide layout).
 
 ## Commands
@@ -19,6 +21,7 @@ pnpm status        # progress per course
 pnpm new:module    # scaffold; run without arguments to see the options
 pnpm new:lesson
 pnpm slides:dev    # preview decks
+pnpm look          # photograph a deck or page and check its text; run without arguments for help
 pnpm site:dev      # preview the website, drafts included
 pnpm site:build    # production build, published lessons only
 pnpm tokens:sync   # after editing tokens.json
@@ -28,7 +31,7 @@ pnpm tokens:sync   # after editing tokens.json
 
 - `courses/*/course.yaml`: lesson order, titles and status for each course
 - `modules/<track>/<module>/lessons/<lesson>/`: the lessons. Tracks are `core`, `ts`, `py`, `go` and `kits`
-- `packages/`: design tokens and the slide engine, shared by everything
+- `packages/`: design tokens, the slide engine and figure helpers, shared by everything
 - `website/`: static Next.js site generated from the files above
 
 ## Rules
@@ -46,10 +49,10 @@ pnpm tokens:sync   # after editing tokens.json
 **Design**
 - Solid outlines are deterministic code; dashed outlines are the model. Colours carry meaning only, as defined in the workflow guide.
 - Slides are a fixed 1920×1080 canvas sized in `px`, never `vw`. Body text is at least 28px, labels at least 22px.
-- Look at every slide at full size, with its steps revealed, before calling a deck done.
+- Run `pnpm look <lesson>` and open every picture before calling a deck done.
 
 **Files**
-- Don't edit generated files: `tokens.css` (edit `tokens.json`), `website/public/content/`, `website/out/`.
+- Don't edit generated files: `tokens.css` (edit `tokens.json`), `figures/*.svg` (edit `figures/build.mjs`), `video/assets/cues.js` and `timing.json` (edit `narration.json`), `website/public/content/`, `website/out/`.
 - Keep `status` the same in `lesson.yaml` and every `course.yaml` that lists the lesson. Core lessons are in all three.
 - Only Ilyas approves a lesson as `published`. Stop at `in_review`.
 - Don't commit rendered videos, secrets or API keys.
