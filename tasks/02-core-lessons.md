@@ -1,6 +1,6 @@
 # Task 2: Shared core lessons
 
-**Status:** In progress. Modules 2 to 6 are in review.
+**Status:** In progress. Modules 2 to 7 are in review.
 
 ## Goal
 
@@ -15,7 +15,7 @@ Tutorials and slides for the other 31 concept lessons. All three courses use the
 - [x] [`core/04-tool-calling-execution`](./core/04-tool-calling-execution.md): Tool Calling & Function Execution (3)
 - [x] [`core/05-mcp-interop`](./core/05-mcp-interop.md): Model Context Protocol (MCP) & Agent Interop (3)
 - [x] [`core/06-context-engineering-rag`](./core/06-context-engineering-rag.md): Context Engineering & Modern RAG (4)
-- [ ] [`core/07-stateful-agent-orchestration`](./core/07-stateful-agent-orchestration.md): Stateful Workflows & Agent Orchestration (3)
+- [x] [`core/07-stateful-agent-orchestration`](./core/07-stateful-agent-orchestration.md): Stateful Workflows & Agent Orchestration (3)
 - [ ] [`core/08-durable-execution-hitl`](./core/08-durable-execution-hitl.md): Durable Execution & Human-in-the-Loop (HITL) (3)
 - [ ] [`core/10-evals-datasets-regression`](./core/10-evals-datasets-regression.md): Evals, Datasets & Regression Testing (3)
 - [ ] [`core/11-observability-cost-control`](./core/11-observability-cost-control.md): Observability, Tracing & Cost Control (3)

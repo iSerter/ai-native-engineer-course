@@ -12,3 +12,5 @@ learning_objectives:
   - Keep the state of a job in named fields, not in a list of messages.
 lessons:
   - 01-choosing-the-right-abstraction
+  - 02-bounded-cycles-and-fanout-fanin
+  - 03-typed-shared-state-vs-message-arrays

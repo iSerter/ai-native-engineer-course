@@ -266,7 +266,7 @@ modules:
     deliverable: "Cyclic generate -> critique -> refine research workflow with explicit max-iteration caps."
     lessons:
       - ref: core/07-stateful-agent-orchestration/01-choosing-the-right-abstraction
-        title: "The Agency Ladder: Call -> Chain -> Router -> Graph"
+        title: "The Agency Ladder: Call → Chain → Router → Graph"
         track: core
         kind: concept
         duration_target_sec: 240
@@ -276,13 +276,13 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 240
-        status: planned
+        status: in_review
       - ref: core/07-stateful-agent-orchestration/03-typed-shared-state-vs-message-arrays
         title: "Typed Shared State vs. Raw Message Arrays"
         track: core
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
       - ref: ts/07-graphs-and-workflows-ts/01-generate-critique-refine-graph
         title: "Lab: Cyclic Generate-Critique-Refine Workflow (LangGraph.js / Mastra)"
         track: ts

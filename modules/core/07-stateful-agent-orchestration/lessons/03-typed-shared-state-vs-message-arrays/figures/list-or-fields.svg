@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="Left: a list of 13 messages with the count in the middle and rejected drafts at the end. Right: named fields with one count and one draft.">
+<rect width="1200" height="700" rx="24" fill="#fff"/>
+<text x="30" y="48" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">A list of messages</text>
+<rect x="70" y="72" width="420" height="39" rx="10" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="56" y="100" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#55555B" text-anchor="end" xml:space="preserve">1</text>
+<text x="90" y="100" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Task</text>
+<rect x="70" y="119" width="420" height="39" rx="10" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="56" y="147" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#55555B" text-anchor="end" xml:space="preserve">2</text>
+<text x="90" y="147" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Question</text>
+<rect x="70" y="166" width="420" height="39" rx="10" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="56" y="194" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#55555B" text-anchor="end" xml:space="preserve">3</text>
+<text x="90" y="194" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">November's returns</text>
+<rect x="70" y="213" width="420" height="39" rx="10" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="56" y="241" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#55555B" text-anchor="end" xml:space="preserve">4</text>
+<text x="90" y="241" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">December's returns</text>
+<rect x="70" y="260" width="420" height="39" rx="10" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="56" y="288" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#55555B" text-anchor="end" xml:space="preserve">5</text>
+<text x="90" y="288" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">80 readings</text>
+<rect x="70" y="307" width="420" height="39" rx="10" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="56" y="335" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#55555B" text-anchor="end" xml:space="preserve">6</text>
+<text x="90" y="335" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Counts: 14</text>
+<rect x="70" y="354" width="420" height="39" rx="10" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="56" y="382" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#55555B" text-anchor="end" xml:space="preserve">7</text>
+<text x="90" y="382" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Lamps sent out</text>
+<rect x="70" y="401" width="420" height="39" rx="10" fill="#FFF1F2" stroke="#E5484D" stroke-width="3"/>
+<text x="56" y="429" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#55555B" text-anchor="end" xml:space="preserve">8</text>
+<text x="90" y="429" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Draft: 15</text>
+<rect x="70" y="448" width="420" height="39" rx="10" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="56" y="476" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#55555B" text-anchor="end" xml:space="preserve">9</text>
+<text x="90" y="476" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Problems</text>
+<rect x="70" y="495" width="420" height="39" rx="10" fill="#FFF1F2" stroke="#E5484D" stroke-width="3"/>
+<text x="56" y="523" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#55555B" text-anchor="end" xml:space="preserve">10</text>
+<text x="90" y="523" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Draft: 15</text>
+<rect x="70" y="542" width="420" height="39" rx="10" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="56" y="570" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#55555B" text-anchor="end" xml:space="preserve">11</text>
+<text x="90" y="570" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Problems</text>
+<rect x="70" y="589" width="420" height="39" rx="10" fill="#FFF1F2" stroke="#E5484D" stroke-width="3"/>
+<text x="56" y="617" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#55555B" text-anchor="end" xml:space="preserve">12</text>
+<text x="90" y="617" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Draft: 15</text>
+<rect x="70" y="636" width="420" height="39" rx="10" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="56" y="664" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#55555B" text-anchor="end" xml:space="preserve">13</text>
+<text x="90" y="664" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Problems</text>
+<text x="620" y="48" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Named fields</text>
+<rect x="620" y="72" width="550" height="100" rx="16" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="646" y="131" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="25" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">counts</text>
+<text x="790" y="131" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">14 damaged in December</text>
+<rect x="620" y="190" width="550" height="100" rx="16" fill="#FFF1F2" stroke="#E5484D" stroke-width="3"/>
+<text x="646" y="249" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="25" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">draft</text>
+<text x="790" y="249" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">"15 in December..."</text>
+<rect x="620" y="308" width="550" height="100" rx="16" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="646" y="367" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="25" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">wrong</text>
+<text x="790" y="367" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">15 is not one of our numbers</text>
+<rect x="620" y="426" width="550" height="100" rx="16" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="646" y="485" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="25" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">rounds</text>
+<text x="790" y="485" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">3</text>
+<text x="620" y="590" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">The subject line reads counts.</text>
+<text x="620" y="626" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">It never sees the draft.</text>
+</svg>

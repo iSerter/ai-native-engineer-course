@@ -265,7 +265,7 @@ modules:
     deliverable: "Cyclic multi-agent research & critique graph with typed Pydantic state and strict iteration budgets."
     lessons:
       - ref: core/07-stateful-agent-orchestration/01-choosing-the-right-abstraction
-        title: "The Agency Ladder: Call -> Chain -> Router -> Graph"
+        title: "The Agency Ladder: Call → Chain → Router → Graph"
         track: core
         kind: concept
         duration_target_sec: 240
@@ -275,13 +275,13 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 240
-        status: planned
+        status: in_review
       - ref: core/07-stateful-agent-orchestration/03-typed-shared-state-vs-message-arrays
         title: "Typed Shared State vs. Raw Message Arrays"
         track: core
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
       - ref: py/07-multi-agent-graphs-py/01-bounded-critique-graph-langgraph
         title: "Lab: Bounded Generate-Critique-Refine Graph in LangGraph"
         track: py

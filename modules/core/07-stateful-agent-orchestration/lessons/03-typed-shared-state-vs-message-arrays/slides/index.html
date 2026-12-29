@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Typed Shared State vs. Raw Message Arrays — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.bad, .bad { color: var(--ane-guardrail-ink); }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-text-primary); border-radius: 30px; font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bx.teal { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.gray { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .r { position: absolute; left: 120px; width: 1680px; display: grid; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { border: 0; font-size: 36px; font-weight: 400; }
+    .r.last { border-bottom: 2px solid var(--ane-border-subtle); }
+    .r .soft { font-weight: 400; }
+    .big { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .msg { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg p { font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: pre; }
+
+    .ai { color: var(--ane-probabilistic-ink); }
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 820px; gap: 36px">
+          <p class="eyebrow">Core Architecture · Module 7, lesson 3</p>
+          <h1 style="font-size: 88px">Typed Shared State vs. Raw Message Arrays</h1>
+        </header>
+        <div class="slide-visual">
+          <p class="n" style="left: 1080px; top: 250px; width: 720px">Subject line</p><div class="bx red" style="left: 1080px; top: 330px; width: 720px; height: 150px;font-size: 50px">15 lamps arrived damaged</div><p class="n" style="left: 1080px; top: 550px; width: 720px">Table in the same report</p><div class="bx blue" style="left: 1080px; top: 630px; width: 720px; height: 150px;font-size: 50px">Damaged: 14</div>
+        </div>
+        <aside class="notes">
+          The report on returns went out without a text, because the model's drafts were wrong three times. That was the plan. But look at the subject line and the table. Ask the room: where could the fifteen come from?
+        </aside>
+      </section>
+
+      <!-- 2. Where the 15 comes from -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>The right number was in the list. So was the wrong one.</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 262px; width: 70px;text-align: right; font-size: 38px">6</p><div class="bx blue" style="left: 220px; top: 254px; width: 700px; height: 70px;border-radius: 16px; font-size: 40px; border-width: 4px">Counts: 14</div><p class="n " style="left: 120px; top: 346px; width: 70px;text-align: right; font-size: 38px">7</p><div class="bx gray" style="left: 220px; top: 338px; width: 700px; height: 70px;border-radius: 16px; font-size: 40px; border-width: 4px">Lamps sent out</div><p class="n " style="left: 120px; top: 430px; width: 70px;text-align: right; font-size: 38px">8</p><div class="bx red" style="left: 220px; top: 422px; width: 700px; height: 70px;border-radius: 16px; font-size: 40px; border-width: 4px">Draft: 15</div><p class="n " style="left: 120px; top: 514px; width: 70px;text-align: right; font-size: 38px">9</p><div class="bx gray" style="left: 220px; top: 506px; width: 700px; height: 70px;border-radius: 16px; font-size: 40px; border-width: 4px">Problems</div><p class="n " style="left: 120px; top: 598px; width: 70px;text-align: right; font-size: 38px">10</p><div class="bx red" style="left: 220px; top: 590px; width: 700px; height: 70px;border-radius: 16px; font-size: 40px; border-width: 4px">Draft: 15</div><p class="n " style="left: 120px; top: 682px; width: 70px;text-align: right; font-size: 38px">11</p><div class="bx gray" style="left: 220px; top: 674px; width: 700px; height: 70px;border-radius: 16px; font-size: 40px; border-width: 4px">Problems</div><p class="n " style="left: 120px; top: 766px; width: 70px;text-align: right; font-size: 38px">12</p><div class="bx red" style="left: 220px; top: 758px; width: 700px; height: 70px;border-radius: 16px; font-size: 40px; border-width: 4px">Draft: 15</div><p class="n " style="left: 120px; top: 850px; width: 70px;text-align: right; font-size: 38px">13</p><div class="bx gray" style="left: 220px; top: 842px; width: 700px; height: 70px;border-radius: 16px; font-size: 40px; border-width: 4px">Problems</div><p class="n " style="left: 1040px; top: 262px; width: 760px;font-size: 48px">The subject line takes the last message with “in December” in it.</p><div class="step"><p class="n bad" style="left: 1040px; top: 520px; width: 760px;font-size: 48px; font-weight: 600">That is message 12, a draft that our check rejected.</p></div>
+        </div>
+        <aside class="notes">
+          Suppose we build the report like a chat, and all steps share one list of messages. These are the last eight of thirteen. Message six has the right count. But every step has to search for what it needs, and this one finds the third draft. The check had rejected it. Nothing in the list stops anybody from reading it.
+        </aside>
+      </section>
+
+      <!-- 3. Named fields -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Give every fact its own field</h2></header>
+        <div class="slide-visual">
+          <div class="bx blue" style="left: 120px; top: 254px; width: 1680px; height: 116px;justify-content: flex-start; padding: 0 48px; font-size: 44px"><span class="mono" style="width: 300px; text-align: left; font-size: 44px">counts</span><span style="font-weight: 400">14 damaged in December</span></div><div class="bx red" style="left: 120px; top: 394px; width: 1680px; height: 116px;justify-content: flex-start; padding: 0 48px; font-size: 44px"><span class="mono" style="width: 300px; text-align: left; font-size: 44px">draft</span><span style="font-weight: 400">“15 in December...”</span></div><div class="bx gray" style="left: 120px; top: 534px; width: 1680px; height: 116px;justify-content: flex-start; padding: 0 48px; font-size: 44px"><span class="mono" style="width: 300px; text-align: left; font-size: 44px">wrong</span><span style="font-weight: 400">15 is not one of our numbers</span></div><div class="bx gray" style="left: 120px; top: 674px; width: 1680px; height: 116px;justify-content: flex-start; padding: 0 48px; font-size: 44px"><span class="mono" style="width: 300px; text-align: left; font-size: 44px">rounds</span><span style="font-weight: 400">3</span></div><p class="n step" style="left: 120px; top: 840px; width: 1680px;font-size: 48px; font-weight: 600">The subject line reads counts. It never sees the draft.</p>
+        </div>
+        <aside class="notes">
+          A list says what was said, in order. A report needs to know what is true now. So we keep the state of the job in named fields, each with a type. There is one place for the counts and another for the draft. No step has to search.
+        </aside>
+      </section>
+
+      <!-- 4. Who reads and writes -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Say who reads and writes each field</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 246px; height: 70px; grid-template-columns: 260px 960px 1fr"><span class="">Step</span><span class="">Reads</span><span class="">Writes</span></div><div class="r " style="top: 320px; height: 88px; grid-template-columns: 260px 960px 1fr"><span class="">Get</span><span class="soft"></span><span class="">returns, shipped</span></div><div class="r " style="top: 408px; height: 88px; grid-template-columns: 260px 960px 1fr"><span class="ai">Read</span><span class="soft">returns</span><span class="">readings</span></div><div class="r " style="top: 496px; height: 88px; grid-template-columns: 260px 960px 1fr"><span class="">Count</span><span class="soft">returns, readings</span><span class="">counts</span></div><div class="r " style="top: 584px; height: 88px; grid-template-columns: 260px 960px 1fr"><span class="ai">Write</span><span class="soft">question, counts, shipped, draft, wrong, rounds</span><span class="">draft, rounds</span></div><div class="r " style="top: 672px; height: 88px; grid-template-columns: 260px 960px 1fr"><span class="">Check</span><span class="soft">draft, counts, shipped</span><span class="">wrong</span></div><div class="r last" style="top: 760px; height: 88px; grid-template-columns: 260px 960px 1fr"><span class="">Subject</span><span class="soft">counts</span><span class="">subject</span></div><p class="n step" style="left: 120px; top: 875px; width: 1680px;font-size: 48px; font-weight: 600"><span class="ai">The model</span> never writes the counts. The subject never sees the draft.</p>
+        </div>
+        <aside class="notes">
+          The model writes to two fields only: readings and draft. The two violet steps are the model. The numbers come from counts and shipped, and only code writes those. One small function runs every step. It gives the step a copy of the fields it reads, and stops if a field is missing or if the step writes something else. When we made the writer return new counts, the job stopped.
+        </aside>
+      </section>
+
+      <!-- 5. Smaller prompts -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Each prompt gets only what it needs</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 262px; width: 760px;">The whole list</p><p class="n big bad" style="left: 120px; top: 340px; width: 760px">3,780</p><p class="n " style="left: 120px; top: 510px; width: 760px;">tokens for the third draft</p><div class="step"><p class="n " style="left: 1000px; top: 262px; width: 760px;">Named fields</p><p class="n big" style="left: 1000px; top: 340px; width: 760px">130</p><p class="n " style="left: 1000px; top: 510px; width: 760px;">tokens for the third draft</p><div class="bx teal" style="left: 120px; top: 680px; width: 1680px; height: 150px;font-size: 48px">Question + 5 numbers + last draft + what is wrong</div></div>
+        </div>
+        <aside class="notes">
+          With a list, the easy thing is to send all of it every time. Most of these tokens are the eighty messages from customers. The writer doesn't need them, because the counts are done. With fields, each step picks what it needs.
+        </aside>
+      </section>
+
+      <!-- 6. Merging -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Ten workers, one field</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 262px; width: 760px;">Each worker replaces the field</p><p class="n big bad" style="left: 120px; top: 340px; width: 760px">8</p><p class="n " style="left: 120px; top: 510px; width: 760px;">of 80 results are left</p><div class="step"><p class="n " style="left: 1000px; top: 262px; width: 800px;">Each worker adds its own, by id</p><p class="n big" style="left: 1000px; top: 340px; width: 760px">80</p><p class="n " style="left: 1000px; top: 510px; width: 760px;">of 80</p><p class="n " style="left: 120px; top: 700px; width: 1680px;font-size: 48px; font-weight: 600">A field that several steps write at the same time needs a rule for merging.</p></div>
+        </div>
+        <aside class="notes">
+          In the last lesson, ten workers read messages at the same time. If each one replaces the whole field, only the last one is kept. So say how the field is merged. In LangGraph this rule is called a reducer. Without one, it stops with an error when two steps write the same field at once. In your own code, nothing stops it.
+        </aside>
+      </section>
+
+      <!-- 7. Where the list belongs -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>A chat is one field, next to the others</h2></header>
+        <div class="slide-visual">
+          <div class="bx teal" style="left: 120px; top: 270px; width: 1680px; height: 124px;justify-content: flex-start; padding: 0 48px; font-size: 44px"><span class="mono" style="width: 340px; text-align: left; font-size: 44px">chat</span><span style="font-weight: 400">What the customer and the model said</span></div><div class="bx blue" style="left: 120px; top: 420px; width: 1680px; height: 124px;justify-content: flex-start; padding: 0 48px; font-size: 44px"><span class="mono" style="width: 340px; text-align: left; font-size: 44px">order_id</span><span style="font-weight: 400">1043</span></div><div class="bx blue" style="left: 120px; top: 570px; width: 1680px; height: 124px;justify-content: flex-start; padding: 0 48px; font-size: 44px"><span class="mono" style="width: 340px; text-align: left; font-size: 44px">refund</span><span style="font-weight: 400">$89.00</span></div><p class="n step" style="left: 120px; top: 770px; width: 1680px;font-size: 48px; font-weight: 600">The model reads the chat. Your code reads the fields.</p>
+        </div>
+        <aside class="notes">
+          Message lists are not wrong. If a customer talks with a model, the messages are part of the state. The model reads them to understand the customer. But our code reads the order number and the amount from their own fields.
+        </aside>
+      </section>
+
+      <!-- 8. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 80px; letter-spacing: -0.045em">Give every fact of a job its own named field, and let each step read and write only the fields it needs.</h2>
+          <p class="lead">Next module: save this state, and continue after a crash</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then give one task: take one job in your own system, and write down its fields. Who writes each one?
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

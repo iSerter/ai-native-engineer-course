@@ -1,0 +1,19 @@
+id: core/07-stateful-agent-orchestration/03-typed-shared-state-vs-message-arrays
+title: "Typed Shared State vs. Raw Message Arrays"
+track: core
+kind: concept
+duration_target_sec: 180
+status: in_review
+summary: The report goes out with a number that our own check had rejected, because every step looks for it in one long
+  list of messages. Give each fact a named field, and each step only the fields it needs.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - state
+  - workflows
+  - context-engineering
+prerequisites:
+  - core/07-stateful-agent-orchestration/02-bounded-cycles-and-fanout-fanin
