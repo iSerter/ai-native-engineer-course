@@ -1,0 +1,19 @@
+id: core/06-context-engineering-rag/02-hybrid-retrieval-bm25-and-vectors
+title: "Hybrid Retrieval: BM25 + Vectors + RRF"
+track: core
+kind: concept
+duration_target_sec: 240
+status: in_review
+summary: One search understands the customer, the other finds the exact part number. Merge their two lists by place, and
+  see how merging too much of each list can lose the right answer again.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - rag
+  - hybrid-search
+  - bm25
+prerequisites:
+  - core/06-context-engineering-rag/01-why-naive-rag-fails

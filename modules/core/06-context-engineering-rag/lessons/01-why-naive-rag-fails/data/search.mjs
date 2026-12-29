@@ -11,7 +11,7 @@ import { pages } from "./help.mjs";
 
 const SIZE = 384;
 const saved = JSON.parse(readFileSync(new URL("vectors.json", import.meta.url), "utf8"));
-const unpack = (text) => {
+export const unpack = (text) => {
   const numbers = new Int8Array(Buffer.from(text, "base64"));
   return Array.from({ length: numbers.length / SIZE }, (_, i) => numbers.subarray(i * SIZE, (i + 1) * SIZE));
 };

@@ -1,9 +1,9 @@
 id: core/06-context-engineering-rag
 track: core
 title: Context Engineering & Modern RAG
-summary: A model can only use what you put in front of it. Find the right text by
-  meaning and by exact words, narrow it down, and give the model only what the
-  question needs.
+summary: A model can only use what you put in front of it. Find the right text
+  by meaning and by exact words, narrow it down, and give the model only what
+  the question needs.
 status: drafting
 learning_objectives:
   - Measure how often a search finds the right text, for each kind of question.
@@ -12,3 +12,4 @@ learning_objectives:
   - Decide what goes into the prompt and what stays out.
 lessons:
   - 01-why-naive-rag-fails
+  - 02-hybrid-retrieval-bm25-and-vectors
