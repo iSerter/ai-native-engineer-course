@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 530" role="img" aria-label="One request as a trace: a span for the whole request, and inside it five model calls and four tool calls, one after another">
+<rect width="1200" height="530" rx="24" fill="#fff"/>
+<text x="30" y="58" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">invoke_agent</text>
+<rect x="300" y="34" width="860" height="32" rx="8" fill="#F5F5F7" stroke="#1D1D1F" stroke-width="3"/>
+<text x="730" y="58" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">9.2 seconds</text>
+<text x="70" y="118" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="400" fill="#6D3FD1" text-anchor="start" xml:space="preserve">chat</text>
+<rect x="300" y="94" width="54.610558199913456" height="32" rx="8" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="70" y="164" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="400" fill="#0077AB" text-anchor="start" xml:space="preserve">list_orders</text>
+<rect x="354.61055819991344" y="140" width="8" height="32" rx="4" fill="#009CE0" stroke="#009CE0" stroke-width="3"/>
+<text x="70" y="210" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="400" fill="#6D3FD1" text-anchor="start" xml:space="preserve">chat</text>
+<rect x="356.192124621376" y="186" width="253.88792730419732" height="32" rx="8" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="70" y="256" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="400" fill="#0077AB" text-anchor="start" xml:space="preserve">delivery_status</text>
+<rect x="610.0800519255733" y="232" width="28.096062310688012" height="32" rx="8" fill="#009CE0" stroke="#009CE0" stroke-width="3"/>
+<text x="70" y="302" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="400" fill="#6D3FD1" text-anchor="start" xml:space="preserve">chat</text>
+<rect x="638.1761142362614" y="278" width="77.96192124621376" height="32" rx="8" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="70" y="348" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="400" fill="#0077AB" text-anchor="start" xml:space="preserve">delivery_status</text>
+<rect x="716.1380354824751" y="324" width="28.096062310688012" height="32" rx="8" fill="#009CE0" stroke="#009CE0" stroke-width="3"/>
+<text x="70" y="394" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="400" fill="#6D3FD1" text-anchor="start" xml:space="preserve">chat</text>
+<rect x="744.2340977931631" y="370" width="165.13414106447425" height="32" rx="8" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="70" y="440" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="400" fill="#0077AB" text-anchor="start" xml:space="preserve">prepare_refund</text>
+<rect x="909.3682388576374" y="416" width="8" height="32" rx="4" fill="#009CE0" stroke="#009CE0" stroke-width="3"/>
+<text x="70" y="486" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="400" fill="#6D3FD1" text-anchor="start" xml:space="preserve">chat</text>
+<rect x="910.8567719601904" y="462" width="249.1432280398096" height="32" rx="8" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+</svg>

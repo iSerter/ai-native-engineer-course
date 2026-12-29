@@ -415,7 +415,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 240
-        status: planned
+        status: in_review
       - ref: core/11-observability-cost-control/02-debugging-multi-turn-agent-traces
         title: "Debugging Multi-Turn Traces vs. Single-Span Latency"
         track: core

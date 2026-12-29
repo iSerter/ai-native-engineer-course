@@ -1,6 +1,6 @@
 # Core module 11: Observability, Tracing & Cost Control
 
-**Status:** Not started. Follows [`core/10-evals-datasets-regression`](./10-evals-datasets-regression.md).
+**Status:** In progress. Lesson 1 is in review. Follows [`core/10-evals-datasets-regression`](./10-evals-datasets-regression.md).
 
 ## Lessons
 

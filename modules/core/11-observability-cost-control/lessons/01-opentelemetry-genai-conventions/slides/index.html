@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vendor-Neutral Tracing with OpenTelemetry GenAI — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.bad, .bad { color: var(--ane-guardrail-ink); }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-text-primary); border-radius: 30px; font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bx.teal { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.gray { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .r { position: absolute; left: 120px; width: 1680px; display: grid; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { border: 0; font-size: 36px; font-weight: 400; }
+    .r.last { border-bottom: 2px solid var(--ane-border-subtle); }
+    .r .soft { font-weight: 400; }
+    .big { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .msg { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg p { font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: pre; }
+
+    .mono { font-family: var(--ane-font-mono); letter-spacing: -0.04em; }
+    .r .mono { font-size: 42px; font-weight: 500; }
+    .bx.violet { border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); }
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 820px; gap: 36px">
+          <p class="eyebrow">Core Architecture · Module 11, lesson 1</p>
+          <h1 style="font-size: 84px">Vendor-Neutral Tracing with OpenTelemetry GenAI</h1>
+        </header>
+        <div class="slide-visual">
+          <div class="msg" style="left: 1040px; top: 330px; width: 760px; height: 190px; background: #fff"><p class="mono" style="font-size: 44px">POST /support  200  9.2s</p></div><p class="n " style="left: 1040px; top: 580px; width: 760px;font-size: 60px; font-weight: 700">What did it do?</p><p class="n " style="left: 1040px; top: 680px; width: 760px;font-size: 60px; font-weight: 700">What did it cost?</p>
+        </div>
+        <aside class="notes">
+          This is one line from the log of a support assistant. A request came in, an answer went out, and it took nine seconds. What did it do in that time, and what did it cost? The line can't say.
+        </aside>
+      </section>
+
+      <!-- 2. The log -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Twelve requests, and all is well</h2></header>
+        <div class="slide-visual">
+          <p class="n mono" style="left: 120px; top: 250px; width: 800px;">POST /support&nbsp;&nbsp;200&nbsp;&nbsp;2.3s</p><p class="n mono" style="left: 980px; top: 250px; width: 800px;">POST /support&nbsp;&nbsp;200&nbsp;&nbsp;5.0s</p><p class="n mono" style="left: 120px; top: 338px; width: 800px;">POST /support&nbsp;&nbsp;200&nbsp;&nbsp;2.2s</p><p class="n mono" style="left: 980px; top: 338px; width: 800px;">POST /support&nbsp;&nbsp;200&nbsp;&nbsp;4.8s</p><p class="n mono" style="left: 120px; top: 426px; width: 800px;">POST /support&nbsp;&nbsp;200&nbsp;&nbsp;4.8s</p><p class="n mono" style="left: 980px; top: 426px; width: 800px;">POST /support&nbsp;&nbsp;200&nbsp;&nbsp;8.5s</p><p class="n mono" style="left: 120px; top: 514px; width: 800px;">POST /support&nbsp;&nbsp;200&nbsp;&nbsp;2.2s</p><p class="n mono" style="left: 980px; top: 514px; width: 800px;">POST /support&nbsp;&nbsp;200&nbsp;&nbsp;1.5s</p><p class="n mono" style="left: 120px; top: 602px; width: 800px;">POST /support&nbsp;&nbsp;200&nbsp;&nbsp;2.3s</p><p class="n mono" style="left: 980px; top: 602px; width: 800px;">POST /support&nbsp;&nbsp;200&nbsp;&nbsp;4.1s</p><p class="n mono" style="left: 120px; top: 690px; width: 800px;">POST /support&nbsp;&nbsp;200&nbsp;&nbsp;1.8s</p><p class="n mono" style="left: 980px; top: 690px; width: 800px;">POST /support&nbsp;&nbsp;200&nbsp;&nbsp;9.2s</p><p class="n step bad" style="left: 120px; top: 820px; width: 1680px;font-size: 56px; font-weight: 700">One of them used 69% of all the input tokens.</p>
+        </div>
+        <aside class="notes">
+          These are twelve real runs of a support assistant, one for each of twelve customers. The times are the model and tool calls added up. Every line says two hundred. But one of these requests used sixty nine percent of all the input tokens. Ask the room to point at it. The slowest took nine point two seconds, but another took eight point five. The log can't tell you. It doesn't know about tokens, tools or prompts.
+        </aside>
+      </section>
+
+      <!-- 3. A trace -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>One request is many steps</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 100px; top: 215px; width: 1700px; height: 751px" viewBox="0 0 1200 530" aria-hidden="true">
+<text x="30" y="58" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">invoke_agent</text>
+<rect x="300" y="34" width="860" height="32" rx="8" fill="#F5F5F7" stroke="#1D1D1F" stroke-width="3"/>
+<text x="730" y="58" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">9.2 seconds</text>
+<text x="70" y="118" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="400" fill="#6D3FD1" text-anchor="start" xml:space="preserve">chat</text>
+<rect x="300" y="94" width="54.610558199913456" height="32" rx="8" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="70" y="164" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="400" fill="#0077AB" text-anchor="start" xml:space="preserve">list_orders</text>
+<rect x="354.61055819991344" y="140" width="8" height="32" rx="4" fill="#009CE0" stroke="#009CE0" stroke-width="3"/>
+<text x="70" y="210" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="400" fill="#6D3FD1" text-anchor="start" xml:space="preserve">chat</text>
+<rect x="356.192124621376" y="186" width="253.88792730419732" height="32" rx="8" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="70" y="256" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="400" fill="#0077AB" text-anchor="start" xml:space="preserve">delivery_status</text>
+<rect x="610.0800519255733" y="232" width="28.096062310688012" height="32" rx="8" fill="#009CE0" stroke="#009CE0" stroke-width="3"/>
+<text x="70" y="302" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="400" fill="#6D3FD1" text-anchor="start" xml:space="preserve">chat</text>
+<rect x="638.1761142362614" y="278" width="77.96192124621376" height="32" rx="8" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="70" y="348" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="400" fill="#0077AB" text-anchor="start" xml:space="preserve">delivery_status</text>
+<rect x="716.1380354824751" y="324" width="28.096062310688012" height="32" rx="8" fill="#009CE0" stroke="#009CE0" stroke-width="3"/>
+<text x="70" y="394" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="400" fill="#6D3FD1" text-anchor="start" xml:space="preserve">chat</text>
+<rect x="744.2340977931631" y="370" width="165.13414106447425" height="32" rx="8" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="70" y="440" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="400" fill="#0077AB" text-anchor="start" xml:space="preserve">prepare_refund</text>
+<rect x="909.3682388576374" y="416" width="8" height="32" rx="4" fill="#009CE0" stroke="#009CE0" stroke-width="3"/>
+<text x="70" y="486" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="400" fill="#6D3FD1" text-anchor="start" xml:space="preserve">chat</text>
+<rect x="910.8567719601904" y="462" width="249.1432280398096" height="32" rx="8" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+</svg>
+        </div>
+        <aside class="notes">
+          Record each step as a span: a name, a start, a duration and a few facts. All the spans of one request share a trace ID. Together they are a trace. This is the line that took nine point two seconds. Five model calls, dashed, and four tool calls, solid. Now you can see what it did.
+        </aside>
+      </section>
+
+      <!-- 4. A span -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>What to write on a model call</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 1000px 1fr"><span class="">Standard name</span><span class="">The hotel's second call</span></div><div class="r " style="top: 306px; height: 124px; grid-template-columns: 1000px 1fr"><span class="mono">gen_ai.request.model</span><span class="">claude-haiku-5-5</span></div><div class="r " style="top: 430px; height: 124px; grid-template-columns: 1000px 1fr"><span class="mono">gen_ai.prompt.version</span><span class="">0cb3f522</span></div><div class="r " style="top: 554px; height: 124px; grid-template-columns: 1000px 1fr"><span class="mono">gen_ai.usage.input_tokens</span><span class="">18,996</span></div><div class="r last" style="top: 678px; height: 124px; grid-template-columns: 1000px 1fr"><span class="mono">gen_ai.usage.output_tokens</span><span class="">537</span></div><p class="n step" style="left: 120px; top: 850px; width: 1680px;font-size: 50px; font-weight: 600">The names can still change. Keep them in one file.</p>
+        </div>
+        <aside class="notes">
+          OpenTelemetry is an open standard for spans, and it says what to call things. If you use its names, the tools that read them already understand your data. The prompt version is the one from module three. In December twenty twenty six these names still have the status Development. So keep them in one file, and a rename is one change.
+        </aside>
+      </section>
+
+      <!-- 5. The answer -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Now one query finds it</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><text x="440" y="262" text-anchor="end" font-size="34" fill="#1d1d1f" font-weight="700">Hotel Noord</text><rect x="464" y="232" width="1130" height="38" rx="8" fill="#E5484D"/><text x="1612" y="262" font-size="34" fill="#1d1d1f" font-weight="700">77,451</text><text x="440" y="316" text-anchor="end" font-size="34" fill="#1d1d1f" font-weight="400">customer 18</text><rect x="464" y="286" width="111" height="38" rx="8" fill="#A1A1A8"/><text x="593" y="316" font-size="34" fill="#1d1d1f" font-weight="400">7,590</text><text x="440" y="370" text-anchor="end" font-size="34" fill="#1d1d1f" font-weight="400">customer 11</text><rect x="464" y="340" width="62" height="38" rx="8" fill="#A1A1A8"/><text x="544" y="370" font-size="34" fill="#1d1d1f" font-weight="400">4,240</text><text x="440" y="424" text-anchor="end" font-size="34" fill="#1d1d1f" font-weight="400">customer 15</text><rect x="464" y="394" width="62" height="38" rx="8" fill="#A1A1A8"/><text x="544" y="424" font-size="34" fill="#1d1d1f" font-weight="400">4,236</text><text x="440" y="478" text-anchor="end" font-size="34" fill="#1d1d1f" font-weight="400">customer 14</text><rect x="464" y="448" width="49" height="38" rx="8" fill="#A1A1A8"/><text x="531" y="478" font-size="34" fill="#1d1d1f" font-weight="400">3,375</text><text x="440" y="532" text-anchor="end" font-size="34" fill="#1d1d1f" font-weight="400">customer 27</text><rect x="464" y="502" width="47" height="38" rx="8" fill="#A1A1A8"/><text x="529" y="532" font-size="34" fill="#1d1d1f" font-weight="400">3,210</text><text x="440" y="586" text-anchor="end" font-size="34" fill="#1d1d1f" font-weight="400">customer 24</text><rect x="464" y="556" width="30" height="38" rx="8" fill="#A1A1A8"/><text x="512" y="586" font-size="34" fill="#1d1d1f" font-weight="400">2,080</text><text x="440" y="640" text-anchor="end" font-size="34" fill="#1d1d1f" font-weight="400">customer 12</text><rect x="464" y="610" width="30" height="38" rx="8" fill="#A1A1A8"/><text x="512" y="640" font-size="34" fill="#1d1d1f" font-weight="400">2,072</text><text x="440" y="694" text-anchor="end" font-size="34" fill="#1d1d1f" font-weight="400">customer 7</text><rect x="464" y="664" width="30" height="38" rx="8" fill="#A1A1A8"/><text x="512" y="694" font-size="34" fill="#1d1d1f" font-weight="400">2,054</text><text x="440" y="748" text-anchor="end" font-size="34" fill="#1d1d1f" font-weight="400">customer 29</text><rect x="464" y="718" width="30" height="38" rx="8" fill="#A1A1A8"/><text x="512" y="748" font-size="34" fill="#1d1d1f" font-weight="400">2,044</text><text x="440" y="802" text-anchor="end" font-size="34" fill="#1d1d1f" font-weight="400">customer 21</text><rect x="464" y="772" width="30" height="38" rx="8" fill="#A1A1A8"/><text x="512" y="802" font-size="34" fill="#1d1d1f" font-weight="400">2,043</text><text x="440" y="856" text-anchor="end" font-size="34" fill="#1d1d1f" font-weight="400">customer 22</text><rect x="464" y="826" width="29" height="38" rx="8" fill="#A1A1A8"/><text x="511" y="856" font-size="34" fill="#1d1d1f" font-weight="400">2,005</text></svg><p class="n " style="left: 900px; top: 110px; width: 900px;font-size: 42px; text-align: right">Input tokens for each request</p>
+        </div>
+        <aside class="notes">
+          Add up the input tokens of the model calls for each trace, and sort. Hotel Noord used seventy seven thousand. The other eleven customers together used thirty five thousand. We don't know why yet. That is the next lesson. But now we know where to look.
+        </aside>
+      </section>
+
+      <!-- 6. Counting twice -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Trap 1: counting the same tokens twice</h2></header>
+        <div class="slide-visual">
+          <div class="bx gray" style="left: 120px; top: 250px; width: 1680px; height: 150px;font-size: 52px">invoke_agent support: 77,451</div><div class="bx violet" style="left: 120px; top: 440px; width: 312px; height: 150px;font-size: 46px">992</div><div class="bx violet" style="left: 462px; top: 440px; width: 312px; height: 150px;font-size: 46px">18,996</div><div class="bx violet" style="left: 804px; top: 440px; width: 312px; height: 150px;font-size: 46px">19,068</div><div class="bx violet" style="left: 1146px; top: 440px; width: 312px; height: 150px;font-size: 46px">19,140</div><div class="bx violet" style="left: 1488px; top: 440px; width: 312px; height: 150px;font-size: 46px">19,255</div><p class="n bad" style="left: 120px; top: 660px; width: 1680px;font-size: 52px; font-weight: 600">Add up every span: 224,800 for all twelve requests</p><p class="n " style="left: 120px; top: 760px; width: 1680px;font-size: 52px; font-weight: 600">Add up the model calls only: 112,400</p>
+        </div>
+        <aside class="notes">
+          The span for the whole request may carry the total of the calls inside it. If you add up every span, you count each token twice. So add up the model calls only.
+        </aside>
+      </section>
+
+      <!-- 7. Cached tokens -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Trap 2: “input_tokens: 2”</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 1000px 1fr"><span class="">The hotel's second call</span><span class="">Tokens</span></div><div class="r " style="top: 306px; height: 124px; grid-template-columns: 1000px 1fr"><span class="mono">input_tokens</span><span class=" bad">2</span></div><div class="r " style="top: 430px; height: 124px; grid-template-columns: 1000px 1fr"><span class="mono">cache_creation_input_tokens</span><span class="">18,994</span></div><div class="r " style="top: 554px; height: 124px; grid-template-columns: 1000px 1fr"><span class="mono">cache_read_input_tokens</span><span class="">0</span></div><div class="r last" style="top: 678px; height: 124px; grid-template-columns: 1000px 1fr"><span class="mono">gen_ai.usage.input_tokens</span><span class="">18,996</span></div><p class="n step" style="left: 120px; top: 850px; width: 1680px;font-size: 50px; font-weight: 600">Anthropic counts cached tokens apart. The standard adds them up.</p>
+        </div>
+        <aside class="notes">
+          This happened in our own runs. Anthropic counts tokens that go through the cache in fields of their own. The field called input tokens said two. If you copy only that field, the hotel's whole request used ten tokens instead of seventy seven thousand. The standard name wants the sum. Record the cached part as well, because it has another price.
+        </aside>
+      </section>
+
+      <!-- 8. Send it anywhere -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Where it goes is a setting</h2></header>
+        <div class="slide-visual">
+          <div class="bx blue" style="left: 120px; top: 420px; width: 480px; height: 200px;">Your service</div><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M620 520H1000M1000 520V300H1150M1000 520V740H1150M1000 520H1150M1130 280L1150 300L1130 320M1130 500L1150 520L1130 540M1130 720L1150 740L1130 760" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="n " style="left: 620px; top: 440px; width: 380px;font-size: 40px; text-align: center">one format, OTLP</p><div class="bx gray" style="left: 1180px; top: 225px; width: 620px; height: 150px;">Jaeger on your laptop</div><div class="bx gray" style="left: 1180px; top: 445px; width: 620px; height: 150px;">A service like Langfuse</div><div class="bx gray" style="left: 1180px; top: 665px; width: 620px; height: 150px;">Your own collector</div><p class="n mono" style="left: 120px; top: 870px; width: 1680px;font-size: 42px">OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318</p>
+        </div>
+        <aside class="notes">
+          Your code sends spans in one format. Where they go is a setting. We sent the hotel's trace with the real SDK to two receivers of our own, and changed only the address. Both got the same ten spans. A paid service usually needs a key as well.
+        </aside>
+      </section>
+
+      <!-- 9. What stays out -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Leave out what customers write</h2></header>
+        <div class="slide-visual">
+          <div class="bx blue" style="left: 120px; top: 250px; width: 810px; height: 330px;font-size: 56px; line-height: 1.5">user.id: 31<br />order: 2311<br />19,068 tokens</div><div class="bx red" style="left: 990px; top: 250px; width: 810px; height: 330px;font-size: 56px; line-height: 1.5">names, addresses,<br />messages, answers</div><p class="n " style="left: 120px; top: 600px; width: 810px;font-size: 50px; font-weight: 600; text-align: center">Record</p><p class="n bad" style="left: 990px; top: 600px; width: 810px;font-size: 50px; font-weight: 600; text-align: center">Leave out, unless you need it</p><p class="n step" style="left: 120px; top: 780px; width: 1680px;font-size: 54px; font-weight: 600">And keep every trace that failed or used many tokens.</p>
+        </div>
+        <aside class="notes">
+          Messages, prompts and answers can hold names and addresses. The standard says to leave them out unless you switch them on. Record a customer number, not a name. And if you keep only some of the traces, don't choose at random before the request starts. Decide at the end, and keep the ones that failed or used many tokens. That needs a collector that holds each trace until it is complete.
+        </aside>
+      </section>
+
+      <!-- 10. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 72px; letter-spacing: -0.045em">Record each model call and each tool call as a span with the standard names, so that you can ask later what a request did and what it cost.</h2>
+          <p class="lead">Next: why did the hotel use so many tokens?</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then give one task: take the slowest request of yesterday in your own system. Can you say how many model calls it made?
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

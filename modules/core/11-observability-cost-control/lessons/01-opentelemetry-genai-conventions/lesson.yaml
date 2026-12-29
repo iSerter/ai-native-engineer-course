@@ -1,0 +1,20 @@
+id: core/11-observability-cost-control/01-opentelemetry-genai-conventions
+title: "Vendor-Neutral Tracing with OpenTelemetry GenAI"
+track: core
+kind: concept
+duration_target_sec: 240
+status: in_review
+summary: Twelve requests, twelve lines that say 200, and one of them used 69% of the tokens. Record each model call and
+  each tool call as a span with standard names, and one query finds it.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - observability
+  - opentelemetry
+  - tracing
+prerequisites:
+  - core/01-ai-native-mindset/03-anatomy-of-an-ai-request
+  - core/03-structured-outputs-prompts/01-prompts-as-versioned-code
