@@ -1,0 +1,19 @@
+id: core/10-evals-datasets-regression/01-building-golden-datasets
+title: "Building Golden Datasets from Real Failure Modes"
+track: core
+kind: concept
+duration_target_sec: 180
+status: in_review
+summary: A small model gets five test messages right out of five, and 49 out of 80. Start a test set with the messages
+  that go wrong, and count every kind on its own.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - evals
+  - datasets
+  - testing
+prerequisites:
+  - core/02-model-routing-economics/02-tiered-model-routing

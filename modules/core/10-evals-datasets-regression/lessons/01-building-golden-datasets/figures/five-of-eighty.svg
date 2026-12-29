@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450" role="img" aria-label="One mark for each of the 80 messages, in five rows by the right answer. A dot is right and a cross is wrong. The first five messages are all in the first row.">
+<rect width="1200" height="450" rx="24" fill="#fff"/>
+<rect x="241" y="86" width="176" height="52" rx="26" fill="none" stroke="#1D1D1F" stroke-width="3"/>
+<text x="330" y="66" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">The first five</text>
+<text x="1170" y="66" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="end" xml:space="preserve">Small model</text>
+<text x="30" y="121" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">damaged</text>
+<circle cx="262" cy="112" r="12" fill="#009CE0"/>
+<circle cx="296" cy="112" r="12" fill="#009CE0"/>
+<circle cx="330" cy="112" r="12" fill="#009CE0"/>
+<circle cx="364" cy="112" r="12" fill="#009CE0"/>
+<circle cx="398" cy="112" r="12" fill="#009CE0"/>
+<circle cx="432" cy="112" r="12" fill="#009CE0"/>
+<circle cx="466" cy="112" r="12" fill="#009CE0"/>
+<circle cx="500" cy="112" r="12" fill="#009CE0"/>
+<circle cx="534" cy="112" r="12" fill="#009CE0"/>
+<circle cx="568" cy="112" r="12" fill="#009CE0"/>
+<circle cx="602" cy="112" r="12" fill="#009CE0"/>
+<circle cx="636" cy="112" r="12" fill="#009CE0"/>
+<circle cx="670" cy="112" r="12" fill="#009CE0"/>
+<circle cx="704" cy="112" r="12" fill="#009CE0"/>
+<circle cx="738" cy="112" r="12" fill="#009CE0"/>
+<path d="M763 103L781 121M781 103L763 121" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M797 103L815 121M815 103L797 121" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<text x="1170" y="121" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="end" xml:space="preserve">15 of 17</text>
+<text x="30" y="193" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">late</text>
+<circle cx="262" cy="184" r="12" fill="#009CE0"/>
+<circle cx="296" cy="184" r="12" fill="#009CE0"/>
+<circle cx="330" cy="184" r="12" fill="#009CE0"/>
+<circle cx="364" cy="184" r="12" fill="#009CE0"/>
+<circle cx="398" cy="184" r="12" fill="#009CE0"/>
+<circle cx="432" cy="184" r="12" fill="#009CE0"/>
+<circle cx="466" cy="184" r="12" fill="#009CE0"/>
+<circle cx="500" cy="184" r="12" fill="#009CE0"/>
+<circle cx="534" cy="184" r="12" fill="#009CE0"/>
+<circle cx="568" cy="184" r="12" fill="#009CE0"/>
+<circle cx="602" cy="184" r="12" fill="#009CE0"/>
+<circle cx="636" cy="184" r="12" fill="#009CE0"/>
+<path d="M661 175L679 193M679 175L661 193" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<text x="1170" y="193" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="end" xml:space="preserve">12 of 13</text>
+<text x="30" y="265" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">wrong_item</text>
+<circle cx="262" cy="256" r="12" fill="#009CE0"/>
+<circle cx="296" cy="256" r="12" fill="#009CE0"/>
+<circle cx="330" cy="256" r="12" fill="#009CE0"/>
+<circle cx="364" cy="256" r="12" fill="#009CE0"/>
+<circle cx="398" cy="256" r="12" fill="#009CE0"/>
+<circle cx="432" cy="256" r="12" fill="#009CE0"/>
+<circle cx="466" cy="256" r="12" fill="#009CE0"/>
+<circle cx="500" cy="256" r="12" fill="#009CE0"/>
+<circle cx="534" cy="256" r="12" fill="#009CE0"/>
+<circle cx="568" cy="256" r="12" fill="#009CE0"/>
+<circle cx="602" cy="256" r="12" fill="#009CE0"/>
+<circle cx="636" cy="256" r="12" fill="#009CE0"/>
+<circle cx="670" cy="256" r="12" fill="#009CE0"/>
+<text x="1170" y="265" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="end" xml:space="preserve">13 of 13</text>
+<text x="30" y="337" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">changed_mind</text>
+<circle cx="262" cy="328" r="12" fill="#009CE0"/>
+<circle cx="296" cy="328" r="12" fill="#009CE0"/>
+<circle cx="330" cy="328" r="12" fill="#009CE0"/>
+<circle cx="364" cy="328" r="12" fill="#009CE0"/>
+<circle cx="398" cy="328" r="12" fill="#009CE0"/>
+<path d="M423 319L441 337M441 319L423 337" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M457 319L475 337M475 319L457 337" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M491 319L509 337M509 319L491 337" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M525 319L543 337M543 319L525 337" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M559 319L577 337M577 319L559 337" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M593 319L611 337M611 319L593 337" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M627 319L645 337M645 319L627 337" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M661 319L679 337M679 319L661 337" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M695 319L713 337M713 319L695 337" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<text x="1170" y="337" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#C02A3C" text-anchor="end" xml:space="preserve">5 of 14</text>
+<text x="30" y="409" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">unclear</text>
+<circle cx="262" cy="400" r="12" fill="#009CE0"/>
+<circle cx="296" cy="400" r="12" fill="#009CE0"/>
+<circle cx="330" cy="400" r="12" fill="#009CE0"/>
+<circle cx="364" cy="400" r="12" fill="#009CE0"/>
+<path d="M389 391L407 409M407 391L389 409" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M423 391L441 409M441 391L423 409" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M457 391L475 409M475 391L457 409" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M491 391L509 409M509 391L491 409" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M525 391L543 409M543 391L525 409" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M559 391L577 409M577 391L559 409" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M593 391L611 409M611 391L593 409" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M627 391L645 409M645 391L627 409" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M661 391L679 409M679 391L661 409" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M695 391L713 409M713 391L695 409" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M729 391L747 409M747 391L729 409" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M763 391L781 409M781 391L763 409" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M797 391L815 409M815 391L797 409" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M831 391L849 409M849 391L831 409" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M865 391L883 409M883 391L865 409" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M899 391L917 409M917 391L899 409" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M933 391L951 409M951 391L933 409" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M967 391L985 409M985 391L967 409" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<path d="M1001 391L1019 409M1019 391L1001 409" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+<text x="1170" y="409" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#C02A3C" text-anchor="end" xml:space="preserve">4 of 23</text>
+</svg>
