@@ -13,3 +13,4 @@ learning_objectives:
 lessons:
   - 01-prompt-and-indirect-injection-defense
   - 02-enforcing-rbac-outside-the-prompt
+  - 03-pii-redaction-and-zero-downtime-rollouts

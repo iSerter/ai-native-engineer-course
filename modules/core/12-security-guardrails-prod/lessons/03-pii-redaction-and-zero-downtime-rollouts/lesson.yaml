@@ -1,0 +1,20 @@
+id: core/12-security-guardrails-prod/03-pii-redaction-and-zero-downtime-rollouts
+title: "PII Redaction, Secret Isolation & Safe Rollouts"
+track: core
+kind: concept
+duration_target_sec: 180
+status: in_review
+summary: Customers' names and addresses end up in the logs, and redaction finds only 9 of 13. Don't write down what you don't
+  need, keep keys inside the tools, and give a new prompt to 5% of the customers first.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - security
+  - privacy
+  - deployment
+prerequisites:
+  - core/11-observability-cost-control/01-opentelemetry-genai-conventions
+  - core/10-evals-datasets-regression/03-ci-regression-gates-for-prompts

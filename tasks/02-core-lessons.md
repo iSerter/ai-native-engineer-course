@@ -1,6 +1,6 @@
 # Task 2: Shared core lessons
 
-**Status:** In progress. Modules 2 to 11 are in review.
+**Status:** All ten modules are in review.
 
 ## Goal
 
@@ -19,7 +19,7 @@ Tutorials and slides for the other 31 concept lessons. All three courses use the
 - [x] [`core/08-durable-execution-hitl`](./core/08-durable-execution-hitl.md): Durable Execution & Human-in-the-Loop (HITL) (3)
 - [x] [`core/10-evals-datasets-regression`](./core/10-evals-datasets-regression.md): Evals, Datasets & Regression Testing (3)
 - [x] [`core/11-observability-cost-control`](./core/11-observability-cost-control.md): Observability, Tracing & Cost Control (3)
-- [ ] [`core/12-security-guardrails-prod`](./core/12-security-guardrails-prod.md): Security, Guardrails & Production Deployment (3)
+- [x] [`core/12-security-guardrails-prod`](./core/12-security-guardrails-prod.md): Security, Guardrails & Production Deployment (3)
 
 There is no core module 9. Each course has its own.
 

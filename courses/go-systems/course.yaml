@@ -465,7 +465,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
       - ref: go/12-policy-engine-prod-hardening-go/01-zero-trust-rbac-policy-middleware
         title: "Lab: Zero-Trust Tool RBAC & Injection Defenses in Go"
         track: go

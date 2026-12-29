@@ -466,7 +466,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
       - ref: ts/12-rbac-guardrails-deploy-ts/01-tool-rbac-and-injection-barriers
         title: "Lab: Enforcing Code-Level RBAC & Tool Poisoning Defenses"
         track: ts
