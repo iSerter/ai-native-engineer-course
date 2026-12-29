@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-label="Twelve separate connections between three assistants and four systems become seven pieces that all speak MCP.">
+<rect width="1200" height="480" rx="24" fill="#fff"/>
+<text x="30" y="50" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Without MCP: 12 connections</text>
+<path d="M182 150L378 122" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M182 150L378 214" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M182 150L378 306" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M182 150L378 398" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M182 268L378 122" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M182 268L378 214" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M182 268L378 306" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M182 268L378 398" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M182 386L378 122" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M182 386L378 214" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M182 386L378 306" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M182 386L378 398" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="30" y="118" width="146" height="64" rx="16" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="103" y="158" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Website</text>
+<rect x="30" y="236" width="146" height="64" rx="16" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="103" y="276" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Phone app</text>
+<rect x="30" y="354" width="146" height="64" rx="16" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="103" y="394" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Desk</text>
+<rect x="384" y="92" width="146" height="60" rx="16" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="457" y="130" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Orders</text>
+<rect x="384" y="184" width="146" height="60" rx="16" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="457" y="222" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Refunds</text>
+<rect x="384" y="276" width="146" height="60" rx="16" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="457" y="314" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Deliveries</text>
+<rect x="384" y="368" width="146" height="60" rx="16" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="457" y="406" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Stock</text>
+<text x="640" y="50" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">With MCP: 3 assistants + 4 servers</text>
+<path d="M792 150L878 150" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M792 268L878 268" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M792 386L878 386" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M938 122L1018 122" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M938 214L1018 214" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M938 306L1018 306" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M938 398L1018 398" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="884" y="92" width="50" height="336" rx="16" fill="#fff" stroke="#1D1D1F" stroke-width="3"/>
+<g transform="rotate(-90 909 260)"><text x="909" y="268" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">MCP</text></g>
+<rect x="640" y="118" width="146" height="64" rx="16" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="713" y="158" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Website</text>
+<rect x="640" y="236" width="146" height="64" rx="16" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="713" y="276" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Phone app</text>
+<rect x="640" y="354" width="146" height="64" rx="16" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="713" y="394" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Desk</text>
+<rect x="1024" y="92" width="146" height="60" rx="16" fill="#FFF6E8" stroke="#F08C00" stroke-width="3"/>
+<text x="1097" y="130" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Orders</text>
+<rect x="1024" y="184" width="146" height="60" rx="16" fill="#FFF6E8" stroke="#F08C00" stroke-width="3"/>
+<text x="1097" y="222" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Refunds</text>
+<rect x="1024" y="276" width="146" height="60" rx="16" fill="#FFF6E8" stroke="#F08C00" stroke-width="3"/>
+<text x="1097" y="314" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Deliveries</text>
+<rect x="1024" y="368" width="146" height="60" rx="16" fill="#FFF6E8" stroke="#F08C00" stroke-width="3"/>
+<text x="1097" y="406" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Stock</text>
+</svg>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MCP Primitives: Tools, Resources &amp; Prompts — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-deterministic); border-radius: 30px; background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 600; line-height: 1.25; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.c { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .bx.mcp { border-color: var(--ane-action); background: var(--ane-action-soft); }
+    .bx.hub { border-color: var(--ane-text-primary); background: var(--ane-bg-canvas, #fff); font-size: 56px; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+
+    /* 4. The server answers */
+    .msg { position: absolute; left: 120px; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; gap: 14px; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg small { font-size: 34px; letter-spacing: -0.02em; }
+    .msg p { font-size: 42px; line-height: 1.45; letter-spacing: -0.04em; color: var(--ane-text-primary); }
+    .msg.good { background: var(--ane-action-soft); border: 5px solid var(--ane-action); }
+
+    /* 5. Who picks */
+    .k { position: absolute; top: 262px; width: 530px; height: 600px; padding: 48px; border-radius: 40px; border: 5px solid var(--ane-text-primary); color: var(--ane-text-primary); display: flex; flex-direction: column; }
+    .k.model { border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); }
+    .k.app { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .k small { font-size: 36px; letter-spacing: -0.02em; }
+    .k b { font-size: 68px; font-weight: 700; letter-spacing: -0.045em; line-height: 1.15; }
+    .k .kind { margin-top: auto; color: var(--ane-text-primary); font-size: 50px; font-weight: 650; letter-spacing: -0.03em; }
+    .k .what { margin-top: 12px; font-size: 38px; line-height: 1.3; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+
+    /* 6. The policy */
+    .row { position: absolute; left: 120px; width: 1680px; }
+    .tag { position: absolute; font-size: 36px; letter-spacing: -0.02em; color: var(--ane-text-primary); }
+    .bx.m { border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); }
+    .bx.t { border-color: var(--ane-context); background: var(--ane-context-soft); }
+
+    /* 7. Left out */
+    .p { position: absolute; left: 120px; width: 1680px; height: 146px; display: flex; align-items: center; justify-content: space-between; border-top: 2px solid var(--ane-border-subtle); font-size: 50px; font-weight: 600; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .p span { font-weight: 400; font-size: 44px; }
+    .p.act { border: 5px solid var(--ane-action); background: var(--ane-action-soft); border-radius: 30px; left: 72px; width: 1776px; padding: 0 43px; }
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 800px; gap: 36px">
+          <p class="eyebrow">Core Architecture · Module 5, lesson 1</p>
+          <h1 style="font-size: 96px">MCP Primitives: Tools, Resources &amp; Prompts</h1>
+        </header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1262 405L1498 335" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round" /><path d="M1262 405L1498 475" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round" /><path d="M1262 405L1498 615" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round" /><path d="M1262 405L1498 755" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round" /><path d="M1262 545L1498 335" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round" /><path d="M1262 545L1498 475" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round" /><path d="M1262 545L1498 615" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round" /><path d="M1262 545L1498 755" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round" /><path d="M1262 685L1498 335" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round" /><path d="M1262 685L1498 475" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round" /><path d="M1262 685L1498 615" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round" /><path d="M1262 685L1498 755" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round" /></svg><div class="bx c" style="left: 1010px; top: 360px; width: 244px; height: 90px; font-size: 34px">Website</div><div class="bx c" style="left: 1010px; top: 500px; width: 244px; height: 90px; font-size: 34px">Phone app</div><div class="bx c" style="left: 1010px; top: 640px; width: 244px; height: 90px; font-size: 34px">Support desk</div><div class="bx" style="left: 1506px; top: 290px; width: 244px; height: 90px; font-size: 34px">Orders</div><div class="bx" style="left: 1506px; top: 430px; width: 244px; height: 90px; font-size: 34px">Refunds</div><div class="bx" style="left: 1506px; top: 570px; width: 244px; height: 90px; font-size: 34px">Deliveries</div><div class="bx" style="left: 1506px; top: 710px; width: 244px; height: 90px; font-size: 34px">Stock</div>
+        </div>
+        <aside class="notes">
+          Our shop now has three assistants: a chat on the website, one in the phone app, and one that helps the support desk. Each needs the same four systems. Three teams start writing connections. Ask the room: how many will there be?
+        </aside>
+      </section>
+
+      <!-- 2. Twelve -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Three assistants, four systems, twelve connections</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M508 390L992 322" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round" /><path d="M508 390L992 482" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round" /><path d="M508 390L992 642" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round" /><path d="M508 390L992 802" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round" /><path d="M508 570L992 322" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round" /><path d="M508 570L992 482" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round" /><path d="M508 570L992 642" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round" /><path d="M508 570L992 802" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round" /><path d="M508 750L992 322" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round" /><path d="M508 750L992 482" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round" /><path d="M508 750L992 642" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round" /><path d="M508 750L992 802" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round" /></svg><div class="bx c" style="left: 120px; top: 330px; width: 380px; height: 120px;">Website</div><div class="bx c" style="left: 120px; top: 510px; width: 380px; height: 120px;">Phone app</div><div class="bx c" style="left: 120px; top: 690px; width: 380px; height: 120px;">Support desk</div><div class="bx " style="left: 1000px; top: 262px; width: 340px; height: 120px;">Orders</div><div class="bx " style="left: 1000px; top: 422px; width: 340px; height: 120px;">Refunds</div><div class="bx " style="left: 1000px; top: 582px; width: 340px; height: 120px;">Deliveries</div><div class="bx " style="left: 1000px; top: 742px; width: 340px; height: 120px;">Stock</div><p class="n step" style="left: 1430px; width: 370px; top: 582px"><b>One field renamed.</b><br />Three teams have the same bug.</p>
+        </div>
+        <aside class="notes">
+          Three times four is twelve. Then the deliveries service renames one field. Three teams have the same bug to fix, and two of them do. The third assistant tells customers that their parcels are lost.
+        </aside>
+      </section>
+
+      <!-- 3. Seven -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>With MCP: three assistants plus four servers</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M508 390L652 390" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round" /><path d="M508 570L652 570" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round" /><path d="M508 750L652 750" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round" /><path d="M848 322L992 322" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round" /><path d="M848 482L992 482" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round" /><path d="M848 642L992 642" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round" /><path d="M848 802L992 802" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round" /></svg><div class="bx hub" style="left: 660px; top: 262px; width: 180px; height: 600px">MCP</div><div class="bx c" style="left: 120px; top: 330px; width: 380px; height: 120px;">Website</div><div class="bx c" style="left: 120px; top: 510px; width: 380px; height: 120px;">Phone app</div><div class="bx c" style="left: 120px; top: 690px; width: 380px; height: 120px;">Support desk</div><div class="bx mcp" style="left: 1000px; top: 262px; width: 340px; height: 120px;">Orders</div><div class="bx mcp" style="left: 1000px; top: 422px; width: 340px; height: 120px;">Refunds</div><div class="bx mcp" style="left: 1000px; top: 582px; width: 340px; height: 120px;">Deliveries</div><div class="bx mcp" style="left: 1000px; top: 742px; width: 340px; height: 120px;">Stock</div><p class="n" style="left: 1430px; width: 400px; top: 300px"><b>3 + 4 = 7</b> pieces of code</p><p class="n step" style="left: 1430px; width: 400px; top: 582px">The renamed field is fixed once</p>
+        </div>
+        <aside class="notes">
+          The Model Context Protocol is an open standard for connecting AI applications to other systems. Each system gets one server, which says what it offers. Each assistant learns to speak M C P once, and can then use any server. Seven pieces of code instead of twelve. When it runs, an assistant still opens one connection to each server, which M C P calls a client. But a new one needs only an address, not new code. A fifth system would have cost three more connections. Now it costs one server.
+        </aside>
+      </section>
+
+      <!-- 4. Ask -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>The server says what it offers</h2></header>
+        <div class="slide-visual">
+          <div class="msg" style="top: 262px; width: 1680px; height: 180px"><small>The assistant asks</small><p class="mono">tools/list</p></div>
+          <div class="msg good step" style="top: 482px; width: 1680px; height: 380px"><small>The refunds server answers</small><p class="mono">name: prepare_refund<br />description: Prepare a refund for one order…<br />inputSchema: order_id, reason, evidence</p></div>
+        </div>
+        <aside class="notes">
+          We build the server for refunds. This is the tool from the last lesson, and the assistant hands it to its model as before. The difference is where the description lives. No assistant has a copy of it, so when the tool changes, all three get the new version the next time they ask.
+        </aside>
+      </section>
+
+      <!-- 5. Who picks -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Three kinds, one question: who picks it?</h2></header>
+        <div class="slide-visual">
+          <div class="k model" style="left: 120px"><b>The model</b><small>during the chat</small><p class="kind">Tool</p><p class="what">Prepare a refund<br />&nbsp;</p></div>
+          <div class="k app step" style="left: 695px"><b>The app</b><small>in its code</small><p class="kind">Resource</p><p class="what">The text of our<br />refund policy</p></div>
+          <div class="k step" style="left: 1270px"><b>The person</b><small>from a menu</small><p class="kind">Prompt</p><p class="what">“Draft a refund<br />reply”</p></div>
+        </div>
+        <aside class="notes">
+          A server can offer three kinds of things. The names matter less than the question behind them. Preparing a refund depends on what the customer writes, and only the model can read that, so it is a tool. The server never sees the chat, so the app checks that the quote is real before it sends the call. The policy is needed in every chat, so the app picks it. And only the person at the support desk knows when they want a draft. The specification uses the same split, but it does not force it.
+        </aside>
+      </section>
+
+      <!-- 6. The policy -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>If you always need it, don’t let the model choose</h2></header>
+        <div class="slide-visual">
+          <p class="tag" style="left: 120px; top: 246px">As a tool</p><div class="bx m" style="left: 120px; top: 306px; width: 480px; height: 190px;">Model may ask<br />for the policy</div><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M620 401H740M720 383l20 18-20 18" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg><div class="bx " style="left: 760px; top: 306px; width: 480px; height: 190px;">Policy</div><p class="n" style="left: 1310px; width: 490px; top: 371px">Or it answers from memory</p><div class="step"><p class="tag" style="left: 120px; top: 582px">As a resource</p><div class="bx " style="left: 120px; top: 642px; width: 480px; height: 190px;">App reads<br />the policy</div><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M620 737H740M720 719l20 18-20 18" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg><div class="bx t" style="left: 760px; top: 642px; width: 480px; height: 190px;">Policy in<br />every chat</div><p class="n" style="left: 1310px; width: 490px; top: 707px">Nothing is left to choose</p></div>
+        </div>
+        <aside class="notes">
+          We could offer the policy as a tool. But then the model has to think of asking for it, and it may answer from memory instead. The website chat always needs the policy, so its code reads the resource and adds the text to every chat.
+        </aside>
+      </section>
+
+      <!-- 7. Left out -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Leave out what no assistant should do</h2></header>
+        <div class="slide-visual">
+          <div class="p" style="top: 262px">prepare_refund<span>Tool</span></div>
+          <div class="p" style="top: 408px">Refund policy<span>Resource</span></div>
+          <div class="p" style="top: 554px; border-bottom: 2px solid var(--ane-border-subtle)">Draft a refund reply<span>Prompt</span></div>
+          <div class="p act step" style="top: 740px">confirm_refund<span>Not on the list. The customer’s “Yes” calls it</span></div>
+        </div>
+        <aside class="notes">
+          This is the whole refunds server. One thing is missing on purpose: confirm refund, which pays the money. A tool that a server offers can reach the model of every assistant that connects, including ones you did not write. So the server only saves the plan, and the “Yes” of the customer calls our own service. We asked the server for it anyway, and it answered: unknown tool.
+        </aside>
+      </section>
+
+      <!-- 8. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 92px; letter-spacing: -0.045em">Connect each system once, and decide who picks each part: the model, the app or the person.</h2>
+          <p class="lead">Next: running the server in more than one copy</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then give one task: take one system that your assistants use, list what it could offer, and write next to each part who should pick it. If you have one assistant and one system, you don't need MCP yet. A normal function is less work.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

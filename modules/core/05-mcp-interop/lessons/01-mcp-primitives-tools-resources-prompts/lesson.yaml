@@ -1,0 +1,19 @@
+id: core/05-mcp-interop/01-mcp-primitives-tools-resources-prompts
+title: "MCP Primitives: Tools, Resources & Prompts"
+track: core
+kind: concept
+duration_target_sec: 240
+status: in_review
+summary: Three assistants and four systems mean twelve connections. With MCP you write each system's connection once,
+  then decide who picks each part of it, the model, the app or the person.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - mcp
+  - tools
+  - integration
+prerequisites:
+  - core/04-tool-calling-execution/03-recoverable-errors-and-dry-runs

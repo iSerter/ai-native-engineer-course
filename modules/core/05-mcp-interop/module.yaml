@@ -1,0 +1,13 @@
+id: core/05-mcp-interop
+track: core
+title: Model Context Protocol (MCP) & Agent Interop
+summary: Several assistants need the same systems. Connect each system once
+  with MCP, let any copy of the server answer, and give every assistant only
+  the permissions its job needs.
+status: drafting
+learning_objectives:
+  - Offer one system to several assistants as tools, resources and prompts.
+  - Run an MCP server in several copies without tying a client to one of them.
+  - Replace an all-powerful key with short-lived tokens for one server and one job.
+lessons:
+  - 01-mcp-primitives-tools-resources-prompts
