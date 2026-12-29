@@ -21,6 +21,7 @@ pnpm status        # progress per course
 pnpm new:module    # scaffold; run without arguments to see the options
 pnpm new:lesson
 pnpm slides:dev    # preview decks
+pnpm labs:check    # tests the labs; add a name such as ts/01 to check only some
 pnpm look          # photograph a deck or page and check its text; run without arguments for help
 pnpm site:dev      # preview the website, drafts included
 pnpm site:build    # production build, published lessons only

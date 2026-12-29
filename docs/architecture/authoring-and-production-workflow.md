@@ -43,6 +43,14 @@ pnpm new:lesson \
 
 Pass `--lab` (or `--kind lab`) for hands-on language lessons to automatically create `lab/starter/` and `lab/solution/`. Phase 1 lessons scaffold with `deliverables.video: false` and no `video/` folder; add the video scaffold in Phase 2 with `pnpm new:video`.
 
+#### Labs
+
+- **Each `lab/solution/` is a complete, runnable project.** The next lab's `lab/starter/` is a copy of it, so learners can join at any lab. `lab/lab.json` names the lab before it (`from`, or `null` for the first) and every file that the new starter changes on purpose (`changed`).
+- **Tests use the language's own test runner and saved model replies.** They are free, need no key and give the same result every time. Save real replies, and say which model gave them and when. Passing the solution's tests against a real local model is a separate check before publishing.
+- **A starter type checks and starts, and at least one of its tests fails.** The learner's job is to make them pass.
+- `pnpm labs:check` checks all of this, also in CI. `pnpm labs:check ts/01` checks one module, and `--files` only compares files. It covers the `ts` track so far.
+- TypeScript module 7 uses LangGraph.js. Mastra has its own kit.
+
 ### Step 2: Write the tutorial (`tutorial.md`)
 It should read in 3–6 minutes. Keep the five headings the template has.
 

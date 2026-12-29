@@ -1,0 +1,24 @@
+# Tests every lab: starters match the solution before them, and solutions pass their tests.
+# The tests use saved model replies, so they need no keys.
+name: Labs
+
+on:
+  push:
+    branches: [main]
+    paths: ["modules/**/lab/**", "tooling/labs.mjs", ".github/workflows/labs.yml"]
+  pull_request:
+    paths: ["modules/**/lab/**", "tooling/labs.mjs", ".github/workflows/labs.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node tooling/labs.mjs

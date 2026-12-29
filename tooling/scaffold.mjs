@@ -73,7 +73,7 @@ function copyTemplateDir(srcDir, destDir, replacements, excludeNames = new Set()
     const srcPath = path.join(srcDir, entry.name);
     const destPath = path.join(destDir, entry.name);
     if (entry.isDirectory()) {
-      copyTemplateDir(srcPath, destPath, replacements);
+      copyTemplateDir(srcPath, destPath, replacements, excludeNames);
     } else if (/\.(woff2?|png|jpe?g|webp|mp3|wav)$/.test(entry.name)) {
       fs.copyFileSync(srcPath, destPath);
     } else {
@@ -201,7 +201,8 @@ function scaffoldLesson(opts) {
       "Lesson 1": `Lesson ${lessonNumber}`,
       "../../../packages": packagesRel,
     },
-    new Set(["video"])
+    // The sample figure stays out, so that it can't be left behind unused
+    new Set(["video", "inside-code.svg"])
   );
 
   // Update lesson.yaml cleanly with parsed values
