@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" role="img" aria-label="Two calls with different IDs and quotes get the same key from our code, so one refund is paid.">
+<rect width="1200" height="380" rx="24" fill="#fff"/>
+<rect x="40" y="40" width="440" height="130" rx="20" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="72" y="94" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">call_1</text>
+<text x="72" y="136" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">“the shade came cracked”</text>
+<rect x="40" y="210" width="440" height="130" rx="20" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="72" y="264" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">call_2</text>
+<text x="72" y="306" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">“came cracked”</text>
+<path d="M496 105L600 160M587.3 162.8L600 160L595.1 147.9" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M496 275L600 220M595.1 232.1L600 220L587.3 217.2" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="616" y="125" width="270" height="130" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="751" y="179" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">refund:1043</text>
+<text x="751" y="221" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">one key</text>
+<path d="M902 190L960 190M950.1 198.4L960 190L950.1 181.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="976" y="125" width="184" height="130" rx="20" fill="#FFF6E8" stroke="#F08C00" stroke-width="3"/>
+<text x="1068" y="179" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="32" font-weight="600" fill="#A05000" text-anchor="middle" xml:space="preserve">$89</text>
+<text x="1068" y="221" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">paid once</text>
+</svg>

@@ -156,7 +156,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 240
-        status: planned
+        status: in_review
       - ref: core/04-tool-calling-execution/03-recoverable-errors-and-dry-runs
         title: "Recoverable Tool Errors & Read/Write Separation"
         track: core

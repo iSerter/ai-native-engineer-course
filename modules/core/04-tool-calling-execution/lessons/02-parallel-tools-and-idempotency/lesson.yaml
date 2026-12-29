@@ -1,0 +1,19 @@
+id: core/04-tool-calling-execution/02-parallel-tools-and-idempotency
+title: Parallel Tool Execution & Idempotency
+track: core
+kind: concept
+duration_target_sec: 240
+status: in_review
+summary: One reply asks for the same refund twice, both calls run, and an $89 lamp costs $178. Run look-ups together,
+  run actions in order, and give the same action the same key.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - tools
+  - idempotency
+  - concurrency
+prerequisites:
+  - core/04-tool-calling-execution/01-designing-atomic-tool-contracts

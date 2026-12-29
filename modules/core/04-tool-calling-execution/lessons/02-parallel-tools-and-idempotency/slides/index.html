@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parallel Tool Execution &amp; Idempotency — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    /* Calls: slides 1, 6 and 7 */
+    .call { position: absolute; height: 240px; padding: 0 44px; display: flex; flex-direction: column; justify-content: center; gap: 8px; border: 5px dashed var(--ane-probabilistic); border-radius: 32px; background: var(--ane-probabilistic-soft); color: var(--ane-text-primary); }
+    .call b { font-size: 34px; font-weight: 500; } .call span { font-size: 48px; font-weight: 650; letter-spacing: -0.03em; } .call em { font-style: normal; font-size: 36px; letter-spacing: -0.02em; }
+
+    /* 2. The amount */
+    .half { position: absolute; top: 262px; width: 820px; height: 600px; border-radius: 40px; padding: 56px 60px; background: var(--ane-bg-surface); }
+    .half h3 { font-size: 44px; letter-spacing: -0.03em; }
+    .half .huge { margin: 90px 0 50px; font-size: 210px; color: var(--ane-text-primary); }
+    .half p { font-size: 38px; line-height: 1.35; letter-spacing: -0.02em; }
+
+    /* 3. Together, then in order */
+    .bar { position: absolute; height: 104px; display: flex; align-items: center; padding: 0 32px; border: 5px solid var(--ane-deterministic); border-radius: 24px; background: var(--ane-deterministic-soft); font-size: 36px; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: nowrap; }
+    .bar.act { border-color: var(--ane-action); background: var(--ane-action-soft); }
+    .hd { position: absolute; top: 262px; font-size: 44px; font-weight: 650; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+
+    /* 4. Two requests */
+    .lb { position: absolute; left: 120px; font-size: 46px; font-weight: 650; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .st { position: absolute; width: 600px; height: 160px; display: flex; align-items: center; justify-content: center; gap: 14px; border: 5px solid var(--ane-deterministic); border-radius: 30px; background: var(--ane-deterministic-soft); font-size: 44px; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .st.pay { border-color: var(--ane-action); background: var(--ane-action-soft); }
+    .sum { position: absolute; left: 120px; top: 800px; font-size: 50px; font-weight: 650; letter-spacing: -0.03em; color: var(--ane-guardrail-ink); }
+
+    /* 5. Which key */
+    .r { position: absolute; left: 120px; width: 1680px; height: 138px; display: grid; grid-template-columns: 1fr 420px; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 50px; font-weight: 600; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .r.h { height: 70px; border: 0; font-size: 34px; font-weight: 400; }
+    .r .bad { color: var(--ane-guardrail-ink); }
+    .r.win { padding: 0 36px; left: 84px; width: 1752px; border: 5px solid var(--ane-deterministic); border-radius: 28px; background: var(--ane-deterministic-soft); }
+
+    /* 6 and 7 */
+    .key, .money, .res { position: absolute; display: flex; flex-direction: column; justify-content: center; border-radius: 32px; color: var(--ane-text-primary); }
+    .key { left: 910px; top: 400px; width: 440px; height: 260px; align-items: center; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 50px; letter-spacing: -0.05em; }
+    .money { left: 1490px; top: 400px; width: 310px; height: 260px; align-items: center; border: 5px solid var(--ane-action); background: var(--ane-action-soft); font-size: 88px; font-weight: 700; letter-spacing: -0.05em; }
+    .key small, .money small { font-size: 34px; font-weight: 400; letter-spacing: -0.02em; font-family: var(--ane-font-sans, inherit); }
+    .res { left: 990px; width: 810px; height: 240px; padding: 0 48px; gap: 8px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 48px; font-weight: 650; letter-spacing: -0.03em; }
+    .res span { font-size: 38px; font-weight: 400; }
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 800px; gap: 36px">
+          <p class="eyebrow">Core Architecture · Module 4, lesson 2</p>
+          <h1 style="font-size: 96px">Parallel Tool Execution &amp; Idempotency</h1>
+        </header>
+        <div class="slide-visual">
+          <div class="call" style="left: 1010px; top: 270px; width: 790px"><b class="mono">call_1</b><span>Refund order 1043</span><em>“the shade came cracked”</em></div><div class="call" style="left: 1010px; top: 550px; width: 790px"><b class="mono">call_2</b><span>Refund order 1043</span><em>“came cracked”</em></div>
+        </div>
+        <aside class="notes">
+          A model can ask for several tools in one reply. That's useful, because it can check two deliveries at once. Here is one reply with two calls. We wrote it by hand. Ask the room: how many refunds did the customer want, and how many will our code pay?
+        </aside>
+      </section>
+
+      <!-- 2. The amount -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>One refund, requested twice and paid twice</h2></header>
+        <div class="slide-visual">
+          <div class="half" style="left: 120px"><h3>The lamp cost</h3><div class="huge">$89</div><p>One cracked shade</p></div>
+          <div class="half step" style="left: 980px; background: var(--ane-guardrail-soft)"><h3>We paid</h3><div class="huge" style="color: var(--ane-guardrail-ink)">$178</div><p>Both calls ran at the same time</p></div>
+        </div>
+        <aside class="notes">
+          Our code ran both calls at once. Each looked up the order, saw that it hadn't been refunded, and paid. You don't need a model for this to happen. A customer who presses the button twice, or a retry after a timeout, does the same.
+        </aside>
+      </section>
+
+      <!-- 3. Together, then in order -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Run look-ups together and actions in order</h2></header>
+        <div class="slide-visual">
+          <p class="hd" style="left: 120px">Look-ups</p>
+          <div class="bar mono" style="left: 120px; top: 360px; width: 336px">list_orders</div>
+          <div class="bar mono" style="left: 120px; top: 490px; width: 720px">check_delivery(1043)</div>
+          <div class="bar mono" style="left: 120px; top: 620px; width: 672px">check_delivery(1058)</div>
+          <div class="step"><p class="hd" style="left: 960px">Actions</p>
+          <div class="bar act mono" style="left: 960px; top: 360px; width: 410px">request_refund</div>
+          <div class="bar act mono" style="left: 1390px; top: 490px; width: 410px">request_refund</div></div>
+          <div class="abs" style="left: 120px; top: 800px; width: 1680px; height: 5px; background: var(--ane-text-primary)"></div>
+          <p class="abs" style="left: 120px; top: 822px; font-size: 34px; letter-spacing: -0.02em; color: var(--ane-text-primary)">Time</p>
+        </div>
+        <aside class="notes">
+          Your code decides how the calls run, not the provider. Look-ups change nothing, so start them together and wait only for the slowest. Actions run one at a time. That already fixes our reply: when the second refund runs, the order is marked as refunded, so nothing more is paid. The lengths of these bars are made up. If one tool fails, the others keep their results.
+        </aside>
+      </section>
+
+      <!-- 4. In order isn't enough -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Two requests can still pay twice</h2></header>
+        <div class="slide-visual">
+          <p class="lb" style="top: 364px">Request 1</p><div class="st" style="left: 470px; top: 316px">Refunded already? <b>No</b></div><svg class="abs" style="left: 1090px; top: 366px; width: 110px; height: 60px; transform: rotate(0deg)" viewBox="0 0 110 60" aria-hidden="true"><path d="M6 30H102M82 12l20 18-20 18" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg><div class="st pay" style="left: 1230px; top: 316px; width: 570px">Pays <b>$89</b></div><p class="lb" style="top: 604px">Request 2</p><div class="st" style="left: 470px; top: 556px">Refunded already? <b>No</b></div><svg class="abs" style="left: 1090px; top: 606px; width: 110px; height: 60px; transform: rotate(0deg)" viewBox="0 0 110 60" aria-hidden="true"><path d="M6 30H102M82 12l20 18-20 18" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg><div class="st pay" style="left: 1230px; top: 556px; width: 570px">Pays <b>$89</b></div>
+          <p class="sum step">Each is in perfect order. Together they pay $178.</p>
+        </div>
+        <aside class="notes">
+          The customer pressed the button twice, so two requests are running, perhaps on two servers. Each has one call. Both look up the order before either has paid. Order inside one reply can't help here. Something has to recognise that this is the same refund.
+        </aside>
+      </section>
+
+      <!-- 5. Which key -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Which key stops the second payment?</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 240px"><span>Key sent with the payment</span><span>Both at once</span></div><div class="r" style="top: 318px"><span>No key</span><span class="bad">$178</span></div><div class="r" style="top: 456px"><span>The call’s ID</span><span class="bad">$178</span></div><div class="r" style="top: 594px"><span>All the arguments</span><span class="bad">$178</span></div><div class="r win" style="top: 732px"><span>The action: <span class="mono" style="letter-spacing: -0.04em">refund:1043</span></span><span class="">$89</span></div>
+        </div>
+        <aside class="notes">
+          A payment service that has finished a request with this key doesn't pay again. It returns the first answer. If the first is still running, it may say so, and our tool waits and asks again with the same key. So what should the key be? The call's ID is new each time the model asks. All the arguments looks careful, but the model wrote the quote a little differently the second time. The action is the same both times, because it leaves out everything that may change. These amounts come from the script in the data folder, which uses a small stand-in for the payment service.
+        </aside>
+      </section>
+
+      <!-- 6. One key -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Name the action, not the call</h2></header>
+        <div class="slide-visual">
+          <div class="call" style="left: 120px; top: 270px; width: 640px"><b class="mono">call_1</b><span>Refund order 1043</span><em>“the shade came cracked”</em></div><div class="call" style="left: 120px; top: 550px; width: 640px"><b class="mono">call_2</b><span>Refund order 1043</span><em>“came cracked”</em></div><svg class="abs" style="left: 780px; top: 415px; width: 110px; height: 60px; transform: rotate(25deg)" viewBox="0 0 110 60" aria-hidden="true"><path d="M6 30H102M82 12l20 18-20 18" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg><svg class="abs" style="left: 780px; top: 585px; width: 110px; height: 60px; transform: rotate(-25deg)" viewBox="0 0 110 60" aria-hidden="true"><path d="M6 30H102M82 12l20 18-20 18" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <div class="key mono"><b>refund:1043</b><small style="font-family: Inter, sans-serif">one key</small></div><svg class="abs" style="left: 1365px; top: 500px; width: 110px; height: 60px; transform: rotate(0deg)" viewBox="0 0 110 60" aria-hidden="true"><path d="M6 30H102M82 12l20 18-20 18" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <div class="money">$89<small>paid once</small></div>
+        </div>
+        <aside class="notes">
+          Two calls, two IDs, two quotes, one action. Our code builds the key, and the model never sees it. An action that is safe to repeat like this is called idempotent. Be careful with the width of the name. If you refund single items, two real refunds on one order would share this key, so name the item too. And keep the check that the order hasn't been refunded, because a payment service may forget a key after a day.
+        </aside>
+      </section>
+
+      <!-- 7. Results -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Every call still gets an answer</h2></header>
+        <div class="slide-visual">
+          <div class="call" style="left: 120px; top: 270px; width: 700px"><b class="mono">call_1</b><span>Refund order 1043</span><em>“the shade came cracked”</em></div><svg class="abs" style="left: 850px; top: 360px; width: 110px; height: 60px; transform: rotate(0deg)" viewBox="0 0 110 60" aria-hidden="true"><path d="M6 30H102M82 12l20 18-20 18" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg><div class="res" style="top: 270px">Refunded $89.00<span>Refund <b>re_1</b></span></div><div class="call" style="left: 120px; top: 570px; width: 700px"><b class="mono">call_2</b><span>Refund order 1043</span><em>“came cracked”</em></div><svg class="abs" style="left: 850px; top: 660px; width: 110px; height: 60px; transform: rotate(0deg)" viewBox="0 0 110 60" aria-hidden="true"><path d="M6 30H102M82 12l20 18-20 18" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg><div class="res" style="top: 570px">Refunded $89.00<span>Refund <b>re_1</b></span></div>
+        </div>
+        <aside class="notes">
+          The second call paid nothing, but the model asked, and it needs an answer. OpenAI and Anthropic both want one result for each call. Both results name the same refund, so the model can see that there was one, not two. So our tool looks for an earlier refund before it checks the policy. Otherwise the second call would be sent to a person as outside policy. For Claude, send all the results in one message. Anthropic warns that separate messages teach it to stop asking for tools together.
+        </aside>
+      </section>
+
+      <!-- 8. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 96px; letter-spacing: -0.045em">Expect every action to be requested twice. Give both requests the same key.</h2>
+          <p class="lead">Next: a tool fails, and the model tries the same thing again</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then give one task: pick one action in your own system that must not happen twice, and write down its key. What did you leave out, and why?
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

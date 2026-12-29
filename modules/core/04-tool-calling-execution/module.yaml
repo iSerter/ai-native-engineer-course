@@ -11,3 +11,4 @@ learning_objectives:
   - Separate looking from acting, and return errors that say what to change.
 lessons:
   - 01-designing-atomic-tool-contracts
+  - 02-parallel-tools-and-idempotency
