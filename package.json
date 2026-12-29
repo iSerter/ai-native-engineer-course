@@ -4,6 +4,7 @@
   "private": true,
   "description": "Modular AI-Native Engineer courses (TypeScript Full-Stack, Python Agents, Go Systems + AI Agent SDK Kits) with Markdown tutorials, HTML/CSS slideshows, and HyperFrames motion graphics explainer videos.",
   "type": "module",
+  "packageManager": "pnpm@10.34.9",
   "engines": {
     "node": ">=22.0.0",
     "pnpm": ">=9.0.0"
@@ -15,6 +16,8 @@
     "new:lesson": "node tooling/scaffold.mjs lesson",
     "tokens:sync": "node tooling/sync-tokens.mjs",
     "slides:dev": "node packages/slide-deck/dev-server.mjs",
+    "site:dev": "pnpm --filter website dev",
+    "site:build": "pnpm --filter website build",
     "video:check": "node tooling/video.mjs check",
     "video:lint": "node tooling/video.mjs lint",
     "video:preview": "node tooling/video.mjs preview",

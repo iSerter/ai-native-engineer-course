@@ -1,0 +1,47 @@
+import { Marked } from "marked";
+import { createCssVariablesTheme, createHighlighter } from "shiki";
+
+const theme = createCssVariablesTheme({ name: "ane", variablePrefix: "--shiki-" });
+const LANGS = ["ts", "tsx", "js", "json", "python", "go", "bash", "sql", "yaml", "toml", "html", "css", "diff", "docker"];
+const highlighter = createHighlighter({ themes: [theme], langs: LANGS });
+
+const escapeHtml = (text: string) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+const slugify = (html: string) =>
+  html.replace(/<[^>]+>|&\w+;/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** Renders a tutorial. Its title and metadata line are dropped: the page header shows both. */
+export async function renderTutorial(source: string) {
+  const { codeToHtml, getLoadedLanguages } = await highlighter;
+  const known = new Set<string>(getLoadedLanguages());
+  const body = source
+    .replace(/^\s*# .*\n/, "")
+    .replace(/^\s*> \*\*Track:\*\*.*\n/, "")
+    .replace(/^---$/gm, "");
+
+  const marked = new Marked({
+    gfm: true,
+    renderer: {
+      heading({ tokens, depth }) {
+        const html = this.parser.parseInline(tokens);
+        return `<h${depth} id="${slugify(html)}">${html}</h${depth}>\n`;
+      },
+      code({ text, lang }) {
+        const html =
+          lang && known.has(lang)
+            ? codeToHtml(text, { lang, theme: "ane" })
+            : `<pre tabindex="0"><code>${escapeHtml(text)}</code></pre>`;
+        return `<div class="code-block" data-theme="ink">${html}</div>\n`;
+      },
+      table(token) {
+        const cell = (c: (typeof token.header)[number], tag: string) =>
+          `<${tag}>${this.parser.parseInline(c.tokens)}</${tag}>`;
+        const head = token.header.map((c) => cell(c, "th")).join("");
+        const rows = token.rows.map((row) => `<tr>${row.map((c) => cell(c, "td")).join("")}</tr>`).join("");
+        return `<div class="table-scroll" tabindex="0"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>\n`;
+      },
+    },
+  });
+  return marked.parse(body);
+}

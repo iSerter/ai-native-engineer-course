@@ -41,3 +41,10 @@ tmp/
 Thumbs.db
 .idea/
 .vscode/settings.json
+
+# Website build output and copied decks
+website/.next/
+website/out/
+website/public/content/
+website/next-env.d.ts
+*.tsbuildinfo

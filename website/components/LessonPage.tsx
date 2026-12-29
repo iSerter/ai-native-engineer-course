@@ -1,0 +1,56 @@
+import Link from "next/link";
+import { Deck } from "@/components/Deck";
+import { allLessons, type Course, type CourseLesson, getLesson, isVisible, lessonHref, minutes, splitTitle } from "@/lib/content";
+import { renderTutorial } from "@/lib/markdown";
+import { REPO_URL } from "@/lib/site";
+
+export async function LessonPage({ course, lesson }: { course: Course; lesson: CourseLesson }) {
+  const { summary, tutorial, deck, youtubeId, lab } = getLesson(lesson.ref);
+  const mod = course.modules.find((m) => m.lessons.includes(lesson))!;
+  const ready = allLessons(course).filter(isVisible);
+  const index = ready.indexOf(lesson);
+  const [previous, next] = [ready[index - 1], ready[index + 1]];
+
+  return (
+    <article className="wrap lesson">
+      <header className="page-head">
+        <nav className="eyebrow" aria-label="Breadcrumb">
+          <Link href={`/courses/${course.id}/`}>{splitTitle(course.title).language} course</Link>
+          <span aria-hidden="true"> / </span>
+          <Link href={`/courses/${course.id}/#${mod.slug}`}>{mod.title}</Link>
+        </nav>
+        <h1>{lesson.title}</h1>
+        <p className="lead">{summary}</p>
+        <p className="facts">
+          {minutes(lesson.duration_target_sec)}
+          {lesson.status !== "published" && ". Draft: not on the public site yet"}
+        </p>
+      </header>
+
+      {youtubeId && (
+        <div className="video">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
+            title={`Video: ${lesson.title}`}
+            loading="lazy"
+            allow="encrypted-media; picture-in-picture; fullscreen"
+          />
+        </div>
+      )}
+      {deck && <Deck path={deck} title={lesson.title} />}
+      {tutorial && <div className="prose" dangerouslySetInnerHTML={{ __html: await renderTutorial(tutorial) }} />}
+      {lab && (
+        <p className="lab">
+          This lesson has a lab. <a href={`${REPO_URL}/tree/main/${lab}`}>Get the starter code</a>
+        </p>
+      )}
+
+      <nav className="pager" aria-label="Lessons">
+        {previous ? (
+          <Link href={lessonHref(course, previous)}><span>Previous</span>{previous.title}</Link>
+        ) : <span />}
+        {next && <Link href={lessonHref(course, next)}><span>Next</span>{next.title}</Link>}
+      </nav>
+    </article>
+  );
+}

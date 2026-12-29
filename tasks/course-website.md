@@ -1,6 +1,6 @@
 # Task: Course website
 
-**Status:** Later. Not started; nothing here is final.
+**Status:** Built in `website/`, not published yet. See [website/README.md](../website/README.md) for how to run and publish it.
 
 ## Goal
 
@@ -30,18 +30,25 @@ A public website for the courses: read the tutorials, step through the slides an
 - **Slides:** decks use only relative paths, so they work under any base path. Adding `?embed` hides the controls for use in an `<iframe>`; a click or arrow key moves forward, and `#slide-3` opens a given slide.
 - **Look:** `packages/design-tokens/` has `tokens.css` (light and dark) and `fonts.css`, so the site can match the slides.
 
-## Work, when it starts
+## Work
 
-1. Decide on hosting, and whether the content is free, gated or paid.
-2. Add an optional `youtube_id` field to `schemas/lesson.schema.json` (phase 2 or 3).
-3. Build the pages: home, course, and lesson (video, tutorial, slides, previous/next).
-4. Copy each deck, plus `packages/slide-deck` and `packages/design-tokens`, into the build with their relative paths kept.
-5. Show only lessons with status `published`.
-6. Add titles, descriptions, social images and a sitemap.
-7. Deploy from the main branch.
+- [x] Optional `youtube_id` field in `schemas/lesson.schema.json`
+- [x] Home, course and lesson pages (video, slides, tutorial, previous/next)
+- [x] Decks copied into the build with their relative paths kept
+- [x] Only `published` lessons get a page; drafts show in `pnpm site:dev`
+- [x] Titles, descriptions, canonical links, social image, sitemap
+- [x] Workflow that builds on every push and can deploy to GitHub Pages
+- [ ] Choose the host and domain, then turn on publishing
+- [ ] Publish the first lessons
+- [ ] Phase 2 and 3: upload videos and add their `youtube_id`
+
+## Decisions made while building
+
+- **Static export.** It runs on GitHub Pages or Coolify, so the host can still be chosen later.
+- **Slides are not indexed.** Search engines are sent to the lesson page, which has the tutorial text.
+- **The repository is public**, so GitHub Pages is available for free.
 
 ## Open questions
 
-- Which domain: a subdomain of sagegrids.com, a separate domain, or github.io?
-- Should slides be indexed by search engines, or only the lesson pages?
-- Is the repo itself going to be public? GitHub Pages on a free plan requires it.
+- Which domain: github.io, a subdomain of sagegrids.com, or a separate one? Only `SITE_URL` changes.
+- Will everything stay free, or will some lessons be gated or paid? Gating needs a server, and the lesson files are already public in this repository.

@@ -99,3 +99,5 @@ Update `status` in `lesson.yaml` and the corresponding `courses/*/course.yaml` e
 pnpm validate
 pnpm status
 ```
+
+The website shows a lesson once its status in `course.yaml` **and** `lesson.yaml` is `published`. After uploading a video to YouTube, add its id to `lesson.yaml` as `youtube_id` and the lesson page embeds it. See [website/README.md](../../website/README.md).

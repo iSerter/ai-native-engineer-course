@@ -31,6 +31,7 @@ See [courses/README.md](./courses/README.md) for the cross-course module sharing
 │   ├── design-tokens/        # tokens.json (source), generated tokens.css, self-hosted fonts
 │   └── slide-deck/           # Zero-dependency slide engine, layout reference deck & dev server
 ├── templates/lesson/         # Starter tutorial, slideshow & HyperFrames explainer video
+├── website/                  # Public course website (static Next.js export)
 ├── schemas/                  # JSON Schemas for course.yaml, module.yaml, lesson.yaml
 ├── tooling/                  # Validation, scaffolding, token sync, status & video helpers
 ├── tasks/                    # Planned work that is not started yet
@@ -65,6 +66,10 @@ pnpm new:lesson --track core --module 01-ai-native-mindset --slug 01-probabilist
 
 # Regenerate tokens.css from tokens.json and sync it into the video projects
 pnpm tokens:sync
+
+# Preview the course website with drafts, or build it into website/out
+pnpm site:dev
+pnpm site:build
 
 # Check, snapshot, or preview a HyperFrames video project
 pnpm video:check templates/lesson/video

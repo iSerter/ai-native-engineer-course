@@ -57,6 +57,11 @@
         "lab": { "type": "boolean" }
       }
     },
+    "youtube_id": {
+      "type": "string",
+      "description": "Video id from the YouTube URL, added once the video is uploaded",
+      "pattern": "^[A-Za-z0-9_-]{11}$"
+    },
     "tags": {
       "type": "array",
       "items": { "type": "string" }
