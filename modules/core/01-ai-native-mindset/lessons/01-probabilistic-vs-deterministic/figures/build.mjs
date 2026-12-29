@@ -55,10 +55,10 @@ save("rules-to-code.svg", 1200, 560, "Three rules move from the prompt into SQL;
 const stages = [
   { x: 40, title: "Check the order", sub: ["Owner, 30 days,", "under $200"], stroke: C.blue, ink: C.blueInk, fill: "#fff", tag: "Code", exit: "Outside policy" },
   { x: 340, title: "Read message", sub: ["Reason, plus", "exact words"], stroke: C.violet, ink: C.violetInk, fill: C.violetSoft, tag: "Model", dash: true },
-  { x: 640, title: "Check the quote", sub: ["Valid shape, words", "really there"], stroke: C.blue, ink: C.blueInk, fill: "#fff", tag: "Code", exit: "No match" },
+  { x: 640, title: "Check the reply", sub: ["Shape, quote, and", "reason is damaged"], stroke: C.blue, ink: C.blueInk, fill: "#fff", tag: "Code", exit: "Any check fails" },
   { x: 940, title: "Issue refund", sub: ["Amount comes from", "the database"], stroke: C.amber, ink: C.amberInk, fill: C.amberSoft, tag: "Action" },
 ];
-save("pipeline.svg", 1200, 500, "Code checks the order, the model reads the message, code checks the quote, then the refund is issued", [
+save("pipeline.svg", 1200, 500, "Code checks the order, the model reads the message, code checks the reply, then the refund is issued", [
   stages.map((s, i) => [
     box(s.x, 50, 220, 220, { stroke: s.stroke, fill: s.fill, dash: s.dash, r: s.dash ? 56 : 20 }),
     text(s.x + 28, 100, s.tag, { size: 21, weight: 600, fill: s.ink }),

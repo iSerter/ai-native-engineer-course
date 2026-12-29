@@ -30,7 +30,7 @@ Most providers can now hold a reply to a JSON Schema, which solves a real proble
 
 ## Mental Model
 
-Send the same ticket again and you may get a different answer. Send it a hundred times and you get a spread.
+Send the same ticket again and you may get a different answer. Send it a hundred times and you can get a spread.
 
 ![One refund ticket sent a hundred times to the same prompt. Most replies refuse the refund and some approve it. The spread is illustrative.](./figures/run-it-again.svg)
 
@@ -39,7 +39,7 @@ This is the difference that matters:
 - **Deterministic code** looks an answer up or works it out. The same input gives the same output, so one test tells you how it behaves.
 - **A probabilistic model** samples an answer. The same input can give different outputs, so one good reply tells you very little about the next one.
 
-Setting the temperature to 0 narrows the spread, but it doesn't make the answer correct. A model can be wrong the same way every time, and rewording the message can still change the result.
+Some models let you set the temperature to 0, which narrows the spread. [Many newer ones reject the setting](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration). Either way, it doesn't make the answer correct. A model can be wrong the same way every time, and rewording the message can still change the result.
 
 So for each thing you ask of a model, ask one question first: **could code decide this?**
 
@@ -82,11 +82,30 @@ No row means this customer has no such order, so the service returns "not found"
 
 Order #1043 is the same lamp, delivered 6 days ago, so it passes the query. Now there is something worth asking a model: why is this customer writing?
 
+> My desk lamp arrived last week and the shade came cracked. Support told me it would be fine. Can I get a refund?
+
+The new prompt has no policy in it:
+
+```text
+You read messages from customers of our store who ask for a refund.
+Say why this customer is writing, and copy the exact words that show it.
+
+Reasons:
+- damaged: the item arrived broken, cracked or marked
+- late: it arrived after the promised date
+- wrong_item: it is not what they ordered
+- changed_mind: nothing is wrong with it
+- unclear: the message doesn't say, or says more than one of these
+```
+
+A schema keeps the reply to that list:
+
 ```json
 {
   "type": "object",
   "properties": {
     "reason": {
+      "type": "string",
       "enum": ["damaged", "late", "wrong_item", "changed_mind", "unclear"]
     },
     "evidence": { "type": "string" }
@@ -113,25 +132,27 @@ function handle_refund(user_id, order_id, message):
     return send_to_person("outside policy")
 
   reply = call_model(read_prompt, message, schema = RefundReason)
-  if not matches_schema(reply):
+  if not finished(reply) or not matches_schema(reply):
     return send_to_person("no usable reply")
   if not quote_in(reply.evidence, message):
     return send_to_person("quote not found")
 
   if reply.reason == "damaged":
-    return issue_refund(order_id, order.amount_cents)
+    issue_refund(order_id, order.amount_cents)
+    mark_refunded(order_id)
+    return refunded()
   return send_to_person(reply.reason)
 ```
 
-`quote_in` ignores case and spacing, and rejects quotes shorter than two words. The schema check stays even with structured outputs, because a [refusal or a reply cut off by the token limit](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting) might not match your schema.
+`quote_in` ignores case and spacing, and rejects quotes shorter than two words. `finished` checks why the model stopped, because a [refusal or a reply cut off by the token limit](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting) might not match your schema, even with structured outputs.
 
-![The finished service. A query checks the order, the model reads the message, code checks the quote, then the refund is issued. Every check can send the ticket to a person instead.](./figures/pipeline.svg)
+![The finished service. A query checks the order, the model reads the message, code checks the reply, then the refund is issued. Every check can send the ticket to a person instead.](./figures/pipeline.svg)
 
 Run order #1042 through this a hundred times and it stops at the same line a hundred times.
 
 ### What can still go wrong
 
-The model can still misread a message, and a customer can still say something untrue. The quote check catches invented evidence, not a wrong interpretation. What changed is the cost of a mistake. Before, one bad reply could refund any order. Now the worst case is one refund, under $200, on a recent order that this customer really owns. The model can be wrong, and your code decides how wrong.
+The model can still misread a message, and a customer can still say something untrue. The quote check catches invented evidence, not a wrong interpretation. What changed is the cost of a mistake. Before, one bad reply could refund any order. Now the worst case is one refund, under $200, on a recent order that this customer really owns. (Two requests at the same moment could still both pay. [Lesson 3](../03-anatomy-of-an-ai-request/tutorial.md) closes that gap.) The model can be wrong, and your code decides how wrong.
 
 ---
 
