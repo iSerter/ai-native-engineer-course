@@ -1,0 +1,20 @@
+id: ts/02-provider-agnostic-router/01-unified-client-ollama-and-cloud
+title: "Lab: Building a Unified Ollama + Cloud Client in TypeScript"
+track: ts
+kind: lab
+duration_target_sec: 240
+status: in_review
+summary: Connect Atlas Workspace to Claude, GPT and local models through one function. Write a small adapter for each provider,
+  and make all of them pass the same tests with saved replies.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - providers
+  - testing
+prerequisites:
+  - ts/01-hybrid-architecture-lab/02-bootstrapping-atlas-workspace
+  - core/02-model-routing-economics/01-provider-agnostic-interfaces

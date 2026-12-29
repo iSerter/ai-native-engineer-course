@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>One Client for Ollama and the Cloud — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.bad, .bad { color: var(--ane-guardrail-ink); }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-text-primary); border-radius: 30px; font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bx.teal { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.gray { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .r { position: absolute; left: 120px; width: 1680px; display: grid; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { border: 0; font-size: 36px; font-weight: 400; }
+    .r.last { border-bottom: 2px solid var(--ane-border-subtle); }
+    .r .soft { font-weight: 400; }
+    .big { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .msg { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg p { font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: pre; }
+
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 820px; gap: 36px">
+          <p class="eyebrow">TypeScript Full-Stack · Module 2, lab 1</p>
+          <h1 style="font-size: 84px">One Client for Ollama and the Cloud</h1>
+        </header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 960px; top: 380px; width: 860px; height: 300px; box-sizing: border-box; padding: 56px 56px; border-radius: 36px; background: var(--ane-text-primary); font-family: var(--ane-font-mono); font-size: 40px; line-height: 1.7; color: #fff">const brief = JSON.parse(<br />&nbsp;&nbsp;reply.content[0].text);</div><p class="n " style="left: 960px; top: 710px; width: 860px;font-size: 42px; font-weight: 600">It works in the first test.</p>
+        </div>
+        <aside class="notes">
+          Atlas Workspace gets its first real model. This is the quick way to read a reply from Claude, and it works in the first test. Ask the room: what can go wrong in this line?
+        </aside>
+      </section>
+
+      <!-- 2. Lost -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>It threw away a perfect answer</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 860px 1fr"><span class="">What Claude sent</span><span class="">What the quick line says</span></div><div class="r " style="top: 306px; height: 140px; grid-template-columns: 860px 1fr"><span class="">A perfect answer, after some thinking</span><span class="bad">“undefined” is not valid JSON</span></div><div class="r " style="top: 446px; height: 140px; grid-template-columns: 860px 1fr"><span class="soft">Cut off</span><span class="bad">Expected property name</span></div><div class="r " style="top: 586px; height: 140px; grid-template-columns: 860px 1fr"><span class="soft">Cut off while thinking</span><span class="bad">“undefined” is not valid JSON</span></div><div class="r last" style="top: 726px; height: 140px; grid-template-columns: 860px 1fr"><span class="soft">Declined</span><span class="bad">Cannot read properties</span></div><p class="n step" style="left: 120px; top: 890px; width: 1680px;font-size: 50px; font-weight: 600">One message, two different problems.</p>
+        </div>
+        <aside class="notes">
+          The quick line works in the first test. Then we fed it four more replies, in the format that Anthropic documents. If the model thinks first, the first block isn't the text, and a perfect answer is lost. A reply that was cut off while thinking gives the very same message. Nobody can tell from that what to fix.
+        </aside>
+      </section>
+
+      <!-- 3. One suite -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Three adapters, one test suite</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><rect x="640" y="240" width="520" height="690" rx="44" fill="none" stroke="var(--ane-border-subtle)" stroke-width="5" /><path d="M500 355 H670 M650 335 L670 355 L650 375" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 535 H670 M650 515 L670 535 L650 555" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 715 H670 M650 695 L670 715 L650 735" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M1180 535 H1310 M1290 515 L1310 535 L1290 555" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><div style="position: absolute; left: 120px; top: 290px; width: 360px; height: 130px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 42px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Claude</div><div style="position: absolute; left: 690px; top: 290px; width: 420px; height: 130px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 42px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">anthropic.ts</div><div style="position: absolute; left: 120px; top: 470px; width: 360px; height: 130px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 42px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">GPT</div><div style="position: absolute; left: 690px; top: 470px; width: 420px; height: 130px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 42px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">openai.ts</div><div style="position: absolute; left: 120px; top: 650px; width: 360px; height: 130px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 42px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Local model</div><div style="position: absolute; left: 690px; top: 650px; width: 420px; height: 130px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 42px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">ollama.ts</div><p class="n " style="left: 640px; top: 830px; width: 520px;font-size: 40px; font-weight: 600; text-align: center">the same tests for all</p><div style="position: absolute; left: 1335px; top: 435px; width: 465px; height: 200px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 42px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">callModel</div><p class="n " style="left: 1335px; top: 655px; width: 465px;font-size: 40px; text-align: center">one kind of reply</p>
+        </div>
+        <aside class="notes">
+          Each provider gets an adapter: code that translates between our words and theirs. An adapter is two functions without any network in them. One builds the request, the other reads the reply. So for each provider we save one request that we checked against the documentation, and a few replies. Then we run one test suite over all of them. Is the request exactly right? And does every reply come out in our format?
+        </aside>
+      </section>
+
+      <!-- 4. Adapter -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>Look for the text, not for the first block</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/llm/anthropic.ts</figcaption>
+            <pre data-lang="ts" data-lines="10,12"><code>
+const ENDS = new Map&lt;string, End&gt;([
+  ["end_turn", "complete"],
+  ["max_tokens", "cut off"],
+  ["model_context_window_exceeded", "cut off"],
+  ["refusal", "declined"],
+]);
+
+read: (body) =&gt; ({
+  text: body.content
+    .filter((block) =&gt; block.type === "text")
+    .map((block) =&gt; block.text).join(""),
+  end: ENDS.get(body.stop_reason) ?? "unusable",
+  // ... and the tokens
+}),
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          The adapter looks for text blocks and doesn't count on the first one. And everything that we don't know is unusable. Providers may add new values, and a new one must never look like success.
+        </aside>
+      </section>
+
+      <!-- 5. Traps -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Traps in the adapters</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 200px; height: 66px; grid-template-columns: 460px 1fr"><span class=""></span><span class=""></span></div><div class="r " style="top: 270px; height: 140px; grid-template-columns: 460px 1fr"><span class="">OpenAI</span><span class="soft">A refusal has the status “completed”</span></div><div class="r " style="top: 410px; height: 140px; grid-template-columns: 460px 1fr"><span class=""></span><span class="soft">Replies are stored, unless you say no</span></div><div class="r " style="top: 550px; height: 140px; grid-template-columns: 460px 1fr"><span class="">Ollama</span><span class="soft">“done: true” can still be cut off</span></div><div class="r last" style="top: 690px; height: 140px; grid-template-columns: 460px 1fr"><span class="">All three</span><span class="soft">Thinking uses up the output limit</span></div>
+        </div>
+        <aside class="notes">
+          You write the other two adapters, and each has a trap of its own. At OpenAI, a declined request still has the status completed: the refusal is inside the message. And replies are stored for at least thirty days unless you send store false. At Ollama, done is true even when the answer was cut off, so look at the done reason. In all three we turn thinking off, because it counts towards the output limit.
+        </aside>
+      </section>
+
+      <!-- 6. Loop -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>Ask the next one, and report every attempt</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/llm/call.ts</figcaption>
+            <pre data-lang="ts" data-lines="2,4"><code>
+for (const route of routes) {
+  if (signal.aborted) break;   // nobody is waiting any more
+  const { result, value, reply } = await ask(route, task, signal);
+  report({ route, result, /* alert, time and tokens */ });
+  if (result === "ok") return value;
+}
+throw new Error("no model gave a usable answer");
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          A route is a provider, a model and a timeout. The timeouts of all routes together are shorter than the deadline from the last lab, and a test makes sure that it stays so. If Mia leaves, we don't ask another model. The official SDKs retry twice by themselves, so turn that off and keep one loop.
+        </aside>
+      </section>
+
+      <!-- 7. Alert -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>Mia sees nothing. You should.</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>the record</figcaption>
+            <pre data-lang="json" data-lines="4"><code>
+"attempts": [
+  {
+    "route": "anthropic/claude-haiku-5-5",
+    "result": "http 401", "alert": true, "ms": 55
+  },
+  {
+    "route": "openai/gpt-6-luna",
+    "result": "ok", "alert": false, "ms": 45
+  }
+]
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          We ran the app with a stand-in server that rejects the first key. Mia gets her brief as always. But the record knows more. Alert is true for errors that don't go away by waiting: a wrong key, a wrong setting, a retired model or no credit left. Without it, you could pay the second provider for months and never know.
+        </aside>
+      </section>
+
+      <!-- 8. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 84px; letter-spacing: -0.045em">Write one test suite for your own format, and make every provider pass it.</h2>
+          <p class="lead">Now open lab/starter and write two adapters</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then open the starter. The adapter for Anthropic is finished. You write the ones for OpenAI and Ollama, and the loop. You need no key and no model for the tests.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

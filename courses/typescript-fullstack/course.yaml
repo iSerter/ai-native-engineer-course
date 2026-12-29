@@ -92,7 +92,7 @@ modules:
         track: ts
         kind: lab
         duration_target_sec: 240
-        status: planned
+        status: in_review
       - ref: ts/02-provider-agnostic-router/02-tiered-router-and-context-guard
         title: "Lab: Tiered Model Router & Explicit Context Window Guards"
         track: ts

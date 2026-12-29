@@ -1,0 +1,12 @@
+id: ts/02-provider-agnostic-router
+track: ts
+title: Provider-Agnostic Router
+summary: Connect Atlas Workspace to cloud and local models through one function, then choose the model for each request and
+  keep every prompt inside its context window.
+status: drafting
+learning_objectives:
+  - Write small adapters for Anthropic, OpenAI and Ollama that return the same kind of reply.
+  - Test adapters with saved replies, and fall back to another model without hiding the failure.
+  - Choose a model tier by the cost of a mistake, and check a prompt's size before sending it.
+lessons:
+  - 01-unified-client-ollama-and-cloud

@@ -1,0 +1,18 @@
+{
+  "from": "ts/01-hybrid-architecture-lab/02-bootstrapping-atlas-workspace",
+  "changed": [
+    ".env.example",
+    "package.json",
+    "replies/providers/",
+    "src/brief.ts",
+    "src/envelope.ts",
+    "src/llm/",
+    "src/main.ts",
+    "src/model.ts",
+    "src/models.ts",
+    "test/adapters.test.ts",
+    "test/call.test.ts",
+    "test/envelope.test.ts"
+  ],
+  "serves": true
+}
