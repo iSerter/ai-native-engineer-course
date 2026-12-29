@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Context Budgeting, Deduplication &amp; Tool Pruning — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.bad, .bad { color: var(--ane-guardrail-ink); }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-text-primary); border-radius: 30px; font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bx.teal { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.gray { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .r { position: absolute; left: 120px; width: 1680px; display: grid; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { border: 0; font-size: 36px; font-weight: 400; }
+    .r.last { border-bottom: 2px solid var(--ane-border-subtle); }
+    .r .soft { font-weight: 400; }
+    .big { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .msg { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg p { font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: pre; }
+
+    .bx.amber { border-color: var(--ane-action); background: var(--ane-action-soft); }
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 820px; gap: 36px">
+          <p class="eyebrow">Core Architecture · Module 6, lesson 4</p>
+          <h1 style="font-size: 84px">Context Budgeting, Deduplication &amp; Tool Pruning</h1>
+        </header>
+        <div class="slide-visual">
+          <p class="n" style="left: 1080px; top: 300px; width: 720px; font-size: 54px; font-weight: 600">“My Arden is broken. Which shade do I need?”</p><div class="bx teal" style="left: 1080px; top: 520px; width: 720px; height: 170px;font-size: 64px">2,420 tokens</div>
+        </div>
+        <aside class="notes">
+          The customer has been chatting with us for a few minutes. Our code sends this one question to the model, together with everything it has collected. Ask the room: what do you think is in there?
+        </aside>
+      </section>
+
+      <!-- 2. What went in -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>2,420 tokens for one short question</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 246px; height: 70px; grid-template-columns: 1200px 1fr"><span class="">Part</span><span class="">Tokens</span></div><div class="r " style="top: 320px; height: 100px; grid-template-columns: 1200px 1fr"><span class="">Instructions</span><span class="">49</span></div><div class="r " style="top: 420px; height: 100px; grid-template-columns: 1200px 1fr"><span class="">The order, from a tool</span><span class="">497</span></div><div class="r " style="top: 520px; height: 100px; grid-template-columns: 1200px 1fr"><span class="">The parcel, from a tool</span><span class="">517</span></div><div class="r " style="top: 620px; height: 100px; grid-template-columns: 1200px 1fr"><span class="">Texts from three searches</span><span class="">1,152</span></div><div class="r " style="top: 720px; height: 100px; grid-template-columns: 1200px 1fr"><span class="">The chat</span><span class="">192</span></div><div class="r last" style="top: 820px; height: 100px; grid-template-columns: 1200px 1fr"><span class="">The new question</span><span class="">13</span></div>
+        </div>
+        <aside class="notes">
+          The chat is ten short messages. But the tools return everything they know, and each search adds ten more texts. Nobody decided to send all this. And nothing ever takes anything out.
+        </aside>
+      </section>
+
+      <!-- 3. What was needed -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>119 tokens would be enough</h2></header>
+        <div class="slide-visual">
+          <div class="bx blue" style="left: 120px; top: 270px; width: 1680px; height: 130px;">Which lamp it is: Arden, 2026</div><div class="bx blue" style="left: 120px; top: 430px; width: 1680px; height: 130px;">What was agreed: a new shade, for free</div><div class="bx teal" style="left: 120px; top: 590px; width: 1680px; height: 130px;">The two shades that fit</div><p class="n step" style="left: 120px; top: 780px; width: 1680px;font-size: 48px">More context costs more, and models get less reliable with longer inputs.</p>
+        </div>
+        <aside class="notes">
+          Three things answer the question. The rest is not only a waste of money. Anthropic's documentation says that accuracy and recall degrade as the number of tokens grows. A test of eighteen models by Chroma found the same direction, even on simple tasks. We didn't measure it for our shop.
+        </aside>
+      </section>
+
+      <!-- 4. Shorten tool results -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Shorten what tools return</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 262px; width: 760px;">The whole order</p><p class="n big" style="left: 120px; top: 340px; width: 760px">497</p><p class="n " style="left: 120px; top: 510px; width: 760px;">tokens: payment, warehouse, image links, tax...</p><div class="step"><p class="n " style="left: 1000px; top: 262px; width: 760px;">What the question needs</p><p class="n big" style="left: 1000px; top: 340px; width: 760px">28</p><p class="n " style="left: 1000px; top: 510px; width: 760px;">tokens</p><div class="bx blue" style="left: 120px; top: 690px; width: 1680px; height: 150px;font-size: 44px">Order 1043: 1 Arden desk lamp, 2026. Delivered 2026-12-24 14:02.</div></div>
+        </div>
+        <aside class="notes">
+          Do this in the tool itself, with ordinary code. Keep the full result in your logs. If the model needs more, it can call another tool. The ten parcel scans are not needed at all, because the order already has the delivery time.
+        </aside>
+      </section>
+
+      <!-- 5. Keep decisions -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Keep the decisions, not the talk</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 262px; width: 1680px;">The newest search says</p><div class="bx teal" style="left: 120px; top: 340px; width: 1680px; height: 130px;">Shade SH-4417, $24</div><p class="n bad" style="left: 120px; top: 520px; width: 1680px;">“A replacement is free” is only in 10th place, so it is left out.</p><div class="step"><p class="n " style="left: 120px; top: 640px; width: 1680px;">So our code writes it down</p><div class="bx blue" style="left: 120px; top: 718px; width: 1680px; height: 130px;">The customer chose: keep the lamp, get a new shade for free</div></div>
+        </div>
+        <aside class="notes">
+          If we keep the best five texts and nothing else, the price is there and the promise is gone. So our code saves them. For the choice, the model calls a tool, and our code checks it before saving. These lines never get dropped, however long the chat gets.
+        </aside>
+      </section>
+
+      <!-- 6. Send each text once -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Send each text once</h2></header>
+        <div class="slide-visual">
+          <p class="n big" style="left: 120px; top: 300px; width: 500px">30</p><p class="n " style="left: 120px; top: 470px; width: 480px;">texts from three searches</p><p class="n big" style="left: 700px; top: 300px; width: 500px">20</p><p class="n " style="left: 700px; top: 470px; width: 480px;">different ones</p><div class="step"><p class="n big" style="left: 1280px; top: 300px; width: 500px">5</p><p class="n " style="left: 1280px; top: 470px; width: 520px;">for this question</p><p class="n " style="left: 120px; top: 700px; width: 1680px;font-size: 48px">Older searches answered older questions. What they told us is now in the facts.</p></div>
+        </div>
+        <aside class="notes">
+          The page about broken glass is in all three searches. Removing copies saves three hundred and eighty five tokens. For this question we go further, and send only the best five texts of the newest search.
+        </aside>
+      </section>
+
+      <!-- 7. A limit for each part -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Give each part a limit</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 246px; height: 70px; grid-template-columns: 620px 240px 240px 1fr"><span class="">Part, in this order</span><span class="">Limit</span><span class="">Used</span><span class="">If it doesn’t fit</span></div><div class="r " style="top: 320px; height: 105px; grid-template-columns: 620px 240px 240px 1fr"><span class="">Instructions</span><span class="">100</span><span class="">49</span><span class="">Stop, our mistake</span></div><div class="r " style="top: 425px; height: 105px; grid-template-columns: 620px 240px 240px 1fr"><span class="">Facts and decisions</span><span class="">150</span><span class="">67</span><span class="">Stop, our mistake</span></div><div class="r " style="top: 530px; height: 105px; grid-template-columns: 620px 240px 240px 1fr"><span class="">The chat</span><span class="">300</span><span class="">192</span><span class="">Drop the older half</span></div><div class="r " style="top: 635px; height: 105px; grid-template-columns: 620px 240px 240px 1fr"><span class="">Texts</span><span class="">300</span><span class="">217</span><span class="">Leave out whole texts</span></div><div class="r last" style="top: 740px; height: 105px; grid-template-columns: 620px 240px 240px 1fr"><span class="">The new question</span><span class="">150</span><span class="">13</span><span class="">Ask for a shorter one</span></div><p class="n step" style="left: 120px; top: 875px; width: 1680px;font-size: 48px; font-weight: 700">538 of 1,000 tokens</p>
+        </div>
+        <aside class="notes">
+          The last column is the important one. Decide now what gives way when a part is full. The thousand was for one refund call, and we take the same limit here. The texts come after the chat because they change every time. Our prompt is too short to be cached, but once you add tools and longer instructions, that order matters.
+        </aside>
+      </section>
+
+      <!-- 8. Before and after -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>The same question, a smaller prompt</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 262px; width: 1680px;font-weight: 700">Everything we had: 2,420 tokens</p><div class="bx gray" style="left: 120px; top: 340px; width: 43px; height: 170px; border-radius: 10px; border-width: 4px; font-size: 38px"></div><div class="bx amber" style="left: 163px; top: 340px; width: 704px; height: 170px; border-radius: 10px; border-width: 4px; font-size: 38px">Tools</div><div class="bx gray" style="left: 867px; top: 340px; width: 133px; height: 170px; border-radius: 10px; border-width: 4px; font-size: 38px">Chat</div><div class="bx teal" style="left: 1000px; top: 340px; width: 800px; height: 170px; border-radius: 10px; border-width: 4px; font-size: 38px">Searches</div><div class="step"><p class="n " style="left: 120px; top: 580px; width: 1680px;font-weight: 700">What we send: 538 tokens</p><div class="bx gray" style="left: 120px; top: 658px; width: 34px; height: 170px; border-radius: 10px; border-width: 4px; font-size: 38px"></div><div class="bx blue" style="left: 154px; top: 658px; width: 47px; height: 170px; border-radius: 10px; border-width: 4px; font-size: 38px"></div><div class="bx gray" style="left: 201px; top: 658px; width: 133px; height: 170px; border-radius: 10px; border-width: 4px; font-size: 38px">Chat</div><div class="bx teal" style="left: 334px; top: 658px; width: 151px; height: 170px; border-radius: 10px; border-width: 4px; font-size: 38px">Texts</div><div class="bx gray" style="left: 484px; top: 658px; width: 9px; height: 170px; border-radius: 10px; border-width: 4px; font-size: 38px"></div><p class="n " style="left: 560px; top: 690px; width: 1240px;">With a chat ten times as long: 574 tokens, and the facts are still there</p></div>
+        </div>
+        <aside class="notes">
+          Both bars have the same scale. The thin blue part is the facts. We also made the chat ten times longer and built the prompt again. It stayed under the limit. Save the tokens of each part with every request, so that you see which part grows.
+        </aside>
+      </section>
+
+      <!-- 9. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 92px; letter-spacing: -0.045em">Give each part of the prompt a token limit, and fill it with only what this question needs.</h2>
+          <p class="lead">Next: agents that work in a loop, and how to stop them</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then give one task: print one real prompt from your own system, and mark the lines that the answer needed.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

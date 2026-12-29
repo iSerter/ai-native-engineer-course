@@ -1,6 +1,6 @@
 # Core module 6: Context Engineering & Modern RAG
 
-**Status:** In progress. Lessons 1 to 3 are in review; lesson 4 is being written. Follows [`core/05-mcp-interop`](./05-mcp-interop.md).
+**Status:** All four lessons are in review. Follows [`core/05-mcp-interop`](./05-mcp-interop.md).
 
 ## Lessons
 

@@ -244,7 +244,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
       - ref: ts/06-hybrid-rag-pgvector-ts/01-hybrid-search-pgvector-drizzle
         title: "Lab: Hybrid BM25 + pgvector Search with Drizzle"
         track: ts

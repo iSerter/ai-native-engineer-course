@@ -14,3 +14,4 @@ lessons:
   - 01-why-naive-rag-fails
   - 02-hybrid-retrieval-bm25-and-vectors
   - 03-metadata-filtering-and-reranking
+  - 04-context-budgeting-and-memory-pruning

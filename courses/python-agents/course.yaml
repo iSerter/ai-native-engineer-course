@@ -243,7 +243,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
       - ref: py/06-hybrid-rag-reranking-py/01-hybrid-pgvector-sqlalchemy
         title: "Lab: Hybrid BM25 + pgvector Retrieval with psycopg/SQLAlchemy"
         track: py

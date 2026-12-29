@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Two bars at the same scale. Everything we had is 2,420 tokens, mostly tool results and search results. What we send is 538 tokens.">
+<rect width="1200" height="420" rx="24" fill="#fff"/>
+<text x="20" y="40" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="27" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Everything we had: 2,420 tokens</text>
+<rect x="20" y="62" width="29.71900826446281" height="110" rx="8" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<rect x="49.719008264462815" y="62" width="486.04958677685954" height="110" rx="8" fill="#FFF6E8" stroke="#F08C00" stroke-width="3"/>
+<text x="292.74380165289256" y="112" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Tools</text>
+<text x="292.74380165289256" y="144" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">1,014</text>
+<rect x="535.7685950413223" y="62" width="92.03305785123968" height="110" rx="8" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="581.7851239669421" y="112" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Chat</text>
+<text x="581.7851239669421" y="144" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">192</text>
+<rect x="627.8016528925621" y="62" width="552.198347107438" height="110" rx="8" fill="#EAF8F5" stroke="#12A594" stroke-width="3"/>
+<text x="903.9008264462811" y="112" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Searches</text>
+<text x="903.9008264462811" y="144" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">1,152</text>
+<text x="20" y="252" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="27" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">What we send: 538 tokens</text>
+<rect x="20" y="274" width="23.487603305785125" height="110" rx="8" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<rect x="43.48760330578513" y="274" width="32.11570247933884" height="110" rx="8" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<rect x="75.60330578512398" y="274" width="92.03305785123968" height="110" rx="8" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="121.61983471074382" y="324" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Chat</text>
+<text x="121.61983471074382" y="356" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">192</text>
+<rect x="167.63636363636365" y="274" width="104.01652892561984" height="110" rx="8" fill="#EAF8F5" stroke="#12A594" stroke-width="3"/>
+<text x="219.6446280991736" y="324" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Texts</text>
+<text x="219.6446280991736" y="356" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">217</text>
+<rect x="271.6528925619835" y="274" width="6.231404958677686" height="110" rx="8" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="300" y="324" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">The thin parts are the instructions, the facts</text>
+<text x="300" y="354" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">(blue) and the question.</text>
+</svg>
