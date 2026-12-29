@@ -1,6 +1,6 @@
 # Core module 10: Evals, Datasets & Regression Testing
 
-**Status:** In progress. Lesson 1 is in review. Follows [`core/08-durable-execution-hitl`](./08-durable-execution-hitl.md).
+**Status:** In progress. Lessons 1 and 2 are in review. Follows [`core/08-durable-execution-hitl`](./08-durable-execution-hitl.md).
 
 ## Lessons
 

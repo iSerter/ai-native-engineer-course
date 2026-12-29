@@ -384,7 +384,7 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 240
-        status: planned
+        status: in_review
       - ref: core/10-evals-datasets-regression/03-ci-regression-gates-for-prompts
         title: "Running AI Evals in CI Before Merging Changes"
         track: core

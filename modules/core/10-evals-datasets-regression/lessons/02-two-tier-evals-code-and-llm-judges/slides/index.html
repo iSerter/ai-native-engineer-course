@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Two-Tier Evals: Deterministic Checks + LLM Judges — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.bad, .bad { color: var(--ane-guardrail-ink); }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-text-primary); border-radius: 30px; font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bx.teal { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.gray { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .r { position: absolute; left: 120px; width: 1680px; display: grid; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { border: 0; font-size: 36px; font-weight: 400; }
+    .r.last { border-bottom: 2px solid var(--ane-border-subtle); }
+    .r .soft { font-weight: 400; }
+    .big { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .msg { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg p { font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: pre; }
+
+    .bx.violet { border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); }
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 820px; gap: 36px">
+          <p class="eyebrow">Core Architecture · Module 10, lesson 2</p>
+          <h1 style="font-size: 80px">Two-Tier Evals: Deterministic Checks + LLM Judges</h1>
+        </header>
+        <div class="slide-visual">
+          <div class="msg" style="left: 1040px; top: 240px; width: 760px; height: 330px; background: #fff"><p style="font-size: 44px; white-space: normal">Hello [first name], the lamp in order 1129 was packed badly by us, and the shade may be cracked. …</p></div><div class="bx violet" style="left: 1040px; top: 620px; width: 760px; height: 150px;font-size: 52px; border-radius: 75px">The judge: 4 out of 5</div>
+        </div>
+        <aside class="notes">
+          A model wrote letters to customers whose lamps were packed badly. Were they good letters? There is no single right answer, so we ask another model for a score from one to five. This letter gets a four. Ask the room: what is wrong with it?
+        </aside>
+      </section>
+
+      <!-- 2. What a 4 means -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>What does a 4 mean?</h2></header>
+        <div class="slide-visual">
+          <div class="bx red" style="left: 120px; top: 270px; width: 800px; height: 220px;font-size: 54px">Hello [first name], …</div><p class="n " style="left: 120px; top: 510px; width: 800px;text-align: center; font-size: 50px">4 of 5, three times</p><div class="bx blue" style="left: 1000px; top: 270px; width: 800px; height: 220px;font-size: 54px">A perfect letter</div><p class="n " style="left: 1000px; top: 510px; width: 800px;text-align: center; font-size: 50px">Often 4 of 5, too</p><p class="n step" style="left: 120px; top: 710px; width: 1680px;font-size: 54px; font-weight: 600">One line of code finds the empty field every time, for nothing.</p>
+        </div>
+        <aside class="notes">
+          The instructions said that a good letter has no empty fields. The judge gave this one a four anyway, three times out of three. In the same three runs, between six and eleven of the twenty perfect letters got a four as well. So the number doesn't tell us what is wrong, or if anything is.
+        </aside>
+      </section>
+
+      <!-- 3. Two tiers -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Code checks the facts. A model reads the rest.</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 78px; top: 260px; width: 1764px; height: 588px" viewBox="0 0 1200 400" aria-hidden="true">
+<rect x="30" y="90" width="160" height="120" rx="18" fill="#F5F5F7" stroke="#C7C7CE" stroke-width="3"/>
+<text x="110" y="145" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="34" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">40</text>
+<text x="110" y="180" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">letters</text>
+<path d="M200 150L268 150M258.1 158.4L268 150L258.1 141.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="280" y="70" width="270" height="150" rx="18" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="415" y="135" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Code</text>
+<text x="415" y="175" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">5 facts</text>
+<path d="M560 150L638 150M628.1 158.4L638 150L628.1 141.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="599" y="130" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">30</text>
+<rect x="650" y="70" width="270" height="150" rx="75" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="785" y="135" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Judge</text>
+<text x="785" y="175" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">4 questions</text>
+<path d="M930 150L998 150M988.1 158.4L998 150L988.1 141.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1010" y="90" width="160" height="120" rx="18" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="1090" y="145" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="34" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">20</text>
+<text x="1090" y="180" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">pass</text>
+<path d="M415 222V288M403 276L415 288L427 276" fill="none" stroke="#E5484D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M785 222V288M773 276L785 288L797 276" fill="none" stroke="#E5484D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="300" y="300" width="230" height="70" rx="16" fill="#FFF1F2" stroke="#E5484D" stroke-width="3"/>
+<text x="415" y="344" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">10 stopped</text>
+<rect x="670" y="300" width="230" height="70" rx="16" fill="#FFF1F2" stroke="#E5484D" stroke-width="3"/>
+<text x="785" y="344" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">10 stopped</text>
+</svg>
+        </div>
+        <aside class="notes">
+          Some rules are facts, such as the order number. Other rules are about meaning, such as: don't blame the customer. Somebody has to read the letter for those, and that can be a model. We call it an LLM judge. Code goes first. It is free, it is always the same, and the judge never sees what code has stopped. These are the numbers from our test, with the final version of the judge.
+        </aside>
+      </section>
+
+      <!-- 4. Plant mistakes -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>To test a judge, plant the mistakes</h2></header>
+        <div class="slide-visual">
+          <div class="bx blue" style="left: 120px; top: 270px; width: 820px; height: 420px;font-size: 60px">20 good letters</div><div class="bx red" style="left: 980px; top: 270px; width: 820px; height: 195px;font-size: 52px">10 that code can find</div><div class="bx red" style="left: 980px; top: 495px; width: 820px; height: 195px;font-size: 52px">10 that need reading</div><p class="n step" style="left: 980px; top: 720px; width: 820px;text-align: center; font-size: 50px">“Your next order is on us.”</p>
+        </div>
+        <aside class="notes">
+          We need letters with known answers, like the golden dataset in the last lesson. We wrote forty, and planted one mistake in half of them. Code can find a wrong order number, or a link to another order. Somebody has to read the letter to find a promise that nobody approved, or a hint that the customer broke the lamp.
+        </aside>
+      </section>
+
+      <!-- 5. One question each -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>One yes/no question for each rule</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 360px 1fr"><span class="">Rule</span><span class="">Question</span></div><div class="r " style="top: 306px; height: 112px; grid-template-columns: 360px 1fr"><span class="">check</span><span class="">Does it ask the customer to look at the shade?</span></div><div class="r " style="top: 418px; height: 112px; grid-template-columns: 360px 1fr"><span class="">honest</span><span class="">Does it avoid playing the problem down?</span></div><div class="r " style="top: 530px; height: 112px; grid-template-columns: 360px 1fr"><span class="">our_fault</span><span class="">Does it avoid blaming the customer?</span></div><div class="r last" style="top: 642px; height: 112px; grid-template-columns: 360px 1fr"><span class="">offer</span><span class="">Does it offer only what we approved?</span></div><div class="step"><div class="bx violet" style="left: 120px; top: 790px; width: 1680px; height: 120px;font-size: 48px; border-radius: 60px">offer: “your next order is on us” → no</div></div>
+        </div>
+        <aside class="notes">
+          A single score mixes everything together. So ask about each rule on its own. The judge gets the facts about the order, and what we approved. It first copies the words that decide the question, and then answers. Now a no tells us which rule was broken, and where. Code can check that the copied words are really in the letter.
+        </aside>
+      </section>
+
+      <!-- 6. It stops good letters -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>It finds every mistake, and stops 4 good letters</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 262px; width: 1680px;">Rejected by the question “honest”</p><div class="msg" style="left: 120px; top: 340px; width: 1680px; height: 170px"><p style="font-size: 54px; white-space: normal">“For each cracked one, you can choose a refund or a new lamp here: …”</p></div><p class="n step" style="left: 120px; top: 610px; width: 1680px;font-size: 54px; font-weight: 600">Our question was too vague. So we wrote down what is fine, and what isn’t.</p>
+        </div>
+        <aside class="notes">
+          Ten of ten mistakes found, but four of twenty good letters stopped. We read those four. This one is fine, so our question was too vague. Another letter never says please check, only that the shade may be cracked. There the judge had a point: we had never decided if that is enough. We decided that it is.
+        </aside>
+      </section>
+
+      <!-- 7. New letters -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Test it on letters it hasn’t seen</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 880px 400px 1fr"><span class=""></span><span class="">Bad ones stopped</span><span class="">Good ones stopped</span></div><div class="r " style="top: 306px; height: 130px; grid-template-columns: 880px 400px 1fr"><span class="">First questions, first letters</span><span class="">10 of 10</span><span class="bad">4 of 20</span></div><div class="r " style="top: 436px; height: 130px; grid-template-columns: 880px 400px 1fr"><span class="">Clearer questions, first letters</span><span class="">10 of 10</span><span class="">0 of 20</span></div><div class="r " style="top: 566px; height: 130px; grid-template-columns: 880px 400px 1fr"><span class="">First questions, new letters</span><span class="">10 of 10</span><span class="bad">1 of 10</span></div><div class="r last" style="top: 696px; height: 130px; grid-template-columns: 880px 400px 1fr"><span class="">Clearer questions, new letters</span><span class="">10 of 10</span><span class="">0 of 10</span></div><p class="n step" style="left: 120px; top: 870px; width: 1680px;font-size: 46px">Ten of ten still fits a judge that misses three in ten.</p>
+        </div>
+        <aside class="notes">
+          We changed the questions after reading the first letters, so of course they fit those now. The second set was written before we changed anything. The clearer questions stopped the same letters in three runs. In fifty nine of sixty cases the no was on the right rule. But ten cases are few, and we planted these mistakes ourselves. Real ones may be harder to see. The judge was Claude Haiku five point five.
+        </aside>
+      </section>
+
+      <!-- 8. The single score -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>The single score wasn’t bad, only silent</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 760px 400px 1fr"><span class="">First 40 letters</span><span class="">One score</span><span class="">Code and final questions</span></div><div class="r " style="top: 306px; height: 130px; grid-template-columns: 760px 400px 1fr"><span class="">Bad letters stopped</span><span class="">19 of 20</span><span class="">20 of 20</span></div><div class="r " style="top: 436px; height: 130px; grid-template-columns: 760px 400px 1fr"><span class="">Good letters stopped</span><span class="">2 of 20</span><span class="">0 of 20</span></div><div class="r " style="top: 566px; height: 130px; grid-template-columns: 760px 400px 1fr"><span class="">Says what is wrong</span><span class="">No</span><span class="">Yes</span></div><div class="r last" style="top: 696px; height: 130px; grid-template-columns: 760px 400px 1fr"><span class="">Decisions that changed in three runs</span><span class="">None</span><span class="">None</span></div>
+        </div>
+        <aside class="notes">
+          To be fair, the single score stopped nineteen of twenty bad letters. But it doesn't say why. And the numbers move by themselves: thirteen of the forty letters got a different score in at least one of three runs. No decision changed, but the average moved between three point four and three point five two. So don't celebrate a slightly better average. And be careful with the second column. We improved the four questions on these letters, and never tried to improve the score. Our first questions stopped four good letters, more than the score did.
+        </aside>
+      </section>
+
+      <!-- 9. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 74px; letter-spacing: -0.045em">Let code check the facts, ask a model one clear yes/no question for each rule that is left, and test the judge before you trust it.</h2>
+          <p class="lead">Next: stop a bad change before it is merged</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then give one task: take one rule for your own system's answers. Can code check it? If not, write it as one yes/no question.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

@@ -6,8 +6,12 @@ summary: Is the new prompt better, or does it only look better? Collect the
   change that breaks something before it is merged.
 status: drafting
 learning_objectives:
-  - Build a set of test cases from real mistakes, and say what a score on it means.
-  - Check with code what code can check, and measure a model judge before you trust it.
-  - Compare the old and the new version case by case, and block a change that breaks a kind that worked.
+  - Build a set of test cases from real mistakes, and say what a score on it
+    means.
+  - Check with code what code can check, and measure a model judge before you
+    trust it.
+  - Compare the old and the new version case by case, and block a change that
+    breaks a kind that worked.
 lessons:
   - 01-building-golden-datasets
+  - 02-two-tier-evals-code-and-llm-judges

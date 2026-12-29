@@ -1,0 +1,19 @@
+id: core/10-evals-datasets-regression/02-two-tier-evals-code-and-llm-judges
+title: "Two-Tier Evals: Deterministic Checks + LLM Judges"
+track: core
+kind: concept
+duration_target_sec: 240
+status: in_review
+summary: A model gives a letter to "[first name]" four points out of five. Let code check what it can, ask a model one
+  yes/no question for each other rule, and test that judge like any other model.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - evals
+  - llm-judge
+  - testing
+prerequisites:
+  - core/10-evals-datasets-regression/01-building-golden-datasets

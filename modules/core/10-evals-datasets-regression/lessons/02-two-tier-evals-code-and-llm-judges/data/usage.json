@@ -1,0 +1,13 @@
+{
+  "score-1": {"letters": 40, "tokens_in": 38952, "tokens_out": 10134},
+  "four-1": {"letters": 40, "tokens_in": 42392, "tokens_out": 21904},
+  "four-1-new": {"letters": 20, "tokens_in": 21113, "tokens_out": 11320},
+  "clearer-1": {"letters": 40, "tokens_in": 46872, "tokens_out": 15177},
+  "clearer-1-new": {"letters": 20, "tokens_in": 23353, "tokens_out": 8016},
+  "clearer-2": {"letters": 40, "tokens_in": 46872, "tokens_out": 14635},
+  "clearer-2-new": {"letters": 20, "tokens_in": 23353, "tokens_out": 8181},
+  "clearer-3": {"letters": 40, "tokens_in": 46872, "tokens_out": 15781},
+  "clearer-3-new": {"letters": 20, "tokens_in": 23353, "tokens_out": 7549},
+  "score-2": {"letters": 40, "tokens_in": 38952, "tokens_out": 10126},
+  "score-3": {"letters": 40, "tokens_in": 38952, "tokens_out": 10281}
+}
