@@ -79,6 +79,17 @@ export function align(expected, heard, duration) {
   return times.map(({ start, end }) => ({ start: Math.min(start, duration), end: Math.min(end, duration) }));
 }
 
+/** A scene with no voice yet: every word takes the same time, at the pace the finished voice aims for. */
+export function estimate(scene, wpm = 155) {
+  const each = 60 / wpm;
+  const parts = scene.lines.map((line) => {
+    const parsed = parseLine(line.text);
+    const times = words(parsed.text).map((_, i) => ({ start: i * each, end: (i + 0.9) * each }));
+    return { ...parsed, pause: line.pause || 0, times, take: { duration: times.length * each } };
+  });
+  return { ...scene, parts, audio: parts.reduce((sum, p) => sum + p.take.duration + p.pause, 0) };
+}
+
 const FPS = 30;
 const toFrame = (t) => Math.round(t * FPS) / FPS;
 const round = (t) => Math.round(t * 1000) / 1000;

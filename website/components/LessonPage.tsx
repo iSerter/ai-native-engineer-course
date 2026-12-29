@@ -46,10 +46,10 @@ export async function LessonPage({ course, lesson }: { course: Course; lesson: C
       )}
 
       <nav className="pager" aria-label="Lessons">
-        {previous ? (
-          <Link href={lessonHref(course, previous)}><span>Previous</span>{previous.title}</Link>
-        ) : <span />}
-        {next && <Link href={lessonHref(course, next)}><span>Next</span>{next.title}</Link>}
+        {previous && (
+          <Link rel="prev" href={lessonHref(course, previous)}><span>Previous</span>{previous.title}</Link>
+        )}
+        {next && <Link rel="next" href={lessonHref(course, next)}><span>Next</span>{next.title}</Link>}
       </nav>
     </article>
   );

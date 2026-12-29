@@ -70,7 +70,7 @@ export default function Home() {
             to keep a model’s answers inside rules you control.
           </p>
         </div>
-        <Deck path="templates/lesson/slides/index.html" title="Deterministic wrappers around LLMs" />
+        <Deck path="templates/lesson/slides/index.html" title="Sample lesson: put every model call inside code that checks it" />
       </section>
     </>
   );

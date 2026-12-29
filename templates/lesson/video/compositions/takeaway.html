@@ -1,0 +1,29 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #tk-stage { background: #141416; }
+    #tk-text { left: 120px; top: 0; width: 1080px; height: 1080px; display: flex; align-items: center; font-size: 116px; font-weight: 700; letter-spacing: -0.045em; line-height: 1.06; color: #f5f5f7; text-wrap: balance; }
+    #tk-mark { left: 1310px; top: 300px; width: 480px; height: 480px; }
+    #tk-frame { position: absolute; inset: 0; border: 14px solid #2fb4ec; border-radius: 70px; }
+    #tk-circle { position: absolute; left: 80px; top: 80px; width: 320px; height: 320px; overflow: visible; }
+  </style>
+  <div id="root" data-composition-id="takeaway" data-width="1920" data-height="1080">
+    <div class="stage" id="tk-stage">
+      <p id="tk-text" class="abs">Put every model call inside code that checks it.</p>
+      <div id="tk-mark" class="abs">
+        <div id="tk-frame"></div>
+        <svg id="tk-circle" viewBox="0 0 440 440"><circle id="tk-ring" cx="220" cy="220" r="210" fill="#271f3f" stroke="#a78bfa" stroke-width="12" stroke-dasharray="30 24" stroke-linecap="round" /></svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("takeaway");
+      const E = film.ease;
+      tl.fromTo("#tk-ring", { rotation: 0, svgOrigin: "220 220" }, { rotation: 90, duration: end, ease: "none" }, 0);
+      tl.fromTo("#tk-frame", { scale: 2.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: E.move }, 0);
+      tl.fromTo("#tk-text", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.6, ease: E.enter }, cue("line1", -0.1));
+      window.__timelines["takeaway"] = tl;
+    }
+  </script>
+</template>

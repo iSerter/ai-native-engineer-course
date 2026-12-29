@@ -1,6 +1,6 @@
 /**
  * Writes scenes, narration, music and effects into a video's index.html, between the sync markers.
- * Timing comes from assets/timing.json (made by `pnpm video:voice`); sounds from sound.json.
+ * Timing comes from assets/timing.json (made by `pnpm video:voice`; a draft has no voice clips); sounds from sound.json.
  */
 
 import fs from "node:fs";
@@ -83,7 +83,7 @@ export function syncIndex(videoDir) {
         style="z-index: ${i + 1}"
       ></div>`
   );
-  for (const s of film.scenes) {
+  for (const s of film.draft ? [] : film.scenes) {
     parts.push(audio({ id: `voice-${s.id}`, src: `${s.id}.wav`, track: 2, start: s.audioStart, duration: s.audio, volume: 1 }));
   }
 

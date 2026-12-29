@@ -29,6 +29,7 @@ See [courses/README.md](./courses/README.md) for the cross-course module sharing
 ├── modules/                  # Reusable lesson units (core/, ts/, py/, go/, kits/)
 ├── packages/
 │   ├── design-tokens/        # tokens.json (source), generated tokens.css, self-hosted fonts
+│   ├── figures/              # Drawing helpers for tutorial figures
 │   └── slide-deck/           # Zero-dependency slide engine, layout reference deck & dev server
 ├── templates/lesson/         # Starter tutorial, slideshow & HyperFrames explainer video
 ├── website/                  # Public course website (static Next.js export)
@@ -59,6 +60,9 @@ pnpm status
 
 # Launch the local HTML/CSS slideshow preview server
 pnpm slides:dev
+
+# Photograph every slide of a deck and check its text
+pnpm look templates/lesson
 
 # Scaffold a new module or lesson from templates/lesson/
 pnpm new:module --track core --slug 01-ai-native-mindset --title "The AI-Native Architecture Mindset"

@@ -4,7 +4,7 @@ track: core
 kind: concept
 duration_target_sec: 180
 status: planned
-summary: "Canonical starter lesson demonstrating the AI-Native Engineer tutorial, HTML/CSS slideshow, and HyperFrames explainer template."
+summary: "The sample every new lesson is copied from: a tutorial, a figure, a slide deck and a narrated film that share one example and one takeaway."
 deliverables:
   tutorial: true
   slides: true

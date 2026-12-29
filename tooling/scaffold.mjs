@@ -19,6 +19,8 @@ import { tutorialTakeaway } from "./lib/lesson.mjs";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 
+const TEMPLATE_TAKEAWAY = tutorialTakeaway(fs.readFileSync(path.join(REPO_ROOT, "templates", "lesson", "tutorial.md"), "utf8"));
+
 const VALID_TRACKS = new Set(["core", "ts", "py", "go", "kits"]);
 const VALID_KINDS = new Set(["concept", "lab", "kit"]);
 
@@ -182,11 +184,10 @@ function scaffoldLesson(opts) {
 
   const templateDir = path.join(REPO_ROOT, "templates", "lesson");
   const lessonId = `${track}/${modSlug}/${slug}`;
-  const lessonNumber = slug.slice(0, 2);
+  const lessonNumber = Number(slug.slice(0, 2));
   const slidesDir = path.join(lessonDir, "slides");
-  const slideEngineRel = path
-    .relative(slidesDir, path.join(REPO_ROOT, "packages", "slide-deck"))
-    .replaceAll(path.sep, "/");
+  // The same depth for slides/ and figures/
+  const packagesRel = path.relative(slidesDir, path.join(REPO_ROOT, "packages")).replaceAll(path.sep, "/");
 
   // Phase 1 lessons start without a video folder; add one later with `pnpm new:video`
   copyTemplateDir(
@@ -197,8 +198,8 @@ function scaffoldLesson(opts) {
       "Sample Lesson: Deterministic Wrappers Around LLMs": title,
       "Sample Lesson": title,
       "Core Architecture": TRACK_LABELS[track],
-      "Lesson 01": `Lesson ${lessonNumber}`,
-      "../../../packages/slide-deck": slideEngineRel,
+      "Lesson 1": `Lesson ${lessonNumber}`,
+      "../../../packages": packagesRel,
     },
     new Set(["video"])
   );
@@ -258,7 +259,7 @@ function scaffoldVideo(opts, positional) {
   const lessonDoc = YAML.parseDocument(fs.readFileSync(lessonYamlPath, "utf8"));
   const lesson = lessonDoc.toJS();
   const slug = path.basename(lessonDir);
-  const lessonNumber = slug.slice(0, 2);
+  const lessonNumber = Number(slug.slice(0, 2));
   const tutorialPath = path.join(lessonDir, "tutorial.md");
   const takeaway = fs.existsSync(tutorialPath) ? tutorialTakeaway(fs.readFileSync(tutorialPath, "utf8")) : null;
 
@@ -267,11 +268,9 @@ function scaffoldVideo(opts, positional) {
     "Sample Lesson: Deterministic Wrappers Around LLMs": lesson.title,
     "Sample Lesson": lesson.title,
     "Core Architecture": TRACK_LABELS[lesson.track] || lesson.track,
-    "Lesson 01": `Lesson ${lessonNumber}`,
+    "Lesson 1": `Lesson ${lessonNumber}`,
   };
-  if (takeaway) {
-    replacements["Wrap every probabilistic model call in deterministic software contracts."] = takeaway;
-  }
+  if (takeaway) replacements[TEMPLATE_TAKEAWAY] = takeaway;
 
   const templateVideoDir = path.join(REPO_ROOT, "templates", "lesson", "video");
   copyTemplateDir(templateVideoDir, videoDir, replacements);

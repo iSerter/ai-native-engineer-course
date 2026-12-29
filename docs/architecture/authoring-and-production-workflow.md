@@ -43,13 +43,27 @@ pnpm new:lesson \
 
 Pass `--lab` (or `--kind lab`) for hands-on language lessons to automatically create `lab/starter/` and `lab/solution/`. Phase 1 lessons scaffold with `deliverables.video: false` and no `video/` folder; add the video scaffold in Phase 2 with `pnpm new:video`.
 
-### Step 2: Author the Markdown Tutorial (`tutorial.md`)
-Keep `tutorial.md` focused and readable in 3–6 minutes:
-- **Why This Matters:** Ground the lesson in a concrete failure mode or engineering bottleneck.
-- **Mental Model:** One crisp diagram or request-flow map.
-- **Worked Example:** Follow one real input end-to-end (language-neutral pseudocode, JSON, or SQL for `core` lessons; runnable code for track labs).
-- **Common Pitfalls:** 2–4 real production traps to avoid.
-- **Key Takeaway:** One memorable sentence (reused verbatim in the closing slide and closing video scene).
+### Step 2: Write the tutorial (`tutorial.md`)
+It should read in 3–6 minutes. Keep the five headings the template has.
+
+- **Why This Matters:** one real failure, told in a few sentences, before any theory.
+- **Mental Model:** one idea and one picture.
+- **Worked Example:** one real input followed from start to finish. `core` lessons use pseudocode, JSON or SQL; labs use runnable code.
+- **Common Pitfalls:** two to four mistakes, each with what to do instead.
+- **Key Takeaway:** one sentence, repeated word for word on the last slide and in the video.
+
+What the pilot module taught us:
+
+- **Run the example before you write about it.** Build it as a small script, then write down what happened. In lesson 3 this moved a failure to a different stage from the one we had planned.
+- **Let a script do every sum.** The first draft of lesson 2 had a timeout and a retry that could not fit inside its own deadline.
+- **Teach today's failure.** Structured outputs have mostly ended the broken JSON reply. A valid reply that says something false is the failure readers will meet.
+- **Don't use a model's own confidence score as a gate.** Ask for something code can check, such as a quote.
+- **Say what can still go wrong.** Readers trust a lesson that states its limits.
+- **Label made-up data.** If a result is an illustration, say so next to it.
+
+**Figures** are SVG files in `figures/`, drawn by `figures/build.mjs` with the helpers in `packages/figures/figure.mjs`. Edit the script and run it again; never edit the SVG. The website places them in the page, and GitHub shows them as images.
+
+**Links to other lessons** point at the other tutorial, such as `../01-probabilistic-vs-deterministic/tutorial.md`. The website turns them into page links. Everything else must be a full web address.
 
 ### Step 3: Build the HTML/CSS Slideshow (`slides/index.html`)
 Distill `tutorial.md` into **6–10 visual slides**:
@@ -64,7 +78,11 @@ Distill `tutorial.md` into **6–10 visual slides**:
   | `comparison` | The same questions asked of two approaches (`table.compare`) |
   | `code` | Up to about 15 lines, with `data-lines="4-6"` on the lines that matter |
   | `trace` | One real input followed through every stage |
+  | `visual` | A picture that fills the slide, placed by hand on the 1920×1080 canvas |
   | `takeaway` | The closing sentence, usually with `data-theme="ink"` |
+
+- **Give each slide one main object, and make it large.** Show the real thing: the receipt, the message, the record, the query. Three small cards in a row is the layout to avoid.
+- For `visual` slides, place pieces with `.abs` and inline positions. `.desk` is the grey ground, `.paper` a real document, `.huge` the number a slide is about, `.stamp` a mark across a paper and `.mono` what a machine reads.
 
 - Add `data-theme="ink"` to make a slide dark. Keep it for openings, section breaks and the takeaway.
 - Write sizes in `px` for the 1920×1080 canvas, never `vw`: body text at least 28px, labels at least 22px.
@@ -72,7 +90,18 @@ Distill `tutorial.md` into **6–10 visual slides**:
 - In `data-layout="code"` slides, count blank lines when setting `data-lines="..."` so highlights start on code, not empty separator lines. `slide-deck.js` highlights `ts`, `python`, `go`, `json`, `sql`, and `yaml`.
 - Avoid unspaced em-dashes in short `.lead` lines where line-wrapping can strand a leading `—` on the next line; prefer commas or spaced dashes.
 - Add concise `<aside class="notes">...</aside>` speaker notes per slide; they are for presenting the deck, and the video gets its own script.
-- Preview with `pnpm slides:dev`, or just open the file in a browser, and inspect every slide at full 1920×1080 with `.all` steps revealed, plus overview grid (`O`), speaker notes (`N`), and print-to-PDF layout.
+- Look at every slide before calling a deck done:
+
+  ```bash
+  pnpm look core/01-ai-native-mindset/02-latency-token-reliability-budgets
+  ```
+
+  This photographs each slide at 1920×1080 with its steps shown, makes contact sheets in `.look/`, and fails on text that is too small, clipped, off the slide or on top of other text. It can't judge whether a slide is clear or good-looking, so open the pictures. Then use `pnpm slides:dev` to click through the steps in order and check the overview (`O`), notes (`N`) and print layout.
+- Look at the lesson page on a phone-sized screen too, with `pnpm site:dev` running. Decks are copied when the site starts, so restart it after changing one.
+
+  ```bash
+  pnpm look http://localhost:3000/courses/typescript-fullstack/core/01-ai-native-mindset/<lesson>/ --width 390
+  ```
 
 ### Step 4: Storyboard & Compose the HyperFrames Video (`video/`)
 **The video is a film, not an animated slideshow.** It keeps the lesson's one idea, worked example, colour meanings and takeaway. Everything else is open: choose the storyline, pictures, camera and sound that teach the idea best, and use the full range of motion design and HyperFrames. If a scene looks like a slide with fades, redesign it.
@@ -83,15 +112,17 @@ When a lesson's tutorial and slides are approved, scaffold its `video/` project 
 pnpm new:video core/01-ai-native-mindset/01-probabilistic-vs-deterministic
 ```
 
-This copies `templates/lesson/video/`, injects the lesson title and takeaway, writes synced `tokens.css`, and flips `deliverables.video: true` in `lesson.yaml`. Then follow the HyperFrames explainer contract:
-1. **Write `video/SPEC.md` first:** Define the exact shot sheet, narration beats (~19 spoken words per scene when narrated, or concise on-screen lines up to ~10 words when silent), and concrete visual metaphor (one diagram that grows, before/after flip, or worked example trace).
-2. **Author modular scenes under `video/compositions/`:**
+This copies a small working film from `templates/lesson/video/`, puts in the lesson title and takeaway, and sets `deliverables.video: true` in `lesson.yaml`. The finished film to learn from is lesson 1's. Then:
+
+1. **Write three storylines first, in words only.** They should be three different films. Pick one and keep the others in `STORYLINES.md`. Then write the script in `narration.json` and the look, motion and shots in `SPEC.md`.
+2. **Build the scenes under `video/compositions/`:**
    - One scene per `<template>` file with matching host `id`, `data-composition-id`, and `window.__timelines["<id>"]`.
    - Use `fromTo` tweens (never `from`), animate inner elements (never `display`/`visibility`/`autoAlpha` on `.clip`), keep text inside the 80% title-safe box, and use the bundled fonts (`Inter`, `JetBrains Mono`).
    - To draw a line on, use `pathLength="1000"` and tween `strokeDashoffset` from 1000 to 0. With `pathLength="1"` the line pops in at the end instead.
    - Keep all asset paths local (`assets/...`). `pnpm tokens:sync` copies the design tokens and both fonts into every video project; run it if either changes. Text measured for a mark or mask needs `font-optical-sizing: none`, as in the pilot film.
 3. **Voice, timing and sound come from three files in `video/`:**
    - `narration.json` is the script. `[ticket]ticket` names the moment a word is spoken, and scenes ask for `cue("ticket")` instead of a number. `pnpm video:voice <lesson>` makes several takes of each line with local Voicebox, keeps the one that best matches the script, and writes `assets/cues.js`, `captions.vtt` and the clips in `index.html`. Change a line, run it again, and the film retimes itself.
+   - **Before the voice exists**, `pnpm video:voice <lesson> --draft` writes estimated timings, so scenes can be designed straight away. It won't overwrite a real voice.
    - `sound.json` is the music and effects plan, placed by the same cues. `STABLE_AUDIO_DIR=<checkout> pnpm video:music <lesson>` makes the sounds with local Stable Audio 3. Every effect needs a visible cause.
    - Audio files are not in git. Back up `assets/audio/` with the rendered video, because a new take never sounds the same.
    - **Licence:** Stable Audio 3 uses the [Stability AI Community License](https://stability.ai/community-license-agreement). Commercial use is free under US$1M in annual revenue but needs registration with Stability AI. You own what you generate. Read the current terms before a commercial release.
@@ -120,6 +151,6 @@ pnpm validate
 pnpm status
 ```
 
-`pnpm validate` checks JSON schemas, deliverable files, relative asset links inside `slides/index.html`, `course.yaml` ↔ `lesson.yaml` status parity, and synced `tokens.css` across both the template and every lesson's `video/` project.
+`pnpm validate` checks JSON schemas, deliverable files, asset links in the slides and tutorial, the takeaway in all its places, comments left over from the template, `course.yaml` ↔ `lesson.yaml` status parity, and synced `tokens.css` across both the template and every lesson's `video/` project.
 
 The website shows a lesson once its status in `course.yaml` **and** `lesson.yaml` is `published`. After uploading a video to YouTube, add its id to `lesson.yaml` as `youtube_id` and the lesson page embeds it. See [website/README.md](../../website/README.md).

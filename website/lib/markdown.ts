@@ -21,6 +21,15 @@ function figure(href: string, alt: string, dir: string) {
   return `<figure class="figure" tabindex="0">${svg}</figure>\n`;
 }
 
+/** "../01-first/tutorial.md" works on GitHub; here it becomes the page of that lesson in the same course. */
+function lessonHref(href: string, dir: string) {
+  if (/^[a-z]+:|^#/i.test(href)) return href;
+  const [file, hash] = path.resolve(dir, href).split("#");
+  const lesson = file.replaceAll(path.sep, "/").match(/\/modules\/([^/]+)\/([^/]+)\/lessons\/([^/]+)\/tutorial\.md$/);
+  if (!lesson || !fs.existsSync(file)) throw new Error(`Tutorial link is not a web address or another lesson's tutorial.md: ${href} in ${dir}`);
+  return `../../../${lesson.slice(1).join("/")}/${hash ? `#${hash}` : ""}`;
+}
+
 /** Renders a tutorial. Its title and metadata line are dropped: the page header shows both. */
 export async function renderTutorial(source: string, dir: string) {
   const { codeToHtml, getLoadedLanguages } = await highlighter;
@@ -32,6 +41,9 @@ export async function renderTutorial(source: string, dir: string) {
 
   const marked = new Marked({
     gfm: true,
+    walkTokens(token) {
+      if (token.type === "link") token.href = lessonHref(token.href, dir);
+    },
     renderer: {
       heading({ tokens, depth }) {
         const html = this.parser.parseInline(tokens);
@@ -52,7 +64,7 @@ export async function renderTutorial(source: string, dir: string) {
       },
       table(token) {
         const cell = (c: (typeof token.header)[number], tag: string) =>
-          `<${tag}>${this.parser.parseInline(c.tokens)}</${tag}>`;
+          `<${tag}${c.align ? ` style="text-align: ${c.align}"` : ""}>${this.parser.parseInline(c.tokens)}</${tag}>`;
         const head = token.header.map((c) => cell(c, "th")).join("");
         const rows = token.rows.map((row) => `<tr>${row.map((c) => cell(c, "td")).join("")}</tr>`).join("");
         return `<div class="table-scroll" tabindex="0"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>\n`;

@@ -17,6 +17,9 @@ node_modules/
 **/video/**/.waveform-cache/
 **/video/**/.takes/
 
+# Pictures from `pnpm look`
+.look/
+
 # Environment & secrets
 .env
 .env.*

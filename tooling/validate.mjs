@@ -270,7 +270,9 @@ for (const filePath of lessonFiles) {
   }
 }
 
-// 4a. What readers see: figures exist, maths is plain text, and one takeaway is used everywhere
+const SAMPLE_TAKEAWAY = tutorialTakeaway(fs.readFileSync(path.join(REPO_ROOT, "templates", "lesson", "tutorial.md"), "utf8"));
+
+// 4a. What readers see: figures and lesson links exist, maths is plain text, and one takeaway is used everywhere
 for (const filePath of lessonFiles) {
   const dir = path.dirname(filePath);
   const load = (file) => (fs.existsSync(path.join(dir, file)) ? fs.readFileSync(path.join(dir, file), "utf8") : null);
@@ -287,7 +289,20 @@ for (const filePath of lessonFiles) {
     }
   }
 
+  for (const [, target] of prose.matchAll(/(?<!!)\[[^\]]*\]\(([^)\s]+)\)/g)) {
+    if (/^([a-z]+:|#)/i.test(target)) continue;
+    const file = target.split("#")[0];
+    if (path.basename(file) !== "tutorial.md" || !fs.existsSync(path.resolve(dir, file))) {
+      errors.push(`${rel(dir)}/tutorial.md: link "${target}" must be a web address or another lesson's tutorial.md`);
+    }
+  }
+
   const expected = tutorialTakeaway(tutorial);
+  const { status } = parseYamlFile(filePath) || {};
+  if (["in_review", "published"].includes(status)) {
+    if (tutorial.includes("<!--")) errors.push(`${rel(dir)}/tutorial.md: still has comments from the template`);
+    if (expected === SAMPLE_TAKEAWAY) errors.push(`${rel(dir)}/tutorial.md: still has the template's takeaway`);
+  }
   if (!expected) errors.push(`${rel(dir)}/tutorial.md: no takeaway sentence under "## Key Takeaway"`);
   const deck = load("slides/index.html");
   const narration = load("video/narration.json");

@@ -1,0 +1,33 @@
+{
+  "voice": "Ilyas-Speaking-English",
+  "engine": "chatterbox",
+  "language": "en",
+  "takes": 3,
+  "takeaway": "Put every model call inside code that checks it.",
+  "scenes": [
+    {
+      "id": "hook",
+      "lead": 0.5,
+      "tail": 0.6,
+      "lines": [
+        { "text": "A customer writes: the shade came [cracked]cracked.", "pause": 0.4 },
+        { "text": "The model quotes them as saying, the lamp was [smashed]smashed.", "pause": 0 }
+      ]
+    },
+    {
+      "id": "concept",
+      "lead": 0.4,
+      "tail": 0.9,
+      "lines": [
+        { "text": "A model can answer in [many]many ways.", "pause": 0.4 },
+        { "text": "So put it [inside]inside your code. Code [checks]checks each answer, and only one that passes [out]gets out.", "pause": 0 }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "lead": 0.5,
+      "tail": 2.4,
+      "lines": [{ "text": "Put every model call inside code that checks it.", "pause": 0 }]
+    }
+  ]
+}

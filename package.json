@@ -22,6 +22,7 @@
     "slides:dev": "node packages/slide-deck/dev-server.mjs",
     "site:dev": "pnpm --filter website dev",
     "site:build": "pnpm --filter website build",
+    "look": "node tooling/look.mjs",
     "video:check": "node tooling/video.mjs check",
     "video:lint": "node tooling/video.mjs lint",
     "video:preview": "node tooling/video.mjs preview",

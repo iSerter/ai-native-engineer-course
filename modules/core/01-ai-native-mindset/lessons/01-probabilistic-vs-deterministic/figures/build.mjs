@@ -1,34 +1,8 @@
 #!/usr/bin/env node
 /** Draws this lesson's figures. Run: node figures/build.mjs */
-import fs from "node:fs";
-import path from "node:path";
+import { C, arrow, box, figures, text } from "../../../../../../packages/figures/figure.mjs";
 
-const OUT = import.meta.dirname;
-const C = {
-  ink: "#1D1D1F", text: "#55555B", muted: "#6E6E73", line: "#C7C7CE", panel: "#F5F5F7",
-  blue: "#009CE0", blueInk: "#0077AB", blueSoft: "#EEF8FD",
-  violet: "#8B5CF6", violetInk: "#6D3FD1", violetSoft: "#F5F1FE",
-  amber: "#F08C00", amberInk: "#A05000", amberSoft: "#FFF6E8",
-  red: "#E5484D", redInk: "#C02A3C", redSoft: "#FFF1F2",
-};
-const SANS = "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif";
-const MONO = "'JetBrains Mono', ui-monospace, Menlo, monospace";
-
-const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-const text = (x, y, s, { size = 24, fill = C.text, weight = 400, anchor = "start", mono = false } = {}) =>
-  `<text x="${x}" y="${y}" font-family="${mono ? MONO : SANS}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}" xml:space="preserve">${esc(s)}</text>`;
-const box = (x, y, w, h, { r = 20, fill = "#fff", stroke = C.line, width = 3, dash = false } = {}) =>
-  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${width}"${dash ? ' stroke-dasharray="12 10" stroke-linecap="round"' : ""}/>`;
-const arrow = (x1, y1, x2, y2, color = C.ink) => {
-  const a = Math.atan2(y2 - y1, x2 - x1);
-  const p = (d) => `${(x2 - 13 * Math.cos(a - d)).toFixed(1)} ${(y2 - 13 * Math.sin(a - d)).toFixed(1)}`;
-  return `<path d="M${x1} ${y1}L${x2} ${y2}M${p(0.7)}L${x2} ${y2}L${p(-0.7)}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
-};
-const save = (name, w, h, title, body) =>
-  fs.writeFileSync(
-    path.join(OUT, name),
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${title}">\n<rect width="${w}" height="${h}" rx="24" fill="#fff"/>\n${body.flat(9).join("\n")}\n</svg>\n`
-  );
+const save = figures(import.meta.dirname);
 
 // The same spread is used in the figure, the deck and the video. Runs 1 to 3 are no, no, yes.
 const YES = new Set([2, 7, 12, 15, 21, 28, 30, 34, 41, 46, 49, 53, 58, 60, 67, 71, 76, 83, 85, 92, 97]);

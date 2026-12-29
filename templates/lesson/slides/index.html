@@ -14,9 +14,9 @@
       <!-- 1. Title -->
       <section class="slide" data-layout="title">
         <header class="slide-head">
-          <p class="eyebrow">Core Architecture · Lesson 01</p>
+          <p class="eyebrow">Core Architecture · Lesson 1</p>
           <h1>Sample Lesson: Deterministic Wrappers Around LLMs</h1>
-          <p class="lead">How to turn a model's best guess into software you can rely on.</p>
+          <p class="lead">The model said the customer wrote it. They didn't.</p>
         </header>
         <div class="slide-visual">
           <svg viewBox="0 0 720 620" role="img" aria-label="A solid frame of code around a dashed model. Many outputs are possible; only the valid one leaves the frame.">
@@ -32,34 +32,27 @@
           </svg>
         </div>
         <aside class="notes">
-          Open with a real production failure: an unconstrained LLM returned prose when the code expected strict JSON. The picture is the whole lesson: many outputs are possible, and only the valid one leaves the frame.
+          Open with the failure, not the theory: a model quoted words the customer never wrote. The picture is the whole lesson. Many answers are possible, and only the one that passes our checks leaves the frame.
         </aside>
       </section>
 
       <!-- 2. The failure -->
-      <section class="slide" data-layout="comparison">
+      <section class="slide desk" data-layout="visual">
         <header class="slide-head">
-          <p class="eyebrow">Why this matters</p>
-          <h2>The model answered. The app still broke.</h2>
+          <h2>The reason is right. The quote is made up.</h2>
         </header>
-        <div class="slide-body">
-          <div class="grid-2">
-            <div class="model-says">
-              <blockquote>“Sure! I've reviewed the order, and since the lamp arrived cracked I'd recommend a full refund.”</blockquote>
-              <span class="badge badge-probabilistic">What the model returned</span>
-            </div>
-            <figure class="code step" data-theme="ink">
-              <figcaption>refund.ts</figcaption>
-              <pre data-lang="ts"><code>
-const reply = await callModel(message);
-const { reason } = JSON.parse(reply);
-</code></pre>
-              <p class="code-error">SyntaxError: Unexpected token 'S', "Sure! I've"... is not valid JSON</p>
-            </figure>
+        <div class="slide-visual">
+          <div class="paper" style="left: 120px; top: 262px; width: 1180px; padding: 56px 60px">
+            <p style="font-size: 30px; color: #6e6e73">The customer wrote</p>
+            <p style="margin-top: 18px; font-size: 64px; font-weight: 600; line-height: 1.16; letter-spacing: -0.04em; color: #1d1d1f">My desk lamp arrived and the shade came cracked.</p>
+          </div>
+          <div class="abs step" style="left: 620px; top: 610px; width: 1180px; padding: 52px 64px; border: 5px dashed var(--ane-probabilistic); border-radius: 60px; background: var(--ane-probabilistic-soft)">
+            <p style="font-size: 30px; color: var(--ane-probabilistic-ink)">The model quoted</p>
+            <p style="margin-top: 18px; font-size: 64px; font-weight: 600; line-height: 1.16; letter-spacing: -0.04em; color: var(--ane-text-primary)">“the lamp was <span style="color: var(--ane-guardrail-ink)">smashed</span>”</p>
           </div>
         </div>
         <aside class="notes">
-          The answer is sensible and polite, and it is useless to the next line of code. Reveal the error after the audience has read the reply.
+          Let people read the customer's words first. Then reveal the reply and wait for someone to spot it. The reply is valid JSON and the reason, damaged, is correct. The quote is invented, and it is about to be saved in the order's history.
         </aside>
       </section>
 
@@ -74,20 +67,20 @@ const { reason } = JSON.parse(reply);
             <div class="envelope">
               <div class="node is-deterministic step">
                 <span class="badge badge-deterministic">Code</span>
-                <h3>Typed input</h3>
-                <p>Check access, load policy, set a token budget</p>
+                <h3>Known input</h3>
+                <p>Check who is asking and load the order</p>
               </div>
               <span class="link"></span>
               <div class="node is-probabilistic step">
                 <span class="badge badge-probabilistic">Model</span>
-                <h3>Bounded call</h3>
-                <p>Classify or extract, nothing more</p>
+                <h3>One question</h3>
+                <p>Give a reason and quote the words</p>
               </div>
               <span class="link"></span>
               <div class="node is-deterministic step">
                 <span class="badge badge-deterministic">Code</span>
-                <h3>Schema gate</h3>
-                <p>Validate, retry once, or hand off</p>
+                <h3>Check</h3>
+                <p>Is the quote really in the message?</p>
               </div>
               <div class="envelope-frame step"><span class="envelope-label">Your software</span></div>
             </div>
@@ -100,40 +93,40 @@ const { reason } = JSON.parse(reply);
           </div>
         </div>
         <aside class="notes">
-          Reveal left to right. Only the dashed step is probabilistic. Draw the frame last among the three, then show that the action sits outside it and only ever receives checked data.
+          Reveal left to right. Only the dashed step can answer differently next time. Show the frame after the three steps, then point out that the action sits outside it and only ever receives checked data.
         </aside>
       </section>
 
       <!-- 4. Comparison -->
       <section class="slide" data-layout="comparison">
         <header class="slide-head">
-          <p class="eyebrow">Architecture shift</p>
-          <h2>Move the rules out of the prompt</h2>
+          <p class="eyebrow">What changes</p>
+          <h2>Ask for something you can check</h2>
         </header>
         <div class="slide-body">
           <table class="compare">
             <thead>
               <tr>
                 <th></th>
-                <th scope="col">Prompt-only app</th>
-                <th scope="col" class="is-pick">Deterministic wrapper</th>
+                <th scope="col">Trust the reply</th>
+                <th scope="col" class="is-pick">Check the reply</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Business rules</th>
-                <td>Buried in a system prompt</td>
-                <td class="is-pick">Access, policy and routing enforced in code</td>
+                <th scope="row">You ask for</th>
+                <td>A decision, or how sure the model is</td>
+                <td class="is-pick">A reason and the exact words that show it</td>
               </tr>
               <tr>
-                <th scope="row">Model output</th>
-                <td>Free text, parsed with regex</td>
-                <td class="is-pick">Typed schema, with one repair attempt</td>
+                <th scope="row">Code looks at</th>
+                <td>Whether the fields are there</td>
+                <td class="is-pick">Whether the words are in the message</td>
               </tr>
               <tr>
-                <th scope="row">Limits</th>
-                <td>No retry cap, budget or evals</td>
-                <td class="is-pick">Budgets, traces and evals in CI</td>
+                <th scope="row">A bad reply</th>
+                <td>Is saved as if it were true</td>
+                <td class="is-pick">Goes to a person</td>
               </tr>
             </tbody>
           </table>
@@ -147,86 +140,81 @@ const { reason } = JSON.parse(reply);
       <section class="slide" data-layout="code">
         <header class="slide-head">
           <p class="eyebrow">Worked example</p>
-          <h2>The gate is a few lines of code</h2>
+          <h2>The check is one line of code</h2>
         </header>
         <div class="slide-body">
           <figure class="code" data-theme="ink">
-            <figcaption>triage.ts</figcaption>
-            <pre data-lang="ts" data-lines="10-12"><code>
-const Triage = z.object({
-  reason: z.enum(["damaged", "late", "other"]),
-  sentiment: z.enum(["calm", "frustrated"]),
-  confidence: z.number().min(0).max(1),
+            <figcaption>read-message.ts</figcaption>
+            <pre data-lang="ts" data-lines="10"><code>
+const Reading = z.object({
+  reason: z.enum(["damaged", "late", "unclear"]),
+  evidence: z.string().min(5),
 });
 
-async function triage(message: string) {
-  let error: string | undefined;
-  for (let attempt = 0; attempt &lt; 2; attempt++) {
-    const result = Triage.safeParse(await callModel(message, error));
-    if (result.success) return result.data;
-    error = result.error.message;
-  }
-  return null; // hand off to a person
+async function readMessage(message: string) {
+  const reply = Reading.safeParse(await callModel(message));
+  if (!reply.success) return sendToPerson("no usable reply");
+  const { reason, evidence } = reply.data;
+  if (!message.includes(evidence)) return sendToPerson("quote not found");
+  return reason;
 }
 </code></pre>
           </figure>
           <div class="code-notes">
             <div>
-              <h3>Valid or nothing</h3>
-              <p>Only data that matches the schema gets out.</p>
+              <h3>Shape first</h3>
+              <p>The schema makes sure there is a quote to check.</p>
             </div>
             <div>
-              <h3>One repair</h3>
-              <p>The retry tells the model exactly what was wrong.</p>
+              <h3>Then truth</h3>
+              <p>The highlighted line compares it with what the customer wrote.</p>
             </div>
           </div>
         </div>
         <aside class="notes">
-          Focus on the highlighted lines. The loop is capped at two attempts, so cost and latency are bounded too.
+          Focus on the highlighted line. Everything above it checks the shape. This one line checks the reply against something we already know. A real version also ignores case, spacing and the style of quotation marks.
         </aside>
       </section>
 
       <!-- 6. Trace -->
       <section class="slide" data-layout="trace">
         <header class="slide-head">
-          <p class="eyebrow">One request, end to end</p>
-          <h2>“My lamp arrived cracked. Can I get a refund?”</h2>
+          <p class="eyebrow">One message, end to end</p>
+          <h2>The made-up quote stops at the third step</h2>
         </header>
         <div class="slide-body">
           <ol class="trace">
             <li class="is-context step">
               <span class="badge badge-context">Context</span>
-              <p>Load the order and the refund policy</p>
-              <code>policy.eligible = true</code>
+              <p>Load the order and the message</p>
+              <code>"…the shade came cracked."</code>
             </li>
             <li class="is-probabilistic step">
               <span class="badge badge-probabilistic">Model</span>
-              <p>Read the message, extract the facts</p>
-              <code>{ reason: "damaged", confidence: 0.93 }</code>
+              <p>Give a reason and quote the words</p>
+              <code>"the lamp was smashed"</code>
             </li>
             <li class="is-deterministic step">
               <span class="badge badge-deterministic">Code</span>
-              <p>Check the schema and the threshold</p>
-              <code>eligible &amp;&amp; confidence >= 0.85</code>
+              <p>Look for the quote in the message</p>
+              <code>quote not found</code>
             </li>
             <li class="is-action step">
               <span class="badge badge-action">Action</span>
-              <p>Refund, or send to a person if any check fails</p>
-              <code>refund("order_1042")</code>
+              <p>Send the ticket to a person</p>
+              <code>send_to_person("quote not found")</code>
             </li>
           </ol>
         </div>
         <aside class="notes">
-          Follow the one request down the page. The model never decides whether to refund; it only reads the message. The values are illustrative.
+          Follow the one message down the page. The model made the same mistake as before, but now it stops at the third step and a person takes a look. Nothing false is saved.
         </aside>
       </section>
 
       <!-- 7. Takeaway -->
       <section class="slide" data-layout="takeaway" data-theme="ink">
         <header class="slide-head">
-          <p class="eyebrow">Key takeaway</p>
-          <h2>Wrap every probabilistic model call in deterministic software contracts.</h2>
-          <p class="lead">Let code handle rules, types and permissions, so the model only does what models do best.</p>
+          <h2 style="font-size: 112px; letter-spacing: -0.045em">Put every model call inside code that checks it.</h2>
         </header>
         <div class="slide-visual">
           <svg viewBox="0 0 380 380" aria-hidden="true">
@@ -235,7 +223,7 @@ async function triage(message: string) {
           </svg>
         </div>
         <aside class="notes">
-          Land on the one sentence. It matches the closing frame of the explainer video.
+          Say the sentence once and stop. Then give one small task people can do with a prompt they already have.
         </aside>
       </section>
 

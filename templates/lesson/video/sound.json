@@ -1,0 +1,29 @@
+{
+  "music": {
+    "prompt": "Minimal warm underscore for a calm documentary, 90 BPM, soft felt piano pulse, muted plucked synth, gentle round bass, light brushed percussion, sparse, steady, curious, instrumental, no vocals, clean mix",
+    "seconds": 30,
+    "seed": 42,
+    "under": 0.2,
+    "open": 0.42,
+    "gap": 1.1,
+    "fadeIn": 0.3,
+    "fadeOut": 2.6,
+    "moments": [
+      {
+        "from": "hook.smashed-0.1",
+        "to": "hook.end-0.1",
+        "v": 0.06
+      }
+    ]
+  },
+  "effects": {
+    "wrong": {"prompt": "single low muted wooden thud, dull, short, dry, tense", "seconds": 3, "seed": 13, "keep": 0.7},
+    "snap": {"prompt": "single clean latch click, small metal lock closing, crisp, dry", "seconds": 2, "seed": 23, "keep": 0.45},
+    "close": {"prompt": "single deep soft vault door closing thump, short, controlled low end, dry", "seconds": 3, "seed": 31, "keep": 1.0}
+  },
+  "hits": [
+    {"at": "hook.smashed", "effect": "wrong", "volume": 0.42},
+    {"at": "concept.checks", "effect": "snap", "volume": 0.36},
+    {"at": "takeaway.line1", "effect": "close", "volume": 0.4}
+  ]
+}

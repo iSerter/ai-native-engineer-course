@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hk-paper { left: 110px; top: 150px; width: 1380px; height: 400px; padding: 70px 80px; }
+    #hk-paper small, #hk-model small { display: block; font-size: 44px; font-weight: 500; letter-spacing: -0.02em; color: #6e6e73; }
+    .hk-line { margin-top: 34px; font-size: 104px; white-space: nowrap; }
+    #hk-model { left: 430px; top: 500px; width: 1380px; height: 400px; padding: 70px 84px; border-radius: 120px; }
+    #hk-model small { color: var(--ane-probabilistic-ink); }
+    #hk-word { display: inline-block; color: var(--ane-guardrail); }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="hk-paper" class="paper">
+        <small>The customer wrote</small>
+        <p class="big hk-line">“the shade came <span id="hk-cracked">cracked”</span></p>
+      </div>
+      <div id="hk-model" class="abs prob" data-layout-allow-overlap>
+        <small>The model quoted</small>
+        <p class="big hk-line">“the lamp was <span id="hk-word">smashed”</span></p>
+      </div>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("hook");
+      const E = film.ease;
+      // Frame 0 is already a readable picture: the paper is there, and only the last word waits for the voice
+      tl.fromTo("#hk-cracked", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, cue("cracked", -0.08));
+      tl.fromTo("#hk-model", { y: 700, rotation: 4 }, { y: 0, rotation: 0, duration: 0.7, ease: E.enter }, cue("line2", -0.1));
+      tl.fromTo("#hk-word", { scale: 1.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "power4.in" }, cue("smashed", -0.15));
+      tl.fromTo("#hk-paper", { x: 0 }, { x: -14, duration: 0.07, yoyo: true, repeat: 3, ease: "none" }, cue("smashed", 0.07));
+      // Hand over: everything but the dashed outline leaves, and the next scene starts from it
+      tl.to("#hk-paper", { x: -1500, duration: 0.45, ease: E.exit }, end - 0.5);
+      tl.to("#hk-model small, #hk-model p", { opacity: 0, duration: 0.2, ease: "none" }, end - 0.45);
+      window.__timelines["hook"] = tl;
+    }
+  </script>
+</template>

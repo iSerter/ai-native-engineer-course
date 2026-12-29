@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cc-model { left: 430px; top: 500px; width: 1380px; height: 400px; border-radius: 120px; display: grid; place-items: center; font-size: 84px; color: var(--ane-probabilistic-ink); }
+    #cc-art { left: 0; top: 0; width: 1920px; height: 1080px; }
+    #cc-label { left: 372px; top: 118px; font-size: 56px; font-weight: 650; letter-spacing: -0.03em; color: var(--ane-deterministic-ink); }
+  </style>
+  <div id="root" data-composition-id="concept" data-width="1920" data-height="1080">
+    <div class="stage">
+      <svg id="cc-art" class="abs" viewBox="0 0 1920 1080" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g id="cc-maybe" stroke="#8b5cf6" stroke-width="7" stroke-dasharray="5 22">
+          <path d="M892 540C1090 540 1150 260 1400 260" />
+          <path d="M892 540C1090 540 1150 400 1400 400" />
+          <path d="M892 540C1090 540 1150 680 1400 680" />
+          <path d="M892 540C1090 540 1150 820 1400 820" />
+        </g>
+        <g id="cc-stops" stroke="#e5484d" stroke-width="14">
+          <path d="M1424 222v76" /><path d="M1424 362v76" /><path d="M1424 642v76" /><path d="M1424 782v76" />
+        </g>
+        <path id="cc-frame" d="M320 540V170a90 90 0 0 1 90-90H1430a90 90 0 0 1 90 90V910a90 90 0 0 1-90 90H410a90 90 0 0 1-90-90Z" pathLength="1000" stroke-dasharray="1000" stroke="#009ce0" stroke-width="16" />
+        <path id="cc-out" d="M892 540H1800" pathLength="1000" stroke-dasharray="1000" stroke="#1d1d1f" stroke-width="12" />
+        <path id="cc-tip" d="M1756 496l44 44-44 44" stroke="#1d1d1f" stroke-width="12" />
+      </svg>
+      <div id="cc-model" class="abs prob big">Model</div>
+      <div id="cc-label" class="abs">Your code</div>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("concept");
+      const E = film.ease;
+      const draw = (target, at, duration) => {
+        tl.fromTo(target, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none" }, at);
+        tl.fromTo(target, { strokeDashoffset: 1000 }, { strokeDashoffset: 0, duration, ease: E.move }, at);
+      };
+      // The outline from the last scene becomes the model
+      tl.fromTo("#cc-model", { x: 0, y: 0, width: 1380, height: 400, borderRadius: 120 }, { x: -10, y: -190, width: 460, height: 460, borderRadius: 230, duration: 0.8, ease: E.move }, 0);
+      tl.fromTo("#cc-maybe path", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.07, ease: E.enter }, cue("many", -0.1));
+      draw("#cc-frame", cue("inside", -0.25), 1.1);
+      tl.fromTo("#cc-label", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, cue("inside", 0.6));
+      tl.fromTo("#cc-stops path", { opacity: 0, scaleY: 0, transformOrigin: "50% 50%" }, { opacity: 1, scaleY: 1, duration: 0.18, stagger: 0.05, ease: "power4.in" }, cue("checks", -0.15));
+      draw("#cc-out", cue("out", -0.2), 0.6);
+      tl.fromTo("#cc-tip", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none" }, cue("out", 0.3));
+      tl.to({}, { duration: 0.01 }, end - 0.01);
+      window.__timelines["concept"] = tl;
+    }
+  </script>
+</template>

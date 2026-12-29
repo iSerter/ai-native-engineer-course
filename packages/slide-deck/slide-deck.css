@@ -245,6 +245,46 @@ body {
   z-index: 1;
 }
 
+/* Pieces for visual slides. Place them with .abs and inline left, top and width */
+.abs { position: absolute; }
+.mono { font-family: var(--ane-font-mono); }
+.desk { background: var(--ane-bg-surface); }
+
+/* A real thing lying on the desk: a receipt, a message, a page */
+.paper {
+  position: absolute;
+  background: #fff;
+  color: #1d1d1f;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgb(20 20 30 / 8%), 0 30px 70px rgb(20 20 30 / 14%);
+}
+
+/* The number or word a slide is about, 160px or larger */
+.huge {
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* A stamp across a paper; angle it with rotate */
+.stamp {
+  --stamp: color-mix(in srgb, var(--ane-action) 62%, var(--ane-action-ink));
+  position: absolute;
+  padding: 8px 32px 14px;
+  border: 10px solid var(--stamp);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--stamp);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+@media print {
+  .paper { box-shadow: 0 0 0 2px var(--ane-border-subtle); }
+}
+
 /* ── Grids and panels ──────────────────────────────────────────────────────── */
 
 .grid-2,

@@ -1,97 +1,61 @@
 <!doctype html>
-<html
-  lang="en"
-  data-composition-variables='[
-    {"id":"trackLabel","type":"string","label":"Track Label","default":"Core Architecture"},
-    {"id":"lessonNumber","type":"string","label":"Lesson Number","default":"Lesson 01"},
-    {"id":"lessonTitle","type":"string","label":"Lesson Title","default":"Sample Lesson: Deterministic Wrappers Around LLMs"},
-    {"id":"takeawayLine","type":"string","label":"Closing Takeaway","default":"Wrap every probabilistic model call in deterministic software contracts."}
-  ]'
->
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
-    <title>AI-Native Engineer — Lesson Explainer Template</title>
+    <title>Sample Lesson: Deterministic Wrappers Around LLMs — AI-Native Engineer</title>
     <link rel="stylesheet" href="assets/styles/tokens.css" />
+    <link rel="stylesheet" href="assets/styles/film.css" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        width: 1920px;
-        height: 1080px;
-        overflow: hidden;
-        background: var(--ane-bg-canvas);
-        color: var(--ane-text-primary);
-        font-family: var(--ane-font-body);
-      }
-      #root {
-        position: relative;
-        width: 1920px;
-        height: 1080px;
-        overflow: hidden;
-      }
-    </style>
+    <script src="assets/cues.js"></script>
+    <script src="assets/film.js"></script>
   </head>
   <body>
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="20"
-      data-width="1920"
-      data-height="1080"
-    >
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25.467" data-width="1920" data-height="1080">
+      <!-- sync:start (written by `pnpm video:voice` and `pnpm video:music`) -->
       <div
-        id="scene-hook"
+        id="hook"
         class="clip"
-        data-composition-id="scene-hook"
-        data-composition-src="compositions/01-hook.html"
+        data-composition-id="hook"
+        data-composition-src="compositions/hook.html"
         data-track-kind="graphics"
         data-track-index="1"
         data-start="0"
-        data-duration="5"
+        data-duration="8.067"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1"
+      ></div>
+      <div
+        id="concept"
+        class="clip"
+        data-composition-id="concept"
+        data-composition-src="compositions/concept.html"
+        data-track-kind="graphics"
+        data-track-index="1"
+        data-start="8.067"
+        data-duration="11"
         data-width="1920"
         data-height="1080"
         style="z-index: 2"
       ></div>
-
       <div
-        id="scene-concept"
+        id="takeaway"
         class="clip"
-        data-composition-id="scene-concept"
-        data-composition-src="compositions/02-concept.html"
+        data-composition-id="takeaway"
+        data-composition-src="compositions/takeaway.html"
         data-track-kind="graphics"
         data-track-index="1"
-        data-start="5"
-        data-duration="10"
+        data-start="19.067"
+        data-duration="6.4"
         data-width="1920"
         data-height="1080"
         style="z-index: 3"
       ></div>
-
-      <div
-        id="scene-takeaway"
-        class="clip"
-        data-composition-id="scene-takeaway"
-        data-composition-src="compositions/03-takeaway.html"
-        data-track-kind="graphics"
-        data-track-index="1"
-        data-start="15"
-        data-duration="5"
-        data-width="1920"
-        data-height="1080"
-        style="z-index: 4"
-      ></div>
+      <!-- sync:end -->
     </div>
     <script>
-      const tl = gsap.timeline({ paused: true });
-      window.__timelines["main"] = tl;
-      tl.seek(0);
+      window.__timelines["main"] = gsap.timeline({ paused: true });
     </script>
   </body>
 </html>
