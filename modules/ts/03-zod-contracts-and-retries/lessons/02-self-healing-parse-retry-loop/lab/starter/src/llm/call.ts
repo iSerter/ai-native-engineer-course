@@ -61,7 +61,9 @@ async function ask(route: Route, task: Task, signal: AbortSignal): Promise<Outco
       method: "POST",
       headers: { "content-type": "application/json", ...headers },
       body: JSON.stringify(body),
-      redirect: "error", // or our key and the documents could go to another address
+      // We never follow a redirect, or our key and the documents could go to another address. So a redirect is a failed answer.
+      // Don't write "error" here: with it, some versions of Node 22 and 24 can lose the signal below, and a call that stands still never ends (undici issue 4627).
+      redirect: "manual",
       signal: AbortSignal.any([signal, AbortSignal.timeout(route.timeoutMs)]),
     });
     if (!response.ok) return { result: await errorName(response) };

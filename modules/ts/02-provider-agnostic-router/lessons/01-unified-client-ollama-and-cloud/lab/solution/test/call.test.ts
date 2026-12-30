@@ -127,7 +127,7 @@ test("a redirect is not followed, and an error is known before its text has arri
   await once(odd, "listening");
   const oddUrl = `http://127.0.0.1:${(odd.address() as AddressInfo).port}`;
   const { results } = await call([{ ...route("anthropic"), url: oddUrl }, { ...route("openai"), url: oddUrl }, route("openai")]);
-  assert.deepEqual(results, ["no connection", "http 401", "ok"]);
+  assert.deepEqual(results, ["http 307", "http 401", "ok"]);
   assert.deepEqual(asked, ["openai"]);
 });
 
