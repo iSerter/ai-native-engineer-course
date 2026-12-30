@@ -14,7 +14,7 @@ Atlas saves every step of a report in PostgreSQL. When the process dies, the nex
 ```bash
 cd starter
 npm install
-npm test           # 9 of 248 tests fail
+npm test           # 10 of 249 tests fail
 npm run kill       # takes about 15 seconds
 ```
 
@@ -29,7 +29,7 @@ All of them are in `src/report.ts`.
 The tests have the same numbers. The tests of TODO 3 need TODO 1.
 
 ```bash
-npm test             # all 248 pass
+npm test             # all 249 pass
 npm run typecheck
 npm run kill
 ```

@@ -88,15 +88,15 @@ graph.compile({ checkpointer: steps });    // PostgresSaver
 const saved = await graph.getState(thread);   // thread_id: the report
 let state = { …, ...saved.values };
 
-const input = saved.next.length &gt; 0 ? null : { request };
-const done = saved.next.length === 0 &amp;&amp; "request" in saved.values;
+const input = saved.tasks.length &gt; 0 ? null : { request };
+const done = saved.tasks.length === 0 &amp;&amp; "request" in saved.values;
 if (!done) for await (const now of await graph.stream(input,
   { ...thread, durability: "sync", streamMode: "values" })) state = now;
 </code></pre>
           </figure>
         </div>
         <aside class="notes">
-          We give compile a checkpointer, and from now on, LangGraph saves the state after each step. The thread ID is the ID of the report. Then we ask what was saved, and begin with these values. There are three cases. If a step comes next, we send null, and that means go on. If nothing was saved, the process died very early, so we begin with the request. And if all steps are done, only the result is missing. Then we ask no model at all.
+          We give compile a checkpointer, and from now on, LangGraph saves the state after each step. The thread ID is the ID of the report. Then we ask what was saved, and begin with these values. There are three cases. If a step isn't finished, we send null, and that means go on. If nothing was saved, the process died very early, so we begin with the request. And if all steps are done, only the result is missing. Then we ask no model at all.
         </aside>
       </section>
 

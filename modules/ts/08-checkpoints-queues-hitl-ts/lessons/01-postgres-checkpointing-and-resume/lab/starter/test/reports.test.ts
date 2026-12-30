@@ -58,6 +58,30 @@ test("TODO 1: a report goes on with the step at which the process died", async (
   }
 });
 
+test("TODO 1: a report goes on when the process dies while a step is being saved", async () => {
+  for (let dies = 1, died = true; died; dies++) {
+    const id = `saving-${dies}`;
+    let puts = 0, over = false;
+    const half = Object.assign(Object.create(steps) as typeof steps, { put: (...given: Parameters<typeof steps.put>) => (++puts >= dies ? new Promise<never>(() => {}) : steps.put(...given)) });
+    const first = copy("", new Reports(db, half)), envelope = new Envelope(60_000, () => {});
+    void runReport(first.deps, envelope, mia, await first.deps.reports.open(id, mia, REQUEST)).then(() => { over = true; });
+    for (let i = 0; i < 400 && puts < dies && !over; i++) await sleep(5);
+    await sleep(30); // what else can be saved before the process dies
+    envelope.end("dead");
+    died = !over;
+    if (died) {
+      const second = new Envelope(2000, () => {});
+      await runReport(copy().deps, second, mia, await row(id));
+      second.end("test");
+    }
+    const { result } = await row(id);
+    assert(result?.status === "done", `it died at save ${dies}: ${result?.status}`);
+    assert.equal(result.text, "Many were late [D1].");
+    assert(dies < 20);
+    assert(died || dies > 5, "nothing was saved");
+  }
+});
+
 test("a report that was saved before its first step begins at the beginning", async () => {
   const { deps, calls } = copy(), envelope = new Envelope(2000, () => {}), result = await runReport(deps, envelope, mia, await deps.reports.open("new", mia, REQUEST));
   envelope.end("test");

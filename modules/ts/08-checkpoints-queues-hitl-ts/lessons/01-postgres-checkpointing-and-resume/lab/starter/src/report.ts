@@ -163,11 +163,12 @@ export async function runReport(deps: ReportDeps, envelope: Envelope, person: Pe
   await deps.reports.countStart(id, envelope.version);
   const graph = workflow({ ...deps, research: (part) => lookUp(deps, envelope, person, part) }, envelope, steps);
   let state: Pick<State, "parts" | "planned" | "findings" | "best"> = { parts: [], planned: true, findings: {}, best: null };
-  // TODO 1: `await graph.getState(thread)` returns what was saved: `values` is the state, and `next` has the names of the steps that come next.
+  // TODO 1: `await graph.getState(thread)` returns what was saved: `values` is the state, and `tasks` has the steps that aren't finished.
+  // (`next` looks better, but it leaves out a step if the process died while that step was being saved.)
   // - Begin with the saved values in `state`, not with an empty one.
-  // - If a step is next, call stream() with `null` as the input. That means "go on".
+  // - If there are `tasks`, call stream() with `null` as the input. That means "go on".
   // - If nothing is saved, call it with `{ request }`, as below. Then `values` has no `request` yet.
-  // - If there are values and no step is next, all steps are done. Don't call stream() at all.
+  // - If there are values and no tasks, all steps are done. Don't call stream() at all.
   // stream() also needs to know which report this is: put `...thread` into its options. With `durability: "sync"`, it waits until a step
   // is saved before the next one begins.
   try {

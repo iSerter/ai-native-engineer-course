@@ -163,8 +163,10 @@ export async function runReport(deps: ReportDeps, envelope: Envelope, person: Pe
   const graph = workflow({ ...deps, research: (part) => lookUp(deps, envelope, person, part) }, envelope, steps);
   const saved = await graph.getState(thread);
   let state: Pick<State, "parts" | "planned" | "findings" | "best"> = { parts: [], planned: true, findings: {}, best: null, ...saved.values };
-  // Three cases: a step is next, so go on (that is what `null` means). Nothing is saved, so begin. Or all steps are done, and only the result is missing.
-  const input = saved.next.length > 0 ? null : { request }, done = saved.next.length === 0 && "request" in saved.values;
+  // Three cases: a step isn't finished, so go on (that is what `null` means). Nothing is saved, so begin. Or all steps are done, and only the result
+  // is missing. Look at `tasks`, and not at `next`: LangGraph first saves what a step has found, and then that it is finished. After a crash in
+  // between, the step is missing in `next`.
+  const input = saved.tasks.length > 0 ? null : { request }, done = saved.tasks.length === 0 && "request" in saved.values;
   try {
     // invoke() would return only the end. If a step fails, all steps before it would be lost. "sync" waits until a step is saved before the next one begins.
     if (!done) for await (const now of await graph.stream(input, { ...thread, durability: "sync", streamMode: "values" })) state = now;

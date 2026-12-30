@@ -32,7 +32,7 @@ Get the [lab folder](https://github.com/iSerter/ai-native-engineer-course/tree/m
 
 ```bash
 cd starter && npm install
-npm test            # 9 of 248 fail
+npm test            # 10 of 249 fail
 npm run kill        # kills a process in the middle of a report
 ```
 
@@ -54,8 +54,8 @@ const thread = { configurable: { thread_id: id } };
 const saved = await graph.getState(thread);
 let state = { …, ...saved.values };       // what the last process has found
 
-const input = saved.next.length > 0 ? null : { request };
-const done = saved.next.length === 0 && "request" in saved.values;
+const input = saved.tasks.length > 0 ? null : { request };
+const done = saved.tasks.length === 0 && "request" in saved.values;
 const options = { ...thread, durability: "sync", streamMode: "values" };
 if (!done)
   for await (const now of await graph.stream(input, options)) state = now;
@@ -65,9 +65,11 @@ There are three cases, and it's easy to forget one:
 
 | What was saved | What to do |
 | :--- | :--- |
-| A step comes next | Go on. For LangGraph, the input `null` means this. |
+| A step isn't finished | Go on. For LangGraph, the input `null` means this. |
 | Nothing | The process died very early. Begin with the request. |
 | All steps, but no result | Ask no model. Only make the result. |
+
+Don't use `saved.next` for this. LangGraph first saves what a step has found, and then that the step is finished. If the process dies in between, the step is missing in `next`, and it looks as if everything were done. We got this wrong at first, and only a test that dies at every single save showed it.
 
 `durability: "sync"` waits until a step is saved before the next one begins. Without it, LangGraph saves in the background, and after a crash more steps can be missing. (At the end of 2026, [the docs](https://docs.langchain.com/oss/javascript/langgraph/checkpointers#durability-modes) still say that `"sync"` doesn't wait in JavaScript. Since version 1.4.8 it does, and a test in the lab checks it.)
 
