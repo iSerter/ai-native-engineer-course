@@ -1,0 +1,20 @@
+{
+  "from": "ts/06-hybrid-rag-pgvector-ts/02-reranking-and-context-budgeter",
+  "changed": [
+    "demo/",
+    "package.json",
+    "package-lock.json",
+    "prompts/",
+    "replies/",
+    "seed/",
+    "src/draft.ts",
+    "src/envelope.ts",
+    "src/main.ts",
+    "src/report-models.ts",
+    "src/report.ts",
+    "src/rules.ts",
+    "src/server.ts",
+    "test/"
+  ],
+  "serves": true
+}

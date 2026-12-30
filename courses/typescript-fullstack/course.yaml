@@ -284,11 +284,11 @@ modules:
         duration_target_sec: 180
         status: in_review
       - ref: ts/07-graphs-and-workflows-ts/01-generate-critique-refine-graph
-        title: "Lab: Cyclic Generate-Critique-Refine Workflow (LangGraph.js / Mastra)"
+        title: "Lab: Cyclic Generate-Critique-Refine Workflow (LangGraph.js)"
         track: ts
         kind: lab
         duration_target_sec: 270
-        status: planned
+        status: in_review
       - ref: ts/07-graphs-and-workflows-ts/02-parallel-research-fanout-fanin
         title: "Lab: Parallel Fan-Out/Fan-In with Typed Shared State"
         track: ts

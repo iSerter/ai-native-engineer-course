@@ -1,0 +1,21 @@
+id: ts/07-graphs-and-workflows-ts/01-generate-critique-refine-graph
+title: "Lab: Cyclic Generate-Critique-Refine Workflow (LangGraph.js)"
+track: ts
+kind: lab
+duration_target_sec: 270
+status: in_review
+summary: One model writes a report, another one criticizes it, and after eight rounds they still don't agree. Ask the
+  critic a better question, and let code end the loop.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - agents
+  - langgraph
+  - workflows
+prerequisites:
+  - ts/06-hybrid-rag-pgvector-ts/02-reranking-and-context-budgeter
+  - core/07-stateful-agent-orchestration/02-bounded-cycles-and-fanout-fanin
