@@ -1,5 +1,5 @@
 import { setTimeout } from "node:timers/promises";
-import { Client, InsufficientScopeError, StreamableHTTPClientTransport, UnauthorizedError } from "@modelcontextprotocol/client";
+import { Client, InsufficientScopeError, SdkHttpError, StreamableHTTPClientTransport, UnauthorizedError } from "@modelcontextprotocol/client";
 import * as z from "zod";
 import type { Connections } from "./connections.ts";
 import type { Person } from "./data.ts";
@@ -26,7 +26,12 @@ export function trackerAt(server: URL, connections: Connections, tryMs = 2_000):
     for (let n = 0, renewals = 0; n < TRIES; n++) {
       if (n + renewals > 0) await setTimeout(PAUSE_MS, undefined, { signal });
       const tokens = connections.tokensOf(person);
-      if (!tokens) throw new NotConnected("the tracker is not connected");
+      if (!tokens) {
+        // Without a renewal, this person has never signed in. After one, another request may have the new tokens and not have saved them yet, so look again.
+        if (renewals === 0 || ++renewals > MAX_RENEWALS) throw new NotConnected("the tracker is not connected");
+        n--;
+        continue;
+      }
       const ends = AbortSignal.any([signal, AbortSignal.timeout(tryMs)]);
       const client = new Client({ name: "atlas-workspace", version: "1.0.0" }, { versionNegotiation: { mode: "auto" } });
       let refused = false;
@@ -38,7 +43,7 @@ export function trackerAt(server: URL, connections: Connections, tryMs = 2_000):
         if (!refused) return answer.parse(result.structuredContent); // an answer that we can't read is no answer
       } catch (error) {
         signal.throwIfAborted(); // our own request has ended, so stop
-        if (error instanceof UnauthorizedError || error instanceof InsufficientScopeError) {
+        if (error instanceof UnauthorizedError || error instanceof InsufficientScopeError || (error instanceof SdkHttpError && error.status === 401)) {
           // These tokens don't work, and the tracker did nothing. Another request may be getting new ones at this moment, so look again before we ask the person.
           connections.forget(person, tokens);
           if (++renewals > MAX_RENEWALS) throw new NotConnected("the tracker wants a new sign-in");

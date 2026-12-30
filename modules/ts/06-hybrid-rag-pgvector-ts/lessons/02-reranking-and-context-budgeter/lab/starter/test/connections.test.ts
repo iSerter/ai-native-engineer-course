@@ -95,6 +95,16 @@ test("two requests that need a new token at the same moment both work", async ()
     assert.deepEqual(lists.map((one) => one.length), [2, 2, 2], `round ${round}`);
     assert.equal(await connections.connected(mia), true);
   }
+  // A new token can be refused at once, because it was already old. And somebody else's new one can still be on its way to the database.
+  const slow = await setUp(), listener = slow.tracker.server.listeners("request")[0] as (request: unknown, response: unknown) => void, { tokensOf } = slow.connections;
+  await slow.connections.finish(mia, await click(await slow.connections.start(mia), "mia"));
+  let refusals = 2, looks = 0;
+  slow.tracker.server.removeAllListeners("request").on("request", (request, response) => {
+    if (request.url === "/mcp" && refusals-- > 0) response.writeHead(401, { "www-authenticate": "Bearer" }).end();
+    else listener(request, response);
+  });
+  slow.connections.tokensOf = async (person) => (refusals <= 0 && ++looks <= 2 ? undefined : tokensOf(person));
+  assert.equal((await trackerAt(slow.client.server, slow.connections).list(mia, go())).length, 2);
 });
 
 test("a token that allows too little is removed, so that a new sign-in can begin", async () => {
