@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Part That Nobody Found — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.bad, .bad { color: var(--ane-guardrail-ink); }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-text-primary); border-radius: 30px; font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bx.teal { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.gray { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .r { position: absolute; left: 120px; width: 1680px; display: grid; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { border: 0; font-size: 36px; font-weight: 400; }
+    .r.last { border-bottom: 2px solid var(--ane-border-subtle); }
+    .r .soft { font-weight: 400; }
+    .big { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .msg { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg p { font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: pre; }
+
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 820px; gap: 36px">
+          <p class="eyebrow">TypeScript Full-Stack · Module 6, lab 1</p>
+          <h1 style="font-size: 88px">The Part That Nobody Found</h1>
+        </header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 1010px; top: 270px; width: 700px; height: 150px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 28px; border: 4px solid var(--ane-text-primary); background: #fff; font-size: 48px; font-weight: 700; letter-spacing: -0.03em; font-size: 64px">SH-4471</div><div style="position: absolute; left: 1010px; top: 465px; width: 700px; height: 150px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 28px; border: 4px solid var(--ane-text-primary); background: #fff; font-size: 48px; font-weight: 700; letter-spacing: -0.03em; font-size: 64px; border-style: solid; color: var(--ane-guardrail-ink); border-color: var(--ane-guardrail)">SH 4471</div><div style="position: absolute; left: 1010px; top: 660px; width: 700px; height: 150px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 28px; border: 4px solid var(--ane-text-primary); background: #fff; font-size: 48px; font-weight: 700; letter-spacing: -0.03em; font-size: 64px; color: var(--ane-guardrail-ink); border-color: var(--ane-guardrail)">SH4471</div>
+        </div>
+        <aside class="notes">
+          Three ways to write one part number. Our search finds the first one every time, and the other two never. Ask the room: when you type a part number, an order number or a flight number, do you type the hyphen?
+        </aside>
+      </section>
+
+      <!-- 2. Three -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Three customers need the same shade</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 330px; width: 1100px;font-size: 60px; font-weight: 600">“Do you still have SH-4471?”</p><p class="n step" style="left: 1360px; top: 336px; width: 440px;font-size: 50px; text-align: right; color: var(--ane-deterministic-ink); font-weight: 700">found</p><p class="n " style="left: 120px; top: 510px; width: 1100px;font-size: 60px; font-weight: 600">“Do you still have SH 4471?”</p><p class="n step" style="left: 1360px; top: 516px; width: 440px;font-size: 50px; text-align: right; color: var(--ane-guardrail-ink); font-weight: 700">not found</p><p class="n " style="left: 120px; top: 690px; width: 1100px;font-size: 60px; font-weight: 600">“Do you still have SH4471?”</p><p class="n step" style="left: 1360px; top: 696px; width: 440px;font-size: 50px; text-align: right; color: var(--ane-guardrail-ink); font-weight: 700">not found</p>
+        </div>
+        <aside class="notes">
+          Three customers dropped their lamp. They all need the same glass shade, part SH-4471, and it is in stock. The first one writes the hyphen, and we find the part. The second writes a space. The third writes nothing in between. For them, our search finds nothing useful. There is no error. The customer just buys the shade somewhere else.
+        </aside>
+      </section>
+
+      <!-- 3. Count -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>100 parts, each written in three ways</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 1fr 0.9fr 0.9fr"><span class="">The customer writes</span><span class="">By words</span><span class="">By words and meaning</span></div><div class="r " style="top: 306px; height: 150px; grid-template-columns: 1fr 0.9fr 0.9fr"><span style="font-weight: 700">SH-4471</span><span style="font-weight: 400">100 of 100</span><span style="font-weight: 400">100 of 100</span></div><div class="r " style="top: 456px; height: 150px; grid-template-columns: 1fr 0.9fr 0.9fr"><span style="font-weight: 700">SH 4471</span><span style="color: var(--ane-guardrail-ink); font-weight: 700">0 of 100</span><span style="color: var(--ane-guardrail-ink); font-weight: 700">39 of 100</span></div><div class="r last" style="top: 606px; height: 150px; grid-template-columns: 1fr 0.9fr 0.9fr"><span style="font-weight: 700">SH4471</span><span style="color: var(--ane-guardrail-ink); font-weight: 700">0 of 100</span><span style="color: var(--ane-guardrail-ink); font-weight: 700">15 of 100</span></div>
+        </div>
+        <aside class="notes">
+          So we counted. We asked for a hundred parts, each in the three spellings, and looked if the right part was in the best five. With the hyphen, always. Without it, search by words finds none of them. Not a few less, none. Adding the search by meaning helps a little, because a model has a rough idea of a part number. But thirty-nine of a hundred is not a shop you want to call.
+        </aside>
+      </section>
+
+      <!-- 4. Words -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>PostgreSQL decides what a word is</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 1fr 0.9fr 0.9fr"><span class="">Text</span><span class="">First word</span><span class="">Second word</span></div><div class="r " style="top: 306px; height: 150px; grid-template-columns: 1fr 0.9fr 0.9fr"><span style="font-weight: 700">SH-4471</span><span style="font-family: var(--ane-font-mono); font-weight: 500; font-size: 44px;">sh</span><span style="font-family: var(--ane-font-mono); font-weight: 500; font-size: 44px; color: var(--ane-guardrail-ink)">-4471</span></div><div class="r " style="top: 456px; height: 150px; grid-template-columns: 1fr 0.9fr 0.9fr"><span style="font-weight: 700">SH 4471</span><span style="font-family: var(--ane-font-mono); font-weight: 500; font-size: 44px;">sh</span><span style="font-family: var(--ane-font-mono); font-weight: 500; font-size: 44px; color: var(--ane-guardrail-ink)">4471</span></div><div class="r last" style="top: 606px; height: 150px; grid-template-columns: 1fr 0.9fr 0.9fr"><span style="font-weight: 700">SH4471</span><span style="font-family: var(--ane-font-mono); font-weight: 500; font-size: 44px; color: var(--ane-guardrail-ink)">sh4471</span><span style="font-family: var(--ane-font-mono); font-weight: 500; font-size: 44px;"></span></div>
+        </div>
+        <aside class="notes">
+          A search by words doesn't compare texts. It compares words, and first it has to decide what a word is. Ask PostgreSQL. It takes the hyphen for a minus sign, so the first one is the word S H and the number minus four thousand four hundred seventy-one. The second is S H and the number without a minus. The third is a single word. For us they are one part. PostgreSQL can't know that.
+        </aside>
+      </section>
+
+      <!-- 5. Same -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Both sides go through one function</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M560 405 L720 405 M700 386 L720 405 L700 424" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M560 725 L720 725 M700 706 L720 725 L700 744" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M1130 405 L1290 405 M1270 386 L1290 405 L1270 424" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M1130 725 L1290 725 M1270 706 L1290 725 L1270 744" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><p class="n " style="left: 120px; top: 262px; width: 440px;font-size: 36px">In the document</p><div style="position: absolute; left: 120px; top: 320px; width: 420px; height: 170px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 28px; border: 4px solid var(--ane-text-primary); background: #fff; font-size: 48px; font-weight: 700; letter-spacing: -0.03em; ">SH-4471</div><p class="n " style="left: 120px; top: 582px; width: 440px;font-size: 36px">In the question</p><div style="position: absolute; left: 120px; top: 640px; width: 420px; height: 170px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 28px; border: 4px solid var(--ane-text-primary); background: #fff; font-size: 48px; font-weight: 700; letter-spacing: -0.03em; ">SH 4471</div><div style="position: absolute; left: 740px; top: 320px; width: 370px; height: 490px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">asWords</div><div style="position: absolute; left: 1310px; top: 320px; width: 490px; height: 170px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">SH4471</div><div style="position: absolute; left: 1310px; top: 640px; width: 490px; height: 170px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">SH4471</div>
+        </div>
+        <aside class="notes">
+          So we tell it. We write every part number as one word, and both sides go through the same function: the document when we save it, and the question when we search. Then they meet. If only one side goes through it, not even the spelling with the hyphen is found. The text that people and models read keeps its hyphen. Only the search uses this second form.
+        </aside>
+      </section>
+
+      <!-- 6. Function -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>One small rule about our own parts</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/words.ts</figcaption>
+            <pre data-lang="ts" data-lines="2,5"><code>
+const PART_NUMBER =
+  /\b(SH|BS|SW|CB|RG)[\s\-\u2010-\u2015]{0,3}(\d{4})\b/gi;
+
+export const asWords = (text: string) =&gt;
+  text.replace(PART_NUMBER, "$1$2");
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          Here is the whole function. The shop has five kinds of parts, so there are five prefixes, and then four digits. In between there may be a space, a hyphen, or one of the other dashes that phones like to insert. Why not any two letters? Because then "in 2026" would become one word too. This rule is about our shop. No search engine can bring it along.
+        </aside>
+      </section>
+
+      <!-- 7. Filter -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Filter inside the search, not after it</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 262px; width: 1680px;font-size: 42px">Mia searches for “late parcels”. The managers wrote 200 notes about them.</p><p class="n " style="left: 120px; top: 400px; width: 700px;font-size: 46px; font-weight: 700">Filter after</p><div style="position: absolute; left: 760px; top: 385px; width: 88px; height: 88px; box-sizing: border-box; border-radius: 18px; border: 4px solid var(--ane-guardrail); background: var(--ane-guardrail-soft)"></div><div style="position: absolute; left: 864px; top: 385px; width: 88px; height: 88px; box-sizing: border-box; border-radius: 18px; border: 4px solid var(--ane-guardrail); background: var(--ane-guardrail-soft)"></div><div style="position: absolute; left: 968px; top: 385px; width: 88px; height: 88px; box-sizing: border-box; border-radius: 18px; border: 4px solid var(--ane-guardrail); background: var(--ane-guardrail-soft)"></div><div style="position: absolute; left: 1072px; top: 385px; width: 88px; height: 88px; box-sizing: border-box; border-radius: 18px; border: 4px solid var(--ane-guardrail); background: var(--ane-guardrail-soft)"></div><div style="position: absolute; left: 1176px; top: 385px; width: 88px; height: 88px; box-sizing: border-box; border-radius: 18px; border: 4px solid var(--ane-guardrail); background: var(--ane-guardrail-soft)"></div><div style="position: absolute; left: 1280px; top: 385px; width: 88px; height: 88px; box-sizing: border-box; border-radius: 18px; border: 4px solid var(--ane-guardrail); background: var(--ane-guardrail-soft)"></div><div style="position: absolute; left: 1384px; top: 385px; width: 88px; height: 88px; box-sizing: border-box; border-radius: 18px; border: 4px solid var(--ane-guardrail); background: var(--ane-guardrail-soft)"></div><div style="position: absolute; left: 1488px; top: 385px; width: 88px; height: 88px; box-sizing: border-box; border-radius: 18px; border: 4px solid var(--ane-guardrail); background: var(--ane-guardrail-soft)"></div><div style="position: absolute; left: 1592px; top: 385px; width: 88px; height: 88px; box-sizing: border-box; border-radius: 18px; border: 4px solid var(--ane-guardrail); background: var(--ane-guardrail-soft)"></div><div style="position: absolute; left: 1696px; top: 385px; width: 88px; height: 88px; box-sizing: border-box; border-radius: 18px; border: 4px solid var(--ane-guardrail); background: var(--ane-guardrail-soft)"></div><p class="n step" style="left: 760px; top: 496px; width: 1040px;font-size: 38px; color: var(--ane-guardrail-ink)">Ten places, all for notes that she can’t read. She gets nothing.</p><p class="n " style="left: 120px; top: 660px; width: 700px;font-size: 46px; font-weight: 700">Filter inside</p><div style="position: absolute; left: 760px; top: 645px; width: 180px; height: 88px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 28px; border: 4px solid var(--ane-text-primary); background: #fff; font-size: 48px; font-weight: 700; letter-spacing: -0.03em; font-size: 38px; border-color: var(--ane-context); background: var(--ane-context-soft)">D1</div><div style="position: absolute; left: 960px; top: 645px; width: 180px; height: 88px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 28px; border: 4px solid var(--ane-text-primary); background: #fff; font-size: 48px; font-weight: 700; letter-spacing: -0.03em; font-size: 38px; border-color: var(--ane-context); background: var(--ane-context-soft)">H19</div><p class="n step" style="left: 760px; top: 756px; width: 1040px;font-size: 36px; font-family: var(--ane-font-mono)">WHERE team = 'support'</p>
+        </div>
+        <aside class="notes">
+          Mia may only find documents of her team. The starter takes the best ten of everybody, and then removes what she can't read. That is safe. But now the managers write two hundred notes about late parcels, and all ten places go to them. Mia gets an empty list, although two documents would fit. So the team belongs inside the query, in both searches.
+        </aside>
+      </section>
+
+      <!-- 8. Merge -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>Both searches, one query</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/library.ts, shortened</figcaption>
+            <pre data-lang="sql" data-lines="3"><code>
+WITH by_words AS (…), by_meaning AS (…),
+  merged AS (
+    SELECT id, sum(1.0 / (60 + place)) AS points
+    FROM (SELECT * FROM by_words
+          UNION ALL SELECT * FROM by_meaning) AS lists
+    GROUP BY id)
+SELECT id, team, title, text FROM merged JOIN documents USING (id)
+ORDER BY points DESC, id LIMIT 5
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          The search by meaning looks almost the same, with pgvector. Then we merge the two lists by place, as in the core lesson: one divided by sixty plus the place, from each list. All of it is one query, so the documents never leave the database before the team is checked. And if the service that makes vectors is slow or down, the second list stays empty, and the search by words goes on alone.
+        </aside>
+      </section>
+
+      <!-- 9. After -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Now every spelling is found</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 1fr 0.9fr 0.9fr"><span class="">The customer writes</span><span class="">By words</span><span class="">By words and meaning</span></div><div class="r " style="top: 306px; height: 130px; grid-template-columns: 1fr 0.9fr 0.9fr"><span style="font-weight: 700">SH-4471</span><span style="font-weight: 400">100 of 100</span><span style="font-weight: 400">100 of 100</span></div><div class="r " style="top: 436px; height: 130px; grid-template-columns: 1fr 0.9fr 0.9fr"><span style="font-weight: 700">SH 4471</span><span style="color: var(--ane-deterministic-ink); font-weight: 700">100 of 100</span><span style="color: var(--ane-deterministic-ink); font-weight: 700">100 of 100</span></div><div class="r " style="top: 566px; height: 130px; grid-template-columns: 1fr 0.9fr 0.9fr"><span style="font-weight: 700">SH4471</span><span style="color: var(--ane-deterministic-ink); font-weight: 700">100 of 100</span><span style="color: var(--ane-deterministic-ink); font-weight: 700">100 of 100</span></div><div class="r last" style="top: 696px; height: 130px; grid-template-columns: 1fr 0.9fr 0.9fr"><span style="font-weight: 700">In their own words</span><span style="font-weight: 400">13 of 23</span><span style="font-weight: 700">17 of 23</span></div>
+        </div>
+        <aside class="notes">
+          We count again, and every spelling is found, every time. The last row is why we keep both searches. "How long until it gets here" shares no word with the page about delivery times. The search by meaning finds it. Seventeen of twenty-three is better than thirteen, but six customers still don't get their page. That is the next lab.
+        </aside>
+      </section>
+
+      <!-- 10. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 72px; letter-spacing: -0.045em">Decide what counts as a word, and write it the same way in the text and in the question.</h2>
+          <p class="lead">Now open lab/starter and run npm run measure</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then open the starter and run the measurement first. You write the function for part numbers, the team filter inside the search, and the second search with the merge. PostgreSQL runs inside Node, so you need no Docker, no key and no model.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+id: ts/06-hybrid-rag-pgvector-ts
+track: ts
+title: Search in PostgreSQL
+summary: Give Atlas Workspace a library in PostgreSQL. Search it by words and by meaning, and put only the best texts that
+  fit into the prompt.
+status: in_review
+learning_objectives:
+  - Search by words with BM25 and by meaning with pgvector in one PostgreSQL query.
+  - Keep other teams' documents out of the search itself, not only out of its result.
+  - Sort the found texts once more, and fill the prompt up to a fixed number of tokens.
+lessons:
+  - 01-hybrid-search-pgvector-drizzle

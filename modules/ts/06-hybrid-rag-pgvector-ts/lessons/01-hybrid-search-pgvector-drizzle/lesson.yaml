@@ -1,0 +1,21 @@
+id: ts/06-hybrid-rag-pgvector-ts/01-hybrid-search-pgvector-drizzle
+title: "Lab: Hybrid BM25 + pgvector Search with Drizzle"
+track: ts
+kind: lab
+duration_target_sec: 300
+status: in_review
+summary: The shop has part SH-4471, but a customer who writes SH 4471 doesn't find it. Search by words and by meaning in
+  one PostgreSQL query, and write part numbers the same way on both sides.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - rag
+  - postgresql
+  - search
+prerequisites:
+  - ts/05-stateless-mcp-server-ts/02-connecting-mcp-client-with-oauth
+  - core/06-context-engineering-rag/02-hybrid-retrieval-bm25-and-vectors

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" role="img" aria-label="Both sides go through the same function">
+<rect width="1200" height="330" rx="24" fill="#fff"/>
+<text x="20" y="36" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">In the document</text>
+<rect x="20" y="50" width="290" height="84" rx="20" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="3"/>
+<text x="165" y="102" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">SH-4471</text>
+<text x="20" y="206" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">In the question</text>
+<rect x="20" y="220" width="290" height="84" rx="20" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="3"/>
+<text x="165" y="272" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">SH 4471</text>
+<path d="M326 92L438 92M428.1 100.4L438 92L428.1 83.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M326 262L438 262M428.1 270.4L438 262L428.1 253.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="450" y="40" width="250" height="274" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="575" y="186" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="32" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">asWords</text>
+<path d="M716 92L828 92M818.1 100.4L828 92L818.1 83.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M716 262L828 262M818.1 270.4L828 262L818.1 253.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="840" y="50" width="230" height="84" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="955" y="102" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">SH4471</text>
+<rect x="840" y="220" width="230" height="84" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="955" y="272" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">SH4471</text>
+<text x="955" y="187" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">the same word</text>
+</svg>

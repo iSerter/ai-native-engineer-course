@@ -250,7 +250,7 @@ modules:
         track: ts
         kind: lab
         duration_target_sec: 300
-        status: planned
+        status: in_review
       - ref: ts/06-hybrid-rag-pgvector-ts/02-reranking-and-context-budgeter
         title: "Lab: Reranking & Token-Budgeted Context Assembly"
         track: ts

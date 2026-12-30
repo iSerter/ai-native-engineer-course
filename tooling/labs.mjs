@@ -22,7 +22,7 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const args = process.argv.slice(2);
 const filesOnly = args.includes("--files");
 const filter = args.find((arg) => !arg.startsWith("--")) ?? "";
-const SKIP = new Set(["node_modules", ".DS_Store", ".env"]);
+const SKIP = new Set(["node_modules", ".DS_Store", ".env", "atlas-data"]);
 const DATABASE = /\.db(-wal|-shm|-journal)?$/; // a lab that ran leaves its database behind
 const AT_ONCE = 3;
 

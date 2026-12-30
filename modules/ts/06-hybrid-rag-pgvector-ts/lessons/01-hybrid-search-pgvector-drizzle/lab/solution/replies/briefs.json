@@ -1,0 +1,145 @@
+{
+  "model": "claude-haiku-5-5",
+  "recorded": "2026-12-30",
+  "replies": [
+    {
+      "question": "What do our customers say about delivery?",
+      "documents": [
+        "D1",
+        "D2",
+        "H21",
+        "H16",
+        "H20",
+        "H18",
+        "H15",
+        "H19",
+        "H17",
+        "CB-2431"
+      ],
+      "reply": {
+        "points": [
+          {
+            "claim": "Late parcels are the main delivery complaint, mostly from floor lamp buyers.",
+            "document": "D1",
+            "quote": "41 of 180 messages in November were about late parcels."
+          },
+          {
+            "claim": "Some customers would reorder if the delivery date had been right.",
+            "document": "D2",
+            "quote": "Three customers said that they would order again if the delivery date had been right."
+          },
+          {
+            "claim": "One customer asked for deliveries on Saturdays.",
+            "document": "D2",
+            "quote": "One asked for a delivery on Saturdays."
+          }
+        ],
+        "missing": [
+          "How many customers overall mention delivery, since the November figure covers only messages and week 47 covers only three calls.",
+          "Whether the late-parcel complaints are about the same delivery problem as the missed-date feedback.",
+          "Satisfaction levels for delivery beyond these complaints."
+        ]
+      }
+    },
+    {
+      "question": "What do late parcels cost us, and what are we doing about it?",
+      "documents": [
+        "H19",
+        "D1",
+        "H16",
+        "H21",
+        "H15",
+        "H1",
+        "H17",
+        "H10",
+        "H20",
+        "D2"
+      ],
+      "reply": {
+        "points": [
+          {
+            "claim": "Late parcels drove 41 of 180 November customer messages, about 23%.",
+            "document": "D1",
+            "quote": "41 of 180 messages in November were about late parcels"
+          },
+          {
+            "claim": "Customers say late or wrong delivery dates may cost repeat orders.",
+            "document": "D2",
+            "quote": "Three customers said that they would order again if the delivery date had been right."
+          },
+          {
+            "claim": "Current response: customers check tracking, then contact us after three days.",
+            "document": "H19",
+            "quote": "If nothing has moved for three days, contact us and we'll ask the delivery company."
+          }
+        ],
+        "missing": [
+          "The documents give no dollar cost for late parcels, such as refunds, replacements or lost sales.",
+          "No document describes a plan to reduce late deliveries. The only action listed is the customer-facing process for checking and escalating late parcels.",
+          "The one Saturday delivery request in the call notes has no recorded response or decision."
+        ]
+      }
+    },
+    {
+      "question": "Why do customers send lamps back?",
+      "documents": [
+        "D3",
+        "H18",
+        "H23",
+        "D1",
+        "H17",
+        "H7",
+        "CB-6292",
+        "D2",
+        "CB-1716",
+        "H11"
+      ],
+      "reply": {
+        "points": [
+          {
+            "claim": "In November, cracked shades were the most common reason for lamp returns.",
+            "document": "D3",
+            "quote": "9 had a cracked shade"
+          },
+          {
+            "claim": "Being too tall was the second most common reason for returns.",
+            "document": "D3",
+            "quote": "7 were too tall"
+          },
+          {
+            "claim": "Receiving the wrong item was the third reason for returns.",
+            "document": "D3",
+            "quote": "6 were the wrong item"
+          }
+        ],
+        "missing": [
+          "The documents give reasons for only one month (November), so it is unclear whether these reasons hold in other months.",
+          "The documents do not say whether the 22 returns are a high or low share of total lamp orders."
+        ]
+      }
+    },
+    {
+      "question": "What is our refund policy for students?",
+      "documents": [
+        "H15",
+        "H16",
+        "H21",
+        "H17",
+        "H3",
+        "H20",
+        "D3",
+        "D2",
+        "H19",
+        "H18"
+      ],
+      "reply": {
+        "points": [],
+        "missing": [
+          "No document mentions students or any student-specific refund policy.",
+          "The general refund rules (H15, H16, H17) do not mention students or any exception for them, so they cannot be presented as the student policy.",
+          "Please check with the team or the full policy documents for any student discount, eligibility, or refund terms."
+        ]
+      }
+    }
+  ]
+}
