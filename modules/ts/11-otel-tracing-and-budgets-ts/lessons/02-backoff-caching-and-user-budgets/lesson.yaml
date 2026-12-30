@@ -1,0 +1,21 @@
+id: ts/11-otel-tracing-and-budgets-ts/02-backoff-caching-and-user-budgets
+title: "Lab: 429 Backoff, Fallback Providers & Per-User Token Caps"
+track: ts
+kind: lab
+duration_target_sec: 240
+status: in_review
+summary: When 40 people ask at the same moment, 30 get an error, and a report counts like one brief although it uses as
+  many tokens as six. Wait after a 429, give each person tokens for a day, and keep answers that are still right.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - rate-limits
+  - token-budgets
+  - caching
+prerequisites:
+  - core/11-observability-cost-control/03-rate-limits-caching-and-token-caps
+  - ts/11-otel-tracing-and-budgets-ts/01-otel-instrumentation-and-langfuse

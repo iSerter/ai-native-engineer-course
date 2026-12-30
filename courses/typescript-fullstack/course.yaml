@@ -408,8 +408,8 @@ modules:
     slug: observability-tracing-cost-control
     title: "Observability, Tracing & Cost Control"
     core_skill_layer: "Ops, telemetry & FinOps"
-    summary: "Instrument once with OpenTelemetry GenAI conventions, trace multi-turn agent bugs, and enforce 429 backoff, semantic caching, and token caps."
-    deliverable: "OpenTelemetry-instrumented Atlas Workspace with token budgets, semantic caching, and self-hosted Docker telemetry option."
+    summary: "Instrument once with OpenTelemetry GenAI conventions, trace multi-turn agent bugs, and enforce 429 backoff, a safe answer cache, and token caps."
+    deliverable: "OpenTelemetry-instrumented Atlas Workspace with token budgets, a cache for repeated questions, and self-hosted Docker telemetry option."
     lessons:
       - ref: core/11-observability-cost-control/01-opentelemetry-genai-conventions
         title: "Vendor-Neutral Tracing with OpenTelemetry GenAI"
@@ -440,7 +440,7 @@ modules:
         track: ts
         kind: lab
         duration_target_sec: 240
-        status: planned
+        status: in_review
 
   - number: 12
     slug: security-guardrails-production-deployment

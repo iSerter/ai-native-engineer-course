@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 230" role="img" aria-label="Reserve 20,000 tokens, write the report, then count the real 12,683 tokens.">
+<rect width="1200" height="230" rx="24" fill="#fff"/>
+<rect x="30" y="50" width="320" height="130" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="190" y="105" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="27" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">Reserve 20,000</text>
+<text x="190" y="145" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">or refuse the report</text>
+<path d="M362 115L428 115M418.1 123.4L428 115L418.1 106.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="440" y="50" width="320" height="130" rx="12" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="600" y="105" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="27" font-weight="700" fill="#6D3FD1" text-anchor="middle" xml:space="preserve">Write the report</text>
+<text x="600" y="145" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">seven model calls</text>
+<path d="M772 115L838 115M828.1 123.4L838 115L828.1 106.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="850" y="50" width="320" height="130" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="1010" y="105" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="27" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">Count 12,683</text>
+<text x="1010" y="145" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">and give back 7,317</text>
+</svg>

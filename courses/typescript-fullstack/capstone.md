@@ -28,5 +28,5 @@
 | **08** | Postgres checkpointing, async background worker queue, and HITL pause/resume before outbound email/write actions |
 | **09** | Streaming React UI rendering live tool progress, partial structured objects, inline citations, undo/edit, and approval diffs |
 | **10** | Golden dataset + deterministic & LLM-judge eval suite wired into GitHub Actions PR checks |
-| **11** | OpenTelemetry GenAI tracing, per-user token budgets, semantic cache, and jittered `429` exponential backoff |
+| **11** | OpenTelemetry GenAI tracing, per-user token budgets, a cache for repeated questions, and jittered `429` backoff |
 | **12** | Prompt/indirect injection barriers, code-enforced tool RBAC, PII log redaction, and zero-downtime deployment |
