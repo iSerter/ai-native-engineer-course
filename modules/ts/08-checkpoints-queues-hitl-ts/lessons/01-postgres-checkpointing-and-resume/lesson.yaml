@@ -1,0 +1,21 @@
+id: ts/08-checkpoints-queues-hitl-ts/01-postgres-checkpointing-and-resume
+title: "Lab: Postgres Checkpointing & Mid-Run Crash Recovery"
+track: ts
+kind: lab
+duration_target_sec: 270
+status: in_review
+summary: A deployment kills the process in the middle of a report. Save every step in PostgreSQL, so that the next start
+  finishes the report and asks no model twice for a step that was saved.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - agents
+  - langgraph
+  - durability
+prerequisites:
+  - ts/07-graphs-and-workflows-ts/02-parallel-research-fanout-fanin
+  - core/08-durable-execution-hitl/01-checkpointing-and-crash-recovery

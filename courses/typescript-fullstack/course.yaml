@@ -326,7 +326,7 @@ modules:
         track: ts
         kind: lab
         duration_target_sec: 270
-        status: planned
+        status: in_review
       - ref: ts/08-checkpoints-queues-hitl-ts/02-approval-interrupts-and-job-queue
         title: "Lab: Approval Interrupts & Async Worker Queue"
         track: ts

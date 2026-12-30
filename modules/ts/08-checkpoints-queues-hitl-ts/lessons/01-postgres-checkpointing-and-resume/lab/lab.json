@@ -1,0 +1,17 @@
+{
+  "from": "ts/07-graphs-and-workflows-ts/02-parallel-research-fanout-fanin",
+  "changed": [
+    "demo/",
+    "drizzle/",
+    "package-lock.json",
+    "package.json",
+    "src/db/",
+    "src/envelope.ts",
+    "src/main.ts",
+    "src/report.ts",
+    "src/reports.ts",
+    "src/server.ts",
+    "test/"
+  ],
+  "serves": true
+}

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Report That Died Halfway — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.bad, .bad { color: var(--ane-guardrail-ink); }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-text-primary); border-radius: 30px; font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bx.teal { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.gray { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .r { position: absolute; left: 120px; width: 1680px; display: grid; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { border: 0; font-size: 36px; font-weight: 400; }
+    .r.last { border-bottom: 2px solid var(--ane-border-subtle); }
+    .r .soft { font-weight: 400; }
+    .big { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .msg { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg p { font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: pre; }
+
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 820px; gap: 36px">
+          <p class="eyebrow">TypeScript Full-Stack · Module 8, lab 1</p>
+          <h1 style="font-size: 76px">The Report That Died Halfway</h1>
+        </header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 1000px; top: 250px; width: 700px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-guardrail); background: var(--ane-guardrail-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-guardrail-ink)">Process 1<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">killed after 5 of 6 replies</span></div><div style="position: absolute; left: 1000px; top: 560px; width: 700px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Process 2<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">knows nothing about it</span></div>
+        </div>
+        <aside class="notes">
+          A process is writing a report, and it is almost done. Then we deploy, and it is killed. A second later, a new process starts. What does the new one know about the report? In our app, nothing. Let's change that.
+        </aside>
+      </section>
+
+      <!-- 2. Lost -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>We deploy, and the report is gone</h2></header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 120px; top: 300px; width: 220px; height: 150px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Plan</div><div style="position: absolute; left: 370px; top: 300px; width: 220px; height: 150px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Part 1</div><div style="position: absolute; left: 620px; top: 300px; width: 220px; height: 150px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Part 2</div><div style="position: absolute; left: 870px; top: 300px; width: 220px; height: 150px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Part 3</div><div style="position: absolute; left: 1120px; top: 300px; width: 220px; height: 150px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Write</div><div style="position: absolute; left: 1370px; top: 300px; width: 220px; height: 150px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-guardrail); background: var(--ane-guardrail-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-guardrail-ink)">Critic</div><p class="n " style="left: 120px; top: 540px; width: 1680px;font-size: 46px">Mia asks again, and everything starts from zero.</p><p class="n step" style="left: 120px; top: 680px; width: 1680px;font-size: 64px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-guardrail-ink)">12 model calls for a report that needs 6</p>
+        </div>
+        <aside class="notes">
+          Mia asks for the review of November. That is six model calls: a plan, three parts, a draft and the critic. After the fifth reply, while the critic is reading, we deploy a new version, and the process ends. Everything it knew is gone. Mia sees a connection error and asks again. We counted: twelve calls for one report that needs six. And if nobody asks again, there isn't even a trace of it.
+        </aside>
+      </section>
+
+      <!-- 3. Three things -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Keep three things in the database</h2></header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 120px; top: 300px; width: 520px; height: 230px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">The job</div><p class="n " style="left: 120px; top: 570px; width: 520px;font-size: 40px; text-align: center">before the first model call</p><div style="position: absolute; left: 700px; top: 300px; width: 520px; height: 230px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">The steps</div><p class="n " style="left: 700px; top: 570px; width: 520px;font-size: 40px; text-align: center">after each one is done</p><div style="position: absolute; left: 1280px; top: 300px; width: 520px; height: 230px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">The result</div><p class="n " style="left: 1280px; top: 570px; width: 520px;font-size: 40px; text-align: center">then the steps can go</p><p class="n step" style="left: 120px; top: 790px; width: 1680px;font-size: 46px; font-weight: 600">A job without a result is work for the next process.</p>
+        </div>
+        <aside class="notes">
+          A process can die at any moment. So we keep three things in the database, and not in memory. First the job: Mia has asked for a report. We save this before the first model call. Then every step, as soon as it is done. LangGraph calls this a checkpoint. And at the end the result. When the result is there, nobody needs the steps any more. So the next process has an easy question: which jobs have no result?
+        </aside>
+      </section>
+
+      <!-- 4. Two lives -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>The second process goes on</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M450 380 L450 470 M469 450 L450 470 L431 450" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M730 380 L730 470 M749 450 L730 470 L711 450" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M1010 380 L1010 470 M1029 450 L1010 470 L991 450" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M1150 545 L1250 690 M1254 662 L1250 690 L1223 684" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M1347 760 L1402 760 M1382 741 L1402 760 L1382 779" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M1577 760 L1632 760 M1612 741 L1632 760 L1612 779" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><p class="n " style="left: 120px; top: 300px; width: 220px;font-size: 36px; font-weight: 700">Process 1</p><div style="position: absolute; left: 340px; top: 250px; width: 240px; height: 120px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Plan</div><div style="position: absolute; left: 620px; top: 250px; width: 240px; height: 120px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Part 1</div><div style="position: absolute; left: 900px; top: 250px; width: 240px; height: 120px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Part 2</div><div style="position: absolute; left: 1180px; top: 250px; width: 240px; height: 120px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-guardrail); background: var(--ane-guardrail-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-guardrail-ink)">Part 3</div><p class="n " style="left: 1470px; top: 288px; width: 300px;font-size: 40px; font-weight: 700; color: var(--ane-guardrail-ink)">killed</p><p class="n " style="left: 120px; top: 525px; width: 220px;font-size: 36px; font-weight: 700">PostgreSQL</p><div style="position: absolute; left: 340px; top: 480px; width: 800px; height: 130px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">plan, part 1, part 2</div><p class="n " style="left: 120px; top: 740px; width: 220px;font-size: 36px; font-weight: 700">Process 2</p><div style="position: absolute; left: 1180px; top: 700px; width: 160px; height: 120px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Part 3</div><div style="position: absolute; left: 1410px; top: 700px; width: 160px; height: 120px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Write</div><div style="position: absolute; left: 1640px; top: 700px; width: 160px; height: 120px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Critic</div>
+        </div>
+        <aside class="notes">
+          Here are two lives of the app. The first process has the plan and two parts, and each of them is saved. Then it is killed while the third part is running. The second process finds a job without a result. It reads the saved steps, and looks up only the third part. Then it writes the report as if nothing had happened.
+        </aside>
+      </section>
+
+      <!-- 5. Resume -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>Ask what was saved, then go on</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/report.ts, shortened</figcaption>
+            <pre data-lang="ts" data-lines="1,4,6-7"><code>
+graph.compile({ checkpointer: steps });    // PostgresSaver
+
+const saved = await graph.getState(thread);   // thread_id: the report
+let state = { …, ...saved.values };
+
+const input = saved.next.length &gt; 0 ? null : { request };
+const done = saved.next.length === 0 &amp;&amp; "request" in saved.values;
+if (!done) for await (const now of await graph.stream(input,
+  { ...thread, durability: "sync", streamMode: "values" })) state = now;
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          We give compile a checkpointer, and from now on, LangGraph saves the state after each step. The thread ID is the ID of the report. Then we ask what was saved, and begin with these values. There are three cases. If a step comes next, we send null, and that means go on. If nothing was saved, the process died very early, so we begin with the request. And if all steps are done, only the result is missing. Then we ask no model at all.
+        </aside>
+      </section>
+
+      <!-- 6. Starts -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>Count the starts</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/report.ts, shortened</figcaption>
+            <pre data-lang="ts" data-lines="3,6"><code>
+// at every start of the app, with the reports that have no result
+for (const row of left) {
+  if (row.starts &lt; MAX_STARTS) {
+    await runReport(deps, envelope, person, row);
+  } else {
+    await deps.reports.finish(row.id, { status: "failed" });
+    await deps.reports.steps.deleteThread(row.id);
+  }
+}
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          A checkpoint doesn't start by itself. So at every start, the app goes through the reports without a result. But look at the number of starts. Suppose one report needs so much memory that it kills the process. The next start continues it, and dies too. Without a limit, one report keeps the whole app down. After three starts we give up, we say so, and we delete the steps.
+        </aside>
+      </section>
+
+      <!-- 7. Order -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>First the result, then delete</h2></header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 120px; top: 290px; width: 800px; height: 170px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Save the result</div><div style="position: absolute; left: 1000px; top: 290px; width: 800px; height: 170px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Delete the steps</div><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M930 375 L990 375 M970 356 L990 375 L970 394" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><p class="n " style="left: 120px; top: 530px; width: 1680px;font-size: 42px">A crash in between leaves some old steps for the next start to delete. The other way round, all work is lost.</p><p class="n step" style="left: 120px; top: 700px; width: 1680px;font-size: 46px; font-weight: 600; color: var(--ane-guardrail-ink)">The steps hold the text of every document that was used.</p>
+        </div>
+        <aside class="notes">
+          When the report is finished, the order matters. First save the result, then delete the steps. If the process dies in between, some old steps are left, and the next start deletes them. The other way round, we would lose the steps and the result. And please do delete them. The steps hold the text of every document that the report has used. That is a second copy of private data, in a table that nobody thinks about.
+        </aside>
+      </section>
+
+      <!-- 8. Count -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Kill it at five places</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 1fr 1fr 1fr"><span class="">Killed after</span><span class="">Calls, nothing saved</span><span class="">Calls, steps saved</span></div><div class="r " style="top: 306px; height: 96px; grid-template-columns: 1fr 1fr 1fr"><span style="font-weight: 700">1 of 6 replies</span><span style="font-weight: 400">10</span><span style="color: var(--ane-deterministic-ink); font-weight: 700">9</span></div><div class="r " style="top: 402px; height: 96px; grid-template-columns: 1fr 1fr 1fr"><span style="font-weight: 700">2 of 6 replies</span><span style="font-weight: 400">10</span><span style="color: var(--ane-deterministic-ink); font-weight: 700">8</span></div><div class="r " style="top: 498px; height: 96px; grid-template-columns: 1fr 1fr 1fr"><span style="font-weight: 700">3 of 6 replies</span><span style="font-weight: 400">10</span><span style="color: var(--ane-deterministic-ink); font-weight: 700">7</span></div><div class="r " style="top: 594px; height: 96px; grid-template-columns: 1fr 1fr 1fr"><span style="font-weight: 700">4 of 6 replies</span><span style="font-weight: 400">11</span><span style="color: var(--ane-deterministic-ink); font-weight: 700">7</span></div><div class="r last" style="top: 690px; height: 96px; grid-template-columns: 1fr 1fr 1fr"><span style="font-weight: 700">5 of 6 replies</span><span style="color: var(--ane-guardrail-ink); font-weight: 700">12</span><span style="color: var(--ane-deterministic-ink); font-weight: 700">7</span></div><p class="n step" style="left: 120px; top: 850px; width: 1680px;font-size: 42px; font-weight: 600">Calls that were running when it died are paid twice.</p>
+        </div>
+        <aside class="notes">
+          We did this with a real process and a real kill, at five places. Without saved steps, the report is lost, and Mia has to ask again. That is ten to twelve calls. With saved steps, the report is finished without Mia, with seven to nine calls. Why not six? The calls that were running when the process died have to be made again. After the first reply, all three parts were on their way.
+        </aside>
+      </section>
+
+      <!-- 9. Limit -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>A step can run twice</h2></header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 120px; top: 290px; width: 800px; height: 210px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">A model call<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">twice costs a little money</span></div><div style="position: absolute; left: 1000px; top: 290px; width: 800px; height: 210px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-guardrail); background: var(--ane-guardrail-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-guardrail-ink)">A mail or a payment<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">twice is a real problem</span></div><p class="n " style="left: 120px; top: 590px; width: 1680px;font-size: 44px">The process can die after the work is done, and before that is saved.</p><p class="n step" style="left: 120px; top: 720px; width: 1680px;font-size: 46px; font-weight: 600">Give every outside action a key.</p>
+        </div>
+        <aside class="notes">
+          One warning. The process can die after a step has done its work, and before that is saved. Then the next process runs the step again, and no setting can change that. For a model call, this costs a little money. For a mail or a payment, it is a real problem. Those need a key, as we saw in the core lesson, so that doing them twice changes nothing.
+        </aside>
+      </section>
+
+      <!-- 10. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 64px; letter-spacing: -0.045em">Save the job before you start it and every step after it's done, and let the next process finish what the last one began.</h2>
+          <p class="lead">Now open lab/starter and kill a report</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then open the starter, and begin with npm run kill. It kills a real process in the middle of a report, and counts the model calls. Then you save every step, let the next start continue, and clean up at the end. All replies are saved, so you need no model and no key.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

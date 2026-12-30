@@ -1,0 +1,12 @@
+id: ts/08-checkpoints-queues-hitl-ts
+track: ts
+title: Checkpoints, Queues and Approvals
+summary: Atlas Workspace writes long reports. Let them survive a crash, move them to the background, and ask a person
+  before anything leaves the app.
+status: drafting
+learning_objectives:
+  - Continue a workflow after a crash without paying for the finished steps again.
+  - Decide what has to be saved, in which order, and when to delete it.
+  - Give up on a job that kills the process every time.
+lessons:
+  - 01-postgres-checkpointing-and-resume
