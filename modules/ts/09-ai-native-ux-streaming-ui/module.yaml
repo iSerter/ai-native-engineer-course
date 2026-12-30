@@ -9,6 +9,8 @@ learning_objectives:
   - Give every state of an AI job its own words and its own next step.
   - Show the steps and the checked parts of a reply while the model still writes.
   - Notice a stream that breaks off, and say so.
+  - Let people check a sentence at its source, change it, and take the change back.
 lessons:
   - 01-beyond-the-chat-box
   - 02-streaming-tokens-and-partial-objects
+  - 03-inline-citations-and-uncertainty-ux

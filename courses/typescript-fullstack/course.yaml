@@ -358,7 +358,7 @@ modules:
         track: ts
         kind: lab
         duration_target_sec: 240
-        status: planned
+        status: in_review
       - ref: ts/09-ai-native-ux-streaming-ui/04-generative-ui-approval-cards
         title: "Lab: Generative UI for Interactive HITL Approval Diffs"
         track: ts

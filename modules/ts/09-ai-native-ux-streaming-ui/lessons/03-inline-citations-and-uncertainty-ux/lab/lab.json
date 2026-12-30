@@ -1,0 +1,19 @@
+{
+  "from": "ts/09-ai-native-ux-streaming-ui/02-streaming-tokens-and-partial-objects",
+  "changed": [
+    "demo/",
+    "drizzle/",
+    "package.json",
+    "replies/",
+    "src/brief.ts",
+    "src/briefs.ts",
+    "src/db/schema.ts",
+    "src/main.ts",
+    "src/proof.ts",
+    "src/reports.ts",
+    "src/server.ts",
+    "test/",
+    "web/"
+  ],
+  "serves": true
+}

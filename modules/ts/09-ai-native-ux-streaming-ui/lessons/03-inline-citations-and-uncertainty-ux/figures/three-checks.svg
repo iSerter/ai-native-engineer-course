@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-label="Code checks the quote and the numbers, and a person checks the meaning">
+<rect width="1200" height="480" rx="24" fill="#fff"/>
+<text x="20" y="40" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">The model writes</text>
+<rect x="20" y="60" width="420" height="120" rx="20" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="45" y="105" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#6D3FD1" text-anchor="start" xml:space="preserve">The sentence</text>
+<text x="45" y="145" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Late parcels: about 22%</text>
+<rect x="20" y="330" width="420" height="120" rx="20" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="45" y="375" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#6D3FD1" text-anchor="start" xml:space="preserve">Its quote</text>
+<text x="45" y="415" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">41 of 180 messages</text>
+<path d="M230 235L230 188M238.4 197.9L230 188L221.6 197.9" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M230 275L230 322M221.6 312.1L230 322L238.4 312.1" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="250" y="263" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Mia: is it the same?</text>
+<path d="M448 120L752 120M742.1 128.4L752 120L742.1 111.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="600" y="100" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#C02A3C" text-anchor="middle" xml:space="preserve">code: no 22 here</text>
+<path d="M448 390L752 390M742.1 398.4L752 390L742.1 381.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="600" y="370" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">code: it's there</text>
+<text x="760" y="40" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">The document D1</text>
+<rect x="760" y="60" width="420" height="390" rx="20" fill="#fff" stroke="#1D1D1F" stroke-width="3"/>
+<text x="790" y="125" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Customer messages, November</text>
+<rect x="784" y="190" width="260" height="44" rx="6" fill="#EEF8FD" stroke="#EEF8FD" stroke-width="3"/>
+<text x="790" y="220" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">41 of 180 messages</text>
+<text x="790" y="262" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">in November were about</text>
+<text x="790" y="304" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">late parcels. Most of them</text>
+<text x="790" y="346" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">came from …</text>
+</svg>

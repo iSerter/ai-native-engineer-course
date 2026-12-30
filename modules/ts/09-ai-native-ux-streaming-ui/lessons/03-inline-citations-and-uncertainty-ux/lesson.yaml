@@ -1,0 +1,21 @@
+id: ts/09-ai-native-ux-streaming-ui/03-inline-citations-and-uncertainty-ux
+title: "Lab: Inline Citations, Failure States & One-Click Undo/Edit"
+track: ts
+kind: lab
+duration_target_sec: 240
+status: in_review
+summary: A label such as [D1] doesn't show that a sentence is right. Open the document at the quote, point at numbers that
+  aren't in it, and let people change a sentence and take the change back.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - react
+  - citations
+  - ux
+prerequisites:
+  - ts/09-ai-native-ux-streaming-ui/02-streaming-tokens-and-partial-objects
+  - ts/01-hybrid-architecture-lab/01-refactoring-chat-spec-to-hybrid-ts

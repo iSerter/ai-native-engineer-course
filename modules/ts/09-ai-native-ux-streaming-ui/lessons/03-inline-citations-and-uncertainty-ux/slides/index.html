@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Check It, Change It — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.bad, .bad { color: var(--ane-guardrail-ink); }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-text-primary); border-radius: 30px; font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bx.teal { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.gray { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .r { position: absolute; left: 120px; width: 1680px; display: grid; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { border: 0; font-size: 36px; font-weight: 400; }
+    .r.last { border-bottom: 2px solid var(--ane-border-subtle); }
+    .r .soft { font-weight: 400; }
+    .big { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .msg { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg p { font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: pre; }
+
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 820px; gap: 36px">
+          <p class="eyebrow">TypeScript Full-Stack · Module 9, lab 3</p>
+          <h1 style="font-size: 76px">Check It, Change It</h1>
+        </header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 1000px; top: 250px; width: 740px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">about 22% …<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">Atlas wrote it</span></div><div style="position: absolute; left: 1000px; top: 560px; width: 740px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">41 of 180 …<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">the document says it</span></div>
+        </div>
+        <aside class="notes">
+          Atlas has written a brief, and behind each sentence is the name of a document. That looks like proof. But one of these sentences has a number that is in no document. In this lab, Mia can open each source with one click, change a sentence, and take the change back.
+        </aside>
+      </section>
+
+      <!-- 2. Label -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Is this sentence right?</h2></header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 120px; top: 240px; width: 1680px; height: 130px; box-sizing: border-box; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); border-radius: 28px; padding: 32px 40px; font-size: 42px; line-height: 1.4; letter-spacing: -0.02em">Late parcels were a major complaint in November, about 22% of messages <span style="border: 3px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); color: var(--ane-deterministic-ink); border-radius: 12px; padding: 0 14px; font-size: .8em; font-weight: 700; white-space: nowrap">[D1]</span>.</div><div class="step"><p class="n " style="left: 120px; top: 470px; width: 1680px;font-size: 36px; letter-spacing: -0.02em; ">What D1 says</p><div style="position: absolute; left: 120px; top: 530px; width: 1680px; height: 130px; box-sizing: border-box; border: 5px solid var(--ane-text-primary); background: #fff; border-radius: 28px; padding: 32px 40px; font-size: 42px; line-height: 1.4; letter-spacing: -0.02em"><span style="background: var(--ane-deterministic-soft); box-shadow: inset 0 -5px 0 var(--ane-deterministic)">41 of 180 messages</span> in November were about late parcels.</div></div><div class="step"><p class="n " style="left: 120px; top: 750px; width: 1680px;font-size: 46px; letter-spacing: -0.02em; font-weight: 700">41 / 180 = 22.8%. So 23% is closer, and neither is in the document.</p></div>
+        </div>
+        <aside class="notes">
+          Atlas has written a brief for Mia, and this is the first sentence. Is it right? D one looks like proof, but it is only a label. Mia has to find the document and look for the right place. The document says forty-one of one hundred and eighty messages. That is twenty-two point eight percent, so twenty-three is closer. And neither number is in the document. The model must have calculated it.
+        </aside>
+      </section>
+
+      <!-- 3. Three checks -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>A real quote is only the first check</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 2.6fr .8fr .6fr"><span class="">The question</span><span class="">Who can answer</span><span class="">Here</span></div><div class="r " style="top: 306px; height: 140px; grid-template-columns: 2.6fr .8fr .6fr"><span style="font-weight: 700">Are the words of the quote in the document?</span><span style="color: var(--ane-deterministic-ink); font-weight: 700">code</span><span style="color: var(--ane-deterministic-ink); font-weight: 700">yes</span></div><div class="r " style="top: 446px; height: 140px; grid-template-columns: 2.6fr .8fr .6fr"><span style="font-weight: 700">Are the numbers of the sentence in the document?</span><span style="color: var(--ane-deterministic-ink); font-weight: 700">code</span><span style="color: var(--ane-guardrail-ink); font-weight: 700">22 isn't</span></div><div class="r last" style="top: 586px; height: 140px; grid-template-columns: 2.6fr .8fr .6fr"><span style="font-weight: 700">Does the sentence say the same as the quote?</span><span style="font-weight: 700">a person</span><span style="font-weight: 700">?</span></div><p class="n step" style="left: 120px; top: 800px; width: 1680px;font-size: 46px; font-weight: 600">So we keep the sentence, its quote and its document together.</p>
+        </div>
+        <aside class="notes">
+          Our model has to give a quote for each sentence. Code can check if the words of the quote are in the document. Here, they are. Code can also check the numbers, and twenty-two isn't there. But does the sentence say the same as the quote? Only a person can decide that. We can make it quick. So far, we threw the quote away after the first check. Now we keep the sentence, its quote and its document together.
+        </aside>
+      </section>
+
+      <!-- 4. Sentence -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>Keep them together</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/brief.ts, shortened</figcaption>
+            <pre data-lang="ts" data-lines="3-5"><code>
+type Sentence = {
+  n: number;          // stays the same when others are removed
+  claim: string;      // "Late parcels were …, about 22% of messages"
+  document: string;   // "D1"
+  quote: string;      // "41 of 180 messages in November were …"
+  unknown: string[];  // ["22"]
+  was: string | null; // what Atlas wrote, if Mia has changed it
+};
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          A brief is now a list of sentences. Each one has the claim, the document, and the quote. It also has the numbers that code couldn't find, and what Atlas wrote at first, in case Mia changes it. The text on the page is made from this list.
+        </aside>
+      </section>
+
+      <!-- 5. Open -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>One click opens the source</h2></header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 120px; top: 240px; width: 1680px; height: 130px; box-sizing: border-box; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); border-radius: 28px; padding: 32px 40px; font-size: 42px; line-height: 1.4; letter-spacing: -0.02em">Late parcels were …, about 22% of messages <span style="border: 3px solid var(--ane-guardrail); background: var(--ane-guardrail-soft); color: var(--ane-guardrail-ink); border-radius: 12px; padding: 0 14px; font-size: .8em; font-weight: 700; white-space: nowrap">[D1, check 22]</span>.</div><div class="step"><div style="position: absolute; left: 120px; top: 420px; width: 1680px; height: 390px; box-sizing: border-box; border: 5px solid var(--ane-deterministic); background: #fff; border-radius: 28px; padding: 32px 40px; font-size: 42px; line-height: 1.4; letter-spacing: -0.02em"><strong>22 isn't in this document.</strong> Atlas may have calculated it, so please check.<br><br><strong>Customer messages, November</strong><br><span style="background: var(--ane-deterministic-soft); box-shadow: inset 0 -5px 0 var(--ane-deterministic)">41 of 180 messages in November were about late parcels</span>. Most of them came from customers who ordered floor lamps.</div></div>
+        </div>
+        <aside class="notes">
+          The page points at the doubt before Mia clicks: check twenty-two. One click opens the document, right there, and the quote is marked. To mark it, we need its exact place in the text. Models change commas and capitals, so we compare word by word. The document is loaded at the click. If somebody has changed it, or if Mia may not read it any more, the page says that.
+        </aside>
+      </section>
+
+      <!-- 6. Numbers -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>Find the doubtful numbers</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/proof.ts, shortened</figcaption>
+            <pre data-lang="ts" data-lines="3-4"><code>
+function unknownNumbers(claim: string, { title, text }: Document) {
+  const known = new Set(numbersIn(`${title} ${text}`).map(valueOf));
+  return [...new Set(numbersIn(claim))]
+    .filter((one) =&gt; one !== "one" &amp;&amp; !known.has(valueOf(one)));
+}
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          The check is small. Take all numbers of the document, also small ones that are written as words. Then return the numbers of the sentence that are not among them. We leave out the word one, because it is often no number, as in no one. The model may have calculated them, or made them up. We can't know which. But we know where Mia should look first.
+        </aside>
+      </section>
+
+      <!-- 7. Real replies -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>How often does it happen?</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 260px; width: 480px;font-size: 150px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: var(--ane-deterministic-ink)">34</p><p class="n " style="left: 620px; top: 270px; width: 1180px;font-size: 46px; letter-spacing: -0.02em; ">real sentences, from 12 replies of Claude Haiku 5.5.<br>All 34 have a real quote.</p><div class="step"><p class="n " style="left: 120px; top: 500px; width: 480px;font-size: 150px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: var(--ane-guardrail-ink)">3</p><p class="n " style="left: 620px; top: 510px; width: 1180px;font-size: 46px; letter-spacing: -0.02em; ">have a number that isn't in the document:<br>"about 22%", "about 23%" and "three reasons".</p></div><div class="step"><p class="n " style="left: 120px; top: 760px; width: 1680px;font-size: 40px; letter-spacing: -0.02em; "><strong>The check misses this one:</strong> "Most November returns were for a cracked shade (9 of 22 lamps)."</p></div>
+        </div>
+        <aside class="notes">
+          How often does this happen? We looked at all thirty-four sentences of twelve real replies. Every quote is real. And still, three sentences have a number that isn't in the document. Two are the percentages. In the third one, the model has counted three reasons, and that is fine. So the page says check, and not wrong. It is a small sample, so your app will have other numbers. And the check misses things. One of the sentences says that most returns were for a cracked shade, nine of twenty-two lamps. Both numbers are real, but that is forty-one percent, and not most. That is why the page asks Mia, and doesn't write verified.
+        </aside>
+      </section>
+
+      <!-- 8. Versions -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Undo adds a version too</h2></header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 120px; top: 300px; width: 500px; height: 250px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Version 1<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">about 22% …</span></div><p class="n " style="left: 120px; top: 580px; width: 500px;font-size: 36px; letter-spacing: -0.02em; text-align: center">Atlas wrote it</p><div class="step"><div style="position: absolute; left: 710px; top: 300px; width: 500px; height: 250px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-text-primary); background: #fff; font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-text-primary)">Version 2<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">41 of 180 …</span></div><p class="n " style="left: 710px; top: 580px; width: 500px;font-size: 36px; letter-spacing: -0.02em; text-align: center">Mia has changed it</p><svg viewBox="0 0 1920 1080" style="position: absolute; left: 0; top: 0; width: 1920px; height: 1080px"><path d="M620 425 L695 425 M675 406 L695 425 L675 444" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg></div><div class="step"><div style="position: absolute; left: 1300px; top: 300px; width: 500px; height: 250px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-text-primary); background: #fff; font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-text-primary)">Version 3<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">about 22% …</span></div><p class="n " style="left: 1300px; top: 580px; width: 500px;font-size: 36px; letter-spacing: -0.02em; text-align: center">Mia has pressed Undo</p><svg viewBox="0 0 1920 1080" style="position: absolute; left: 0; top: 0; width: 1920px; height: 1080px"><path d="M1210 425 L1285 425 M1265 406 L1285 425 L1265 444" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg></div><p class="n step" style="left: 120px; top: 760px; width: 1680px;font-size: 46px; font-weight: 600">Nothing is overwritten. Each number means one text forever.</p>
+        </div>
+        <aside class="notes">
+          Mia changes the sentence to forty-one of one hundred and eighty messages. We don't overwrite the old text. We add version two. And when Mia presses Undo, we don't delete version two. We add version three, with the text of version one. So nothing is lost, and each number means one text, forever.
+        </aside>
+      </section>
+
+      <!-- 9. Two windows -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>Two windows, one brief</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/briefs.ts, shortened</figcaption>
+            <pre data-lang="ts" data-lines="2-3"><code>
+const added = await db.insert(briefVersions)
+  .values({ brief: id, version: seen + 1, points, before })
+  .onConflictDoNothing()
+  .returning();
+return added.length === 1; // false: the other window was quicker
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          That also helps when Mia has the brief open in two windows. Each change says which version the window has seen, and we add the next one. If the other window was quicker, this number is taken, and the database adds nothing. The page then shows the newest version, and says so. Nobody's change disappears without a word.
+        </aside>
+      </section>
+
+      <!-- 10. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 60px; letter-spacing: -0.045em">Keep each sentence together with its quote, so that people can check it, change it, and take the change back.</h2>
+          <p class="lead">Now open lab/starter and click on [D1]</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then open the starter, ask a question, and click on the first source. First you find the quote in the document. Then you find the number that isn't there. And at the end, you keep every version, so that Undo works. You need no model and no key.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>
