@@ -1,6 +1,6 @@
 # Task 3: TypeScript lessons
 
-**Status:** In progress. Modules 1 to 3 are in review. Needs the [pilot module](./01-pilot-module.md). Each module also needs its [core lessons](./02-core-lessons.md) first.
+**Status:** In progress. Modules 1 to 4 are in review. Needs the [pilot module](./01-pilot-module.md). Each module also needs its [core lessons](./02-core-lessons.md) first.
 
 ## Goal
 
@@ -21,7 +21,7 @@ The number is the lesson count. The text is what the learner has at the end.
 - [x] `ts/01-hybrid-architecture-lab` (2): Refactor a chat-only spec into a hybrid rule + LLM architecture for Atlas Workspace.
 - [x] `ts/02-provider-agnostic-router` (2): Unified TypeScript LLM client switching cleanly between Ollama and cloud providers with tiered routing.
 - [x] `ts/03-zod-contracts-and-retries` (2): Zod-validated extraction pipeline with automatic retry-on-parse-failure.
-- [ ] `ts/04-safe-tool-registry-ts` (2): Validated read/write TypeScript tool registry with strict argument checks and dry-run separation.
+- [x] `ts/04-safe-tool-registry-ts` (2): Validated read/write TypeScript tool registry with strict argument checks and dry-run separation.
 - [ ] `ts/05-stateless-mcp-server-ts` (2): Stateless TypeScript MCP server exposing Atlas Workspace tools and resources with scoped OAuth auth.
 - [ ] `ts/06-hybrid-rag-pgvector-ts` (2): Hybrid search (full-text + pgvector) pipeline with reranking and context pruning in PostgreSQL.
 - [ ] `ts/07-graphs-and-workflows-ts` (2): Cyclic generate -> critique -> refine research workflow with explicit max-iteration caps.

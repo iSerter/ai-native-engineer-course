@@ -174,7 +174,7 @@ modules:
         track: ts
         kind: lab
         duration_target_sec: 240
-        status: planned
+        status: in_review
 
   - number: 5
     slug: mcp-and-agent-interop

@@ -1,12 +1,14 @@
 id: ts/04-safe-tool-registry-ts
 track: ts
 title: Safe Tools in TypeScript
-summary: Give a model tools that look things up and prepare actions. Your code checks every call, and a person confirms what
-  matters.
-status: drafting
+summary: Give a model tools that look things up and prepare actions. Your code
+  checks every call, and a person confirms what matters.
+status: in_review
 learning_objectives:
-  - Build one registry that checks the name, the arguments and the person behind every tool call.
+  - Build one registry that checks the name, the arguments and the person behind
+    every tool call.
   - Run look-ups together and actions in order, and answer every call.
   - Prepare actions that are safe to repeat, and let a person confirm them.
 lessons:
   - 01-typed-tool-registry-with-zod
+  - 02-idempotency-dry-runs-and-recovery

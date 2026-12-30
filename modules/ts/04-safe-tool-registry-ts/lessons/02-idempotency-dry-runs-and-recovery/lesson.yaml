@@ -1,0 +1,22 @@
+id: ts/04-safe-tool-registry-ts/02-idempotency-dry-runs-and-recovery
+title: "Lab: Idempotency Keys, Dry-Run Mode & Recoverable Errors"
+track: ts
+kind: lab
+duration_target_sec: 240
+status: in_review
+summary: One click on "Create" makes two tasks. Let the model only prepare, let a person confirm, and give each draft one
+  key, so that every action happens once.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - tools
+  - idempotency
+  - human-in-the-loop
+prerequisites:
+  - ts/04-safe-tool-registry-ts/01-typed-tool-registry-with-zod
+  - core/04-tool-calling-execution/02-parallel-tools-and-idempotency
+  - core/04-tool-calling-execution/03-recoverable-errors-and-dry-runs

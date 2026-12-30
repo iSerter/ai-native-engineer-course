@@ -21,7 +21,7 @@
 | **01** | Request lifecycle skeleton separating deterministic auth/rules from probabilistic synthesis |
 | **02** | Unified model router switching between local Ollama (classification/formatting) and cloud frontier models |
 | **03** | Versioned prompt templates + Zod-validated research brief extraction with bounded self-healing retries |
-| **04** | Atomic read/write tools (search docs, fetch URLs, draft action items) with idempotency keys and dry-run mode |
+| **04** | Atomic read/write tools (search documents, read them, draft tasks) with idempotency keys and dry-run mode |
 | **05** | Stateless HTTP MCP server exposing workspace resources + OAuth-authenticated external MCP tool consumption |
 | **06** | Hybrid `tsvector` + `pgvector` retrieval with RRF fusion, metadata filters, reranking, and context token budgeting |
 | **07** | Parallel research fan-out/fan-in + bounded `generate -> critique -> refine` workflow with typed shared state |

@@ -1,0 +1,17 @@
+{
+  "from": "ts/04-safe-tool-registry-ts/01-typed-tool-registry-with-zod",
+  "changed": [
+    "replies/assistant.json",
+    "src/assistant.ts",
+    "src/confirm.ts",
+    "src/drafts.ts",
+    "src/envelope.ts",
+    "src/main.ts",
+    "src/server.ts",
+    "src/tools/",
+    "src/tracker-service.ts",
+    "src/tracker.ts",
+    "test/"
+  ],
+  "serves": true
+}
