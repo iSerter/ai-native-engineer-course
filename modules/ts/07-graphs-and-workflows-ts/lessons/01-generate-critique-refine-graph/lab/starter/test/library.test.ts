@@ -119,7 +119,7 @@ test("it finds what the saved replies were made from", async () => {
   const { replies } = JSON.parse(readFileSync(new URL("../replies/briefs.json", import.meta.url), "utf8")) as { replies: { question: string; documents: string[] }[] };
   assert.equal(replies.length, 5);
   for (const { question, documents } of replies) {
-    assert(vectors[question], `no saved vector: ${question}`);
+    assert(savedVectors().questions[question], `no saved vector: ${question}`);
     assert.deepEqual(await ids(sorted.search(mia, question)), documents, question);
   }
 });
