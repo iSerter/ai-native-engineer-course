@@ -1,0 +1,23 @@
+import { readFileSync } from "node:fs";
+import { Reading } from "./contract.ts";
+import type { Document } from "./data.ts";
+import type { Attempt } from "./llm/types.ts";
+import { schemaFor } from "./schema.ts";
+
+/** What the rest of the app knows about models: a question and documents go in, something unchecked comes out. */
+export type AskModel = (question: string, documents: Document[], signal: AbortSignal, report: (attempt: Attempt) => void) => Promise<unknown>;
+
+export const INSTRUCTIONS = readFileSync(new URL("../prompts/brief.md", import.meta.url), "utf8").trim();
+export const SCHEMA = schemaFor(Reading);
+/** The most tokens we allow for a reply. */
+export const MAX_OUTPUT = 800;
+
+export const promptFor = (question: string, documents: Document[]) =>
+  JSON.stringify({ question, documents: documents.map(({ id, title, text }) => ({ id, title, text })) });
+
+/**
+ * Everything that shapes a reply, apart from the model itself. The record already says which model it was.
+ * TODO 4: the first 8 characters of a sha256 hash (createHash) of the instructions, the schema and the limit.
+ */
+export const versionOf = (release: { instructions: string; schema: object; maxOutput: number }) => "unknown";
+export const VERSION = versionOf({ instructions: INSTRUCTIONS, schema: SCHEMA, maxOutput: MAX_OUTPUT });

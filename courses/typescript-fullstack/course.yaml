@@ -130,7 +130,7 @@ modules:
         track: ts
         kind: lab
         duration_target_sec: 240
-        status: planned
+        status: in_review
       - ref: ts/03-zod-contracts-and-retries/02-self-healing-parse-retry-loop
         title: "Lab: Self-Healing Validation & Partial Stream Parsing"
         track: ts

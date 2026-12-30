@@ -1,0 +1,21 @@
+id: ts/03-zod-contracts-and-retries/01-zod-structured-extraction-pipeline
+title: "Lab: Zod-Validated Structured Extraction Pipeline"
+track: ts
+kind: lab
+duration_target_sec: 240
+status: in_review
+summary: Describe a reply once in Zod, and get the types, the schema for the model and the check from it. Make sure that no rule
+  gets lost on the way to the model.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - zod
+  - structured-outputs
+prerequisites:
+  - ts/02-provider-agnostic-router/02-tiered-router-and-context-guard
+  - core/03-structured-outputs-prompts/01-prompts-as-versioned-code
+  - core/03-structured-outputs-prompts/02-schema-contracts-and-constrained-decoding

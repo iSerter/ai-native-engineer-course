@@ -1,0 +1,90 @@
+{
+  "model": "claude-haiku-5-5",
+  "recorded": "2026-12-30",
+  "documents": [
+    "D1",
+    "D2",
+    "D3"
+  ],
+  "replies": [
+    {
+      "question": "What do our customers say about delivery?",
+      "reply": {
+        "points": [
+          {
+            "claim": "Many November customer messages were about late parcels, mostly from customers who ordered floor lamps.",
+            "document": "D1",
+            "quote": "41 of 180 messages in November were about late parcels. Most of them came from customers who ordered floor lamps."
+          },
+          {
+            "claim": "Some customers said they would reorder if the delivery date had been right, and one asked for Saturday deliveries.",
+            "document": "D2",
+            "quote": "Three customers said that they would order again if the delivery date had been right. One asked for a delivery on Saturdays."
+          }
+        ],
+        "missing": [
+          "Exact customer wording about delivery beyond these summaries",
+          "Whether the returns data (D3) relates to delivery; it lists damage and wrong items, not delivery complaints"
+        ]
+      }
+    },
+    {
+      "question": "What do late parcels cost us, and what are we doing about it?",
+      "reply": {
+        "points": [
+          {
+            "claim": "Late parcels were the main subject of customer messages in November, with most coming from floor lamp buyers.",
+            "document": "D1",
+            "quote": "41 of 180 messages in November were about late parcels. Most of them came from customers who ordered floor lamps."
+          },
+          {
+            "claim": "Some customers said they would order again if delivery dates were right, and one asked for Saturday deliveries.",
+            "document": "D2",
+            "quote": "Three customers said that they would order again if the delivery date had been right. One asked for a delivery on Saturdays."
+          }
+        ],
+        "missing": [
+          "The documents do not give a monetary cost of late parcels.",
+          "The documents do not describe any action the company is taking to fix late parcels.",
+          "The documents do not say how many lost orders or refunds are linked to late delivery."
+        ]
+      }
+    },
+    {
+      "question": "Why do customers send lamps back?",
+      "reply": {
+        "points": [
+          {
+            "claim": "Nine returned lamps had a cracked shade.",
+            "document": "D3",
+            "quote": "9 had a cracked shade"
+          },
+          {
+            "claim": "Seven returned lamps were too tall.",
+            "document": "D3",
+            "quote": "7 were too tall"
+          },
+          {
+            "claim": "Six returned lamps were the wrong item.",
+            "document": "D3",
+            "quote": "6 were the wrong item"
+          }
+        ],
+        "missing": [
+          "The documents don't say whether late deliveries or any other cause lead to returns. D1 and D2 mention late parcels but don't link them to returns.",
+          "The documents don't say why the lamps had a cracked shade, were too tall, or were the wrong item."
+        ]
+      }
+    },
+    {
+      "question": "What is our refund policy for students?",
+      "reply": {
+        "points": [],
+        "missing": [
+          "The refund policy for students is not described in any of the documents.",
+          "The documents cover November customer messages, week 47 call notes, and November returns, none of which mention student refunds or a refund policy."
+        ]
+      }
+    }
+  ]
+}

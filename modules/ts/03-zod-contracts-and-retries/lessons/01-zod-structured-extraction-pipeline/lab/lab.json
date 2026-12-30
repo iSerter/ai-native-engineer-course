@@ -1,0 +1,20 @@
+{
+  "from": "ts/02-provider-agnostic-router/02-tiered-router-and-context-guard",
+  "changed": [
+    "package-lock.json",
+    "package.json",
+    "prompts/",
+    "replies/providers/ollama.json",
+    "src/brief.ts",
+    "src/budget.ts",
+    "src/contract.ts",
+    "src/envelope.ts",
+    "src/llm/ollama.ts",
+    "src/model.ts",
+    "src/models.ts",
+    "src/rules.ts",
+    "src/schema.ts",
+    "test/"
+  ],
+  "serves": true
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" role="img" aria-label="One contract, three uses">
+<rect width="1200" height="470" rx="24" fill="#fff"/>
+<rect x="40" y="165" width="290" height="140" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="185" y="226" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">Contract</text>
+<text x="185" y="268" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">written once, in Zod</text>
+<path d="M342 200L458 95M456.2 107.9L458 95L445.0 95.5" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M342 235L458 235M448.1 243.4L458 235L448.1 226.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M342 270L458 375M445.0 374.5L458 375L456.2 362.1" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="470" y="30" width="400" height="110" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="670" y="78" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="27" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">Types</text>
+<text x="670" y="114" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">for your editor</text>
+<rect x="470" y="180" width="400" height="110" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="670" y="228" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="27" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">Schema</text>
+<text x="670" y="264" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">tells the model</text>
+<rect x="470" y="330" width="400" height="110" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="670" y="378" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="27" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">Check</text>
+<text x="670" y="414" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">of every reply</text>
+<path d="M882 235L962 235M952.1 243.4L962 235L952.1 226.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="976" y="175" width="190" height="120" rx="20" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="1071" y="244" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="27" font-weight="700" fill="#6D3FD1" text-anchor="middle" xml:space="preserve">Model</text>
+<path d="M1071 307L882 385M888.0 373.5L882 385L894.4 388.9" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1010" y="392" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">its reply</text>
+</svg>
