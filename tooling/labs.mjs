@@ -23,6 +23,7 @@ const args = process.argv.slice(2);
 const filesOnly = args.includes("--files");
 const filter = args.find((arg) => !arg.startsWith("--")) ?? "";
 const SKIP = new Set(["node_modules", ".DS_Store", ".env"]);
+const DATABASE = /\.db(-wal|-shm|-journal)?$/; // a lab that ran leaves its database behind
 const AT_ONCE = 3;
 
 const labDir = (name) => {
@@ -37,7 +38,7 @@ const names = ["ts"].flatMap((track) =>
 ).sort();
 
 function listFiles(dir, base = dir) {
-  return fs.readdirSync(dir, { withFileTypes: true }).filter((entry) => !SKIP.has(entry.name)).flatMap((entry) => {
+  return fs.readdirSync(dir, { withFileTypes: true }).filter((entry) => !SKIP.has(entry.name) && !DATABASE.test(entry.name)).flatMap((entry) => {
     const full = path.join(dir, entry.name);
     return entry.isDirectory() ? listFiles(full, base) : [path.relative(base, full).replaceAll(path.sep, "/")];
   });

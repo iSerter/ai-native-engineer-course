@@ -206,7 +206,7 @@ modules:
         track: ts
         kind: lab
         duration_target_sec: 270
-        status: planned
+        status: in_review
       - ref: ts/05-stateless-mcp-server-ts/02-connecting-mcp-client-with-oauth
         title: "Lab: Connecting Atlas to External MCP Servers with OAuth"
         track: ts

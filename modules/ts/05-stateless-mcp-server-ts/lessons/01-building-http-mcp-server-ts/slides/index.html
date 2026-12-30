@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>One Server per Request — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.bad, .bad { color: var(--ane-guardrail-ink); }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-text-primary); border-radius: 30px; font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bx.teal { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.gray { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .r { position: absolute; left: 120px; width: 1680px; display: grid; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { border: 0; font-size: 36px; font-weight: 400; }
+    .r.last { border-bottom: 2px solid var(--ane-border-subtle); }
+    .r .soft { font-weight: 400; }
+    .big { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .msg { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg p { font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: pre; }
+
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 820px; gap: 36px">
+          <p class="eyebrow">TypeScript Full-Stack · Module 5, lab 1</p>
+          <h1 style="font-size: 76px">One Server per Request</h1>
+        </header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1210 430 L1340 430 M1210 600 L1340 600" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" /></svg><div style="position: absolute; left: 960px; top: 340px; width: 250px; height: 350px"><div style="height: 150px; margin-bottom: 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 32px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 34px; font-weight: 700; color: var(--ane-probabilistic-ink)">Our model</div><div style="height: 150px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center; border-radius: 32px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 34px; font-weight: 700; line-height: 1.2; color: var(--ane-probabilistic-ink)">Other assistants</div></div><div style="position: absolute; left: 1340px; top: 340px; width: 460px; height: 350px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 36px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 48px; font-weight: 700; color: var(--ane-deterministic-ink)">Atlas tools</div>
+        </div>
+        <aside class="notes">
+          Mia's team likes the drafts from Atlas, but they work in other assistants all day. With MCP, any assistant can use our tools. Ask the room: if you build one server object with your tools and keep it, what does it remember?
+        </aside>
+      </section>
+
+      <!-- 2. Leak -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>Mia reads the managers’ contract</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>two people, one after the other</figcaption>
+            <pre data-lang="text" data-lines="4-5"><code>
+Omar reads D4:   We plan to leave our carrier in March. Late parcels
+                 cost us $5,400 in November. Do not share this …
+
+Mia reads D4:    We plan to leave our carrier in March. Late parcels
+                 cost us $5,400 in November. Do not share this …
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          We open Atlas with MCP, so that any assistant can use our tools. The SDK makes this quick: one server object, our tools, done. Then we try it with two people. Omar is a manager, and D4 is a contract of the management team. Then Mia from support asks for D4, and gets it too. The check from the last module is still there, and it ran. There is no error. How can that be?
+        </aside>
+      </section>
+
+      <!-- 3. Why -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>For this server, everybody is Omar</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M330 385 L700 440 M683 418 L700 440 L677 456" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M330 685 L700 610 M676 595 L700 610 L684 633" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><div style="position: absolute; left: 120px; top: 330px; width: 190px; height: 110px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 26px; border: 4px solid var(--ane-text-primary); background: #fff; font-size: 42px; font-weight: 600">Omar</div><div style="position: absolute; left: 120px; top: 630px; width: 190px; height: 110px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 26px; border: 4px solid var(--ane-text-primary); background: #fff; font-size: 42px; font-weight: 600">Mia</div><div style="position: absolute; left: 720px; top: 400px; width: 440px; height: 260px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Server for Omar</div><p class="n " style="left: 1240px; top: 400px; width: 560px;font-size: 46px; font-weight: 600; line-height: 1.3">Built once, when Omar came first</p><p class="n step" style="left: 1240px; top: 560px; width: 560px;font-size: 46px; font-weight: 600; color: var(--ane-guardrail-ink)">Then used for all</p>
+        </div>
+        <aside class="notes">
+          The server object was built when the first request came, and that was Omar's. It remembers that. When Mia asks, our check asks if Omar can read D4, and the answer is yes. A test with one person would pass. That is why this mistake is so easy to ship.
+        </aside>
+      </section>
+
+      <!-- 4. Each -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>One server for each request</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M330 385 L480 385 M460 366 L480 385 L460 404" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M330 685 L480 685 M460 666 L480 685 L460 704" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M960 385 L1330 480 M1315 456 L1330 480 L1305 493" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M960 685 L1330 590 M1305 577 L1330 590 L1315 614" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><div style="position: absolute; left: 120px; top: 330px; width: 190px; height: 110px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 26px; border: 4px solid var(--ane-text-primary); background: #fff; font-size: 42px; font-weight: 600">Omar</div><div style="position: absolute; left: 120px; top: 630px; width: 190px; height: 110px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 26px; border: 4px solid var(--ane-text-primary); background: #fff; font-size: 42px; font-weight: 600">Mia</div><div style="position: absolute; left: 500px; top: 300px; width: 440px; height: 170px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Server for Omar</div><div style="position: absolute; left: 500px; top: 600px; width: 440px; height: 170px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Server for Mia</div><div style="position: absolute; left: 1350px; top: 430px; width: 450px; height: 210px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 36px; border: 4px solid var(--ane-text-primary); background: #fff; font-size: 46px; font-weight: 700">Database</div>
+        </div>
+        <aside class="notes">
+          So ask of everything that a server needs: where does it come from? Who is asking comes from this request. Which tools there are comes from our code. What was drafted comes from the database. Nothing comes from the request before. That is what stateless means.
+        </aside>
+      </section>
+
+      <!-- 5. Handler -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>The SDK asks for a function, not a server</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/mcp.ts</figcaption>
+            <pre data-lang="ts" data-lines="2-3"><code>
+export const mcpHandler = (deps: Deps) =&gt;
+  createMcpHandler(({ authInfo }) =&gt;
+    serverFor(deps, authInfo!.extra as Caller));
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          The SDK's create MCP handler takes a function that builds a server, and calls it for every request. The starter gives it the same object each time, and the SDK doesn't complain. The fix is to really build a new one, for the person of this request. The object is small. Things that are slow to open, like a database, stay outside.
+        </aside>
+      </section>
+
+      <!-- 6. Registry -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>A second door to the same room</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/mcp.ts, shortened</figcaption>
+            <pre data-lang="ts" data-lines="1,4"><code>
+for (const { name, description, schema } of workspace.definitions()) {
+  const config = { description, inputSchema: fromJsonSchema(schema) };
+  server.registerTool(name, config, async (args) =&gt; {
+    const { text, error } = await workspace.run(…, session, …);
+    return { content: [{ type: "text", text }], isError: error };
+  });
+}
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          We don't write the tools again. They come from the registry of the last module. So a call from outside goes through the same checks as one from our own model, and the record shows it. The documents are offered as resources in a similar loop, and only the ones that this person can read. On Mia's server, D4 isn't forbidden. It isn't there.
+        </aside>
+      </section>
+
+      <!-- 7. Copies -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Any copy can answer</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M560 400 L720 400 M700 381 L720 400 L700 419" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M560 740 L720 740 M700 721 L720 740 L700 759" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M1040 400 L1180 400 L1290 480 M1040 740 L1180 740 L1290 660" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><div style="position: absolute; left: 120px; top: 310px; width: 420px; height: 180px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Assistant</div><div style="position: absolute; left: 740px; top: 310px; width: 280px; height: 180px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Copy 1</div><div style="position: absolute; left: 740px; top: 650px; width: 280px; height: 180px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Copy 2</div><div style="position: absolute; left: 120px; top: 650px; width: 420px; height: 180px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 36px; border: 4px solid var(--ane-text-primary); background: #fff; font-size: 46px; font-weight: 700">Mia</div><div style="position: absolute; left: 1310px; top: 450px; width: 490px; height: 240px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 36px; border: 4px solid var(--ane-text-primary); background: #fff; font-size: 46px; font-weight: 700">Database</div><p class="n " style="left: 570px; top: 340px; width: 150px;font-size: 32px; text-align: center">drafts</p><p class="n " style="left: 570px; top: 680px; width: 150px;font-size: 32px; text-align: center">creates</p>
+        </div>
+        <aside class="notes">
+          Usually there is more than one copy of an app. An assistant drafts a task at copy one, and Mia wants to press Create at copy two. With drafts in memory, copy two has never heard of this draft. So the drafts move to a table. We use SQLite here, because Node has it built in. It is one file, so all copies have to run on one computer. PostgreSQL removes that limit in the next module.
+        </aside>
+      </section>
+
+      <!-- 8. Real -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>A real assistant walks in</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 250px; width: 1680px;font-size: 150px; font-weight: 700; letter-spacing: -0.05em; line-height: 1">17 tool calls</p><p class="n " style="left: 120px; top: 420px; width: 1680px;font-size: 46px; font-weight: 600">by Claude Code, which had never heard of Atlas</p><p class="n step" style="left: 120px; top: 580px; width: 520px;font-size: 46px; font-weight: 700">At copy 1</p><p class="n step" style="left: 700px; top: 580px; width: 1100px;font-size: 46px">searched, read, drafted three tasks</p><p class="n step" style="left: 120px; top: 670px; width: 520px;font-size: 46px; font-weight: 700">At copy 2</p><p class="n step" style="left: 700px; top: 670px; width: 1100px;font-size: 46px">we confirmed one of them</p><p class="n step" style="left: 120px; top: 760px; width: 520px;font-size: 46px; font-weight: 700">As Mia</p><p class="n step" style="left: 700px; top: 760px; width: 1100px;font-size: 46px">so D4 was not there</p>
+        </div>
+        <aside class="notes">
+          Then we connected a real assistant, Claude Code, with its small model. It asked our server what it offers, and in seventeen tool calls it searched, read, and drafted three tasks at copy one. We confirmed one of them at copy two. We wrote no code for Claude Code. Any assistant that speaks MCP can do the same.
+        </aside>
+      </section>
+
+      <!-- 9. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 72px; letter-spacing: -0.045em">Build the server new for every request, from who is asking and what is in the database.</h2>
+          <p class="lead">Now open lab/starter and watch Mia read D4</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then open the starter. Run the demo first and see the leak. You write the function that builds a server, the resources, and the database table's five queries. You need no key and no model.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

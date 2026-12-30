@@ -1,0 +1,12 @@
+id: ts/05-stateless-mcp-server-ts
+track: ts
+title: MCP in TypeScript
+summary: Open Atlas Workspace to other people's assistants, and let it use other companies' services, always for one person
+  and one job.
+status: drafting
+learning_objectives:
+  - Serve one tool registry to your own model and to any MCP client.
+  - Keep nothing about a person in a server's memory, so that any copy can answer.
+  - Connect to another company's MCP server with a short-lived token for one person and one job.
+lessons:
+  - 01-building-http-mcp-server-ts

@@ -1,0 +1,20 @@
+{
+  "from": "ts/04-safe-tool-registry-ts/02-idempotency-dry-runs-and-recovery",
+  "changed": [
+    ".gitignore",
+    "demo/",
+    "package.json",
+    "package-lock.json",
+    "src/assistant.ts",
+    "src/confirm.ts",
+    "src/drafts.ts",
+    "src/main.ts",
+    "src/mcp.ts",
+    "src/server.ts",
+    "src/tools/registry.ts",
+    "src/tools/workspace.ts",
+    "test/",
+    "tsconfig.json"
+  ],
+  "serves": true
+}

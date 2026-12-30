@@ -1,0 +1,28 @@
+# What Claude Code 2.1.358 with Claude Haiku 5.5 sent to the lab's server on 30 December 2026, as Mia.
+# Its request: Read our documents in Atlas and draft every task that is worth doing. Use the atlas tools.
+# All of these went to copy 1, on port 4000. Columns: HTTP method, path, MCP version, MCP method, tool, status.
+POST /mcp 2026-07-28 server/discover  -> 200
+POST /mcp 2026-07-28 resources/list  -> 200
+POST /mcp 2026-07-28 tools/list  -> 200
+POST /mcp 2026-07-28 subscriptions/listen  -> 200
+POST /mcp 2026-07-28 tools/list  -> 200
+POST /mcp 2026-07-28 tools/call list_tasks -> 200
+POST /mcp 2026-07-28 tools/call search_documents -> 200
+POST /mcp 2026-07-28 tools/call search_documents -> 200
+POST /mcp 2026-07-28 tools/call search_documents -> 200
+POST /mcp 2026-07-28 tools/call search_documents -> 200
+POST /mcp 2026-07-28 tools/call search_documents -> 200
+POST /mcp 2026-07-28 tools/call search_documents -> 200
+POST /mcp 2026-07-28 tools/call search_documents -> 200
+POST /mcp 2026-07-28 tools/call search_documents -> 200
+POST /mcp 2026-07-28 tools/call search_documents -> 200
+POST /mcp 2026-07-28 tools/call search_documents -> 200
+POST /mcp 2026-07-28 tools/call read_document -> 200
+POST /mcp 2026-07-28 tools/call read_document -> 200
+POST /mcp 2026-07-28 tools/call read_document -> 200
+POST /mcp 2026-07-28 tools/call draft_task -> 200
+POST /mcp 2026-07-28 tools/call draft_task -> 200
+POST /mcp 2026-07-28 tools/call draft_task -> 200
+# Then we asked copy 2, on port 4001, for Mia's drafts, and confirmed one of them ourselves. These two lines are written by hand.
+GET /drafts -> 200, the same three drafts
+POST /drafts/<id>/confirm -> 200, created AT-3

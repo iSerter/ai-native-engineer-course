@@ -1,0 +1,22 @@
+id: ts/05-stateless-mcp-server-ts/01-building-http-mcp-server-ts
+title: "Lab: Stateless HTTP MCP Server with Official TS SDK"
+track: ts
+kind: lab
+duration_target_sec: 270
+status: in_review
+summary: Open Atlas Workspace to other people's assistants. One shared server object gives Mia a secret contract, so build
+  the server new for every request and keep the work in a database.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - mcp
+  - stateless
+  - security
+prerequisites:
+  - ts/04-safe-tool-registry-ts/02-idempotency-dry-runs-and-recovery
+  - core/05-mcp-interop/01-mcp-primitives-tools-resources-prompts
+  - core/05-mcp-interop/02-stateless-http-mcp-architecture

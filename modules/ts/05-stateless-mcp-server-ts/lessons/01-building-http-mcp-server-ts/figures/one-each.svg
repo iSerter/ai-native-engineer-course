@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" role="img" aria-label="One server for everybody, or one for each request">
+<rect width="1200" height="380" rx="24" fill="#fff"/>
+<text x="20" y="40" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#C02A3C" text-anchor="start" xml:space="preserve">One for everybody</text>
+<rect x="20" y="90" width="120" height="70" rx="20" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="3"/>
+<text x="80" y="134" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Omar</text>
+<rect x="20" y="240" width="120" height="70" rx="20" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="3"/>
+<text x="80" y="284" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Mia</text>
+<path d="M152 125L238 170M225.3 172.8L238 170L233.1 158.0" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M152 275L238 230M233.1 242.0L238 230L225.3 227.2" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="250" y="145" width="200" height="110" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="350" y="194" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">Server</text>
+<text x="350" y="226" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">for Omar</text>
+<text x="350" y="300" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="600" fill="#C02A3C" text-anchor="middle" xml:space="preserve">Mia gets D4</text>
+<text x="560" y="40" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#0077AB" text-anchor="start" xml:space="preserve">One for each request</text>
+<rect x="560" y="90" width="120" height="70" rx="20" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="3"/>
+<text x="620" y="134" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Omar</text>
+<rect x="560" y="240" width="120" height="70" rx="20" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="3"/>
+<text x="620" y="284" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Mia</text>
+<path d="M692 125L738 125M728.1 133.4L738 125L728.1 116.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M692 275L738 275M728.1 283.4L738 275L728.1 266.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="750" y="80" width="200" height="90" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="850" y="119" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">Server</text>
+<text x="850" y="151" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">for Omar</text>
+<rect x="750" y="230" width="200" height="90" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="850" y="269" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">Server</text>
+<text x="850" y="301" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">for Mia</text>
+<path d="M962 125L1008 165M995.0 164.8L1008 165L1006.0 152.2" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M962 275L1008 235M1006.0 247.8L1008 235L995.0 235.2" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1020" y="140" width="160" height="120" rx="20" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="3"/>
+<text x="1100" y="208" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Database</text>
+</svg>

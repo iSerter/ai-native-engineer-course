@@ -1,0 +1,26 @@
+{
+  "name": "atlas-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env src/main.ts",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-timeout=5000",
+    "typecheck": "tsc",
+    "stream": "node src/replay.ts",
+    "demo": "node demo/other-assistant.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "^2.1.3",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^7.1.0"
+  }
+}
