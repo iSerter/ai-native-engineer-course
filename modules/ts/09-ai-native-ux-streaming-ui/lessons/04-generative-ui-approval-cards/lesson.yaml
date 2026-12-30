@@ -1,0 +1,21 @@
+id: ts/09-ai-native-ux-streaming-ui/04-generative-ui-approval-cards
+title: "Lab: Generative UI for Interactive HITL Approval Diffs"
+track: ts
+kind: lab
+duration_target_sec: 270
+status: in_review
+summary: A yes in a chat is a yes to the model's words, not to what the code will do. Let the model fill in typed cards,
+  show the exact text and every change, and make each new text a new question.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - react
+  - generative-ui
+  - human-in-the-loop
+prerequisites:
+  - ts/09-ai-native-ux-streaming-ui/03-inline-citations-and-uncertainty-ux
+  - ts/08-checkpoints-queues-hitl-ts/02-approval-interrupts-and-job-queue

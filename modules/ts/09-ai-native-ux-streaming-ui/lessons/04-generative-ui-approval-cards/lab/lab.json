@@ -1,0 +1,19 @@
+{
+  "from": "ts/09-ai-native-ux-streaming-ui/03-inline-citations-and-uncertainty-ux",
+  "changed": [
+    "drizzle/",
+    "src/cards.ts",
+    "src/confirm.ts",
+    "src/db/schema.ts",
+    "src/diff.ts",
+    "src/draft.ts",
+    "src/drafts.ts",
+    "src/inbox.ts",
+    "src/report.ts",
+    "src/reports.ts",
+    "src/server.ts",
+    "test/",
+    "web/"
+  ],
+  "serves": true
+}

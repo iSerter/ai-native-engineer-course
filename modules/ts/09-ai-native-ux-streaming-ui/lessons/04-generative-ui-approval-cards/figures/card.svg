@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" role="img" aria-label="The model fills in data, code draws the card, and a yes counts only for the text on it">
+<rect width="1200" height="470" rx="24" fill="#fff"/>
+<rect x="20" y="150" width="230" height="130" rx="20" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="135" y="205" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#6D3FD1" text-anchor="middle" xml:space="preserve">The model</text>
+<text x="135" y="245" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">sends data</text>
+<path d="M258 215L312 215M302.1 223.4L312 215L302.1 206.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="320" y="40" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">The card</text>
+<rect x="320" y="60" width="460" height="310" rx="20" fill="#fff" stroke="#009CE0" stroke-width="3"/>
+<text x="350" y="110" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0077AB" text-anchor="start" xml:space="preserve">Mail to Omar</text>
+<rect x="350" y="135" width="400" height="110" rx="20" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="370" y="180" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">41 of 180 messages …</text>
+<text x="370" y="220" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">22 lamps were returned …</text>
+<rect x="350" y="275" width="210" height="66" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="455" y="317" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">Send to Omar</text>
+<rect x="575" y="275" width="175" height="66" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="662" y="317" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">Don't send</text>
+<text x="320" y="410" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Code draws it. Only the text is from the model,</text>
+<text x="320" y="442" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">and it is exactly what will be sent.</text>
+<path d="M790 215L952 215M942.1 223.4L952 215L942.1 206.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="871" y="160" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Mia: yes</text>
+<text x="871" y="192" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">to this text</text>
+<rect x="960" y="150" width="220" height="130" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="1070" y="205" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">Our code</text>
+<text x="1070" y="245" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">sends this text</text>
+</svg>
