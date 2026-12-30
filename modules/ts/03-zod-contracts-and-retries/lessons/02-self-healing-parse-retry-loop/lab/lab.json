@@ -1,0 +1,21 @@
+{
+  "from": "ts/03-zod-contracts-and-retries/01-zod-structured-extraction-pipeline",
+  "changed": [
+    "package.json",
+    "prompts/",
+    "replies/briefs.json",
+    "replies/stream.json",
+    "src/brief.ts",
+    "src/contract.ts",
+    "src/llm/call.ts",
+    "src/llm/next.ts",
+    "src/llm/types.ts",
+    "src/model.ts",
+    "src/models.ts",
+    "src/partial.ts",
+    "src/replay.ts",
+    "src/rules.ts",
+    "test/"
+  ],
+  "serves": true
+}

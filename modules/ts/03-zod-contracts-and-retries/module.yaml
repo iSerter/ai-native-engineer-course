@@ -1,12 +1,17 @@
 id: ts/03-zod-contracts-and-retries
 track: ts
 title: Zod Contracts and Retries
-summary: Describe what a reply must look like once, tell it to the model and check it in code. Then give a reply that breaks
-  the contract one good chance to be repaired.
-status: drafting
+summary: Describe what a reply must look like once, tell it to the model and
+  check it in code. Then give a reply that breaks the contract one good chance
+  to be repaired.
+status: in_review
 learning_objectives:
-  - Use one Zod contract for the types, the schema that the model gets and the check of its reply.
-  - Find the rules that get lost between Zod and a provider, and say them in words.
-  - Ask again with the exact problem, at most once, and read a reply while it is still arriving.
+  - Use one Zod contract for the types, the schema that the model gets and the
+    check of its reply.
+  - Find the rules that get lost between Zod and a provider, and say them in
+    words.
+  - Ask again with the exact problem, at most once, and read a reply while it is
+    still arriving.
 lessons:
   - 01-zod-structured-extraction-pipeline
+  - 02-self-healing-parse-retry-loop

@@ -1,0 +1,21 @@
+id: ts/03-zod-contracts-and-retries/02-self-healing-parse-retry-loop
+title: "Lab: Self-Healing Validation & Partial Stream Parsing"
+track: ts
+kind: lab
+duration_target_sec: 240
+status: in_review
+summary: When a reply breaks a rule, tell the same small model which one, once. Then keep the finished points that pass every
+  check, also while a reply is still arriving.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - zod
+  - retries
+  - streaming
+prerequisites:
+  - ts/03-zod-contracts-and-retries/01-zod-structured-extraction-pipeline
+  - core/03-structured-outputs-prompts/03-schema-drift-and-repair-loops

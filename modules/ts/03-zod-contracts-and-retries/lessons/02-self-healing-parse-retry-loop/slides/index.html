@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Say What Was Wrong — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.bad, .bad { color: var(--ane-guardrail-ink); }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-text-primary); border-radius: 30px; font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bx.teal { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.gray { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .r { position: absolute; left: 120px; width: 1680px; display: grid; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { border: 0; font-size: 36px; font-weight: 400; }
+    .r.last { border-bottom: 2px solid var(--ane-border-subtle); }
+    .r .soft { font-weight: 400; }
+    .big { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .msg { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg p { font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: pre; }
+
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 820px; gap: 36px">
+          <p class="eyebrow">TypeScript Full-Stack · Module 3, lab 2</p>
+          <h1 style="font-size: 84px">Say What Was Wrong</h1>
+        </header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 960px; top: 380px; width: 860px; height: 270px; box-sizing: border-box; padding: 56px 56px; border-radius: 36px; background: var(--ane-text-primary); font-family: var(--ane-font-mono); font-size: 33px; line-height: 2.2; white-space: nowrap; color: #fff">.refine((claim) =&gt; wordsIn(claim)<br />&nbsp;&nbsp;.length &lt;= 12, "at most 12 words")</div><p class="n " style="left: 960px; top: 690px; width: 860px;font-size: 42px; font-weight: 600">One new rule. Will the model keep it?</p>
+        </div>
+        <aside class="notes">
+          The page of Atlas Workspace shows each claim on one line. So the contract gets one more rule: a claim has at most twelve words. Thanks to the last lab, the model is told about it. Ask the room: how many of forty-eight replies will break this rule?
+        </aside>
+      </section>
+
+      <!-- 2. Slip -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>The model knew the rule</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 250px; width: 900px;font-size: 220px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: var(--ane-guardrail-ink)">26 of 48</p><p class="n " style="left: 120px; top: 510px; width: 1500px;font-size: 60px; font-weight: 600">replies break the contract</p><p class="n step" style="left: 120px; top: 700px; width: 1680px;font-size: 46px">In each of them, a claim is too long.</p>
+        </div>
+        <aside class="notes">
+          We asked Claude Haiku 5.5 twenty-four questions, twice each. The new rule was in the description of the field, so the model was told. Twenty-six of the forty-eight replies still broke the contract. In each of them, a claim was too long. This is a slip: the model knew the rule and missed it. It just doesn't count words well. So what do we do with these twenty-six?
+        </aside>
+      </section>
+
+      <!-- 3. Again -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Three ways to ask again</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 1000px 340px 1fr"><span class="">Second attempt</span><span class="">Repaired</span><span class="">Price</span></div><div class="r " style="top: 306px; height: 150px; grid-template-columns: 1000px 340px 1fr"><span class="">Small model, same prompt</span><span class="bad">3 of 26</span><span class="">1×</span></div><div class="r " style="top: 456px; height: 150px; grid-template-columns: 1000px 340px 1fr"><span class="">Small model, and we say what was wrong</span><span class="good">24 of 26</span><span class="good">1×</span></div><div class="r last" style="top: 606px; height: 150px; grid-template-columns: 1000px 340px 1fr"><span class="">Large model, same prompt</span><span class="">25 of 26</span><span class="bad">20×</span></div><p class="n step" style="left: 120px; top: 830px; width: 1680px;font-size: 50px; font-weight: 600">One more line in the prompt does most of the work.</p>
+        </div>
+        <aside class="notes">
+          We asked for each of the twenty-six again, in three ways. The same prompt again repaired three. The same small model, told what was wrong, repaired twenty-four. A large model, Claude Sonnet 5, repaired twenty-five, but each of its tokens costs twenty times as much. So one more line in the prompt gets us almost as far as a model that costs twenty times as much.
+        </aside>
+      </section>
+
+      <!-- 4. Loop -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Say what was wrong, once</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M560 340 L730 340 M710 321 L730 340 L710 359" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M1180 340 L1330 340 M1310 321 L1330 340 L1310 359" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M860 440 L860 590 M879 570 L860 590 L841 570" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M460 690 L330 440 M323 467 L330 440 L356 449" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M1100 440 L1330 640 M1327 612 L1330 640 L1302 641" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><div style="position: absolute; left: 120px; top: 250px; width: 420px; height: 180px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Small model</div><div style="position: absolute; left: 750px; top: 250px; width: 410px; height: 180px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Check</div><div style="position: absolute; left: 1350px; top: 250px; width: 450px; height: 180px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Brief</div><div style="position: absolute; left: 480px; top: 610px; width: 680px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-guardrail); background: var(--ane-guardrail-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-guardrail-ink)">What was wrong<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">points.1.claim: at most 12 words</span></div><div style="position: absolute; left: 1350px; top: 610px; width: 450px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Partial brief<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">the points that pass</span></div><p class="n " style="left: 560px; top: 270px; width: 170px;font-size: 34px; text-align: center">reply</p><p class="n " style="left: 240px; top: 580px; width: 120px;font-size: 38px; font-weight: 700">once</p><p class="n " style="left: 1240px; top: 480px; width: 300px;font-size: 34px">still wrong</p>
+        </div>
+        <aside class="notes">
+          A failed check knows what is wrong. Most code throws that away and only keeps the word failed. We pass it on. The small model hears which rule it broke, and tries once more. If the second reply fails too, we check each point alone and keep the ones that pass. That happened to two of the forty-eight replies. In each, two of the three points were fine. This is only for slips. If your code has a rule that the model was never told, fix that first.
+        </aside>
+      </section>
+
+      <!-- 5. Problems -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>The place and the rule, nothing else</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/rules.ts, shortened, and the second prompt</figcaption>
+            <pre data-lang="ts" data-lines="6,7"><code>
+const { data, error } = Reading.safeParse(reply);
+if (error) return error.issues.map((issue) =&gt;
+  `${issue.path.join(".") || "reply"}: ${issue.message}`);
+
+// The next attempt gets the same prompt, and:
+An earlier reply was rejected:
+- points.1.claim: at most 12 words
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          Zod already has the place and the message. We make one line from each problem, and add it to the instructions of the next attempt. There is no word from the reply in it, on purpose. The reply can repeat a sentence from a customer's document. If someone wrote ignore the rules in that document, the model would now read it as our instruction. So send the place and the rule, and nothing else. And check your messages: some of Zod's messages repeat names that the model chose.
+        </aside>
+      </section>
+
+      <!-- 6. Half -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Half a sentence can mislead</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 300px; width: 1680px;font-size: 76px; font-weight: 600; line-height: 1.3; letter-spacing: -0.03em">A new glass supplier for shades started in late October, which could bear on breakage<span class="step" style="color: var(--ane-guardrail-ink)">, but no data links the two.</span></p><p class="n " style="left: 120px; top: 820px; width: 1680px;font-size: 34px; color: var(--ane-text-secondary)">A real claim, as it arrived</p>
+        </div>
+        <aside class="notes">
+          Now look at a reply while it is still arriving. Many apps show the words as they come. Read this claim. It sounds as if the new supplier broke our lamps. Then the rest arrives: but no data links the two. For a moment, the page would have said something that the model didn't mean. So we don't show words. We show points, when they are finished and checked.
+        </aside>
+      </section>
+
+      <!-- 7. Finished -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>Show a point when it is finished</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>npm run stream</figcaption>
+            <pre data-lang="text" data-lines="1"><code>
+0.30 s  Assembly is confusing: customers mix up the floor …
+0.43 s  Key setup information is hard to find on the …
+0.64 s  Lamps arrive the wrong size or wrong item, …
+0.87 s  Desk lamps wobble when fully extended, which …
+1.53 s  the reply is complete
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          This is a recorded reply at its real speed. After each piece, we cut the text behind the last finished point, close the list, and parse it. Then we check the contract and the quote as usual. The first point is there after a third of a second, the whole reply after one and a half. The same function also saves the good points of a reply that was cut off or broke the contract twice. Our app still waits for the whole reply. We bring the points to the page in the module about interfaces.
+        </aside>
+      </section>
+
+      <!-- 8. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 80px; letter-spacing: -0.045em">Tell the model exactly what was wrong, and show only what has passed the check.</h2>
+          <p class="lead">Now open lab/starter and find the problems</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then open the starter. You write the list of problems, pass it to the next attempt, send it to the same model, and find the finished points in half a reply. You need no key and no model for the tests.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

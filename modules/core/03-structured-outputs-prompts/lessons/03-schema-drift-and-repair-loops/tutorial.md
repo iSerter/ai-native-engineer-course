@@ -108,7 +108,9 @@ Don't expect too much from repair. Of the small model's 80 test replies, three f
 - One was cut off at 50 tokens, and may well be cut off again.
 - One can never pass. The whole message was "Refund?", and the model quoted it exactly. But our check wants two words, and the prompt never says so. That is drift too: our code had a rule that the model wasn't given. The fix is ours, in the prompt or in the check.
 
-The 30 replies with a wrong reason passed, and nobody asks again about those. We also haven't measured whether naming the problem works better than simply asking again. Count it for your own model.
+The 30 replies with a wrong reason passed, and nobody asks again about those.
+
+Is naming the problem better than simply asking again? For slips, it can be. In [a later trial](https://github.com/iSerter/ai-native-engineer-course/tree/main/modules/ts/03-zod-contracts-and-retries/lessons/02-self-healing-parse-retry-loop/data), Claude Haiku 5.5 was told to use at most 12 words for each claim, and 26 of 48 replies broke the rules. Asking again repaired 3 of them, and naming the problem repaired 24. Count it for your own model.
 
 ### 3. Catch drift before it ships
 
