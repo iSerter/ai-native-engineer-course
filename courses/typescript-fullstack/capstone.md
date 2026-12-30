@@ -23,7 +23,7 @@
 | **03** | Versioned prompt templates + Zod-validated research brief extraction with bounded self-healing retries |
 | **04** | Atomic read/write tools (search documents, read them, draft tasks) with idempotency keys and dry-run mode |
 | **05** | Stateless HTTP MCP server exposing workspace resources + OAuth-authenticated external MCP tool consumption |
-| **06** | Hybrid `tsvector` + `pgvector` retrieval with RRF fusion, metadata filters, reranking, and context token budgeting |
+| **06** | Hybrid BM25 + `pgvector` search in PostgreSQL with RRF fusion and team filters, reranking with a fallback, and a token limit for the documents |
 | **07** | Parallel research fan-out/fan-in + bounded `generate -> critique -> refine` workflow with typed shared state |
 | **08** | Postgres checkpointing, async background worker queue, and HITL pause/resume before outbound email/write actions |
 | **09** | Streaming React UI rendering live tool progress, partial structured objects, inline citations, undo/edit, and approval diffs |

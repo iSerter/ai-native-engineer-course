@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Smarter Model That Lost Eleven Parts — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.bad, .bad { color: var(--ane-guardrail-ink); }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-text-primary); border-radius: 30px; font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bx.teal { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.gray { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .r { position: absolute; left: 120px; width: 1680px; display: grid; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { border: 0; font-size: 36px; font-weight: 400; }
+    .r.last { border-bottom: 2px solid var(--ane-border-subtle); }
+    .r .soft { font-weight: 400; }
+    .big { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .msg { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg p { font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: pre; }
+
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 820px; gap: 36px">
+          <p class="eyebrow">TypeScript Full-Stack · Module 6, lab 2</p>
+          <h1 style="font-size: 76px">The Smarter Model That Lost Eleven Parts</h1>
+        </header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 1000px; top: 290px; width: 700px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Search<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">found 100 of 100</span></div><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1350 500 L1350 580 M1369 560 L1350 580 L1331 560" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><div style="position: absolute; left: 1000px; top: 600px; width: 700px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Smarter model<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">kept 89</span></div>
+        </div>
+        <aside class="notes">
+          Our search finds every part. Then we add a second, smarter model to sort the results, and eleven of a hundred parts disappear. Nothing broke, and no test failed. How would you notice?
+        </aside>
+      </section>
+
+      <!-- 2. Better -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>A second model sorts the results</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 262px; width: 1680px;font-size: 42px">The right page is in the best five, for 23 questions in customers’ own words</p><p class="n " style="left: 120px; top: 430px; width: 700px;font-size: 150px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; ">17 of 23</p><p class="n " style="left: 1040px; top: 430px; width: 760px;font-size: 150px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: var(--ane-probabilistic-ink)">19 of 23</p><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M800 505 L980 505 M960 486 L980 505 L960 524" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><p class="n " style="left: 120px; top: 610px; width: 700px;font-size: 42px">Search only</p><p class="n " style="left: 1040px; top: 610px; width: 760px;font-size: 42px">Sorted by a model that reads the question and each text together</p>
+        </div>
+        <aside class="notes">
+          After the last lab, our search finds every part number. But of twenty-three questions in customers' own words, six don't get their page. So we add a second model. It is slower, because it reads the question and each text together, and it sorts what the search found. It works: seventeen becomes nineteen. Ship it?
+        </aside>
+      </section>
+
+      <!-- 3. Lost -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>And eleven parts are gone</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 1fr 0.9fr 0.9fr"><span class="">The customer writes</span><span class="">Search only</span><span class="">Sorted again</span></div><div class="r " style="top: 306px; height: 130px; grid-template-columns: 1fr 0.9fr 0.9fr"><span style="font-weight: 700">In their own words</span><span style="font-weight: 400">17 of 23</span><span style="font-weight: 400">19 of 23</span></div><div class="r " style="top: 436px; height: 130px; grid-template-columns: 1fr 0.9fr 0.9fr"><span style="font-weight: 700">SH-4471</span><span style="font-weight: 400">100 of 100</span><span style="font-weight: 400">100 of 100</span></div><div class="r " style="top: 566px; height: 130px; grid-template-columns: 1fr 0.9fr 0.9fr"><span style="font-weight: 700">SH 4471</span><span style="font-weight: 400">100 of 100</span><span style="font-weight: 400">100 of 100</span></div><div class="r last" style="top: 696px; height: 130px; grid-template-columns: 1fr 0.9fr 0.9fr"><span style="font-weight: 700">SH4471</span><span style="font-weight: 400">100 of 100</span><span style="color: var(--ane-guardrail-ink); font-weight: 700">89 of 100</span></div>
+        </div>
+        <aside class="notes">
+          Look at the whole table before you ship. The last row was perfect, and now eleven of a hundred parts are gone. The search had found them, and the smarter model threw them out. If we had only counted the first row, we would never have known. Ask the room: why this row, and not the other two?
+        </aside>
+      </section>
+
+      <!-- 4. Steps -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Each step can lose the right text</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M500 520 L680 520 M660 501 L680 520 L660 539" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M1080 520 L1260 520 M1240 501 L1260 520 L1240 539" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><div style="position: absolute; left: 120px; top: 400px; width: 360px; height: 240px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Search<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">of 427 texts</span></div><div style="position: absolute; left: 700px; top: 400px; width: 360px; height: 240px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Model<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">sorts them</span></div><div style="position: absolute; left: 1280px; top: 400px; width: 520px; height: 240px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Limit<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">at most 1,500 tokens</span></div><p class="n " style="left: 500px; top: 440px; width: 180px;font-size: 46px; font-weight: 700; text-align: center">≤ 20</p><p class="n " style="left: 1080px; top: 440px; width: 180px;font-size: 46px; font-weight: 700; text-align: center">5</p><p class="n step" style="left: 120px; top: 740px; width: 1680px;font-size: 46px; font-weight: 600">What moves below fifth place is gone.</p>
+        </div>
+        <aside class="notes">
+          The search is quick and takes up to twenty of our four hundred twenty-seven texts. The model is slow and puts these in order. Then a limit decides how many go into the prompt. The model can't bring back what the search missed. It only moves things up and down. And what moves below fifth place is gone, even if the search had it first.
+        </aside>
+      </section>
+
+      <!-- 5. Fallback -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>Sort again, but don’t depend on it</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/rerank.ts, shortened</figcaption>
+            <pre data-lang="ts" data-lines="2,7-8"><code>
+try {
+  const scores = await within(waitMs, score(question, found));
+  return found.map((document, place) =&gt; ({ document, place }))
+    .sort((a, b) =&gt; scores[b.place] - scores[a.place])
+    .map((one) =&gt; one.document);
+} catch (error) {
+  report(`the results were not sorted again: ${reasonOf(error)}`);
+  return found;
+}
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          The model gives one number for each text, and we sort by it. But the search worked without this model yesterday. So if it is down, or takes longer than half a second, we keep the order of the search. The log says so. Otherwise nobody would notice that the results got a little worse.
+        </aside>
+      </section>
+
+      <!-- 6. Letters -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>The model sees letters, not our rule</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 262px; width: 700px;font-size: 36px">The customer writes</p><div style="position: absolute; left: 120px; top: 320px; width: 560px; height: 170px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 28px; border: 4px solid var(--ane-text-primary); background: #fff; font-size: 48px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-guardrail-ink); border-color: var(--ane-guardrail)">SH4471</div><p class="n " style="left: 1240px; top: 262px; width: 560px;font-size: 36px">Our document says</p><div style="position: absolute; left: 1240px; top: 320px; width: 560px; height: 170px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 28px; border: 4px solid var(--ane-text-primary); background: #fff; font-size: 48px; font-weight: 700; letter-spacing: -0.03em; ">SH-4471</div><p class="n " style="left: 700px; top: 350px; width: 520px;font-size: 46px; font-weight: 600; text-align: center">not the same?</p><div class="step"><div style="position: absolute; left: 120px; top: 640px; width: 560px; height: 170px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 28px; border: 4px solid var(--ane-text-primary); background: #fff; font-size: 48px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink); border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft)">SH-4471</div><div style="position: absolute; left: 1240px; top: 640px; width: 560px; height: 170px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 28px; border: 4px solid var(--ane-text-primary); background: #fff; font-size: 48px; font-weight: 700; letter-spacing: -0.03em; ">SH-4471</div><p class="n " style="left: 700px; top: 670px; width: 520px;font-size: 46px; font-weight: 600; text-align: center">the same</p><p class="n " style="left: 120px; top: 582px; width: 900px;font-size: 36px">asInTexts, before anything else</p></div>
+        </div>
+        <aside class="notes">
+          In the last lab we wrote every part number in one way, for the search by words. The new model doesn't use that column. It reads the customer's spelling next to ours, and for it, these are different letters. So we fix the question once, at the very beginning, and write the number as our documents do. Then the search by words, the vectors and the scores all see the same thing.
+        </aside>
+      </section>
+
+      <!-- 7. After -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Now three texts are enough for a part</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 1.2fr 0.9fr 0.9fr"><span class="">In the best three</span><span class="">Search only</span><span class="">Sorted again</span></div><div class="r " style="top: 306px; height: 170px; grid-template-columns: 1.2fr 0.9fr 0.9fr"><span style="font-weight: 700">SH-4471, in any spelling</span><span style="font-weight: 400">85 of 100</span><span style="color: var(--ane-deterministic-ink); font-weight: 700">100 of 100</span></div><div class="r last" style="top: 476px; height: 170px; grid-template-columns: 1.2fr 0.9fr 0.9fr"><span style="font-weight: 700">In their own words</span><span style="font-weight: 400">16 of 23</span><span style="font-weight: 400">18 of 23</span></div><p class="n step" style="left: 120px; top: 760px; width: 1680px;font-size: 44px">In the best five: four pages came in, and two fell out.</p>
+        </div>
+        <aside class="notes">
+          All eleven are back, and now we see what this model is good at. The right part is always among the best three. For customers' own words it is a mixed picture. In the best five, four pages came in and two fell out. "It isn't steady on my desk" had its page in first place, and now it is tenth. So look at the ones you lose, not only at the total.
+        </aside>
+      </section>
+
+      <!-- 8. Less -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Five good texts instead of ten</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 330px; width: 760px;font-size: 150px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; ">2,038</p><p class="n " style="left: 1040px; top: 330px; width: 760px;font-size: 150px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: var(--ane-deterministic-ink)">1,713</p><svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M800 405 L980 405 M960 386 L980 405 L960 424" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><p class="n " style="left: 120px; top: 510px; width: 700px;font-size: 42px">tokens for a question, with ten texts</p><p class="n " style="left: 1040px; top: 510px; width: 760px;font-size: 42px">with the best five after sorting</p><p class="n step" style="left: 120px; top: 690px; width: 1680px;font-size: 44px; color: var(--ane-guardrail-ink)">One of four answers lost a source: the call notes were in ninth place.</p>
+        </div>
+        <aside class="notes">
+          If the best texts come first, we need fewer. We asked a real model four questions, with ten texts and with five. Everything else in the prompt stays the same, so the difference is only the texts. For three questions, nothing that the first answer had used was missing. For the fourth, the notes from the customer calls were in ninth place, and they are gone. We take five, and we know what it costs.
+        </aside>
+      </section>
+
+      <!-- 9. Limit -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Give the texts a limit of their own</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 262px; width: 1680px;font-size: 42px">Somebody saves “All mails about delivery” as one document: 300,000 characters</p><p class="n " style="left: 120px; top: 430px; width: 900px;font-size: 150px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: var(--ane-guardrail-ink)">201,322</p><p class="n " style="left: 1040px; top: 430px; width: 760px;font-size: 150px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: var(--ane-deterministic-ink)">1,265</p><p class="n " style="left: 120px; top: 610px; width: 800px;font-size: 42px">tokens without a limit (our estimate)</p><p class="n " style="left: 1040px; top: 610px; width: 760px;font-size: 42px">tokens with 1,500 for the texts</p><p class="n step" style="left: 120px; top: 770px; width: 1680px;font-size: 46px; font-weight: 600">Too long? Leave it out whole, and tell the reader.</p>
+        </div>
+        <aside class="notes">
+          Five documents can still be long. If this one is among the best five, a window of a million tokens has room for it. You would pay for all of it, every time. So the texts get their own part of the prompt, however large the window is. A document that doesn't fit is left out whole, the next one gets its chance, and the page tells Mia which one nobody read. Both numbers are our own estimate before the call, so don't compare them with the measured ones on the last slide.
+        </aside>
+      </section>
+
+      <!-- 10. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 64px; letter-spacing: -0.045em">Let a slower model pick the few texts that you send, and count what it loses before you trust it.</h2>
+          <p class="lead">Now open lab/starter and lose eleven parts yourself</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then open the starter. First you write the sorting, and you measure. You will see the eighty-nine yourself. Then you fix the spelling, and give the texts a limit. The scores are saved, so you need no model and no key.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

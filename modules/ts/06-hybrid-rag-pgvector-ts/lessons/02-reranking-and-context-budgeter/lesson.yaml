@@ -1,0 +1,22 @@
+id: ts/06-hybrid-rag-pgvector-ts/02-reranking-and-context-budgeter
+title: "Lab: Reranking & Token-Budgeted Context Assembly"
+track: ts
+kind: lab
+duration_target_sec: 240
+status: in_review
+summary: A second model sorts the search results, and eleven parts disappear. Find out why, fix it, and send only the best
+  few texts in a fixed amount of space.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - rag
+  - reranking
+  - tokens
+prerequisites:
+  - ts/06-hybrid-rag-pgvector-ts/01-hybrid-search-pgvector-drizzle
+  - core/06-context-engineering-rag/03-metadata-filtering-and-reranking
+  - core/06-context-engineering-rag/04-context-budgeting-and-memory-pruning

@@ -92,9 +92,14 @@ process.on("exit", () => servers.forEach((child) => signal(child, "SIGKILL")));
 
 /** Starts a server on a free port, waits up to 20 seconds for any answer, and stops it again. */
 async function startServer(cwd) {
-  const port = await new Promise((resolve) => {
-    const probe = net.createServer().listen(0, "127.0.0.1", () => { const { port } = probe.address(); probe.close(() => resolve(port)); });
-  });
+  // Below the ports that the system gives out itself, because some labs also use the ports 100 and 300 higher.
+  let port = 0;
+  while (!port) {
+    const candidate = 20_000 + Math.floor(Math.random() * 11_000);
+    port = await new Promise((resolve) => {
+      const probe = net.createServer().once("error", () => resolve(0)).listen(candidate, "127.0.0.1", () => probe.close(() => resolve(candidate)));
+    });
+  }
   const child = spawn("npm", ["run", "-s", "start"], { cwd, env: { ...process.env, PORT: String(port), OLLAMA_MODEL: "" }, detached: true });
   servers.add(child);
   let output = "", exited = false;

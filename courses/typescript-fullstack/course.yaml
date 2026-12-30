@@ -256,7 +256,7 @@ modules:
         track: ts
         kind: lab
         duration_target_sec: 240
-        status: planned
+        status: in_review
 
   - number: 7
     slug: stateful-workflows-agent-orchestration
