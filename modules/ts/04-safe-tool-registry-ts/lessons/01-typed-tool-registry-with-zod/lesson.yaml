@@ -1,0 +1,22 @@
+id: ts/04-safe-tool-registry-ts/01-typed-tool-registry-with-zod
+title: "Lab: Typed Tool Registry with Parallel Execution"
+track: ts
+kind: lab
+duration_target_sec: 240
+status: in_review
+summary: A model asks for a document that nobody told it about. Build a registry that checks every tool call like a request
+  from the internet, and runs look-ups together.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - tools
+  - zod
+  - security
+prerequisites:
+  - ts/03-zod-contracts-and-retries/02-self-healing-parse-retry-loop
+  - core/04-tool-calling-execution/01-designing-atomic-tool-contracts
+  - core/04-tool-calling-execution/02-parallel-tools-and-idempotency

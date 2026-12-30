@@ -1,0 +1,18 @@
+{
+  "from": "ts/03-zod-contracts-and-retries/02-self-healing-parse-retry-loop",
+  "changed": [
+    "prompts/assistant.md",
+    "replies/assistant.json",
+    "replies/providers/",
+    "src/assistant.ts",
+    "src/envelope.ts",
+    "src/llm/",
+    "src/main.ts",
+    "src/models.ts",
+    "src/rules.ts",
+    "src/server.ts",
+    "src/tools/",
+    "test/"
+  ],
+  "serves": true
+}

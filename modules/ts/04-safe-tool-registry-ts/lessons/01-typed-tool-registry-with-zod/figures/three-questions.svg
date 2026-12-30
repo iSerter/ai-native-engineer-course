@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-label="Three questions for every tool call">
+<rect width="1200" height="430" rx="24" fill="#fff"/>
+<rect x="20" y="120" width="190" height="110" rx="20" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="115" y="184" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="29" font-weight="700" fill="#6D3FD1" text-anchor="middle" xml:space="preserve">Model</text>
+<rect x="320" y="30" width="390" height="290" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="515" y="82" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="29" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">Registry</text>
+<rect x="350" y="112" width="330" height="74" rx="20" fill="#FFFFFF" stroke="#009CE0" stroke-width="3"/>
+<text x="515" y="158" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Do we have this tool?</text>
+<rect x="350" y="206" width="330" height="74" rx="20" fill="#FFFFFF" stroke="#009CE0" stroke-width="3"/>
+<text x="515" y="252" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Are the arguments right?</text>
+<path d="M222 175L308 175M298.1 183.4L308 175L298.1 166.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="265" y="154" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">call</text>
+<path d="M722 175L808 175M798.1 183.4L808 175L798.1 166.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="765" y="154" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">session</text>
+<rect x="820" y="30" width="360" height="290" rx="20" fill="#FFF6E8" stroke="#F08C00" stroke-width="3"/>
+<text x="1000" y="82" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="29" font-weight="700" fill="#A05000" text-anchor="middle" xml:space="preserve">Tool</text>
+<rect x="850" y="159" width="300" height="74" rx="20" fill="#FFFFFF" stroke="#F08C00" stroke-width="3"/>
+<text x="1000" y="205" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">May this person do it?</text>
+<path d="M1000 332V366H115V242M515 332V366M105 254L115 242L125 254" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="315" y="404" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">an answer to every call</text>
+</svg>

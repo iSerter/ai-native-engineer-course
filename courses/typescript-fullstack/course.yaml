@@ -168,7 +168,7 @@ modules:
         track: ts
         kind: lab
         duration_target_sec: 240
-        status: planned
+        status: in_review
       - ref: ts/04-safe-tool-registry-ts/02-idempotency-dry-runs-and-recovery
         title: "Lab: Idempotency Keys, Dry-Run Mode & Recoverable Errors"
         track: ts

@@ -1,0 +1,47 @@
+{
+  "model": "claude-haiku-5-5",
+  "recorded": "2026-12-30",
+  "request": "Read our documents and draft every task that is worth doing.",
+  "steps": [
+    { "text": "I'll start by searching the team's documents to see what's there.", "calls": [
+      {"id":"call_1","name":"search_documents","args":{"query":"task"}},
+      {"id":"call_2","name":"search_documents","args":{"query":"action items"}},
+      {"id":"call_3","name":"search_documents","args":{"query":"todo"}},
+      {"id":"call_4","name":"search_documents","args":{"query":"meeting notes"}},
+      {"id":"call_5","name":"search_documents","args":{"query":"next steps"}}
+    ] },
+    { "text": "Only one hit so far. I'll try a few more search terms.", "calls": [
+      {"id":"call_6","name":"search_documents","args":{"query":"notes"}},
+      {"id":"call_7","name":"search_documents","args":{"query":"call"}},
+      {"id":"call_8","name":"search_documents","args":{"query":"plan"}},
+      {"id":"call_9","name":"search_documents","args":{"query":"week"}},
+      {"id":"call_10","name":"search_documents","args":{"query":"team"}}
+    ] },
+    { "text": "", "calls": [
+      {"id":"call_11","name":"read_document","args":{"id":"D2"}}
+    ] },
+    { "text": "The only document I've found so far is D2. I'll check whether other IDs exist before deciding anything.", "calls": [
+      {"id":"call_12","name":"read_document","args":{"id":"D1"}},
+      {"id":"call_13","name":"read_document","args":{"id":"D3"}}
+    ] },
+    { "text": "D1 and D3 exist even though search didn't return them, so I'll check a few more IDs.", "calls": [
+      {"id":"call_14","name":"read_document","args":{"id":"D4"}},
+      {"id":"call_15","name":"read_document","args":{"id":"D5"}},
+      {"id":"call_16","name":"read_document","args":{"id":"D6"}}
+    ] },
+    { "text": "Three documents exist (D1–D3). I'll search on the topics they mention to check for any others.", "calls": [
+      {"id":"call_17","name":"search_documents","args":{"query":"lamps"}},
+      {"id":"call_18","name":"search_documents","args":{"query":"delivery"}},
+      {"id":"call_19","name":"search_documents","args":{"query":"returns"}},
+      {"id":"call_20","name":"search_documents","args":{"query":"customers"}}
+    ] },
+    { "text": "", "calls": [
+      {"id":"call_21","name":"draft_task","args":{"title":"Find out why floor lamp orders are arriving late","document":"D1","quote":"41 of 180 messages in November were about late parcels"}},
+      {"id":"call_22","name":"draft_task","args":{"title":"Check that promised delivery dates are accurate for customers","document":"D2","quote":"Three customers said that they would order again if the delivery date had been right."}},
+      {"id":"call_23","name":"draft_task","args":{"title":"Improve packaging to stop lamp shades cracking in transit","document":"D3","quote":"9 had a cracked shade"}},
+      {"id":"call_24","name":"draft_task","args":{"title":"Verify lamp height listings to prevent too-tall returns","document":"D3","quote":"7 were too tall"}},
+      {"id":"call_25","name":"draft_task","args":{"title":"Audit order picking to stop wrong-item shipments","document":"D3","quote":"6 were the wrong item"}}
+    ] },
+    { "text": "I drafted five tasks (T1–T5) from three documents: D1 (customer messages), D2 (call notes), and D3 (November returns). They cover the late floor-lamp parcels, delivery-date accuracy, and the causes of returns: cracked shades, too-tall listings, and wrong items. I skipped the single Saturday-delivery request in D2 because one customer isn't enough evidence to justify a task.", "calls": [] }
+  ]
+}
