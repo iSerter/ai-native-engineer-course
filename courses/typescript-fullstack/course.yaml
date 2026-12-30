@@ -332,7 +332,7 @@ modules:
         track: ts
         kind: lab
         duration_target_sec: 270
-        status: planned
+        status: in_review
 
   - number: 9
     slug: ai-native-product-ux-streaming-ui

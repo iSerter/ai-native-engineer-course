@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "recorded": "2026-12-30",
+  "request": "Read our documents and draft every task that is worth doing.",
+  "steps": [
+    { "text": "I'll check the existing tasks and search the team's documents first.", "calls": [
+      {"id":"call_1","name":"list_tasks","args":{}},
+      {"id":"call_2","name":"search_documents","args":{"query":"task"}},
+      {"id":"call_3","name":"search_documents","args":{"query":"action"}},
+      {"id":"call_4","name":"search_documents","args":{"query":"deadline"}}
+    ] },
+    { "text": "", "calls": [
+      {"id":"call_5","name":"search_documents","args":{"query":"order"}},
+      {"id":"call_6","name":"search_documents","args":{"query":"shipping"}},
+      {"id":"call_7","name":"search_documents","args":{"query":"lamp"}},
+      {"id":"call_8","name":"search_documents","args":{"query":"packing"}},
+      {"id":"call_9","name":"search_documents","args":{"query":"meeting"}},
+      {"id":"call_10","name":"search_documents","args":{"query":"team"}}
+    ] },
+    { "text": "", "calls": [
+      {"id":"call_11","name":"read_document","args":{"id":"D1"}},
+      {"id":"call_12","name":"read_document","args":{"id":"D2"}},
+      {"id":"call_13","name":"read_document","args":{"id":"D3"}}
+    ] },
+    { "text": "The existing tasks cover late floor lamps and packing paper. The November returns report gives three more problems that no task covers yet, so I'll draft those.", "calls": [
+      {"id":"call_14","name":"draft_task","args":{"title":"Find why lamp shades crack and fix packaging","document":"D3","quote":"9 had a cracked shade"}},
+      {"id":"call_15","name":"draft_task","args":{"title":"Check lamp height listings against actual product dimensions","document":"D3","quote":"7 were too tall"}},
+      {"id":"call_16","name":"draft_task","args":{"title":"Check order picking for wrong lamp items sent to customers","document":"D3","quote":"6 were the wrong item"}}
+    ] },
+    { "text": "I drafted three tasks, all from the November returns report (D3), which found 22 returned lamps. They cover cracked shades (9), listings that overstate height (7), and wrong items shipped (6). They are drafts and won't be created until you approve them. I left out the Saturday delivery request and the packing paper, because the late-floor-lamp task and the existing \"Order more packing paper\" task already cover them.", "calls": [] }
+  ]
+}

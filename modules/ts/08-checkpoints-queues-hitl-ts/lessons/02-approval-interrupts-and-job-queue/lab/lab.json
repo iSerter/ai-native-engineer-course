@@ -1,0 +1,19 @@
+{
+  "from": "ts/08-checkpoints-queues-hitl-ts/01-postgres-checkpointing-and-resume",
+  "changed": [
+    "demo/",
+    "drizzle/",
+    "package.json",
+    "src/db/schema.ts",
+    "src/mail-service.ts",
+    "src/mail.ts",
+    "src/main.ts",
+    "src/others.ts",
+    "src/report.ts",
+    "src/reports.ts",
+    "src/server.ts",
+    "src/worker.ts",
+    "test/"
+  ],
+  "serves": true
+}

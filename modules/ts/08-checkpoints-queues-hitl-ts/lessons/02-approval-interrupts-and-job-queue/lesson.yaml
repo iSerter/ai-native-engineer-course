@@ -1,0 +1,23 @@
+id: ts/08-checkpoints-queues-hitl-ts/02-approval-interrupts-and-job-queue
+title: "Lab: Approval Interrupts & Async Worker Queue"
+track: ts
+kind: lab
+duration_target_sec: 270
+status: in_review
+summary: Mia wants to send a report to a colleague. Write it in the background, wait for Mia's yes without a running
+  program, and send exactly the text that Mia has read, once.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - agents
+  - langgraph
+  - human-in-the-loop
+  - queues
+prerequisites:
+  - ts/08-checkpoints-queues-hitl-ts/01-postgres-checkpointing-and-resume
+  - core/08-durable-execution-hitl/02-human-in-the-loop-interrupts
+  - core/08-durable-execution-hitl/03-async-queues-and-background-runs

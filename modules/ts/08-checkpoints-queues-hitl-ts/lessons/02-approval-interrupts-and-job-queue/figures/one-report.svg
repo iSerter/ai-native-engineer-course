@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" role="img" aria-label="A report waits in the database until Mia answers, and no program waits with it">
+<rect width="1200" height="380" rx="24" fill="#fff"/>
+<text x="95" y="40" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Mia</text>
+<text x="290" y="40" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Worker 1</text>
+<text x="745" y="40" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Mia</text>
+<text x="925" y="40" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Worker 2</text>
+<rect x="20" y="60" width="150" height="80" rx="20" fill="#fff" stroke="#1D1D1F" stroke-width="3"/>
+<text x="95" y="108" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">orders</text>
+<path d="M95 148L95 212M86.6 202.1L95 212L103.4 202.1" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="190" y="60" width="104" height="80" rx="20" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="242" y="108" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#6D3FD1" text-anchor="middle" xml:space="preserve">writes</text>
+<rect x="302" y="60" width="88" height="80" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="346" y="108" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">asks</text>
+<path d="M290 148L290 212M281.6 202.1L290 212L298.4 202.1" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="530" y="108" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">nothing runs</text>
+<rect x="670" y="60" width="150" height="80" rx="20" fill="#fff" stroke="#1D1D1F" stroke-width="3"/>
+<text x="745" y="108" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">says yes</text>
+<path d="M745 148L745 212M736.6 202.1L745 212L753.4 202.1" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="840" y="60" width="170" height="80" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="925" y="108" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">sends</text>
+<path d="M925 148L925 212M916.6 202.1L925 212L933.4 202.1" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="220" width="150" height="80" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="95" y="268" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">queued</text>
+<rect x="190" y="220" width="200" height="80" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="290" y="268" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">running</text>
+<rect x="410" y="220" width="240" height="80" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="530" y="268" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">waiting</text>
+<rect x="670" y="220" width="150" height="80" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="745" y="268" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">queued</text>
+<rect x="840" y="220" width="170" height="80" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="925" y="268" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">running</text>
+<rect x="1030" y="220" width="150" height="80" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="1105" y="268" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">finished</text>
+<text x="20" y="350" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">The status in the database</text>
+</svg>

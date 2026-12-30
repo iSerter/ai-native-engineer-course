@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ask Mia First — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.bad, .bad { color: var(--ane-guardrail-ink); }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-text-primary); border-radius: 30px; font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bx.teal { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.gray { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .r { position: absolute; left: 120px; width: 1680px; display: grid; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { border: 0; font-size: 36px; font-weight: 400; }
+    .r.last { border-bottom: 2px solid var(--ane-border-subtle); }
+    .r .soft { font-weight: 400; }
+    .big { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .msg { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg p { font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: pre; }
+
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 820px; gap: 36px">
+          <p class="eyebrow">TypeScript Full-Stack · Module 8, lab 2</p>
+          <h1 style="font-size: 76px">Ask Mia First</h1>
+        </header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 1000px; top: 250px; width: 700px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">The report is ready<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">at 17:00</span></div><div style="position: absolute; left: 1000px; top: 560px; width: 700px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-text-primary); background: #fff; font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-text-primary)">Mia says yes<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">at 9:00</span></div>
+        </div>
+        <aside class="notes">
+          It is five in the afternoon, and a report is ready to go out by mail. But the person who has to read it first has gone home. The answer comes tomorrow at nine. Between these two moments, we will deploy, restart, and maybe crash. How do we make sure that the right mail goes out, and only once?
+        </aside>
+      </section>
+
+      <!-- 2. Two problems -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Write it, and send it to Omar</h2></header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 120px; top: 290px; width: 800px; height: 220px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-guardrail); background: var(--ane-guardrail-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-guardrail-ink)">The page<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">has to stay open for the whole report</span></div><div style="position: absolute; left: 1000px; top: 290px; width: 800px; height: 220px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-guardrail); background: var(--ane-guardrail-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-guardrail-ink)">The mail<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">has a text that no person has read</span></div><p class="n " style="left: 120px; top: 590px; width: 1680px;font-size: 46px">So Mia should read it first. But Mia has gone home.</p><p class="n step" style="left: 120px; top: 710px; width: 1680px;font-size: 64px; font-weight: 700; letter-spacing: -0.03em">What does our program do for 16 hours?</p>
+        </div>
+        <aside class="notes">
+          Mia writes to Atlas at five in the afternoon: a review of November, please, and send it to Omar. Our app has two problems with that. Mia has to keep the page open until the report is finished. And if Atlas simply sends it, Omar gets a text that no person has read. So Mia should read it first. But Mia has gone home, and the answer comes in sixteen hours. What does our program do until then?
+        </aside>
+      </section>
+
+      <!-- 3. Status -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>While it waits, nothing runs</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M230.0 450 L230.0 540 M249 520 L230.0 540 L211 520" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M510.0 450 L510.0 540 M529 520 L510.0 540 L491 520" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M1170.0 450 L1170.0 540 M1189 520 L1170.0 540 L1151 520" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M1420.0 450 L1420.0 540 M1439 520 L1420.0 540 L1401 520" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><p class="n " style="left: 120px; top: 240px; width: 220px;font-size: 36px; font-weight: 700; text-align: center">Mia</p><p class="n " style="left: 360px; top: 240px; width: 300px;font-size: 36px; font-weight: 700; text-align: center">Worker 1</p><p class="n " style="left: 1060px; top: 240px; width: 220px;font-size: 36px; font-weight: 700; text-align: center">Mia</p><p class="n " style="left: 1300px; top: 240px; width: 240px;font-size: 36px; font-weight: 700; text-align: center">Worker 2</p><div style="position: absolute; left: 120px; top: 300px; width: 220px; height: 140px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-text-primary); background: #fff; font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-text-primary)">orders</div><div style="position: absolute; left: 360px; top: 300px; width: 160px; height: 140px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 40px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">writes</div><div style="position: absolute; left: 532px; top: 300px; width: 128px; height: 140px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 40px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">asks</div><div style="position: absolute; left: 1060px; top: 300px; width: 220px; height: 140px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-text-primary); background: #fff; font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-text-primary)">says yes</div><div style="position: absolute; left: 1300px; top: 300px; width: 240px; height: 140px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">sends</div><p class="n " style="left: 680px; top: 340px; width: 360px;font-size: 46px; font-weight: 700; text-align: center">nothing</p><div style="position: absolute; left: 120px; top: 550px; width: 220px; height: 130px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">queued</div><div style="position: absolute; left: 360px; top: 550px; width: 300px; height: 130px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">running</div><div style="position: absolute; left: 680px; top: 550px; width: 360px; height: 130px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">waiting</div><div style="position: absolute; left: 1060px; top: 550px; width: 220px; height: 130px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">queued</div><div style="position: absolute; left: 1300px; top: 550px; width: 240px; height: 130px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">running</div><div style="position: absolute; left: 1560px; top: 550px; width: 240px; height: 130px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">finished</div><p class="n step" style="left: 120px; top: 760px; width: 1680px;font-size: 46px; font-weight: 600">The status is in the database. Any worker can go on after the answer.</p>
+        </div>
+        <aside class="notes">
+          The answer is: nothing. Every report has a status in the database. Queued means that some worker should take it. Running means that a worker has it. Waiting means that a person has to answer, and then no worker has it, and it uses no memory. When Mia says yes, the report goes back into the queue. Any worker can take it from there, because we saved the steps in the last lab.
+        </aside>
+      </section>
+
+      <!-- 4. Take -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>Find it and take it in one statement</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/reports.ts, as SQL</figcaption>
+            <pre data-lang="sql" data-lines="3,7,9"><code>
+UPDATE reports
+SET status = 'running', lease = $1, starts = starts + 1,
+    lease_until = now() + interval '15 seconds'
+WHERE id = (
+  SELECT id FROM reports
+  WHERE status = 'queued'
+     OR (status = 'running' AND lease_until &lt; now())
+  ORDER BY starts, created LIMIT 1
+  FOR UPDATE SKIP LOCKED)
+RETURNING *
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          This is how a worker takes a report. Finding it and taking it is one statement. Skip locked means: if another worker is just taking this row, go to the next one, and do not wait. The lease is for workers that die. A living worker renews it every five seconds. If nobody renews it for fifteen seconds, another worker may take the report. And a worker can save only while it still has the lease. That is true for the row, and we put the same check in front of the steps that LangGraph saves.
+        </aside>
+      </section>
+
+      <!-- 5. Count -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Two workers, and almost every report taken twice</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 1fr 1fr 1fr"><span class="">200 reports</span><span class="">Look, then take</span><span class="">One statement</span></div><div class="r " style="top: 306px; height: 150px; grid-template-columns: 1fr 1fr 1fr"><span style="font-weight: 700">2 workers</span><span style="color: var(--ane-guardrail-ink); font-weight: 700">399 times</span><span style="color: var(--ane-deterministic-ink); font-weight: 700">200 times</span></div><div class="r last" style="top: 456px; height: 150px; grid-template-columns: 1fr 1fr 1fr"><span style="font-weight: 700">20 workers</span><span style="color: var(--ane-guardrail-ink); font-weight: 700">1,371 times</span><span style="color: var(--ane-deterministic-ink); font-weight: 700">200 times</span></div><p class="n " style="left: 120px; top: 700px; width: 1680px;font-size: 40px">One run on a real PostgreSQL 17 server, without any model.</p><p class="n step" style="left: 120px; top: 800px; width: 1680px;font-size: 46px; font-weight: 600">Finding and taking have to be one step.</p>
+        </div>
+        <aside class="notes">
+          Does this matter? The starter first looks for a report, and then takes it. We let both versions hand out two hundred reports on a real PostgreSQL server. With only two workers, the starter handed them out three hundred and ninety-nine times. So almost every report would have been written twice. With one statement, it was two hundred. The database inside this lab does one statement after the other, so test your own queue once against a real server with many connections.
+        </aside>
+      </section>
+
+      <!-- 6. Interrupt -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>Stop, save the question, let go</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/report.ts, shortened</figcaption>
+            <pre data-lang="ts" data-lines="2,7,10"><code>
+.addNode("ask", (state) =&gt; ({
+  answer: interrupt({ to: state.recipient, report: resultOf(state) }),
+}))
+.addNode("send", async () =&gt; ({ mail: await send() }))
+
+// the workflow has stopped
+if (question) await reports.wait(id, lease, question);
+
+// a later run, when the answer is there
+const input = new Command({ resume: row.answer });
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          In LangGraph, a step stops the workflow with interrupt. It looks as if the program waits in the middle of that line, but it doesn't. The workflow ends. We save the question, and let go of the report. When the answer is there, another run goes on with a command. And now the important part: LangGraph runs the step ask again from its beginning, and this time interrupt returns the answer. So nothing else may happen in that step. That is why sending has a step of its own.
+        </aside>
+      </section>
+
+      <!-- 7. Answer -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>One yes, for one text</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/reports.ts, as SQL</figcaption>
+            <pre data-lang="sql" data-lines="4-5"><code>
+UPDATE reports SET status = 'queued', answer = $1
+WHERE id = $2
+  AND person = $3            -- Mia's own report
+  AND status = 'waiting'     -- only the first answer
+  AND asks -&gt;&gt; 'id' = $4     -- to this question
+  AND asked_at &gt; now() - interval '48 hours'
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          The answer is one update, and all the rules are in its where. It has to be Mia's own report. Only the first answer finds the row, because after that the status is no longer waiting. And look at the ID of the question. Suppose we deploy new prompts while Mia is away. Atlas writes the report again, and asks again. But one of the tabs still shows the old text. A yes from that tab isn't a yes to the new text, so it changes nothing.
+        </aside>
+      </section>
+
+      <!-- 8. Look again -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Before the mail goes out</h2></header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 120px; top: 280px; width: 520px; height: 200px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Same documents?</div><p class="n " style="left: 120px; top: 520px; width: 520px;font-size: 38px; text-align: center">if not, Mia's yes is too old</p><div style="position: absolute; left: 700px; top: 280px; width: 520px; height: 200px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Same text</div><p class="n " style="left: 700px; top: 520px; width: 520px;font-size: 38px; text-align: center">the one that was saved with the question</p><div style="position: absolute; left: 1280px; top: 280px; width: 520px; height: 200px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Same key</div><p class="n " style="left: 1280px; top: 520px; width: 520px;font-size: 38px; text-align: center">so a second try sends no second mail</p><p class="n step" style="left: 120px; top: 760px; width: 1680px;font-size: 42px; font-weight: 600">If we tried, and can't find out how it went, we say that we don't know.</p>
+        </div>
+        <aside class="notes">
+          Mia said yes, sixteen hours after the report was written. So we look again before we send. Are the documents still the same? If somebody has corrected a number, the yes is too old. Then we send the text that was saved with the question. No model writes it again. And the mail gets a key that comes from the report. If the worker dies right after sending, the next one tries again with the same key, and the mail service knows that it has this mail already. If the mail service stays silent, we try three times in about half a minute. Then we don't guess. Mia gets the report, and reads that we don't know about the mail.
+        </aside>
+      </section>
+
+      <!-- 9. Nights -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Play the bad nights</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 2.2fr 0.8fr 1fr"><span class="">What happens</span><span class="">Mails</span><span class="">What Mia reads</span></div><div class="r " style="top: 306px; height: 88px; grid-template-columns: 2.2fr 0.8fr 1fr"><span style="font-weight: 700">Mia says yes the next morning</span><span style="font-weight: 700">1</span><span style="font-weight: 400">sent</span></div><div class="r " style="top: 394px; height: 88px; grid-template-columns: 2.2fr 0.8fr 1fr"><span style="font-weight: 700">Yes in one window, no in another</span><span style="font-weight: 700">1</span><span style="font-weight: 400">sent</span></div><div class="r " style="top: 482px; height: 88px; grid-template-columns: 2.2fr 0.8fr 1fr"><span style="font-weight: 700">The worker dies right after sending</span><span style="font-weight: 700">1</span><span style="font-weight: 400">sent</span></div><div class="r " style="top: 570px; height: 88px; grid-template-columns: 2.2fr 0.8fr 1fr"><span style="font-weight: 700">A document changes before the yes</span><span style="font-weight: 700">0</span><span style="font-weight: 400">outdated</span></div><div class="r " style="top: 658px; height: 88px; grid-template-columns: 2.2fr 0.8fr 1fr"><span style="font-weight: 700">We deploy, and then Mia says yes</span><span style="font-weight: 700">0</span><span style="font-weight: 400">waiting</span></div><div class="r last" style="top: 746px; height: 88px; grid-template-columns: 2.2fr 0.8fr 1fr"><span style="font-weight: 700">Nobody answers for 48 hours</span><span style="font-weight: 700">0</span><span style="font-weight: 400">expired</span></div><p class="n step" style="left: 120px; top: 868px; width: 1680px;font-size: 42px; font-weight: 600; color: var(--ane-guardrail-ink)">With a new key for each try, the third row says 2.</p>
+        </div>
+        <aside class="notes">
+          The lab has a script that plays the bad nights. These are six of the nine. There is never more than one mail, and never one that Mia hasn't approved. In the second row, the yes came first, and the no found nothing to change. In the third row, the mail was sent twice by us, but the service knew the key. We also tried it with a new key for each try, and then there were two mails. When we deploy a new version, Mia is asked again, about the new text.
+        </aside>
+      </section>
+
+      <!-- 10. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 64px; letter-spacing: -0.045em">Save the question, let the worker go, and accept one answer to exactly the text that the person has read.</h2>
+          <p class="lead">Now open lab/starter and play the bad nights</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then open the starter, and begin with npm run nights. It plays nine ways in which this can go wrong, and counts the mails. First you give each report to one worker, then you stop and ask, and at the end you take the answer and send the mail. No real mail is sent, and you need no model and no key.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

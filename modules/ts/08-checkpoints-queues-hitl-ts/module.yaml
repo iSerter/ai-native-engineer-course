@@ -3,10 +3,13 @@ track: ts
 title: Checkpoints, Queues and Approvals
 summary: Atlas Workspace writes long reports. Let them survive a crash, move them to the background, and ask a person
   before anything leaves the app.
-status: drafting
+status: in_review
 learning_objectives:
   - Continue a workflow after a crash without paying for the finished steps again.
   - Decide what has to be saved, in which order, and when to delete it.
   - Give up on a job that kills the process every time.
+  - Hand each job to one worker at a time, also when a worker dies.
+  - Ask a person before a workflow acts, and act only on what they have read.
 lessons:
   - 01-postgres-checkpointing-and-resume
+  - 02-approval-interrupts-and-job-queue

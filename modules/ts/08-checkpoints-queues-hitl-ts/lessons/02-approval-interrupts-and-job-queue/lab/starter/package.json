@@ -1,0 +1,40 @@
+{
+  "name": "atlas-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/main.ts",
+    "test": "node --test --test-concurrency=3 --test-timeout=20000",
+    "typecheck": "tsc",
+    "stream": "node src/replay.ts",
+    "demo": "node demo/other-assistant.ts",
+    "search": "node demo/search.ts",
+    "measure": "node demo/measure.ts",
+    "critics": "node demo/critics.ts",
+    "gaps": "node demo/gaps.ts",
+    "kill": "node demo/kill.ts",
+    "nights": "node demo/nights.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-pg_textsearch": "^0.1.4",
+    "@electric-sql/pglite-pgvector": "^0.2.0",
+    "@langchain/core": "^1.5.7",
+    "@langchain/langgraph": "^1.8.2",
+    "@langchain/langgraph-checkpoint-postgres": "^1.3.0",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@modelcontextprotocol/node": "^2.1.3",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "drizzle-orm": "^0.45.4",
+    "jose": "^6.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^7.1.0"
+  }
+}

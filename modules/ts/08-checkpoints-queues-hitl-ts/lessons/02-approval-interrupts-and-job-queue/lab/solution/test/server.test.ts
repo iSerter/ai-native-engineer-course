@@ -1,0 +1,326 @@
+import assert from "node:assert/strict";
+import { once } from "node:events";
+import type { AddressInfo } from "node:net";
+import { after, test } from "node:test";
+import { sql } from "drizzle-orm";
+import { people } from "../src/data.ts";
+import { Drafts } from "../src/drafts.ts";
+import type { RequestRecord } from "../src/envelope.ts";
+import type { AskModel } from "../src/model.ts";
+import { savedReporters } from "../src/report-models.ts";
+import { failingFor, savedModel, savedSteps } from "../src/models.ts";
+import { DailyLimit } from "../src/rules.ts";
+import { createApp } from "../src/server.ts";
+import { Connections } from "../src/connections.ts";
+import { mailerAt } from "../src/mail.ts";
+import { work } from "../src/worker.ts";
+import { reports as reportsTable } from "../src/db/schema.ts";
+import { Reports } from "../src/reports.ts";
+import { openDatabase } from "../src/db/open.ts";
+import { savedEmbed } from "../src/embed.ts";
+import { libraryIn } from "../src/library.ts";
+import { savedScore } from "../src/rerank.ts";
+import { fillLibrary } from "../src/seed.ts";
+import { startOthers } from "../src/others.ts";
+import { ATLAS_SCOPES, doorFor } from "../src/tokens.ts";
+import { trackerAt } from "../src/tracker.ts";
+import type { NextStep } from "../src/assistant.ts";
+
+const QUESTION = "What do our customers say about delivery?";
+const good = { points: [{ claim: "Late parcels are common", document: "D1", quote: "41 of 180 messages" }], missing: [] };
+const never = () => new Promise<never>(() => {});
+const stops: (() => void)[] = [() => lastWorker.abort()];
+let lastWorker = new AbortController();
+const { db, steps, close } = await openDatabase();
+await fillLibrary(db);
+after(() => { stops.forEach((stop) => stop()); return close(); });
+
+async function start(askModel: AskModel, deadlineMs = 2000, window = 20_000, nextStep: NextStep = savedSteps(), tasksDeadlineMs = 2000, loseAnswers = 0, trackerUrl?: string, reporters = savedReporters()) {
+  const records: RequestRecord[] = [];
+  const { atlas, client, signIn, tracker: { tasks }, mail: { sent: mails }, mailUrl, stop: stopOthers } = await startOthers({ loseAnswers }), connections = new Connections(db, client);
+  stops.push(stopOthers);
+  await connections.providerFor(people[0]!).saveTokens({ access_token: await signIn.tokenFor({ app: "atlas", person: "mia", server: client.server.href, scope: "tasks:read tasks:create" }), token_type: "Bearer" });
+  const tracker = trackerAt(new URL(trackerUrl ?? client.server), connections, 150);
+  await db.delete(reportsTable); // the workers of the test before must find nothing
+  const stop = new AbortController(), runs: RequestRecord[] = [], deps = { tracker, connections, door: doorFor(atlas, signIn.metadata, ATLAS_SCOPES), drafts: new Drafts(db), library: libraryIn(db, savedEmbed(), savedScore()), limit: new DailyLimit(), askModel, ...reporters, reports: new Reports(db, steps), sendMail: mailerAt(mailUrl), nextStep, window, today: () => "2026-12-30" };
+  const app = createApp(deps, (record) => records.push(record), deadlineMs, tasksDeadlineMs);
+  lastWorker.abort();
+  lastWorker = stop;
+  void work(deps, (record) => runs.push(record), stop.signal, { deadlineMs: tasksDeadlineMs, pollMs: 10 });
+  app.listen(0, "127.0.0.1");
+  await once(app, "listening");
+  stops.push(() => { app.closeAllConnections(); app.close(); });
+  const url = `http://127.0.0.1:${(app.address() as AddressInfo).port}`;
+  const draft = (request: unknown) => fetch(`${url}/tasks`, { method: "POST", headers: { authorization: "Bearer demo-mia" }, body: JSON.stringify({ request }), signal: AbortSignal.timeout(1500) });
+  const ask = (init: RequestInit = {}) => fetch(`${url}/briefs`, { method: "POST", headers: { authorization: "Bearer demo-mia" }, body: JSON.stringify({ question: QUESTION }), signal: AbortSignal.timeout(1500), ...init });
+  const confirm = (id: string, token = "demo-mia") => fetch(`${url}/drafts/${id}/confirm`, { method: "POST", headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(1500) });
+  const post = (path: string, body: object, token = "demo-mia") => fetch(`${url}${path}`, { method: "POST", headers: { authorization: `Bearer ${token}` }, body: JSON.stringify(body), signal: AbortSignal.timeout(1500) });
+  /** Orders a report, and looks again and again until no worker has it any more. */
+  const report = async (question: string, to?: string) => {
+    const { id } = await (await post("/reports", { question, to })).json();
+    return settled(id);
+  };
+  const settled = async (id: string) => {
+    for (let i = 0; i < 300; i++) {
+      const body = await (await look(`/reports/${id}`)).json();
+      if (body.status !== "queued" && body.status !== "running") return body;
+      await new Promise((next) => setTimeout(next, 10));
+    }
+    assert.fail("the report didn't come to an end");
+  };
+  const look = (path: string, token = "demo-mia") => fetch(`${url}${path}`, { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(1500) });
+  return { ask, draft, confirm, post, report, settled, look, records, runs, tasks, mails };
+}
+async function until(ready: () => boolean) {
+  for (let i = 0; i < 200 && !ready(); i++) await new Promise((next) => setTimeout(next, 5));
+  assert(ready(), "waited for a second");
+}
+
+test("the answer and the record have the same ID", async () => {
+  const { ask, records } = await start(async () => good);
+  const response = await ask(), body = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(body.status, "done");
+  assert.equal(body.id, response.headers.get("x-request-id"));
+  assert.equal(records.length, 1);
+  assert.equal(records[0]!.id, body.id);
+  assert.equal(records[0]!.outcome, "done");
+  assert.equal(records[0]!.person, "mia");
+});
+
+test("a model that never answers can't hold the request past its deadline", async () => {
+  const { ask, records } = await start(never, 100);
+  const started = performance.now(), response = await ask();
+  assert.equal(response.status, 504);
+  assert(performance.now() - started < 1000);
+  assert.deepEqual([records.length, records[0]!.stage, records[0]!.outcome], [1, "model", "too late"]);
+  assert(records[0]!.total_ms >= 95);
+});
+
+test("the model call is told to stop at the deadline", async () => {
+  let signal: AbortSignal | undefined;
+  const { ask } = await start((_, __, given) => ((signal = given), never()), 50);
+  await ask();
+  assert.equal(signal?.aborted, true);
+});
+
+test("a brief that came too late doesn't count", async () => {
+  let slow = true;
+  const { ask } = await start(async () => (slow ? never() : good), 50);
+  for (let i = 0; i < 4; i++) assert.equal((await ask()).status, 504);
+  slow = false;
+  assert.equal((await ask()).status, 200);
+
+  // the same with a model that hands over what it has when it is told to stop
+  const other = await start((_, __, signal) => new Promise((reply) => signal.addEventListener("abort", () => reply(good))), 50);
+  for (let i = 0; i < 4; i++) assert.equal((await other.ask()).status, 504);
+});
+
+test("when the person leaves, the model call stops, and the brief counts", async () => {
+  let signal: AbortSignal | undefined, slow = true;
+  const { ask, records } = await start(async (_, __, given) => ((signal = given), slow ? never() : good));
+  for (let i = 1; i <= 3; i++) {
+    signal = undefined;
+    const page = new AbortController(), answer = ask({ signal: page.signal }).catch(() => "left");
+    await until(() => signal !== undefined);
+    page.abort();
+    assert.equal(await answer, "left");
+    await until(() => records.length === i);
+    assert.equal(signal!.aborted, true);
+    assert.equal(records.at(-1)!.outcome, "cancelled");
+  }
+  slow = false;
+  assert.equal((await ask()).status, 429);
+});
+
+test("who is asking comes from the session, not from the body", async () => {
+  let seen: string[] = [];
+  const { ask, records } = await start(async (_, given) => ((seen = given.map((one) => one.id)), good));
+  assert.equal((await ask({ headers: {} })).status, 401);
+  assert.equal((await ask({ headers: { authorization: "Bearer omar" } })).status, 401);
+  assert.deepEqual(seen, []);
+  await ask({ body: JSON.stringify({ question: QUESTION, person: "omar" }) });
+  assert((seen as string[]).includes("D1") && !(seen as string[]).includes("D4"));
+  assert.deepEqual(records.map((one) => one.person), [null, null, "mia"]);
+});
+
+test("a bad request is refused before the model, and still leaves a record", async () => {
+  let calls = 0;
+  const { ask, records } = await start(async () => (calls++, good));
+  const bodies = ["", "{", "null", "[]", '{"question": 7}', '{"question": "  "}', JSON.stringify({ question: "x".repeat(501) }), "x".repeat(5_000_000)];
+  for (const body of bodies) assert.equal((await ask({ body })).status, 400, body.slice(0, 20));
+  assert.equal(calls, 0);
+  assert.equal(records.length, bodies.length);
+  assert(records.every((one) => one.stage === "input" && one.outcome === "bad request"));
+});
+
+test("a failure is explained in the record, not to the person", async () => {
+  const { ask, records } = await start(async () => { throw new Error("connect ECONNREFUSED 10.0.0.7:11434"); });
+  const response = await ask(), text = await response.text();
+  assert.equal(response.status, 502);
+  assert.doesNotMatch(text, /10\.0\.0\.7/);
+  assert.match(records[0]!.outcome, /10\.0\.0\.7/);
+});
+
+test("a prompt that is too long is refused, and the answer names the documents", async () => {
+  const { ask } = await start(async () => assert.fail("the model was called"), 2000, 900);
+  const response = await ask(), body = await response.json();
+  assert.equal(response.status, 413);
+  assert.deepEqual([body.reason, body.notRead.length], ["too long", 5]);
+});
+
+test("a request for tasks gets drafts, and has its own deadline", async () => {
+  const REQUEST = "Read our documents and draft every task that is worth doing.";
+  const { draft, records } = await start(savedModel(), 1);
+  const response = await draft(REQUEST), body = await response.json();
+  assert.equal(response.status, 200);
+  assert.deepEqual([body.status, body.complete, body.drafts.length], ["done", true, 3]);
+  assert.equal(records[0]!.tools.length, 16);
+  assert.equal(records[0]!.outcome, "done");
+  assert.equal((await draft("")).status, 400);
+});
+
+test("a request for tasks can fail, be too late or be over the limit", async () => {
+  const late = await start(savedModel(), 2000, 20_000, never, 50);
+  assert.deepEqual([(await late.draft("a")).status, late.records[0]!.outcome], [504, "too late"]);
+  const broken = await start(savedModel(), 2000, 20_000, async () => { throw new Error("secret"); }), answer = await broken.draft("a");
+  assert.equal(answer.status, 502);
+  assert.doesNotMatch(await answer.text(), /secret/);
+  const quiet = await start(savedModel(), 2000, 20_000, async () => ({ text: "Nothing to do.", calls: [] }));
+  const codes = [];
+  for (let n = 0; n < 4; n++) codes.push((await quiet.draft("a")).status);
+  assert.deepEqual(codes, [200, 200, 200, 429]);
+});
+
+test("a person confirms a draft, the answer gets lost, and there is one new task", async () => {
+  const { draft, confirm, tasks, records } = await start(savedModel(), 2000, 20_000, savedSteps(), 2000, 3);
+  const { drafts } = await (await draft("Read our documents and draft every task that is worth doing.")).json();
+  assert.equal(tasks.length, 2, "drafting creates nothing");
+  const id = drafts[0].id, first = await confirm(id);
+  assert.equal(first.status, 200, "the second try found the task");
+  assert.equal((await confirm(id)).status, 200);
+  assert.equal(tasks.length, 3);
+  assert.equal(tasks[2]!.title, drafts[0].title);
+  assert.deepEqual(records.slice(1).map((one) => one.outcome), ["created", "created"]);
+  assert.equal((await confirm(id, "demo-omar")).status, 404);
+  assert.equal((await confirm(id, "nobody")).status, 401);
+  assert.equal((await confirm("..%2F")).status, 404);
+});
+
+test("without a tracker there are still drafts, and a confirmation says that we don't know", async () => {
+  const { draft, confirm, records } = await start(savedModel(), 2000, 20_000, savedSteps(), 2000, 0, "http://127.0.0.1:1/mcp");
+  const { drafts } = await (await draft("Read our documents and draft every task that is worth doing.")).json();
+  assert.equal(records[0]!.tools.filter((one) => one.result === "problem").length, 1);
+  const response = await confirm(drafts[0].id);
+  assert.deepEqual([response.status, (await response.json()).status], [503, "unknown"]);
+});
+
+test("when the database fails, neither the answer nor the record has the question", async () => {
+  const { ask, records } = await start(async () => good);
+  await db.execute(sql`ALTER TABLE documents RENAME TO away`);
+  try {
+    const response = await ask({ body: JSON.stringify({ question: "SECRET question" }) });
+    assert.equal(response.status, 500);
+    assert.doesNotMatch(await response.text(), /SECRET|select/i);
+    assert.equal(records[0]!.outcome, "error: the query failed (42P01)");
+    assert.doesNotMatch(JSON.stringify(records), /SECRET/);
+  } finally { await db.execute(sql`ALTER TABLE away RENAME TO documents`); }
+});
+
+test("a zero character is a bad request, because PostgreSQL can't store it", async () => {
+  const { ask, draft } = await start(async () => good);
+  assert.equal((await ask({ body: JSON.stringify({ question: "\u0000 lamp" }) })).status, 400);
+  assert.equal((await draft("\u0000 lamp")).status, 400);
+});
+
+test("a report goes through the workflow, and the record shows its rounds but none of its words", async () => {
+  const { report, runs } = await start(savedModel()), body = await report("What went wrong for our customers in November?");
+  assert.deepEqual([body.status, body.isBrief, body.objections], ["done", false, []]);
+  assert.match(body.text, /41 of 180/);
+  assert.deepEqual([runs[0]!.outcome, runs[0]!.person, runs[0]!.report, runs[0]!.rounds], ["done", "mia", body.id, ["critic: 1", "ok"]]);
+  assert.match(runs[0]!.version!, /^\w{8}( \w{8}){3} \d+$/);
+  assert.doesNotMatch(JSON.stringify(runs), /41 of|complaint|lamp/);
+});
+
+test("a report has a deadline too, and when it is up, the person gets what we have", async () => {
+  const { report, runs } = await start(savedModel(), 50, 20_000, savedSteps(), 300, 0, undefined, { plan: async (request) => [request], write: never, criticize: never });
+  const body = await report("What went wrong for our customers in November?");
+  assert.deepEqual([body.status, body.isBrief], ["done", true]);
+  assert(runs[0]!.total_ms >= 290);
+  assert.deepEqual(runs[0]!.rounds, ["stopped: too late"]);
+});
+
+const REVIEW = "Write a review of November: late parcels, returned lamps, and what customers wish for.";
+test("a review in three parts, with the replies of real models", async () => {
+  const { report, runs } = await start(savedModel()), body = await report(REVIEW);
+  assert.deepEqual([body.status, body.isBrief, body.parts.length], ["done", false, 3]);
+  assert.match(body.text, /41 of 180.*22 lamps/);
+  assert.deepEqual(runs[0]!.parts.map((one) => one.outcome), ["found", "found", "found"]);
+  assert(runs[0]!.planned_tokens! > 3_000 && runs[0]!.text_tokens! > 1_500, "the tokens of all three");
+});
+
+test("the same review without the part about returned lamps", async () => {
+  const { report } = await start(failingFor(savedModel(), "returned")), body = await report(REVIEW);
+  assert.deepEqual([body.status, body.isBrief], ["done", false]);
+  assert.match(body.text, /41 of 180/);
+  assert.doesNotMatch(body.text, /say nothing about returned/);
+  assert.match(body.text, /could not .*returned lamps/);
+});
+
+test("a finished report can be read again, but only by the person who asked for it", async () => {
+  const { report, look, runs } = await start(savedModel()), first = await report(REVIEW);
+  assert.equal(runs[0]!.report, first.id);
+  assert.deepEqual(await (await look(`/reports/${first.id}`)).json(), first);
+  assert.equal((await look(`/reports/${first.id}`, "demo-omar")).status, 404);
+  assert.equal((await look(`/reports/${first.id}`, "nobody")).status, 401);
+  assert.equal((await look("/reports", "nobody")).status, 401);
+  const { reports } = await (await look("/reports")).json();
+  assert.deepEqual(reports[0], { id: first.id, request: REVIEW, status: "done" }, "the newest one comes first");
+  assert.deepEqual((await (await look("/reports", "demo-omar")).json()).reports, []);
+});
+
+test("the person gets a number at once, and can close the page", async () => {
+  const { post, settled } = await start(async (...given) => { await new Promise((next) => setTimeout(next, 200)); return savedModel()(...given); });
+  const started = performance.now(), response = await post("/reports", { question: REVIEW }), { id, status } = await response.json();
+  assert(performance.now() - started < 150);
+  assert.deepEqual([response.status, status, response.headers.get("location")], [202, "queued", `/reports/${id}`]);
+  assert.equal((await settled(id)).status, "done");
+});
+
+test("the fourth report of a day is refused at once", async () => {
+  const { post } = await start(savedModel());
+  for (let i = 0; i < 3; i++) assert.equal((await post("/reports", { question: REVIEW })).status, 202);
+  const last = await post("/reports", { question: REVIEW });
+  assert.deepEqual([last.status, (await last.json()).reason], [429, "daily limit"]);
+});
+
+test("only a colleague can get a report", async () => {
+  const { post } = await start(savedModel());
+  for (const to of ["mia", "somebody@else.example", "", null, ["omar"]]) assert.equal((await post("/reports", { question: REVIEW, to })).status, 400, String(to));
+});
+
+test("TODO 2: a report for Omar waits until Mia has read it", async () => {
+  const { report, look, mails, runs } = await start(savedModel()), body = await report(REVIEW, "omar");
+  assert.equal(body.status, "waiting");
+  assert.equal(body.asks.to, "omar");
+  assert.match(body.asks.report.text, /41 of 180.*22 lamps/);
+  assert.deepEqual([mails, runs.map((one) => one.outcome)], [[], ["waiting"]]);
+  assert.equal((await (await look("/reports")).json()).reports[0].status, "waiting");
+});
+
+test("TODO 3: Mia says yes, and Omar gets exactly the text that Mia has read", async () => {
+  const { report, post, settled, look, mails, runs, records } = await start(savedModel()), { id, asks } = await report(REVIEW, "omar");
+  assert.equal((await post(`/reports/${id}/answer`, { question: asks.id, answer: "yes" })).status, 400);
+  assert.equal((await post(`/reports/${id}/answer`, { answer: "send" })).status, 400, "an answer to what?");
+  assert.equal((await post(`/reports/${id}/answer`, { question: asks.id, answer: "expired" })).status, 400, "only our code says this");
+  assert.equal((await post(`/reports/${id}/answer`, { question: asks.id, answer: "send" }, "demo-omar")).status, 404);
+  assert.equal((await post(`/reports/${id}/answer`, { question: asks.id, answer: "send" }, "nobody")).status, 401);
+  assert.equal((await post(`/reports/${id}/answer`, { question: asks.id, answer: "send" })).status, 202);
+  const body = await settled(id);
+  assert.deepEqual([body.status, body.mail, body.asks], ["done", { to: "omar", status: "sent" }, undefined]);
+  assert.equal((await (await look("/reports")).json()).reports[0].mail, "sent");
+  assert.deepEqual(mails, [{ from: "mia@shop.example", to: "omar@shop.example", subject: REVIEW, text: asks.report.text }]);
+  assert.equal((await post(`/reports/${id}/answer`, { question: asks.id, answer: "refuse" })).status, 409);
+  assert.deepEqual(runs.map((one) => one.outcome), ["waiting", "done"]);
+  assert.deepEqual(records.filter((one) => one.outcome === "queued" || one.outcome === "answer: send").map((one) => one.report), [id, id]);
+});
