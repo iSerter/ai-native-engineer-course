@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Model Tiers and Window Guards — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.bad, .bad { color: var(--ane-guardrail-ink); }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-text-primary); border-radius: 30px; font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bx.teal { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.gray { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .r { position: absolute; left: 120px; width: 1680px; display: grid; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { border: 0; font-size: 36px; font-weight: 400; }
+    .r.last { border-bottom: 2px solid var(--ane-border-subtle); }
+    .r .soft { font-weight: 400; }
+    .big { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .msg { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg p { font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: pre; }
+
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 820px; gap: 36px">
+          <p class="eyebrow">TypeScript Full-Stack · Module 2, lab 2</p>
+          <h1 style="font-size: 84px">Model Tiers and Window Guards</h1>
+        </header>
+        <div class="slide-visual">
+          <p class="n " style="left: 1000px; top: 330px; width: 800px;font-size: 60px; font-weight: 700; line-height: 1.2; letter-spacing: -0.03em">“Who has to pay when a lamp that works fine is sent back?”</p><p class="n " style="left: 1000px; top: 650px; width: 800px;font-size: 42px">The answer is in the refund policy.</p>
+        </div>
+        <aside class="notes">
+          Mia asks Atlas Workspace this question. The answer is in the refund policy: the buyer pays. Ask the room: what could make a good model say that there is no such policy?
+        </aside>
+      </section>
+
+      <!-- 2. Missing -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Nobody told Mia</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 1100px 1fr"><span class="">Documents in the prompt</span><span class="">Replies that find the rule</span></div><div class="r " style="top: 306px; height: 150px; grid-template-columns: 1100px 1fr"><span class="">All 12</span><span class="good">10 of 10</span></div><div class="r last" style="top: 456px; height: 150px; grid-template-columns: 1100px 1fr"><span class="">The first 7</span><span class="bad">0 of 10</span></div><p class="n " style="left: 120px; top: 660px; width: 1680px;font-size: 50px; font-weight: 600">Missing: “The company's return policy or refund terms for lamps that work fine”</p><p class="n step" style="left: 120px; top: 760px; width: 1680px;font-size: 50px">There is one. It was document number eight.</p>
+        </div>
+        <aside class="notes">
+          We sent this question to Claude Haiku 5.5 with all twelve documents of the team. Ten out of ten replies found the rule: the buyer pays. Then we sent only the first seven, as if some code had shortened the list to make it fit. None of the ten found it. They list the return policy as missing. But there is one, in document number eight. The model couldn't know that, and nobody told Mia.
+        </aside>
+      </section>
+
+      <!-- 3. Checks -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>One check before the model, one after it</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M524 390 H606 M586 370 L606 390 L586 410" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M974 390 H1056 M1036 370 L1056 390 L1036 410" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M1484 390 H1566 M1546 370 L1566 390 L1546 410" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M315 505 V635 M295 615 L315 635 L335 615" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M1215 505 V635 M1195 615 L1215 635 L1235 615" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M1325 635 V505 M1305 525 L1325 505 L1345 525" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><div style="position: absolute; left: 120px; top: 290px; width: 390px; height: 200px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 40px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">What fits?<span style="font-size: 30px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">whole documents</span></div><div style="position: absolute; left: 620px; top: 290px; width: 340px; height: 200px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 40px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Small model</div><div style="position: absolute; left: 1070px; top: 290px; width: 400px; height: 200px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 40px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Good enough?<span style="font-size: 30px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">shape and quotes</span></div><div style="position: absolute; left: 1580px; top: 290px; width: 220px; height: 200px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border-radius: 28px; border: 5px solid var(--ane-border-subtle); background: var(--ane-surface, #fff); font-size: 40px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-text-primary)">Brief</div><div style="position: absolute; left: 120px; top: 650px; width: 390px; height: 200px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border-radius: 28px; border: 5px solid var(--ane-border-subtle); background: var(--ane-surface, #fff); font-size: 40px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-text-primary)">Not read<span style="font-size: 30px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">shown on the page</span></div><div style="position: absolute; left: 1100px; top: 650px; width: 340px; height: 200px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 40px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Large model</div><p class="n " style="left: 345px; top: 548px; width: 260px;font-size: 34px">the rest</p><p class="n " style="left: 1130px; top: 548px; width: 70px;font-size: 34px">no</p><p class="n " style="left: 1355px; top: 548px; width: 200px;font-size: 34px">its reply</p>
+        </div>
+        <aside class="notes">
+          The model only sees what your code sends. So code has to know what was left out, and it has to say so. We put one check before the model and one after it. Before: what fits? The rest is listed on the page as not read. After: is the reply good enough? If not, a larger model gets a chance, and its reply has to pass the same check.
+        </aside>
+      </section>
+
+      <!-- 4. Guess -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Guess too high</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 560px 330px 440px 1fr"><span class="">Text</span><span class="">Real tokens</span><span class="">4 characters each</span><span class="">1.5 bytes each</span></div><div class="r " style="top: 306px; height: 140px; grid-template-columns: 560px 330px 440px 1fr"><span class="">English</span><span class="">777</span><span class="bad">519</span><span class="good">1,384</span></div><div class="r " style="top: 446px; height: 140px; grid-template-columns: 560px 330px 440px 1fr"><span class="">Turkish</span><span class="">354</span><span class="bad">156</span><span class="good">478</span></div><div class="r " style="top: 586px; height: 140px; grid-template-columns: 560px 330px 440px 1fr"><span class="">Japanese</span><span class="">269</span><span class="bad">78</span><span class="good">624</span></div><div class="r last" style="top: 726px; height: 140px; grid-template-columns: 560px 330px 440px 1fr"><span class="">A table of numbers</span><span class="">1,019</span><span class="bad">443</span><span class="good">1,182</span></div>
+        </div>
+        <aside class="notes">
+          You need the size of a prompt before you send it. A common rule says that a token is about four characters. We compared it with what Claude really counted, and the rule was too low every time. For Turkish, the real number was more than twice as high. The lab counts one token for every one and a half bytes. That was high enough for all seven texts that we tried.
+        </aside>
+      </section>
+
+      <!-- 5. Fit -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>Whole documents, and a list of the rest</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/budget.ts</figcaption>
+            <pre data-lang="ts" data-lines="3,4"><code>
+for (const document of documents) {
+  const size = tokens(promptFor("", [document]));
+  if (plan.tokensIn + size + MAX_OUTPUT &gt; window)
+    plan.notRead.push(document);
+  else {
+    plan.read.push(document);
+    plan.tokensIn += size;
+  }
+}
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          The window is our own number: twenty thousand tokens in the cloud, about eight thousand for a local model. The count starts with the instructions, the schema and the question, and the reply needs room too. A document goes in whole or not at all. The rest goes on a list, and Mia gets that list with her brief. It comes from code, so it is always right.
+        </aside>
+      </section>
+
+      <!-- 6. Next -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>What went wrong decides who is next</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 400px 700px 1fr"><span class="">Problem</span><span class=""></span><span class="">Ask next</span></div><div class="r " style="top: 306px; height: 170px; grid-template-columns: 400px 700px 1fr"><span class="">The provider</span><span class="soft">error, no credit, too slow</span><span class="">same tier, other provider</span></div><div class="r last" style="top: 476px; height: 170px; grid-template-columns: 400px 700px 1fr"><span class="">The reply</span><span class="soft">cut off, declined, no real quote</span><span class="">a large model</span></div>
+        </div>
+        <aside class="notes">
+          The small model costs a twentieth of the large one per token, so it reads first. When something goes wrong, the next step depends on what it was. If the provider is down, we ask the same tier at another provider. If the reply was bad, a large model gets a chance. Good enough means: the shape is right, and if the reply makes points, at least one quote is really in the document. After two attempts we stop, because a third doesn't fit into the deadline.
+        </aside>
+      </section>
+
+      <!-- 7. Trial -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>How often do you need the large one?</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 900px 1fr"><span class="">24 questions about the 12 documents</span><span class="">Quote the right document, or find nothing</span></div><div class="r " style="top: 306px; height: 150px; grid-template-columns: 900px 1fr"><span class="">Claude Haiku 5.5</span><span class="">48 of 48</span></div><div class="r last" style="top: 456px; height: 150px; grid-template-columns: 900px 1fr"><span class="">Claude Sonnet 5</span><span class="">24 of 24</span></div><p class="n step" style="left: 120px; top: 660px; width: 1680px;font-size: 50px; font-weight: 600">“Nothing found? Ask the large one.”</p><p class="n step" style="left: 120px; top: 750px; width: 1680px;font-size: 50px">16 more calls, and nothing would change.</p>
+        </div>
+        <aside class="notes">
+          We asked twenty-four questions. The small model got each one twice. All forty-eight replies quote the right document, or find nothing when there is nothing. So our check would never have sent anything up. It is a safety net that costs nothing until it is used. We also had another rule in mind: ask the large model whenever the small one finds nothing. That sounds careful. But it would have repeated sixteen replies where there was nothing to find, so we left it out. One warning: we didn't grade the claims, and the large model made one that its real quote doesn't support. These are short documents and simple questions. Run the same trial with your own.
+        </aside>
+      </section>
+
+      <!-- 8. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 72px; letter-spacing: -0.045em">Let code check what goes into a model and what comes out, and ask a larger one only when a check fails.</h2>
+          <p class="lead">Now open lab/starter and write both checks</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then open the starter. The new parts are already connected, and you write four small functions. You need no key and no model for the tests.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

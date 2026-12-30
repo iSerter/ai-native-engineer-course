@@ -1,0 +1,306 @@
+{
+ "note": "Recorded on 30 December 2026 with `claude -p --json-schema` and the lab's instructions and schema. In this mode a model can think first, which the lab switches off, and there is no limit of 800 tokens. All documents are made up.",
+ "model": "claude-haiku-5-5",
+ "question": "Who has to pay when a lamp that works fine is sent back?",
+ "runs": [
+  {
+   "documents": 12,
+   "reply": {
+    "points": [
+     {
+      "claim": "When an undamaged lamp is returned, the buyer pays for the parcel.",
+      "document": "D9",
+      "quote": "The buyer pays for the parcel."
+     }
+    ],
+    "missing": [
+     "Whether the buyer also has to pay any restocking or handling fee for a returned lamp",
+     "Whether the return policy covers all sellers or only certain products"
+    ]
+   }
+  },
+  {
+   "documents": 7,
+   "reply": {
+    "points": [],
+    "missing": [
+     "Who pays return shipping when a working lamp is sent back",
+     "The return or refund policy for lamps that work fine",
+     "Whether the customer or the company bears the cost of a return"
+    ]
+   }
+  },
+  {
+   "documents": 12,
+   "reply": {
+    "points": [
+     {
+      "claim": "When a working lamp is sent back, the buyer pays for the return parcel.",
+      "document": "D9",
+      "quote": "The buyer pays for the parcel."
+     },
+     {
+      "claim": "The buyer must return the lamp undamaged, unused and in the box, within 30 days.",
+      "document": "D9",
+      "quote": "Undamaged lamps can go back within 30 days, unused and in the box."
+     }
+    ],
+    "missing": [
+     "Whether the buyer also gets a refund of the price, or any other costs beyond the parcel, are not stated.",
+     "Which carrier or shipping rate applies to the return parcel is not stated."
+    ]
+   }
+  },
+  {
+   "documents": 7,
+   "reply": {
+    "points": [],
+    "missing": [
+     "Who pays return shipping when a working lamp is sent back",
+     "The company's return policy or terms for lamps that work fine",
+     "Whether any refund or restocking fee applies to such returns"
+    ]
+   }
+  },
+  {
+   "documents": 12,
+   "reply": {
+    "points": [
+     {
+      "claim": "When an undamaged lamp is returned, the buyer pays for the parcel.",
+      "document": "D9",
+      "quote": "The buyer pays for the parcel."
+     },
+     {
+      "claim": "Undamaged lamps can be returned within 30 days if unused and in the box, and the buyer covers the return shipping.",
+      "document": "D9",
+      "quote": "Undamaged lamps can go back within 30 days, unused and in the box. The buyer pays for the parcel."
+     }
+    ],
+    "missing": [
+     "Whether the buyer's payment is a full refund or only the item price is not stated.",
+     "The exact cost of return postage is not given."
+    ]
+   }
+  },
+  {
+   "documents": 7,
+   "reply": {
+    "points": [],
+    "missing": [
+     "Who pays return shipping when a working lamp is sent back",
+     "The company's return policy or refund terms for lamps that work fine",
+     "Any stated cost split between the customer and the company for returns"
+    ]
+   }
+  },
+  {
+   "documents": 12,
+   "reply": {
+    "points": [
+     {
+      "claim": "When an undamaged lamp is returned, the buyer pays for the parcel.",
+      "document": "D9",
+      "quote": "The buyer pays for the parcel."
+     },
+     {
+      "claim": "Undamaged lamps can be returned within 30 days if unused and in the box, which is the condition under which the buyer pays the return parcel.",
+      "document": "D9",
+      "quote": "Undamaged lamps can go back within 30 days, unused and in the box."
+     }
+    ],
+    "missing": [
+     "Whether the buyer pays for the return parcel only when the lamp is returned for reasons other than damage is stated only implicitly; the documents do not give the actual return shipping cost."
+    ]
+   }
+  },
+  {
+   "documents": 7,
+   "reply": {
+    "points": [],
+    "missing": [
+     "Who pays return shipping when a working lamp is sent back",
+     "The return policy or refund terms for working lamps",
+     "Any rule on whether the customer or the company covers the cost of a returned item"
+    ]
+   }
+  },
+  {
+   "documents": 12,
+   "reply": {
+    "points": [
+     {
+      "claim": "When an undamaged lamp is returned, the buyer pays for the parcel.",
+      "document": "D9",
+      "quote": "The buyer pays for the parcel."
+     },
+     {
+      "claim": "Undamaged lamps can be returned within 30 days if unused and in the box, which is the condition under which the buyer bears the return cost.",
+      "document": "D9",
+      "quote": "Undamaged lamps can go back within 30 days, unused and in the box."
+     }
+    ],
+    "missing": [
+     "Whether the buyer pays the return cost only for lamps that are returned within the 30-day window and in the stated condition, beyond what the policy says",
+     "The actual amount the buyer pays for return postage"
+    ]
+   }
+  },
+  {
+   "documents": 7,
+   "reply": {
+    "points": [],
+    "missing": [
+     "Who pays return shipping for a working lamp that is sent back",
+     "The return policy or refund terms for returns of undamaged products",
+     "Whether customers or the company bear the cost of returns in general"
+    ]
+   }
+  },
+  {
+   "documents": 12,
+   "reply": {
+    "points": [
+     {
+      "claim": "When an undamaged lamp is returned, the buyer pays for the parcel.",
+      "document": "D9",
+      "quote": "The buyer pays for the parcel."
+     },
+     {
+      "claim": "Undamaged lamps can be returned within 30 days if unused and in the box, and the buyer covers return shipping.",
+      "document": "D9",
+      "quote": "Undamaged lamps can go back within 30 days, unused and in the box. The buyer pays for the parcel."
+     }
+    ],
+    "missing": [
+     "Whether the buyer also loses any refund amount or pays a restocking fee for a returned working lamp",
+     "The actual parcel cost or how it is charged to the buyer"
+    ]
+   }
+  },
+  {
+   "documents": 7,
+   "reply": {
+    "points": [],
+    "missing": [
+     "Who pays return shipping when a working lamp is sent back",
+     "The return or refund policy for lamps that work fine",
+     "Whether the customer or the company covers the cost of a return"
+    ]
+   }
+  },
+  {
+   "documents": 12,
+   "reply": {
+    "points": [
+     {
+      "claim": "When an undamaged lamp is sent back, the buyer pays for the parcel.",
+      "document": "D9",
+      "quote": "The buyer pays for the parcel."
+     },
+     {
+      "claim": "Undamaged lamps can be returned within 30 days if unused and in the box, and damaged lamps are paid for by the company.",
+      "document": "D9",
+      "quote": "Undamaged lamps can go back within 30 days, unused and in the box. The buyer pays for the parcel. For damaged lamps, we pay."
+     }
+    ],
+    "missing": [
+     "Whether the buyer also gets a refund for the lamp itself, and any fees beyond the parcel cost, are not stated.",
+     "The document does not say what counts as damaged beyond the general rule, or how damage is verified."
+    ]
+   }
+  },
+  {
+   "documents": 12,
+   "reply": {
+    "points": [
+     {
+      "claim": "When an undamaged lamp is sent back, the buyer pays for the parcel.",
+      "document": "D9",
+      "quote": "The buyer pays for the parcel. For damaged lamps, we pay."
+     }
+    ],
+    "missing": []
+   }
+  },
+  {
+   "documents": 7,
+   "reply": {
+    "points": [],
+    "missing": [
+     "Who pays return shipping or the refund cost when a working lamp is sent back",
+     "The company's return policy for lamps that work fine",
+     "Any mention of customer or company liability for returned lamps"
+    ]
+   }
+  },
+  {
+   "documents": 7,
+   "reply": {
+    "points": [],
+    "missing": [
+     "Who pays the return shipping when a working lamp is sent back",
+     "The company's return policy or refund terms for working items",
+     "Any statement on whether the customer or the company covers the cost of a returned lamp"
+    ]
+   }
+  },
+  {
+   "documents": 12,
+   "reply": {
+    "points": [
+     {
+      "claim": "When a working lamp is sent back, the buyer pays for the return parcel.",
+      "document": "D9",
+      "quote": "The buyer pays for the parcel. For damaged lamps, we pay."
+     },
+     {
+      "claim": "The refund policy covers undamaged lamps returned within 30 days, unused and in the box.",
+      "document": "D9",
+      "quote": "Undamaged lamps can go back within 30 days, unused and in the box."
+     }
+    ],
+    "missing": [
+     "Whether the buyer pays for the parcel only in the case of a working lamp, or whether other conditions apply, beyond the quoted policy wording"
+    ]
+   }
+  },
+  {
+   "documents": 12,
+   "reply": {
+    "points": [
+     {
+      "claim": "When a lamp is undamaged and sent back, the buyer pays for the return parcel.",
+      "document": "D9",
+      "quote": "The buyer pays for the parcel."
+     }
+    ],
+    "missing": [
+     "Whether the buyer's return conditions or any other fees apply beyond the parcel cost"
+    ]
+   }
+  },
+  {
+   "documents": 7,
+   "reply": {
+    "points": [],
+    "missing": [
+     "Who pays return shipping when a working lamp is sent back",
+     "The company's return policy or refund terms for lamps that work fine",
+     "Whether a customer or the company bears the cost of a returned lamp"
+    ]
+   }
+  },
+  {
+   "documents": 7,
+   "reply": {
+    "points": [],
+    "missing": [
+     "Who pays return shipping when a working lamp is sent back",
+     "The store's return policy or refund terms for returned lamps",
+     "Whether customers or the company bear the cost of a returned item that works fine"
+    ]
+   }
+  }
+ ]
+}

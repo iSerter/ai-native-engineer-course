@@ -98,7 +98,7 @@ modules:
         track: ts
         kind: lab
         duration_target_sec: 240
-        status: planned
+        status: in_review
 
   - number: 3
     slug: structured-outputs-prompts-as-code

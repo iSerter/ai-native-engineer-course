@@ -1,0 +1,17 @@
+{
+  "from": "ts/02-provider-agnostic-router/01-unified-client-ollama-and-cloud",
+  "changed": [
+    "replies/providers/ollama.json",
+    "src/brief.ts",
+    "src/budget.ts",
+    "src/envelope.ts",
+    "src/llm/",
+    "src/main.ts",
+    "src/model.ts",
+    "src/models.ts",
+    "src/rules.ts",
+    "src/server.ts",
+    "test/"
+  ],
+  "serves": true
+}

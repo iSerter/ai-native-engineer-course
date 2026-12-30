@@ -1,0 +1,77 @@
+{
+  "note": "Twelve made-up support documents.",
+  "documents": [
+    {
+      "id": "D1",
+      "team": "support",
+      "title": "Customer messages, November",
+      "text": "41 of 180 messages in November were about late parcels. Most of them came from customers who ordered floor lamps."
+    },
+    {
+      "id": "D2",
+      "team": "support",
+      "title": "Call notes, week 47",
+      "text": "Three customers said that they would order again if the delivery date had been right. One asked for a delivery on Saturdays."
+    },
+    {
+      "id": "D3",
+      "team": "support",
+      "title": "Returns, November",
+      "text": "22 lamps came back. 9 had a cracked shade, 7 were too tall, 6 were the wrong item."
+    },
+    {
+      "id": "D5",
+      "team": "support",
+      "title": "Packing test",
+      "text": "We dropped twelve boxes from one metre. With the old foam, five shades broke. With the paper tray, one did. The tray costs 40 cents more."
+    },
+    {
+      "id": "D6",
+      "team": "support",
+      "title": "Chat summary, October",
+      "text": "Many people ask whether the bulb is included. It is, except for the clip lamp. The product page only says so at the very bottom."
+    },
+    {
+      "id": "D7",
+      "team": "support",
+      "title": "Shift plan, December",
+      "text": "Eva and Tom cover the chat until 6 pm. From the 24th to the 26th nobody is on duty. An automatic reply goes out."
+    },
+    {
+      "id": "D8",
+      "team": "support",
+      "title": "Phone survey, autumn",
+      "text": "We called 60 buyers. 48 would recommend us. The others mentioned the assembly: the screws for the floor lamp are easy to mix up."
+    },
+    {
+      "id": "D9",
+      "team": "support",
+      "title": "Refund policy",
+      "text": "Undamaged lamps can go back within 30 days, unused and in the box. The buyer pays for the parcel. For damaged lamps, we pay."
+    },
+    {
+      "id": "D10",
+      "team": "support",
+      "title": "Warehouse mail, 2 December",
+      "text": "The second packing table is broken since Monday. Until it is repaired we send out about a third less per day."
+    },
+    {
+      "id": "D11",
+      "team": "support",
+      "title": "Reviews, November",
+      "text": "Average 4.3 stars from 95 reviews. Low ratings mention wobbling when the desk lamp is fully stretched out."
+    },
+    {
+      "id": "D12",
+      "team": "support",
+      "title": "Meeting notes, 5 December",
+      "text": "Sam suggests printing the lamp height on the box. Noor wants to see first how many returns that would have avoided."
+    },
+    {
+      "id": "D13",
+      "team": "support",
+      "title": "Supplier call",
+      "text": "The glass for the shades now comes from a new factory. The first delivery was in the last week of October."
+    }
+  ]
+}

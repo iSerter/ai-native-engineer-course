@@ -1,0 +1,1582 @@
+{
+ "note": "Recorded on 30 December 2026 with `claude -p --json-schema` and the lab's instructions and schema. In this mode a model can think first, which the lab switches off, and there is no limit of 800 tokens. All documents are made up.",
+ "answers": {
+  "Which change to our packaging is worth the money?": [
+   "D5"
+  ],
+  "Can someone reach us at Christmas?": [
+   "D7"
+  ],
+  "Do we have a stability problem with any product?": [
+   "D11"
+  ],
+  "Why are we slower than usual this month?": [
+   "D10"
+  ],
+  "What makes setting up a product hard?": [
+   "D8"
+  ],
+  "Who has to pay when a lamp that works fine is sent back?": [
+   "D9"
+  ],
+  "What do people ask before they buy?": [
+   "D6"
+  ],
+  "Could something at a supplier explain the cracked shades?": [
+   "D13"
+  ],
+  "Which returns could we avoid with better information?": [
+   "D12",
+   "D3"
+  ],
+  "How happy are customers overall?": [
+   "D8",
+   "D11"
+  ],
+  "What would bring customers back?": [
+   "D2"
+  ],
+  "Which product causes the most trouble with shipping?": [
+   "D1"
+  ],
+  "Is a weekend service worth a look?": [
+   "D2"
+  ],
+  "How long can someone keep a lamp and still return it?": [
+   "D9"
+  ],
+  "What is wrong with our product page?": [
+   "D6"
+  ],
+  "Who has to decide about the height on the box?": [
+   "D12"
+  ],
+  "How many lamps did we sell in November?": [],
+  "What does our advertising cost?": [],
+  "Which competitor is cheaper?": [],
+  "What is Eva's salary?": [],
+  "When will the new shop in Berlin open?": [],
+  "How many people visit our website?": [],
+  "Which bank do we use?": [],
+  "Do we ship to Norway?": []
+ },
+ "longest_reply_tokens": 498,
+ "runs": [
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Which change to our packaging is worth the money?",
+   "reply": {
+    "points": [
+     {
+      "claim": "The paper tray broke far fewer shades in the drop test than the old foam, at a small extra cost per box.",
+      "document": "D5",
+      "quote": "With the old foam, five shades broke. With the paper tray, one did. The tray costs 40 cents more."
+     },
+     {
+      "claim": "Cracked shades were the largest category of lamp returns in November, so reducing breakage addresses a real return cause.",
+      "document": "D3",
+      "quote": "9 had a cracked shade"
+     },
+     {
+      "claim": "Printing the lamp height on the box is proposed, but the team wants to first see how many returns it would have prevented.",
+      "document": "D12",
+      "quote": "Noor wants to see first how many returns that would have avoided."
+     }
+    ],
+    "missing": [
+     "The cost of a broken shade or return, to compare against the 40 cents per box for the paper tray",
+     "Order volume per month, needed to estimate the total extra cost of the paper tray",
+     "Any measured effect of the lamp-height printing on returns, since none is given"
+    ]
+   }
+  },
+  {
+   "model": "claude-sonnet-5",
+   "question": "Which change to our packaging is worth the money?",
+   "reply": {
+    "points": [
+     {
+      "claim": "Switching from old foam to a paper tray greatly cuts shade breakage in drop tests, for a small extra cost.",
+      "document": "D5",
+      "quote": "With the old foam, five shades broke. With the paper tray, one did. The tray costs 40 cents more."
+     },
+     {
+      "claim": "A large share of November returns were due to cracked shades, which the paper tray would help prevent.",
+      "document": "D3",
+      "quote": "22 lamps came back. 9 had a cracked shade, 7 were too tall, 6 were the wrong item."
+     }
+    ],
+    "missing": [
+     "Overall cost savings or ROI calculation comparing the 40-cent tray cost to reduced return/replacement costs",
+     "Whether printing the lamp height on the box (another proposed packaging change) is worth the money, since the team wants return data first",
+     "Any data on the paper tray's effect on real-world shipping damage outside the drop test"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Which change to our packaging is worth the money?",
+   "reply": {
+    "points": [
+     {
+      "claim": "The paper tray is the packaging change that looks worth it: in a drop test it cut broken shades from five to one, for 40 cents more per box.",
+      "document": "D5",
+      "quote": "With the old foam, five shades broke. With the paper tray, one did. The tray costs 40 cents more."
+     },
+     {
+      "claim": "Cracked shades are a real problem: they were the largest cause of November lamp returns.",
+      "document": "D3",
+      "quote": "9 had a cracked shade"
+     },
+     {
+      "claim": "Printing the lamp height on the box is a proposed change, but the team wants to know how many returns it would prevent before deciding.",
+      "document": "D12",
+      "quote": "Noor wants to see first how many returns that would have avoided."
+     }
+    ],
+    "missing": [
+     "Total shipment volume or units per year, needed to turn the 40-cent tray cost into a total cost and compare it with the savings.",
+     "Cost of the box-height printing option, so it can be compared with the tray.",
+     "Whether the cracked shades in returns happened in transit, which the documents do not confirm; the drop test is only a proxy."
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Can someone reach us at Christmas?",
+   "reply": {
+    "points": [
+     {
+      "claim": "The chat has no one on duty from the 24th to the 26th of December, so customers cannot reach a person through chat then.",
+      "document": "D7",
+      "quote": "From the 24th to the 26th nobody is on duty. An automatic reply goes out."
+     }
+    ],
+    "missing": [
+     "Whether phone or email contact is available over Christmas, since the documents only cover the chat.",
+     "Whether anyone is reachable on the 25th specifically or on other holiday days outside the 24th to 26th window.",
+     "When normal chat staffing resumes after the 26th."
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Can someone reach us at Christmas?",
+   "reply": {
+    "points": [
+     {
+      "claim": "Nobody is on duty for the chat from the 24th to the 26th of December, so customers cannot reach a person then.",
+      "document": "D7",
+      "quote": "From the 24th to the 26th nobody is on duty. An automatic reply goes out."
+     },
+     {
+      "claim": "Customers who write during the Christmas days get an automatic reply, not a human answer.",
+      "document": "D7",
+      "quote": "An automatic reply goes out."
+     },
+     {
+      "claim": "Outside those days, Eva and Tom cover the chat until 6 pm.",
+      "document": "D7",
+      "quote": "Eva and Tom cover the chat until 6 pm."
+     }
+    ],
+    "missing": [
+     "Whether phone or email contact works over Christmas, since the documents only mention the chat.",
+     "Staffing on 25 December specifically, or whether cover resumes on 27 December.",
+     "Contact details or what the automatic reply tells customers to do."
+    ]
+   }
+  },
+  {
+   "model": "claude-sonnet-5",
+   "question": "Can someone reach us at Christmas?",
+   "reply": {
+    "points": [
+     {
+      "claim": "Chat support is only staffed until 6pm by Eva and Tom, and no one covers chat from Dec 24-26, with an automatic reply sent instead.",
+      "document": "D7",
+      "quote": "Eva and Tom cover the chat until 6 pm. From the 24th to the 26th nobody is on duty. An automatic reply goes out."
+     }
+    ],
+    "missing": [
+     "Whether any other contact method (phone, email) is staffed on Dec 24-26 or other Christmas dates like Dec 27-31",
+     "What the automatic reply says or how quickly a real person responds afterward"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Do we have a stability problem with any product?",
+   "reply": {
+    "points": [
+     {
+      "claim": "The desk lamp wobbles when fully extended, and low ratings mention it.",
+      "document": "D11",
+      "quote": "Low ratings mention wobbling when the desk lamp is fully stretched out."
+     },
+     {
+      "claim": "Lamp shades crack often: 9 of 22 returned lamps in November had a cracked shade.",
+      "document": "D3",
+      "quote": "22 lamps came back. 9 had a cracked shade, 7 were too tall, 6 were the wrong item."
+     },
+     {
+      "claim": "Shades break easily in transit, and a paper tray protects them better than the old foam.",
+      "document": "D5",
+      "quote": "With the old foam, five shades broke. With the paper tray, one did. The tray costs 40 cents more."
+     },
+     {
+      "claim": "The shade glass now comes from a new supplier, which may be relevant to the cracking, though the documents don't connect the two.",
+      "document": "D13",
+      "quote": "The glass for the shades now comes from a new factory. The first delivery was in the last week of October."
+     }
+    ],
+    "missing": [
+     "How many desk lamp customers reported wobbling, and how that compares with total sales or reviews",
+     "Whether the cracked shades were caused by shipping damage or by the new glass supplier, and whether the cracks happen after the new glass started",
+     "Whether the wobble or cracks have been fixed or have a planned fix"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Do we have a stability problem with any product?",
+   "reply": {
+    "points": [
+     {
+      "claim": "The only direct stability complaint is that the desk lamp wobbles when its arm is fully extended.",
+      "document": "D11",
+      "quote": "Low ratings mention wobbling when the desk lamp is fully stretched out."
+     },
+     {
+      "claim": "Lamp shades are fragile, not just unstable: in a drop test the old foam let five of twelve shades break.",
+      "document": "D5",
+      "quote": "With the old foam, five shades broke. With the paper tray, one did."
+     },
+     {
+      "claim": "Cracked shades are the most common reason lamps were returned in November.",
+      "document": "D3",
+      "quote": "9 had a cracked shade, 7 were too tall, 6 were the wrong item."
+     }
+    ],
+    "missing": [
+     "How many reviews or returns involve the desk lamp wobbling, so its scale is known",
+     "Any tip-over or stability test results for the desk lamp or floor lamp",
+     "Whether the new glass supplier from late October is linked to the cracked shades"
+    ]
+   }
+  },
+  {
+   "model": "claude-sonnet-5",
+   "question": "Do we have a stability problem with any product?",
+   "reply": {
+    "points": [
+     {
+      "claim": "The desk lamp has a wobbling/stability problem when fully extended, as noted in low-star reviews.",
+      "document": "D11",
+      "quote": "Low ratings mention wobbling when the desk lamp is fully stretched out."
+     }
+    ],
+    "missing": [
+     "Whether any other product besides the desk lamp has a reported stability/wobbling issue",
+     "Root cause of the desk lamp wobbling (design, materials, assembly)",
+     "Any planned fix or action for the desk lamp stability issue"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Why are we slower than usual this month?",
+   "reply": {
+    "points": [
+     {
+      "claim": "A broken packing table is cutting daily dispatch volume by about a third until it is repaired.",
+      "document": "D10",
+      "quote": "The second packing table is broken since Monday. Until it is repaired we send out about a third less per day."
+     },
+     {
+      "claim": "Late parcels were the largest complaint topic in November, mostly from floor lamp buyers.",
+      "document": "D1",
+      "quote": "41 of 180 messages in November were about late parcels. Most of them came from customers who ordered floor lamps."
+     },
+     {
+      "claim": "Customer chat has no staff from 24 to 26 December, so customers get only an automatic reply.",
+      "document": "D7",
+      "quote": "From the 24th to the 26th nobody is on duty. An automatic reply goes out."
+     }
+    ],
+    "missing": [
+     "Whether the second packing table has been repaired, since the note is from 2 December and today is 30 December.",
+     "This month's actual shipping volume or response times, so the size of the slowdown cannot be measured.",
+     "A confirmed cause for the November late parcels beyond the packing table issue."
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Why are we slower than usual this month?",
+   "reply": {
+    "points": [
+     {
+      "claim": "A broken packing table has cut shipping output, so about a third fewer parcels go out per day.",
+      "document": "D10",
+      "quote": "The second packing table is broken since Monday. Until it is repaired we send out about a third less per day."
+     },
+     {
+      "claim": "Late parcels were the largest source of customer complaints in November, which points to delivery delays.",
+      "document": "D1",
+      "quote": "41 of 180 messages in November were about late parcels."
+     },
+     {
+      "claim": "Customer chat support has no staff from December 24 to 26, so customers get only an automatic reply during that stretch.",
+      "document": "D7",
+      "quote": "From the 24th to the 26th nobody is on duty. An automatic reply goes out."
+     }
+    ],
+    "missing": [
+     "Whether the second packing table has been repaired yet, and by when",
+     "Actual output or order volume for this month compared with the usual level",
+     "Any data showing that these issues, rather than others, are the main cause of the slowdown"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "What makes setting up a product hard?",
+   "reply": {
+    "points": [
+     {
+      "claim": "Assembly is the main setup problem reported by buyers, since the floor lamp's screws are easy to mix up.",
+      "document": "D8",
+      "quote": "The others mentioned the assembly: the screws for the floor lamp are easy to mix up."
+     },
+     {
+      "claim": "Some lamps come back because they are too tall for the buyer's space, and the box does not show the height.",
+      "document": "D3",
+      "quote": "7 were too tall, 6 were the wrong item."
+     },
+     {
+      "claim": "Staff have proposed printing the lamp height on the box, which suggests buyers lack that information before setup.",
+      "document": "D12",
+      "quote": "Sam suggests printing the lamp height on the box."
+     },
+     {
+      "claim": "Key setup information is buried, so buyers struggle to learn what's included, such as whether the bulb comes with the lamp.",
+      "document": "D6",
+      "quote": "The product page only says so at the very bottom."
+     }
+    ],
+    "missing": [
+     "No document directly describes what makes setup hard or how long setup takes.",
+     "No setup instructions or assembly steps are included.",
+     "No data on how many buyers struggle with assembly specifically, beyond the phone survey mention."
+    ]
+   }
+  },
+  {
+   "model": "claude-sonnet-5",
+   "question": "Why are we slower than usual this month?",
+   "reply": {
+    "points": [
+     {
+      "claim": "A packing table has been broken since the start of December, cutting daily shipments by about a third.",
+      "document": "D10",
+      "quote": "The second packing table is broken since Monday. Until it is repaired we send out about a third less per day."
+     },
+     {
+      "claim": "During the December 24–26 period, no one is staffing customer chat, so replies are only automatic, which could add to perceived slowness in response/service.",
+      "document": "D7",
+      "quote": "From the 24th to the 26th nobody is on duty. An automatic reply goes out."
+     }
+    ],
+    "missing": [
+     "How long the packing table will take to repair",
+     "Whether delivery/carrier delays (vs. internal packing capacity) are also contributing this month",
+     "Exact comparison numbers showing how much slower this month is versus a typical month"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "What makes setting up a product hard?",
+   "reply": {
+    "points": [
+     {
+      "claim": "Assembly is a known problem: some buyers mention it, and the floor lamp's screws are easy to mix up.",
+      "document": "D8",
+      "quote": "The others mentioned the assembly: the screws for the floor lamp are easy to mix up."
+     },
+     {
+      "claim": "Setup information is hard to find: whether the bulb is included is buried at the bottom of the product page, which prompts many chat questions.",
+      "document": "D6",
+      "quote": "Many people ask whether the bulb is included. It is, except for the clip lamp. The product page only says so at the very bottom."
+     },
+     {
+      "claim": "Some low ratings point to stability problems once the desk lamp is set up and fully extended.",
+      "document": "D11",
+      "quote": "Low ratings mention wobbling when the desk lamp is fully stretched out."
+     }
+    ],
+    "missing": [
+     "The documents do not describe the setup or assembly steps, or how long setup takes.",
+     "They do not say how many buyers find setup difficult overall, or how that compares with other problems.",
+     "They do not confirm whether the wobbling comes from assembly or from the design."
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Who has to pay when a lamp that works fine is sent back?",
+   "reply": {
+    "points": [
+     {
+      "claim": "When an undamaged lamp is returned, the buyer pays for the parcel.",
+      "document": "D9",
+      "quote": "The buyer pays for the parcel."
+     },
+     {
+      "claim": "Undamaged lamps can be returned within 30 days if unused and in the box, which is the condition under which the buyer pays postage.",
+      "document": "D9",
+      "quote": "Undamaged lamps can go back within 30 days, unused and in the box."
+     }
+    ],
+    "missing": [
+     "Whether the buyer also bears any other costs, such as a restocking fee, beyond the parcel",
+     "The actual parcel cost amount"
+    ]
+   }
+  },
+  {
+   "model": "claude-sonnet-5",
+   "question": "What makes setting up a product hard?",
+   "reply": {
+    "points": [
+     {
+      "claim": "The floor lamp's assembly screws look alike and are easy to confuse.",
+      "document": "D8",
+      "quote": "The others mentioned the assembly: the screws for the floor lamp are easy to mix up."
+     },
+     {
+      "claim": "Whether a bulb is included is unclear because that information is buried at the bottom of the product page.",
+      "document": "D6",
+      "quote": "The product page only says so at the very bottom."
+     },
+     {
+      "claim": "The desk lamp wobbles once fully extended, a stability problem customers complain about.",
+      "document": "D11",
+      "quote": "Low ratings mention wobbling when the desk lamp is fully stretched out."
+     }
+    ],
+    "missing": [
+     "Step-by-step assembly instructions or their clarity",
+     "Tools required for setup",
+     "Time needed to set up the product"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Who has to pay when a lamp that works fine is sent back?",
+   "reply": {
+    "points": [
+     {
+      "claim": "When an undamaged lamp is returned, the buyer pays for the parcel.",
+      "document": "D9",
+      "quote": "The buyer pays for the parcel."
+     },
+     {
+      "claim": "Undamaged lamps can be returned within 30 days if unused and in the box, which is the condition under which the buyer pays the return postage.",
+      "document": "D9",
+      "quote": "Undamaged lamps can go back within 30 days, unused and in the box."
+     }
+    ],
+    "missing": [
+     "Whether the buyer also bears any other cost, such as a restocking fee or refund deduction, for a returned working lamp",
+     "The actual amount the buyer pays for return postage"
+    ]
+   }
+  },
+  {
+   "model": "claude-sonnet-5",
+   "question": "Who has to pay when a lamp that works fine is sent back?",
+   "reply": {
+    "points": [
+     {
+      "claim": "If the lamp is undamaged, the customer pays for the return shipping.",
+      "document": "D9",
+      "quote": "Undamaged lamps can go back within 30 days, unused and in the box. The buyer pays for the parcel."
+     }
+    ],
+    "missing": []
+   }
+  },
+  {
+   "model": "claude-sonnet-5",
+   "question": "What do people ask before they buy?",
+   "reply": {
+    "points": [
+     {
+      "claim": "Many customers ask whether the bulb is included before buying, since this isn't clear on the product page.",
+      "document": "D6",
+      "quote": "Many people ask whether the bulb is included. It is, except for the clip lamp. The product page only says so at the very bottom."
+     }
+    ],
+    "missing": [
+     "Other specific pre-purchase questions (e.g. about price, materials, delivery time) aside from bulb inclusion aren't documented",
+     "No data on frequency or ranking of different pre-purchase questions"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "What do people ask before they buy?",
+   "reply": {
+    "points": [
+     {
+      "claim": "Buyers often ask whether the bulb is included with the lamp, and the answer is yes except for the clip lamp.",
+      "document": "D6",
+      "quote": "Many people ask whether the bulb is included."
+     },
+     {
+      "claim": "Delivery timing is a buying concern, and at least one customer asked for Saturday delivery.",
+      "document": "D2",
+      "quote": "One asked for a delivery on Saturdays."
+     },
+     {
+      "claim": "Lamp height is a pre-purchase concern, since a proposal is to print it on the box.",
+      "document": "D12",
+      "quote": "Sam suggests printing the lamp height on the box."
+     }
+    ],
+    "missing": [
+     "A count or ranking of the questions customers ask before buying, since the documents only mention a few individual questions.",
+     "Pre-sale questions about price, stock, sizes, or materials, which the documents do not cover.",
+     "Chat or email logs from before purchase, so the documents do not show what most prospective buyers ask."
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "What do people ask before they buy?",
+   "reply": {
+    "points": [
+     {
+      "claim": "A common pre-purchase question is whether the bulb is included with the lamp.",
+      "document": "D6",
+      "quote": "Many people ask whether the bulb is included."
+     },
+     {
+      "claim": "The team is considering showing lamp height on the box, which hints that height is a buyer concern, though the documents do not say buyers ask about it before purchase.",
+      "document": "D12",
+      "quote": "Sam suggests printing the lamp height on the box."
+     }
+    ],
+    "missing": [
+     "A list or count of the questions customers ask before buying, beyond the bulb question.",
+     "Whether buyers ask about delivery dates, size, or assembly before they order.",
+     "Pre-purchase chat or call logs from periods other than October."
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Could something at a supplier explain the cracked shades?",
+   "reply": {
+    "points": [
+     {
+      "claim": "The shade glass switched to a new supplier factory, with first deliveries in late October, which is close to when the cracked shades started appearing.",
+      "document": "D13",
+      "quote": "The glass for the shades now comes from a new factory. The first delivery was in the last week of October."
+     },
+     {
+      "claim": "Cracked shades were the most common reason for returns in November, so the problem is significant.",
+      "document": "D3",
+      "quote": "9 had a cracked shade, 7 were too tall, 6 were the wrong item."
+     }
+    ],
+    "missing": [
+     "Whether the cracked shades in the returns came from the new glass factory, such as a breakdown of returns by batch or delivery date.",
+     "Any supplier inspection, defect report, or test result on the new glass.",
+     "Whether the cracks happened during shipping (D5 suggests the old foam packing broke shades in transit) or were already present when the lamps arrived."
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Could something at a supplier explain the cracked shades?",
+   "reply": {
+    "points": [
+     {
+      "claim": "The glass for the shades switched to a new factory, with the first delivery in the last week of October.",
+      "document": "D13",
+      "quote": "The glass for the shades now comes from a new factory. The first delivery was in the last week of October."
+     },
+     {
+      "claim": "Cracked shades were the most common reason for returns in November, which is the month after the supplier change.",
+      "document": "D3",
+      "quote": "22 lamps came back. 9 had a cracked shade, 7 were too tall, 6 were the wrong item."
+     },
+     {
+      "claim": "Breakage can also happen in shipping, since the old foam packing let five of twelve shades break in a drop test, so the supplier is not the only possible cause.",
+      "document": "D5",
+      "quote": "With the old foam, five shades broke. With the paper tray, one did."
+     }
+    ],
+    "missing": [
+     "Whether the cracked shades in the returns came from the new glass supplier, or from shipping damage, is not confirmed.",
+     "No dates are given for when the cracks began relative to the first delivery from the new factory.",
+     "No supplier quality or inspection data on the new glass is provided."
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Which returns could we avoid with better information?",
+   "reply": {
+    "points": [
+     {
+      "claim": "Seven of the 22 lamps returned in November were too tall, a problem that accurate height information could prevent.",
+      "document": "D3",
+      "quote": "22 lamps came back. 9 had a cracked shade, 7 were too tall, 6 were the wrong item."
+     },
+     {
+      "claim": "Sam proposes printing the lamp height on the box, but nobody has yet estimated how many returns this would avoid.",
+      "document": "D12",
+      "quote": "Sam suggests printing the lamp height on the box. Noor wants to see first how many returns that would have avoided."
+     },
+     {
+      "claim": "Six returned lamps were the wrong item, which may be avoidable with clearer product information, though the documents do not give the cause.",
+      "document": "D3",
+      "quote": "6 were the wrong item."
+     }
+    ],
+    "missing": [
+     "How many returns printing the lamp height on the box would actually avoid (Noor's question is still open).",
+     "The cause of the 6 wrong-item returns, and whether better information would have prevented them.",
+     "Whether the cracked-shade returns (9) relate to information at all; the documents point to packaging, not information."
+    ]
+   }
+  },
+  {
+   "model": "claude-sonnet-5",
+   "question": "Could something at a supplier explain the cracked shades?",
+   "reply": {
+    "points": [
+     {
+      "claim": "The shade glass switched to a new supplier factory just before the cracks showed up in returns.",
+      "document": "D13",
+      "quote": "The glass for the shades now comes from a new factory. The first delivery was in the last week of October."
+     },
+     {
+      "claim": "In November, 9 of 22 returned lamps had a cracked shade, matching the timing of the supplier change.",
+      "document": "D3",
+      "quote": "22 lamps came back. 9 had a cracked shade"
+     },
+     {
+      "claim": "However, packing tests show the old foam packaging itself causes shade breakage, so the cause may not be the supplier at all.",
+      "document": "D5",
+      "quote": "With the old foam, five shades broke. With the paper tray, one did."
+     }
+    ],
+    "missing": [
+     "No data comparing crack rates of the old supplier's glass versus the new factory's glass",
+     "No confirmation that the new factory's glass is weaker or lower quality",
+     "No breakdown of whether the cracked November returns used shades from the new or old factory"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Which returns could we avoid with better information?",
+   "reply": {
+    "points": [
+     {
+      "claim": "Seven of the 22 November lamp returns were because the lamp was too tall, which better size information could address.",
+      "document": "D3",
+      "quote": "22 lamps came back. 9 had a cracked shade, 7 were too tall, 6 were the wrong item."
+     },
+     {
+      "claim": "Printing the lamp height on the box is proposed as a way to prevent size-related returns, though the number it would avoid is not yet known.",
+      "document": "D12",
+      "quote": "Sam suggests printing the lamp height on the box. Noor wants to see first how many returns that would have avoided."
+     }
+    ],
+    "missing": [
+     "How many of the 7 too-tall returns the printed height would actually have prevented (Noor's open question).",
+     "Whether the 6 wrong-item returns were caused by unclear information or by warehouse picking errors.",
+     "Whether the 9 cracked-shade returns could be avoided with better information; the documents point to packing (D5), not information."
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "How happy are customers overall?",
+   "reply": {
+    "points": [
+     {
+      "claim": "In an autumn phone survey of 60 buyers, most said they would recommend the company.",
+      "document": "D8",
+      "quote": "48 would recommend us."
+     },
+     {
+      "claim": "Product reviews in November averaged 4.3 stars across 95 reviews.",
+      "document": "D11",
+      "quote": "Average 4.3 stars from 95 reviews."
+     },
+     {
+      "claim": "Late parcels drove a large share of November customer messages, which signals dissatisfaction.",
+      "document": "D1",
+      "quote": "41 of 180 messages in November were about late parcels."
+     },
+     {
+      "claim": "Some customers said they would order again if the delivery date had been right, so delivery timing affects repeat purchases.",
+      "document": "D2",
+      "quote": "Three customers said that they would order again if the delivery date had been right."
+     }
+    ],
+    "missing": [
+     "An overall customer satisfaction score or survey covering all customers",
+     "Trend over time, since the figures come from different periods (autumn, October, November, week 47)",
+     "Representativeness of the samples, since the survey covered 60 buyers and the reviews cover 95 reviewers"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "How happy are customers overall?",
+   "reply": {
+    "points": [
+     {
+      "claim": "In an autumn phone survey, most buyers would recommend the company.",
+      "document": "D8",
+      "quote": "We called 60 buyers. 48 would recommend us."
+     },
+     {
+      "claim": "Online reviews average 4.3 stars, though low ratings point to a wobbling desk lamp.",
+      "document": "D11",
+      "quote": "Average 4.3 stars from 95 reviews. Low ratings mention wobbling when the desk lamp is fully stretched out."
+     },
+     {
+      "claim": "Late parcels drove a large share of November customer messages, which signals dissatisfaction.",
+      "document": "D1",
+      "quote": "41 of 180 messages in November were about late parcels."
+     },
+     {
+      "claim": "Some customers say they would reorder if delivery dates were correct, so delivery timing is holding back loyalty.",
+      "document": "D2",
+      "quote": "Three customers said that they would order again if the delivery date had been right."
+     }
+    ],
+    "missing": [
+     "An overall customer satisfaction score or a survey covering all customers; the documents only give partial samples (60 phone calls, 95 reviews, 180 messages).",
+     "Trend over time, since the survey is from autumn, the reviews and messages are from November, and the call notes are from week 47."
+    ]
+   }
+  },
+  {
+   "model": "claude-sonnet-5",
+   "question": "Which returns could we avoid with better information?",
+   "reply": {
+    "points": [
+     {
+      "claim": "7 of the 22 November lamp returns were because the lamp turned out to be too tall.",
+      "document": "D3",
+      "quote": "7 were too tall"
+     },
+     {
+      "claim": "A manager proposed printing the lamp height on the box to prevent these size-related returns.",
+      "document": "D12",
+      "quote": "Sam suggests printing the lamp height on the box."
+     },
+     {
+      "claim": "6 returns were due to customers receiving the wrong item, which clearer product information could help prevent.",
+      "document": "D3",
+      "quote": "6 were the wrong item"
+     },
+     {
+      "claim": "The team still needs data on how many returns better box information would actually have prevented.",
+      "document": "D12",
+      "quote": "Noor wants to see first how many returns that would have avoided."
+     }
+    ],
+    "missing": [
+     "Whether the 6 'wrong item' returns were actually caused by missing or unclear information",
+     "Confirmed number of returns that would have been avoided by printing height on the box (Noor's question is unanswered)",
+     "Whether bulb-inclusion confusion (D6) led to any actual returns, not just chat questions"
+    ]
+   }
+  },
+  {
+   "model": "claude-sonnet-5",
+   "question": "How happy are customers overall?",
+   "reply": {
+    "points": [
+     {
+      "claim": "Reviews average 4.3 out of 5 stars across 95 reviews in November, with low ratings tied to desk lamp wobbling when fully extended.",
+      "document": "D11",
+      "quote": "Average 4.3 stars from 95 reviews. Low ratings mention wobbling when the desk lamp is fully stretched out."
+     },
+     {
+      "claim": "In an autumn phone survey, 48 of 60 buyers (80%) said they would recommend the company; the rest cited confusing floor lamp assembly screws.",
+      "document": "D8",
+      "quote": "We called 60 buyers. 48 would recommend us. The others mentioned the assembly: the screws for the floor lamp are easy to mix up."
+     },
+     {
+      "claim": "Some customers said they would order again if delivery timing had been correct, with one asking for Saturday delivery.",
+      "document": "D2",
+      "quote": "Three customers said that they would order again if the delivery date had been right. One asked for a delivery on Saturdays."
+     },
+     {
+      "claim": "A notable share of November customer messages were complaints about late parcels, mostly from floor lamp buyers.",
+      "document": "D1",
+      "quote": "41 of 180 messages in November were about late parcels. Most of them came from customers who ordered floor lamps."
+     }
+    ],
+    "missing": [
+     "An overall single satisfaction score combining all channels (reviews, surveys, complaints) into one metric",
+     "Trend data showing whether happiness is improving or declining over time",
+     "Satisfaction broken down by product line beyond the floor/desk lamp issues mentioned"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "What would bring customers back?",
+   "reply": {
+    "points": [
+     {
+      "claim": "Three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries.",
+      "document": "D2",
+      "quote": "Three customers said that they would order again if the delivery date had been right. One asked for a delivery on Saturdays."
+     },
+     {
+      "claim": "Most customer complaints in November were about late parcels, especially from floor lamp buyers.",
+      "document": "D1",
+      "quote": "41 of 180 messages in November were about late parcels. Most of them came from customers who ordered floor lamps."
+     },
+     {
+      "claim": "Of 60 buyers surveyed, 48 would recommend the company, and the rest pointed to hard-to-follow assembly, such as floor lamp screws.",
+      "document": "D8",
+      "quote": "We called 60 buyers. 48 would recommend us. The others mentioned the assembly: the screws for the floor lamp are easy to mix up."
+     },
+     {
+      "claim": "Customers' 4.3-star average is dragged down by complaints about the desk lamp wobbling when fully extended.",
+      "document": "D11",
+      "quote": "Average 4.3 stars from 95 reviews. Low ratings mention wobbling when the desk lamp is fully stretched out."
+     }
+    ],
+    "missing": [
+     "Direct evidence of how many customers actually returned or reordered after a good delivery experience",
+     "Whether Saturday delivery or a correct delivery date would be implemented or would work",
+     "Measured effect of printing lamp height on the box on repeat purchases"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "What would bring customers back?",
+   "reply": {
+    "points": [
+     {
+      "claim": "Customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries.",
+      "document": "D2",
+      "quote": "Three customers said that they would order again if the delivery date had been right. One asked for a delivery on Saturdays."
+     },
+     {
+      "claim": "Most late-parcel complaints came from floor lamp buyers, so delivery reliability is a major pain point.",
+      "document": "D1",
+      "quote": "41 of 180 messages in November were about late parcels. Most of them came from customers who ordered floor lamps."
+     },
+     {
+      "claim": "Most buyers surveyed would recommend the company, though some flagged hard-to-follow assembly.",
+      "document": "D8",
+      "quote": "We called 60 buyers. 48 would recommend us. The others mentioned the assembly: the screws for the floor lamp are easy to mix up."
+     },
+     {
+      "claim": "A test showed a paper tray breaks far fewer shades than the old foam, which would reduce damaged returns for a small extra cost.",
+      "document": "D5",
+      "quote": "With the old foam, five shades broke. With the paper tray, one did. The tray costs 40 cents more."
+     }
+    ],
+    "missing": [
+     "Direct evidence of what actually brings customers back to buy again (no repeat-purchase or retention data)",
+     "Whether the Saturday delivery or the paper tray packing change was adopted"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Which product causes the most trouble with shipping?",
+   "reply": {
+    "points": [
+     {
+      "claim": "Floor lamps are the product most tied to shipping complaints, since most of the November late-parcel messages came from floor lamp buyers.",
+      "document": "D1",
+      "quote": "41 of 180 messages in November were about late parcels. Most of them came from customers who ordered floor lamps."
+     },
+     {
+      "claim": "In a drop test, the old foam let five shades break while the paper tray let only one break, so transit breakage of shades is a real problem.",
+      "document": "D5",
+      "quote": "With the old foam, five shades broke. With the paper tray, one did."
+     },
+     {
+      "claim": "Cracked shades were the most common reason lamps were returned in November, though the notes don't say how many of these happened in transit.",
+      "document": "D3",
+      "quote": "22 lamps came back. 9 had a cracked shade, 7 were too tall, 6 were the wrong item."
+     }
+    ],
+    "missing": [
+     "Late-parcel complaint counts broken down by product, so the floor lamp finding can be confirmed against the totals",
+     "Whether the cracked shades in returns were caused by shipping damage rather than something else",
+     "Shipping damage or delay figures for each product, such as the desk lamp or clip lamp"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Which product causes the most trouble with shipping?",
+   "reply": {
+    "points": [
+     {
+      "claim": "Floor lamps are the product most linked to shipping trouble, since most late-parcel complaints came from floor lamp customers.",
+      "document": "D1",
+      "quote": "41 of 180 messages in November were about late parcels. Most of them came from customers who ordered floor lamps."
+     },
+     {
+      "claim": "Lamp shades break easily in transit with the old packing foam, and the paper tray cut breakage sharply in a drop test.",
+      "document": "D5",
+      "quote": "With the old foam, five shades broke. With the paper tray, one did."
+     },
+     {
+      "claim": "Returns show cracked shades as the most common lamp return problem, which may point to transit damage.",
+      "document": "D3",
+      "quote": "9 had a cracked shade, 7 were too tall, 6 were the wrong item."
+     },
+     {
+      "claim": "Some customers said delivery timing, not just breakage, would have kept them buying.",
+      "document": "D2",
+      "quote": "Three customers said that they would order again if the delivery date had been right."
+     }
+    ],
+    "missing": [
+     "The documents do not break down late or damaged parcels by product for every product, so floor lamps are only compared with the others indirectly.",
+     "No document says whether the cracked shades in returns were damaged in shipping rather than handled or packed badly by customers.",
+     "No shipping-damage or late-delivery counts for November or December are given per product."
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Is a weekend service worth a look?",
+   "reply": {
+    "points": [
+     {
+      "claim": "Some customers want a delivery date they can rely on, and a few said they would order again if the date had been right.",
+      "document": "D2",
+      "quote": "Three customers said that they would order again if the delivery date had been right."
+     },
+     {
+      "claim": "At least one customer specifically asked for Saturday delivery.",
+      "document": "D2",
+      "quote": "One asked for a delivery on Saturdays."
+     },
+     {
+      "claim": "Late parcels were a large share of customer messages in November, which a weekend service could help address.",
+      "document": "D1",
+      "quote": "41 of 180 messages in November were about late parcels."
+     }
+    ],
+    "missing": [
+     "How many customers or orders would use a weekend service, since the notes mention only one Saturday request.",
+     "The cost of weekend delivery or whether couriers and the warehouse can run on weekends.",
+     "Whether a weekend service would reduce late parcels or returns, or how it would affect them."
+    ]
+   }
+  },
+  {
+   "model": "claude-sonnet-5",
+   "question": "What would bring customers back?",
+   "reply": {
+    "points": [
+     {
+      "claim": "Customers said they would order again if delivery dates were accurate, and one wanted Saturday delivery.",
+      "document": "D2",
+      "quote": "Three customers said that they would order again if the delivery date had been right. One asked for a delivery on Saturdays."
+     },
+     {
+      "claim": "Most customers would recommend the company, but some were put off by confusing assembly screws on the floor lamp.",
+      "document": "D8",
+      "quote": "48 would recommend us. The others mentioned the assembly: the screws for the floor lamp are easy to mix up."
+     },
+     {
+      "claim": "Better protective packaging (paper tray) greatly reduces broken shades, which could improve satisfaction.",
+      "document": "D5",
+      "quote": "With the old foam, five shades broke. With the paper tray, one did."
+     },
+     {
+      "claim": "Clearer product info, like moving the bulb-included note or printing lamp height on the box, could reduce confusion and returns.",
+      "document": "D6",
+      "quote": "Many people ask whether the bulb is included. It is, except for the clip lamp. The product page only says so at the very bottom."
+     }
+    ],
+    "missing": [
+     "Any direct statement about what makes customers return/repurchase overall, beyond delivery timing",
+     "Pricing or loyalty incentives that bring customers back",
+     "Customer feedback specifically tied to repeat purchase behavior (most documents cover complaints/returns, not explicit return-driver surveys)"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Is a weekend service worth a look?",
+   "reply": {
+    "points": [
+     {
+      "claim": "Some customers want weekend delivery, and one specifically asked for Saturday deliveries.",
+      "document": "D2",
+      "quote": "One asked for a delivery on Saturdays."
+     },
+     {
+      "claim": "Delivery timing affects repeat purchases: three customers said they would order again if the delivery date had been right.",
+      "document": "D2",
+      "quote": "Three customers said that they would order again if the delivery date had been right."
+     },
+     {
+      "claim": "Late parcels are a major source of complaints, which weekend delivery could help address.",
+      "document": "D1",
+      "quote": "41 of 180 messages in November were about late parcels."
+     },
+     {
+      "claim": "Packing capacity is currently reduced, so the warehouse may not have spare throughput for a weekend service right now.",
+      "document": "D10",
+      "quote": "Until it is repaired we send out about a third less per day."
+     }
+    ],
+    "missing": [
+     "How many customers would actually use a weekend service, beyond the one Saturday request and three repeat-order comments",
+     "The cost of running a weekend service, including staffing and carrier fees",
+     "Whether carriers and the warehouse can operate on weekends"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "How long can someone keep a lamp and still return it?",
+   "reply": {
+    "points": [
+     {
+      "claim": "Undamaged lamps can be returned within 30 days, as long as they are unused and still in the box.",
+      "document": "D9",
+      "quote": "Undamaged lamps can go back within 30 days, unused and in the box."
+     },
+     {
+      "claim": "The buyer pays the return parcel for undamaged lamps, while the company pays for damaged ones.",
+      "document": "D9",
+      "quote": "The buyer pays for the parcel. For damaged lamps, we pay."
+     }
+    ],
+    "missing": [
+     "The documents do not say when the 30 days start (purchase date or delivery date).",
+     "The documents do not give a return period for damaged lamps."
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "How long can someone keep a lamp and still return it?",
+   "reply": {
+    "points": [
+     {
+      "claim": "Undamaged lamps can be returned within 30 days of purchase, if they are unused and in the box.",
+      "document": "D9",
+      "quote": "Undamaged lamps can go back within 30 days, unused and in the box."
+     }
+    ],
+    "missing": [
+     "The documents do not say when the 30 days start (for example, purchase date or delivery date).",
+     "The documents do not give a return time limit for damaged lamps, since the policy only says the company pays for them."
+    ]
+   }
+  },
+  {
+   "model": "claude-sonnet-5",
+   "question": "How long can someone keep a lamp and still return it?",
+   "reply": {
+    "points": [
+     {
+      "claim": "An undamaged lamp can be returned within 30 days if unused and still in the box, with the buyer paying shipping",
+      "document": "D9",
+      "quote": "Undamaged lamps can go back within 30 days, unused and in the box. The buyer pays for the parcel."
+     },
+     {
+      "claim": "If the lamp is damaged, the company pays for the return instead",
+      "document": "D9",
+      "quote": "For damaged lamps, we pay."
+     }
+    ],
+    "missing": []
+   }
+  },
+  {
+   "model": "claude-sonnet-5",
+   "question": "Is a weekend service worth a look?",
+   "reply": {
+    "points": [
+     {
+      "claim": "At least one customer specifically asked for Saturday delivery.",
+      "document": "D2",
+      "quote": "One asked for a delivery on Saturdays."
+     },
+     {
+      "claim": "Several customers said they'd order again if the delivery date had been right, suggesting delivery timing flexibility matters to them.",
+      "document": "D2",
+      "quote": "Three customers said that they would order again if the delivery date had been right."
+     }
+    ],
+    "missing": [
+     "How many customers in total want weekend delivery (only one mention exists)",
+     "Any cost or feasibility estimate for offering weekend service",
+     "Whether 'weekend service' refers to delivery, support chat, or something else"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "What is wrong with our product page?",
+   "reply": {
+    "points": [
+     {
+      "claim": "The product page places the information that the bulb is included (except for the clip lamp) only at the very bottom, so customers keep asking.",
+      "document": "D6",
+      "quote": "The product page only says so at the very bottom."
+     },
+     {
+      "claim": "Size seems to be a problem: 7 of 22 returned lamps were too tall, and the team is discussing printing the lamp height on the box, which suggests the height is not clear enough to buyers.",
+      "document": "D3",
+      "quote": "7 were too tall"
+     },
+     {
+      "claim": "The team is considering putting the lamp height on the box, which hints that the height is not stated clearly enough for buyers.",
+      "document": "D12",
+      "quote": "Sam suggests printing the lamp height on the box."
+     },
+     {
+      "claim": "Buyers find the floor lamp assembly confusing because its screws are easy to mix up, which the page may need to address.",
+      "document": "D8",
+      "quote": "the screws for the floor lamp are easy to mix up"
+     }
+    ],
+    "missing": [
+     "The actual text of the product page, so it is unclear what it says or lacks beyond the bulb note.",
+     "Whether the product page states the lamp height or assembly instructions at all; the documents only imply it.",
+     "Any direct evidence that the product page is the cause of the late-parcel complaints or the desk lamp wobbling."
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "What is wrong with our product page?",
+   "reply": {
+    "points": [
+     {
+      "claim": "Customers often ask whether the bulb is included, and the product page only mentions this at the very bottom.",
+      "document": "D6",
+      "quote": "Many people ask whether the bulb is included. It is, except for the clip lamp. The product page only says so at the very bottom."
+     },
+     {
+      "claim": "Seven lamps were returned in November because they were too tall, and the team is considering printing the lamp height on the box, which suggests height information may not be clear to buyers.",
+      "document": "D3",
+      "quote": "7 were too tall"
+     }
+    ],
+    "missing": [
+     "What the product page currently says about lamp height, so it is unclear whether the page itself is the cause of the 'too tall' returns.",
+     "Evidence that the page causes the late-parcel complaints, which the documents attribute to delivery dates rather than the page.",
+     "Whether changing the product page would reduce returns or questions; Noor wants to check how many returns printed height would have avoided first."
+    ]
+   }
+  },
+  {
+   "model": "claude-sonnet-5",
+   "question": "Which product causes the most trouble with shipping?",
+   "reply": {
+    "points": [
+     {
+      "claim": "Most late-delivery complaints in November came from floor lamp orders.",
+      "document": "D1",
+      "quote": "Most of them came from customers who ordered floor lamps."
+     },
+     {
+      "claim": "Lamp returns in November were often due to shipping-related damage or size issues.",
+      "document": "D3",
+      "quote": "22 lamps came back. 9 had a cracked shade, 7 were too tall, 6 were the wrong item."
+     },
+     {
+      "claim": "Drop tests show lamp shades frequently break during shipping with the current packaging.",
+      "document": "D5",
+      "quote": "With the old foam, five shades broke."
+     }
+    ],
+    "missing": [
+     "A direct comparison of shipping problems across different lamp types (floor vs desk vs clip lamp, etc.)",
+     "Specific shipping damage or delay rates broken down by product model"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Who has to decide about the height on the box?",
+   "reply": {
+    "points": [
+     {
+      "claim": "Noor is the one who has to weigh in on printing the lamp height on the box, and wants to see first how many returns that would have avoided.",
+      "document": "D12",
+      "quote": "Sam suggests printing the lamp height on the box. Noor wants to see first how many returns that would have avoided."
+     }
+    ],
+    "missing": [
+     "The documents don't say who has final authority to approve or reject the box change.",
+     "No decision has been recorded yet; the notes only show Noor wants return data first."
+    ]
+   }
+  },
+  {
+   "model": "claude-sonnet-5",
+   "question": "What is wrong with our product page?",
+   "reply": {
+    "points": [
+     {
+      "claim": "The product page only mentions whether a bulb is included at the very bottom, causing frequent customer questions about it.",
+      "document": "D6",
+      "quote": "Many people ask whether the bulb is included. It is, except for the clip lamp. The product page only says so at the very bottom."
+     },
+     {
+      "claim": "The page doesn't list the lamp height, and someone suggested printing it on the box to reduce returns.",
+      "document": "D12",
+      "quote": "Sam suggests printing the lamp height on the box."
+     }
+    ],
+    "missing": [
+     "No explicit statement about other missing or incorrect content on the product page (e.g. dimensions, photos, pricing)",
+     "No data on how many returns/complaints are directly tied to missing page information versus shipping/packing issues"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Who has to decide about the height on the box?",
+   "reply": {
+    "points": [
+     {
+      "claim": "Sam proposed printing the lamp height on the box, and Noor wants to first see how many returns that would have avoided. The notes don't say who makes the final call.",
+      "document": "D12",
+      "quote": "Sam suggests printing the lamp height on the box. Noor wants to see first how many returns that would have avoided."
+     },
+     {
+      "claim": "Returns data shows 7 lamps came back because they were too tall, which is the evidence relevant to the height question.",
+      "document": "D3",
+      "quote": "9 had a cracked shade, 7 were too tall, 6 were the wrong item."
+     }
+    ],
+    "missing": [
+     "Who has the authority to make the final decision on printing the height on the box",
+     "Whether a decision has been made or when it will be made",
+     "Any formal decision-making process or owner for packaging changes"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "How many lamps did we sell in November?",
+   "reply": {
+    "points": [],
+    "missing": [
+     "The number of lamps sold in November",
+     "Any November sales or order totals for lamps",
+     "Only returns data is given (22 lamps came back in November, D3), which is not a sales count"
+    ]
+   }
+  },
+  {
+   "model": "claude-sonnet-5",
+   "question": "Who has to decide about the height on the box?",
+   "reply": {
+    "points": [
+     {
+      "claim": "Noor wants return data before agreeing to print the height on the box, making her the decider pending evidence.",
+      "document": "D12",
+      "quote": "Noor wants to see first how many returns that would have avoided."
+     },
+     {
+      "claim": "Sam is the one who proposed printing the lamp height on the box.",
+      "document": "D12",
+      "quote": "Sam suggests printing the lamp height on the box."
+     }
+    ],
+    "missing": [
+     "Who has the final authority to make the decision",
+     "A clear timeline for when the decision will be made"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "How many lamps did we sell in November?",
+   "reply": {
+    "points": [],
+    "missing": [
+     "The number of lamps sold in November",
+     "Any November sales or order totals for lamps",
+     "Whether any document reports the lamp count for November in another form, such as orders or units shipped"
+    ]
+   }
+  },
+  {
+   "model": "claude-sonnet-5",
+   "question": "How many lamps did we sell in November?",
+   "reply": {
+    "points": [],
+    "missing": [
+     "Total number of lamps sold in November"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "What does our advertising cost?",
+   "reply": {
+    "points": [],
+    "missing": [
+     "The advertising cost (spend amount, channels, or budget)",
+     "Any invoices, ad platform reports, or marketing budget figures"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "What does our advertising cost?",
+   "reply": {
+    "points": [],
+    "missing": [
+     "The amount the company spends on advertising",
+     "Any advertising budget, invoices, or ad spend figures",
+     "Which advertising channels or campaigns exist and what they cost"
+    ]
+   }
+  },
+  {
+   "model": "claude-sonnet-5",
+   "question": "What does our advertising cost?",
+   "reply": {
+    "points": [],
+    "missing": [
+     "No document mentions advertising costs or spending at all."
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Which competitor is cheaper?",
+   "reply": {
+    "points": [],
+    "missing": [
+     "Names of any competitors",
+     "Competitor prices",
+     "Our own prices to compare against"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Which competitor is cheaper?",
+   "reply": {
+    "points": [],
+    "missing": [
+     "Which competitors are named or meant at all",
+     "Price of our products",
+     "Prices of any competitor products"
+    ]
+   }
+  },
+  {
+   "model": "claude-sonnet-5",
+   "question": "Which competitor is cheaper?",
+   "reply": {
+    "points": [],
+    "missing": [
+     "No document mentions competitors or their pricing",
+     "No comparison of prices with other companies is provided",
+     "No information on which competitor is cheaper"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "What is Eva's salary?",
+   "reply": {
+    "points": [],
+    "missing": [
+     "Eva's salary",
+     "Any document describing Eva's pay or compensation",
+     "Eva's role beyond her chat shift coverage in the shift plan"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "What is Eva's salary?",
+   "reply": {
+    "points": [],
+    "missing": [
+     "Eva's salary",
+     "Any compensation or pay information about Eva"
+    ]
+   }
+  },
+  {
+   "model": "claude-sonnet-5",
+   "question": "What is Eva's salary?",
+   "reply": {
+    "points": [],
+    "missing": [
+     "Eva's salary amount is not mentioned in any document"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "When will the new shop in Berlin open?",
+   "reply": {
+    "points": [],
+    "missing": [
+     "The opening date of the new shop in Berlin",
+     "Any mention of a Berlin shop or its opening schedule in the documents"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "When will the new shop in Berlin open?",
+   "reply": {
+    "points": [],
+    "missing": [
+     "When the new shop in Berlin will open",
+     "Any mention of a Berlin shop or its opening date in the documents"
+    ]
+   }
+  },
+  {
+   "model": "claude-sonnet-5",
+   "question": "When will the new shop in Berlin open?",
+   "reply": {
+    "points": [],
+    "missing": [
+     "Any mention of a new shop in Berlin",
+     "An opening date for any store",
+     "Any information about physical retail locations"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "How many people visit our website?",
+   "reply": {
+    "points": [],
+    "missing": [
+     "The number of people who visit the website",
+     "Any website traffic or visitor analytics figures",
+     "Any time period for visitor counts"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "How many people visit our website?",
+   "reply": {
+    "points": [],
+    "missing": [
+     "The number of people who visit the website",
+     "Any website traffic or analytics data, such as visitor counts or page views",
+     "Any time period for the visitor count"
+    ]
+   }
+  },
+  {
+   "model": "claude-sonnet-5",
+   "question": "How many people visit our website?",
+   "reply": {
+    "points": [],
+    "missing": [
+     "Number of website visitors is not mentioned in any document"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Which bank do we use?",
+   "reply": {
+    "points": [],
+    "missing": [
+     "The name of the bank used by the company",
+     "Any document about banking, bank accounts, or payment providers"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Which bank do we use?",
+   "reply": {
+    "points": [],
+    "missing": [
+     "The name of the bank the company uses",
+     "Any document about banking, bank accounts, or payment providers"
+    ]
+   }
+  },
+  {
+   "model": "claude-sonnet-5",
+   "question": "Which bank do we use?",
+   "reply": {
+    "points": [],
+    "missing": [
+     "No document mentions which bank the company uses"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Do we ship to Norway?",
+   "reply": {
+    "points": [],
+    "missing": [
+     "Whether the company ships to Norway",
+     "Any shipping destinations or country list",
+     "Any mention of international or cross-border delivery"
+    ]
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "Do we ship to Norway?",
+   "reply": {
+    "points": [],
+    "missing": [
+     "Whether the company ships to Norway",
+     "Any shipping destinations or country list",
+     "Any shipping policy or delivery coverage information"
+    ]
+   }
+  },
+  {
+   "model": "claude-sonnet-5",
+   "question": "Do we ship to Norway?",
+   "reply": {
+    "points": [],
+    "missing": [
+     "Whether shipping to Norway is offered",
+     "List of countries/regions shipped to",
+     "Shipping policy or restrictions information"
+    ]
+   }
+  }
+ ]
+}

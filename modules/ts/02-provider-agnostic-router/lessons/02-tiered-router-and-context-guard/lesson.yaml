@@ -1,0 +1,21 @@
+id: ts/02-provider-agnostic-router/02-tiered-router-and-context-guard
+title: "Lab: Tiered Model Router & Explicit Context Window Guards"
+track: ts
+kind: lab
+duration_target_sec: 240
+status: in_review
+summary: Put two checks around the model call. One decides which documents fit and names the ones left out. The other decides
+  whether a small model's reply is good enough, or a larger one should try.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - routing
+  - context-window
+prerequisites:
+  - ts/02-provider-agnostic-router/01-unified-client-ollama-and-cloud
+  - core/02-model-routing-economics/02-tiered-model-routing
+  - core/02-model-routing-economics/03-context-windows-and-prompt-caching

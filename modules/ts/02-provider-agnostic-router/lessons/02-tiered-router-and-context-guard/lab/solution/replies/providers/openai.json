@@ -1,0 +1,339 @@
+{
+  "note": "The format follows the provider's documentation (December 2026). The text of the complete replies is a real reply of Claude Haiku 5.5, and the token counts are made up.",
+  "request": {
+    "path": "/v1/responses",
+    "headers": {
+      "authorization": "Bearer secret-key"
+    },
+    "body": {
+      "model": "the-model",
+      "instructions": "Be brief.",
+      "input": "Why?",
+      "max_output_tokens": 800,
+      "reasoning": {
+        "effort": "none"
+      },
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "name": "reply",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "answer": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "answer"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "store": false
+    }
+  },
+  "cases": [
+    {
+      "name": "complete",
+      "end": "complete",
+      "text": "{\"points\": [{\"claim\": \"Nine returned lamps had a cracked shade.\", \"document\": \"D3\", \"quote\": \"9 had a cracked shade\"}, {\"claim\": \"Seven returned lamps were too tall.\", \"document\": \"D3\", \"quote\": \"7 were too tall\"}, {\"claim\": \"Six returned lamps were the wrong item.\", \"document\": \"D3\", \"quote\": \"6 were the wrong item\"}], \"missing\": [\"The documents don't say whether late deliveries or any other cause lead to returns. D1 and D2 mention late parcels but don't link them to returns.\", \"The documents don't say why the lamps had a cracked shade, were too tall, or were the wrong item.\"]}",
+      "tokens": [
+        612,
+        198
+      ],
+      "body": {
+        "id": "resp_01",
+        "object": "response",
+        "status": "completed",
+        "error": null,
+        "incomplete_details": null,
+        "model": "gpt-6-luna",
+        "output": [
+          {
+            "type": "message",
+            "id": "msg_01",
+            "status": "completed",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "{\"points\": [{\"claim\": \"Nine returned lamps had a cracked shade.\", \"document\": \"D3\", \"quote\": \"9 had a cracked shade\"}, {\"claim\": \"Seven returned lamps were too tall.\", \"document\": \"D3\", \"quote\": \"7 were too tall\"}, {\"claim\": \"Six returned lamps were the wrong item.\", \"document\": \"D3\", \"quote\": \"6 were the wrong item\"}], \"missing\": [\"The documents don't say whether late deliveries or any other cause lead to returns. D1 and D2 mention late parcels but don't link them to returns.\", \"The documents don't say why the lamps had a cracked shade, were too tall, or were the wrong item.\"]}",
+                "annotations": []
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "input_tokens": 612,
+          "output_tokens": 198,
+          "total_tokens": 810
+        }
+      }
+    },
+    {
+      "name": "thinking comes first",
+      "end": "complete",
+      "text": "{\"points\": [{\"claim\": \"Nine returned lamps had a cracked shade.\", \"document\": \"D3\", \"quote\": \"9 had a cracked shade\"}, {\"claim\": \"Seven returned lamps were too tall.\", \"document\": \"D3\", \"quote\": \"7 were too tall\"}, {\"claim\": \"Six returned lamps were the wrong item.\", \"document\": \"D3\", \"quote\": \"6 were the wrong item\"}], \"missing\": [\"The documents don't say whether late deliveries or any other cause lead to returns. D1 and D2 mention late parcels but don't link them to returns.\", \"The documents don't say why the lamps had a cracked shade, were too tall, or were the wrong item.\"]}",
+      "tokens": [
+        612,
+        520
+      ],
+      "body": {
+        "id": "resp_01",
+        "object": "response",
+        "status": "completed",
+        "error": null,
+        "incomplete_details": null,
+        "model": "gpt-6-luna",
+        "output": [
+          {
+            "type": "reasoning",
+            "id": "rs_01",
+            "summary": []
+          },
+          {
+            "type": "message",
+            "id": "msg_01",
+            "status": "completed",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "{\"points\": [{\"claim\": \"Nine returned lamps had a cracked shade.\", \"document\": \"D3\", \"quote\": \"9 had a cracked shade\"}, {\"claim\": \"Seven returned lamps were too tall.\", \"document\": \"D3\", \"quote\": \"7 were too tall\"}, {\"claim\": \"Six returned lamps were the wrong item.\", \"document\": \"D3\", \"quote\": \"6 were the wrong item\"}], \"missing\": [\"The documents don't say whether late deliveries or any other cause lead to returns. D1 and D2 mention late parcels but don't link them to returns.\", \"The documents don't say why the lamps had a cracked shade, were too tall, or were the wrong item.\"]}",
+                "annotations": []
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "input_tokens": 612,
+          "output_tokens": 520,
+          "total_tokens": 1132
+        }
+      }
+    },
+    {
+      "name": "a comment before the answer",
+      "end": "complete",
+      "text": "{\"points\": [{\"claim\": \"Nine returned lamps had a cracked shade.\", \"document\": \"D3\", \"quote\": \"9 had a cracked shade\"}, {\"claim\": \"Seven returned lamps were too tall.\", \"document\": \"D3\", \"quote\": \"7 were too tall\"}, {\"claim\": \"Six returned lamps were the wrong item.\", \"document\": \"D3\", \"quote\": \"6 were the wrong item\"}], \"missing\": [\"The documents don't say whether late deliveries or any other cause lead to returns. D1 and D2 mention late parcels but don't link them to returns.\", \"The documents don't say why the lamps had a cracked shade, were too tall, or were the wrong item.\"]}",
+      "tokens": [
+        612,
+        198
+      ],
+      "body": {
+        "id": "resp_01",
+        "object": "response",
+        "status": "completed",
+        "error": null,
+        "incomplete_details": null,
+        "model": "gpt-6-luna",
+        "output": [
+          {
+            "type": "message",
+            "id": "msg_00",
+            "status": "completed",
+            "role": "assistant",
+            "phase": "commentary",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "Let me look at the documents.",
+                "annotations": []
+              }
+            ]
+          },
+          {
+            "type": "message",
+            "id": "msg_01",
+            "status": "completed",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "{\"points\": [{\"claim\": \"Nine returned lamps had a cracked shade.\", \"document\": \"D3\", \"quote\": \"9 had a cracked shade\"}, {\"claim\": \"Seven returned lamps were too tall.\", \"document\": \"D3\", \"quote\": \"7 were too tall\"}, {\"claim\": \"Six returned lamps were the wrong item.\", \"document\": \"D3\", \"quote\": \"6 were the wrong item\"}], \"missing\": [\"The documents don't say whether late deliveries or any other cause lead to returns. D1 and D2 mention late parcels but don't link them to returns.\", \"The documents don't say why the lamps had a cracked shade, were too tall, or were the wrong item.\"]}",
+                "annotations": []
+              }
+            ],
+            "phase": "final_answer"
+          }
+        ],
+        "usage": {
+          "input_tokens": 612,
+          "output_tokens": 198,
+          "total_tokens": 810
+        }
+      }
+    },
+    {
+      "name": "cut off",
+      "end": "cut off",
+      "text": null,
+      "tokens": [
+        612,
+        30
+      ],
+      "body": {
+        "id": "resp_01",
+        "object": "response",
+        "status": "incomplete",
+        "error": null,
+        "incomplete_details": {
+          "reason": "max_output_tokens"
+        },
+        "model": "gpt-6-luna",
+        "output": [
+          {
+            "type": "message",
+            "id": "msg_01",
+            "status": "incomplete",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "{\"points\": [{\"claim\": \"Nine returned lamps had a cracked shade.\", \"document\": \"D3\", \"quote\": \"9 had a cracked shade\"}, {",
+                "annotations": []
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "input_tokens": 612,
+          "output_tokens": 30,
+          "total_tokens": 642
+        }
+      }
+    },
+    {
+      "name": "cut off while thinking",
+      "end": "cut off",
+      "text": null,
+      "tokens": [
+        612,
+        800
+      ],
+      "body": {
+        "id": "resp_01",
+        "object": "response",
+        "status": "incomplete",
+        "error": null,
+        "incomplete_details": {
+          "reason": "max_output_tokens"
+        },
+        "model": "gpt-6-luna",
+        "output": [
+          {
+            "type": "reasoning",
+            "id": "rs_01",
+            "summary": []
+          }
+        ],
+        "usage": {
+          "input_tokens": 612,
+          "output_tokens": 800,
+          "total_tokens": 1412
+        }
+      }
+    },
+    {
+      "name": "declined",
+      "end": "declined",
+      "text": null,
+      "tokens": [
+        612,
+        12
+      ],
+      "body": {
+        "id": "resp_01",
+        "object": "response",
+        "status": "completed",
+        "error": null,
+        "incomplete_details": null,
+        "model": "gpt-6-luna",
+        "output": [
+          {
+            "type": "message",
+            "id": "msg_01",
+            "status": "completed",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "refusal",
+                "refusal": "I'm sorry, I can't help with that."
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "input_tokens": 612,
+          "output_tokens": 12,
+          "total_tokens": 624
+        }
+      }
+    },
+    {
+      "name": "stopped by a filter",
+      "end": "declined",
+      "text": null,
+      "tokens": [
+        612,
+        30
+      ],
+      "body": {
+        "id": "resp_01",
+        "object": "response",
+        "status": "incomplete",
+        "error": null,
+        "incomplete_details": {
+          "reason": "content_filter"
+        },
+        "model": "gpt-6-luna",
+        "output": [
+          {
+            "type": "message",
+            "id": "msg_01",
+            "status": "incomplete",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "{\"points\": [{\"claim\": \"Nine returned lamps had a cracked shade.\", \"document\": \"D3\", \"quote\": \"9 had a cracked shade\"}, {",
+                "annotations": []
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "input_tokens": 612,
+          "output_tokens": 30,
+          "total_tokens": 642
+        }
+      }
+    },
+    {
+      "name": "a reason that we don't know",
+      "end": "unusable",
+      "text": null,
+      "tokens": [
+        612,
+        0
+      ],
+      "body": {
+        "id": "resp_01",
+        "object": "response",
+        "status": "failed",
+        "error": null,
+        "incomplete_details": null,
+        "model": "gpt-6-luna",
+        "output": [],
+        "usage": {
+          "input_tokens": 612,
+          "output_tokens": 0,
+          "total_tokens": 612
+        }
+      }
+    }
+  ]
+}
