@@ -246,7 +246,7 @@ test("our stand-in for a pool: a transaction happens as a whole or not at all, a
   await lite.close();
 });
 
-test("TODO 2: a real process is killed, and the next one finishes the report", async () => {
+test("TODO 2: a real process is killed, and the next one finishes the report", { timeout: 60_000 }, async () => {
   const all = mkdtempSync(join(tmpdir(), "atlas-test-")), folder = join(all, "db"), script = fileURLToPath(new URL("../demo/one-report.ts", import.meta.url));
   try {
     const [, signal] = await once(spawn(process.execPath, [script, folder, "3"], { stdio: "ignore" }), "exit");

@@ -9,6 +9,7 @@
  *   pnpm labs:check                  all labs
  *   pnpm labs:check ts/01            only labs whose name contains "ts/01"
  *   pnpm labs:check --files          only compare files, install and run nothing
+ *   pnpm labs:check --part=2/4       only the second of four parts, so that CI can spread the work over several computers
  *
  * lab/lab.json: { "from": "ts/<module>/<lesson>" or null, "changed": ["src/file.ts", "src/new-folder/"], "serves": true if `npm start` is a server }
  */
@@ -22,6 +23,8 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const args = process.argv.slice(2);
 const filesOnly = args.includes("--files");
 const filter = args.find((arg) => !arg.startsWith("--")) ?? "";
+const [part, parts] = (args.find((arg) => arg.startsWith("--part="))?.slice(7) ?? "1/1").split("/").map(Number);
+if (!(part >= 1 && part <= parts)) { console.error("✗ --part needs two numbers, such as --part=2/4"); process.exit(1); }
 const SKIP = new Set(["node_modules", ".DS_Store", ".env", "atlas-data"]);
 const DATABASE = /\.db(-wal|-shm|-journal)?$/; // a lab that ran leaves its database behind
 const AT_ONCE = 3;
@@ -141,7 +144,8 @@ async function runLab(name) {
   return problems;
 }
 
-const chosen = names.filter((name) => name.includes(filter)), queue = [...chosen], failures = [];
+// Every fourth lab, for example. Labs of one module are about equally slow, so this spreads them well.
+const chosen = names.filter((name) => name.includes(filter)).filter((_, at) => at % parts === part - 1), queue = [...chosen], failures = [];
 if (!chosen.length) { console.error(`✗ No lab matches "${filter}"`); process.exit(1); }
 await Promise.all(Array.from({ length: AT_ONCE }, async () => {
   for (let name; (name = queue.shift()); ) {
