@@ -1,0 +1,16 @@
+{
+  "from": "ts/10-ci-eval-harness-ts/02-github-actions-eval-gate",
+  "changed": [
+    ".env.example",
+    "demo/",
+    "drizzle/",
+    "package-lock.json",
+    "package.json",
+    "replies/",
+    "src/",
+    "telemetry/",
+    "test/streams.test.ts",
+    "test/telemetry.test.ts"
+  ],
+  "serves": true
+}

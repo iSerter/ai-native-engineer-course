@@ -1,0 +1,13 @@
+# A collector and Jaeger, on your own computer. Start: docker compose -f telemetry/compose.yaml up -d
+# Then: OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318 npm run trace, and open http://127.0.0.1:16686
+name: atlas-telemetry
+services:
+  collector:
+    image: otel/opentelemetry-collector-contrib:0.167.0
+    command: ["--config=/etc/collector.yaml"]
+    volumes: ["./collector.yaml:/etc/collector.yaml:ro"]
+    ports: ["127.0.0.1:4318:4318"] # only this computer can send spans
+    depends_on: [jaeger]
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0 # keeps traces in memory, so they are gone after a restart
+    ports: ["127.0.0.1:16686:16686"]

@@ -1,0 +1,26 @@
+{
+  "model": "claude-haiku-5-5",
+  "recorded": "2026-12-30",
+  "plans": [
+    {
+      "request": "Write a review of November: late parcels, returned lamps, and what customers wish for.",
+      "questions": [
+        "What late parcels were there in November?",
+        "What returned lamps were there in November?",
+        "What do customers wish for in November?"
+      ]
+    },
+    {
+      "request": "What went wrong for our customers in November?",
+      "questions": [
+        "What went wrong for our customers in November?"
+      ]
+    },
+    {
+      "request": "Why do customers send lamps back?",
+      "questions": [
+        "Why do customers send lamps back?"
+      ]
+    }
+  ]
+}

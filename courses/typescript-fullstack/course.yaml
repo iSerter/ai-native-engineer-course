@@ -434,7 +434,7 @@ modules:
         track: ts
         kind: lab
         duration_target_sec: 270
-        status: planned
+        status: in_review
       - ref: ts/11-otel-tracing-and-budgets-ts/02-backoff-caching-and-user-budgets
         title: "Lab: 429 Backoff, Fallback Providers & Per-User Token Caps"
         track: ts

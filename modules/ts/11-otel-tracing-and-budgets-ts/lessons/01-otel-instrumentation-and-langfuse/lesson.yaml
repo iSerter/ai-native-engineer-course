@@ -1,0 +1,21 @@
+id: ts/11-otel-tracing-and-budgets-ts/01-otel-instrumentation-and-langfuse
+title: "Lab: OpenTelemetry GenAI Spans & Self-Hosted Collector"
+track: ts
+kind: lab
+duration_target_sec: 270
+status: in_review
+summary: A report takes 7 seconds, and our record can't say why. Give every model call a span with standard names,
+  carry the trace through the queue to the worker, and stop every text before it leaves the app.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - opentelemetry
+  - tracing
+  - privacy
+prerequisites:
+  - core/11-observability-cost-control/01-opentelemetry-genai-conventions
+  - ts/10-ci-eval-harness-ts/02-github-actions-eval-gate

@@ -1,0 +1,30 @@
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  # Waits until a trace is complete, and then decides if we keep it. If one of these says yes, we do.
+  tail_sampling:
+    decision_wait: 30s # good for trying it. In production: the longest wait in the queue, plus the longest report
+    policies:
+      - { name: errors, type: status_code, status_code: { status_codes: [ERROR] } }
+      - { name: rejected replies, type: string_attribute, string_attribute: { key: atlas.outcome, values: [rejected] } }
+      - { name: slow, type: latency, latency: { threshold_ms: 10000 } }
+      - { name: one in ten of the others, type: probabilistic, probabilistic: { sampling_percentage: 10 } }
+
+exporters:
+  otlp_http/jaeger:
+    endpoint: http://jaeger:4318
+  # Any other tool that understands OTLP over HTTP goes here. This is Langfuse. We haven't run this part. Add its name to `exporters` below too.
+  # otlp_http/langfuse:
+  #   endpoint: https://your-langfuse.example/api/public/otel
+  #   headers: { Authorization: "Bearer ${env:LANGFUSE_SECRET_KEY}", langfuse-project-id: "${env:LANGFUSE_PROJECT_ID}", x-langfuse-ingestion-version: "4" }
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [tail_sampling]
+      exporters: [otlp_http/jaeger]

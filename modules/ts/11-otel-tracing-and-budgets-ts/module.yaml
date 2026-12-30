@@ -1,0 +1,13 @@
+id: ts/11-otel-tracing-and-budgets-ts
+track: ts
+title: OpenTelemetry Tracing & Budgets (TypeScript)
+summary: One report makes seven model calls, and nobody can see which one was slow or what it cost. Record every step as
+  a span, follow a job through the queue, and keep what people write out of the traces.
+status: drafting
+learning_objectives:
+  - Record model calls and tool calls as OpenTelemetry spans with the standard GenAI names.
+  - Continue a trace in a worker that takes the job out of a queue.
+  - Make sure that no question, document or reply leaves the app in a span.
+  - Run a collector that keeps the traces you will need.
+lessons:
+  - 01-otel-instrumentation-and-langfuse

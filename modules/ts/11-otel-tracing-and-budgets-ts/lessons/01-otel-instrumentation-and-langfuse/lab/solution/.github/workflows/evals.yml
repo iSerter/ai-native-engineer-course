@@ -1,0 +1,62 @@
+# Compares the briefs of a pull request with the briefs of the main branch.
+# Make "changed" and "evals" required checks. If only "evals" were required, a crash of "changed" would skip it, and a skipped job counts as a success.
+name: Evals
+
+on: pull_request # no paths filter here: a required check that never starts would block the pull request for ever
+
+permissions:
+  contents: read
+
+concurrency: # a new push makes the old comparison useless
+  group: evals-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changed:
+    runs-on: ubuntu-latest
+    outputs:
+      needed: ${{ steps.look.outputs.needed }}
+    steps:
+      # GitHub checks out the pull request as it would look after the merge. So HEAD^1 is the main branch.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - id: look
+        shell: bash # with pipefail, so that a failing git stops the job
+        # --no-renames, or a file that moves to a harmless folder shows only its new name
+        run: git diff --name-only --no-renames HEAD^1 HEAD | node evals/changed.ts >> "$GITHUB_OUTPUT"
+
+  evals:
+    needs: changed
+    if: needs.changed.outputs.needed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      JUDGE_MODEL: claude-haiku-5-5 # the same judge for both versions, also if the pull request changes the model
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # The old app gets the new questions, their documents and the new judge. So both versions have the same exam.
+      - run: |
+          git worktree add ../old HEAD^1
+          cp -R evals seed ../old/
+          cp prompts/judge.md ../old/prompts/judge.md
+          npm ci
+          npm ci --prefix ../old
+      - run: node evals/main.ts --live --runs=6 --save=new-runs.json
+      - run: node evals/main.ts --live --runs=6 --save="$GITHUB_WORKSPACE/old-runs.json"
+        working-directory: ../old
+      - run: node evals/gate.ts old-runs.json new-runs.json >> "$GITHUB_STEP_SUMMARY"
+      - if: always() # a blocked pull request is exactly when somebody wants to read the briefs
+        uses: actions/upload-artifact@v7
+        with:
+          name: eval-runs
+          path: "*-runs.json"
