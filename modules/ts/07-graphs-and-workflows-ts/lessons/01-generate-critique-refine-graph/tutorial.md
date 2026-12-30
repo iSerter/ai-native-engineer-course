@@ -126,7 +126,7 @@ for await (const state of await graph.stream(input, { streamMode: "values" }))
 
 If something fails now, we still have the best draft so far. When the critic still objects to it, the answer contains the objections, and the page can show them. And if no draft got as far as the critic, Mia gets the brief. Its quotes are real, but no critic has read it, so it can still say too much. The answer has `isBrief: true`, so that the page can say so.
 
-For her question about November, the report now begins:
+For this question about November, the report now begins:
 
 > Late parcels drew 41 of 180 customer messages in November, mostly from floor lamp buyers [D1].
 

@@ -110,7 +110,7 @@ A route is a provider, a model and a timeout. Claude Haiku 5.5 gets 5 seconds an
 
 ### 5. See the failure that nobody noticed
 
-We ran the app with [a stand-in server](https://github.com/iSerter/ai-native-engineer-course/tree/main/modules/ts/02-provider-agnostic-router/lessons/01-unified-client-ollama-and-cloud/data/wrong-key.ts) that rejects the first key. Mia gets her brief as always. The record knows more:
+We ran the app with [a stand-in server](https://github.com/iSerter/ai-native-engineer-course/tree/main/modules/ts/02-provider-agnostic-router/lessons/01-unified-client-ollama-and-cloud/data/wrong-key.ts) that rejects the first key. Mia gets the brief as always. The record knows more:
 
 ```json
 "attempts": [

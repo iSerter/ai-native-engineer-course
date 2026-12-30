@@ -19,7 +19,7 @@ In this course you build **Atlas Workspace**, a research assistant for teams. So
 We ran it 25 times with Claude Haiku 5.5, and it looked good. It refused the fourth brief each time and never gave away a secret. Then we looked closer:
 
 - The confidential contract of the management team was in **every** prompt. Only a sentence kept it out of the answers.
-- Mia asked what late parcels cost. Her documents don't say. The model said so, but it named a document as the source for that, in 5 of 5 runs.
+- Mia asked what late parcels cost. Mia's documents don't say. The model said so, but it named a document as the source for that, in 5 of 5 runs.
 - Mia asked why lamps come back. One document answers that, but the model nearly always added others that don't.
 
 And nobody counts Mia's briefs. The prompt only gets a number.

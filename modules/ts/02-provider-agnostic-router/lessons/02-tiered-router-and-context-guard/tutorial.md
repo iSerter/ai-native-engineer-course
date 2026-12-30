@@ -6,7 +6,7 @@
 
 Mia asks Atlas Workspace who pays when a customer sends back a lamp that works fine. The answer is in the refund policy: the buyer does.
 
-We sent this question to Claude Haiku 5.5 with all twelve documents of her team. Then we sent it with only the first seven, as if some code had shortened the list to make it fit:
+We sent this question to Claude Haiku 5.5 with all twelve documents of the team. Then we sent it with only the first seven, as if some code had shortened the list to make it fit:
 
 | Documents in the prompt | Replies that find the rule |
 | :--- | ---: |
@@ -93,7 +93,7 @@ With room for only seven documents, the model still finds no return policy. But 
 ]
 ```
 
-She knows where to look. The names come from code, so they are always right.
+Mia knows where to look. The names come from code, so they are always right.
 
 ### 4. Start small
 

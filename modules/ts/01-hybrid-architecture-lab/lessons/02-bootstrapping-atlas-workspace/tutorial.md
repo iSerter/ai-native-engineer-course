@@ -6,7 +6,7 @@
 
 The code from the [last lab](../01-refactoring-chat-spec-to-hybrid-ts/tutorial.md) is correct. So we put it behind a small server, and then the model had a slow day.
 
-Mia asks for a brief. Her page gives up. She tries again, and again. We played this through with a stand-in for the model that is five times slower than the page's patience:
+Mia asks for a brief. The page gives up. Mia tries again, and again. We played this through with a stand-in for the model that is five times slower than the page's patience:
 
 ```text
 Mia sees:                   (page gave up), (page gave up),
@@ -16,7 +16,7 @@ records:                    none
 briefs written for nobody:  3
 ```
 
-Mia got nothing, and her three briefs for today are gone. The model kept working for a page that was closed. And when she writes to support, there is nothing to look up.
+Mia got nothing, and all three briefs for today are gone. The model kept working for a page that was closed. And when Mia writes to support, there is nothing to look up.
 
 ---
 
@@ -86,7 +86,7 @@ const ourFault = envelope.stopped === "too late"
 if (ourFault) deps.limit.giveBack(person, day);
 ```
 
-If we are too late, that's our fault, and Mia gets her brief back. If she closes the page, it counts. Otherwise someone could start and cancel a thousand model calls a day for free. The price: a lost connection looks like a closed page, so it counts too.
+If we are too late, that's our fault, and Mia gets the brief back. If Mia closes the page, it counts. Otherwise someone could start and cancel a thousand model calls a day for free. The price: a lost connection looks like a closed page, so it counts too.
 
 "Too late" can still be free many times in a row. So also limit all model calls of a person, as in [the lesson about rate limits](../../../../core/11-observability-cost-control/lessons/03-rate-limits-caching-and-token-caps/tutorial.md).
 
@@ -116,7 +116,7 @@ This is a real record from the lab, with a model that needs 15 seconds:
 }
 ```
 
-One line answers support: the model was slow, not our code. Mia's page shows the same ID. Her question isn't in the record, because [logs should hold only what you need](../../../../core/12-security-guardrails-prod/lessons/03-pii-redaction-and-zero-downtime-rollouts/tutorial.md).
+One line answers support: the model was slow, not our code. Mia's page shows the same ID. The question isn't in the record, because [logs should hold only what you need](../../../../core/12-security-guardrails-prod/lessons/03-pii-redaction-and-zero-downtime-rollouts/tutorial.md).
 
 ### 5. Play the slow day again
 
@@ -127,7 +127,7 @@ One line answers support: the model was slow, not our code. Mia's page shows the
 | Records | none | 4 |
 | Briefs used up | 3 of 3 | 0 of 3 |
 
-The model is still slow. But now Mia knows it, her briefs are safe, and you can see it in the log. [The script for this comparison](https://github.com/iSerter/ai-native-engineer-course/tree/main/modules/ts/01-hybrid-architecture-lab/lessons/02-bootstrapping-atlas-workspace/data) is in the repository.
+The model is still slow. But now Mia knows it, the briefs are safe, and you can see it in the log. [The script for this comparison](https://github.com/iSerter/ai-native-engineer-course/tree/main/modules/ts/01-hybrid-architecture-lab/lessons/02-bootstrapping-atlas-workspace/data) is in the repository.
 
 ---
 

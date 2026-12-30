@@ -74,7 +74,7 @@ if (process.argv[1] === import.meta.filename) {
   shop.call_tool("eva", "ask_for_exception", ORDER);
   shop.staff.eva = "manager";
   shop.press_button("eva", "approve_exception", ORDER);
-  check("Eva becomes manager and approves her own old request: nothing is paid", shop.payments.length === 0);
+  check("Eva becomes manager and approves their own old request: nothing is paid", shop.payments.length === 0);
   shop.staff.noor = "warehouse";
   shop.press_button("noor", "approve_exception", ORDER);
   check("Noor has changed jobs and still has the page open: nothing is paid", shop.payments.length === 0);

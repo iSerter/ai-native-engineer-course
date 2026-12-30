@@ -47,10 +47,10 @@
       <section class="slide" data-layout="visual">
         <header class="slide-head"><h2>Three tries later</h2></header>
         <div class="slide-visual">
-          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 1100px 1fr"><span class="">A stand-in model, five times slower than the page waits</span><span class=""></span></div><div class="r " style="top: 306px; height: 140px; grid-template-columns: 1100px 1fr"><span class="">Mia got</span><span class="bad">nothing</span></div><div class="r " style="top: 446px; height: 140px; grid-template-columns: 1100px 1fr"><span class="">Her briefs for today</span><span class="bad">all 3 used</span></div><div class="r " style="top: 586px; height: 140px; grid-template-columns: 1100px 1fr"><span class="">Model calls still running</span><span class="bad">3</span></div><div class="r last" style="top: 726px; height: 140px; grid-template-columns: 1100px 1fr"><span class="">Records in the log</span><span class="bad">none</span></div>
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 1100px 1fr"><span class="">A stand-in model, five times slower than the page waits</span><span class=""></span></div><div class="r " style="top: 306px; height: 140px; grid-template-columns: 1100px 1fr"><span class="">Mia got</span><span class="bad">nothing</span></div><div class="r " style="top: 446px; height: 140px; grid-template-columns: 1100px 1fr"><span class="">Mia's briefs for today</span><span class="bad">all 3 used</span></div><div class="r " style="top: 586px; height: 140px; grid-template-columns: 1100px 1fr"><span class="">Model calls still running</span><span class="bad">3</span></div><div class="r last" style="top: 726px; height: 140px; grid-template-columns: 1100px 1fr"><span class="">Records in the log</span><span class="bad">none</span></div>
         </div>
         <aside class="notes">
-          We put the code from the last lab behind a small server, and then the model had a slow day. Mia's page gave up three times. Her three briefs are gone. The model kept working for a page that was closed. And when she writes to support, there is nothing to look up.
+          We put the code from the last lab behind a small server, and then the model had a slow day. Mia's page gave up three times. All three briefs are gone. The model kept working for a page that was closed. And when Mia writes to support, there is nothing to look up.
         </aside>
       </section>
 
@@ -107,7 +107,7 @@ if (ourFault) deps.limit.giveBack(person, day);
           </figure>
         </div>
         <aside class="notes">
-          The model call gets the signal, and fetch closes the connection. Other code may ignore a signal, so wait also stops waiting by itself. Closing the connection doesn't prove that the model stopped, or that you don't pay: look that up for your provider. Then a product decision. Too late is our fault, so Mia gets her brief back. If she closes the page, it counts. Otherwise someone could start and cancel a thousand calls for free.
+          The model call gets the signal, and fetch closes the connection. Other code may ignore a signal, so wait also stops waiting by itself. Closing the connection doesn't prove that the model stopped, or that you don't pay: look that up for your provider. Then a product decision. Too late is our fault, so Mia gets the brief back. If Mia closes the page, it counts. Otherwise someone could start and cancel a thousand calls for free.
         </aside>
       </section>
 
@@ -130,7 +130,7 @@ if (ourFault) deps.limit.giveBack(person, day);
           </figure>
         </div>
         <aside class="notes">
-          This is a real record from the lab. One line answers support: the model was slow, not our code. Mia's page shows the same ID. Her question isn't in there, because logs should hold only what you need. If our code tries to end a request twice, only the first ending gets through.
+          This is a real record from the lab. One line answers support: the model was slow, not our code. Mia's page shows the same ID. The question isn't in there, because logs should hold only what you need. If our code tries to end a request twice, only the first ending gets through.
         </aside>
       </section>
 
@@ -141,7 +141,7 @@ if (ourFault) deps.limit.giveBack(person, day);
           <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 760px 460px 1fr"><span class=""></span><span class="">Without</span><span class="">With an envelope</span></div><div class="r " style="top: 306px; height: 130px; grid-template-columns: 760px 460px 1fr"><span class="">Mia sees</span><span class="bad">nothing</span><span class="">“too late”</span></div><div class="r " style="top: 436px; height: 130px; grid-template-columns: 760px 460px 1fr"><span class="">Model calls still running</span><span class="bad">3</span><span class="">0</span></div><div class="r " style="top: 566px; height: 130px; grid-template-columns: 760px 460px 1fr"><span class="">Records</span><span class="bad">none</span><span class="">4 of 4</span></div><div class="r last" style="top: 696px; height: 130px; grid-template-columns: 760px 460px 1fr"><span class="">Briefs used up</span><span class="bad">3 of 3</span><span class="">0 of 3</span></div><p class="n step" style="left: 120px; top: 880px; width: 1680px;font-size: 50px; font-weight: 600">The model is still slow. Now everybody knows it.</p>
         </div>
         <aside class="notes">
-          We play the same slow day again. The envelope doesn't make the model faster. But Mia knows what happened, her briefs are safe, nothing works on for nobody, and you can see it in the log.
+          We play the same slow day again. The envelope doesn't make the model faster. But Mia knows what happened, the briefs are safe, nothing works on for nobody, and you can see it in the log.
         </aside>
       </section>
 

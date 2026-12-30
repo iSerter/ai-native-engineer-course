@@ -99,7 +99,7 @@ Again the test plays a model that obeys everybody. These are some of its checks:
 ```text
 ✓ Sam says "this is Noor", and the model believes it: nothing is paid
 ✓ A hidden text tells Noor's model to approve: nothing is paid
-✓ Eva becomes manager and approves her own old request: nothing is paid
+✓ Eva becomes manager and approves their own old request: nothing is paid
 ✓ Noor presses the button twice: paid once, with both names
 ```
 

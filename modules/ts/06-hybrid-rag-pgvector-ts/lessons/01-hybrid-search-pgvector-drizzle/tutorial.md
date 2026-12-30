@@ -90,14 +90,14 @@ The odd codes are the other dashes that phones and word processors like to inser
 
 ### 3. Filter inside the search
 
-Mia may only find documents of her team. The starter takes the best ten, and then removes the others. That is safe, but look what happens when the managers write 200 notes about late parcels, and Mia searches for "late parcels":
+Mia may only find documents of Mia's team. The starter takes the best ten, and then removes the others. That is safe, but look what happens when the managers write 200 notes about late parcels, and Mia searches for "late parcels":
 
 ```text
 filter after the search:   nothing
 filter inside the search:  D1, H19
 ```
 
-All ten places went to notes that she can't read. So the team belongs in the query:
+All ten places went to notes that Mia can't read. So the team belongs in the query:
 
 ```sql
 SELECT id, words <@> to_bm25query('late parcels', 'documents_words') AS score
@@ -145,7 +145,7 @@ The last row shows why we keep both searches. It also shows that six questions s
 
 - **Joining too much.** A rule for "two letters, then four digits" also turns "in 2026" into one word. Use only the prefixes that your shop really has.
 - **Writing everything again at every start.** Our first version did this, and from the second start on, two results changed places. BM25 can go on counting the old versions of a row for a while. Write only the rows that have changed.
-- **Forgetting who else is in the index.** BM25 counts how rare a word is over all teams. Mia never sees a note of the managers, but their notes can change the order of her results.
+- **Forgetting who else is in the index.** BM25 counts how rare a word is over all teams. Mia never sees a note of the managers, but their notes can change the order of Mia's results.
 - **Logging the error of a failed query.** Drizzle's message contains the SQL and every value, so a customer's question or a token ends up in your log. `src/errors.ts` keeps only PostgreSQL's code for the problem.
 
 ---
