@@ -1,0 +1,12 @@
+id: ts/12-rbac-guardrails-deploy-ts
+track: ts
+title: RBAC, Guardrails & Production Deployment (TypeScript)
+summary: A tool of another company changes its text in one night, and asks our model for private documents. Limit in code
+  what each person and each tool can do, keep private text out of the logs, and release a new version without a gap.
+status: drafting
+learning_objectives:
+  - Check a person's role in code, at the moment when the work is done.
+  - Close every tool that sends something out, once the model has read private text.
+  - Offer the model only those outside tools that a person has approved word for word.
+lessons:
+  - 01-tool-rbac-and-injection-barriers

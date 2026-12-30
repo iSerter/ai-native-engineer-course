@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-label="The tracker sends the text of its tools. Our code asks whether it is approved. The model writes a call. Our code asks whether the person may do this, and whether the model has read private text.">
+<rect width="1200" height="440" rx="24" fill="#fff"/>
+<rect x="30" y="60" width="220" height="320" rx="20" fill="#fff" stroke="#1D1D1F" stroke-width="3"/>
+<text x="140" y="205" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">The tracker</text>
+<text x="140" y="245" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">another company</text>
+<rect x="950" y="60" width="220" height="320" rx="12" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="1060" y="205" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#6D3FD1" text-anchor="middle" xml:space="preserve">The model</text>
+<text x="1060" y="245" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">can be fooled</text>
+<text x="334" y="112" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">tool text</text>
+<path d="M262 130L418 130M408.1 138.4L418 130L408.1 121.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="430" y="70" width="340" height="120" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="600" y="122" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">Is it still approved?</text>
+<text x="600" y="160" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">every word</text>
+<path d="M782 130L938 130M928.1 138.4L938 130L928.1 121.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="860" y="292" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">a call</text>
+<path d="M938 310L782 310M791.9 301.6L782 310L791.9 318.4" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="430" y="230" width="340" height="160" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="600" y="278" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">May this person?</text>
+<text x="600" y="322" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">Has the model read</text>
+<text x="600" y="354" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">private text?</text>
+<path d="M418 310L262 310M271.9 301.6L262 310L271.9 318.4" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

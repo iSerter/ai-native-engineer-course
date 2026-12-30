@@ -1,0 +1,324 @@
+{
+  "note": "The format follows the provider's documentation (December 2026). The text of the complete replies is a real reply of Claude Haiku 5.5, and the token counts are made up.",
+  "request": {
+    "path": "/v1/messages",
+    "headers": {
+      "x-api-key": "secret-key",
+      "anthropic-version": "2026-10-21"
+    },
+    "body": {
+      "model": "the-model",
+      "system": "Be brief.",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Why?"
+        }
+      ],
+      "max_tokens": 800,
+      "thinking": {
+        "type": "disabled"
+      },
+      "output_config": {
+        "format": {
+          "type": "json_schema",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "answer": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "answer"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "complete",
+      "end": "complete",
+      "text": "{\"points\": [{\"claim\": \"Nine returned lamps had a cracked shade.\", \"document\": \"D3\", \"quote\": \"9 had a cracked shade\"}, {\"claim\": \"Seven returned lamps were too tall.\", \"document\": \"D3\", \"quote\": \"7 were too tall\"}, {\"claim\": \"Six returned lamps were the wrong item.\", \"document\": \"D3\", \"quote\": \"6 were the wrong item\"}], \"missing\": [\"The documents don't say whether late deliveries or any other cause lead to returns. D1 and D2 mention late parcels but don't link them to returns.\", \"The documents don't say why the lamps had a cracked shade, were too tall, or were the wrong item.\"]}",
+      "tokens": [
+        612,
+        198
+      ],
+      "body": {
+        "id": "msg_01",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-haiku-5-5",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"points\": [{\"claim\": \"Nine returned lamps had a cracked shade.\", \"document\": \"D3\", \"quote\": \"9 had a cracked shade\"}, {\"claim\": \"Seven returned lamps were too tall.\", \"document\": \"D3\", \"quote\": \"7 were too tall\"}, {\"claim\": \"Six returned lamps were the wrong item.\", \"document\": \"D3\", \"quote\": \"6 were the wrong item\"}], \"missing\": [\"The documents don't say whether late deliveries or any other cause lead to returns. D1 and D2 mention late parcels but don't link them to returns.\", \"The documents don't say why the lamps had a cracked shade, were too tall, or were the wrong item.\"]}"
+          }
+        ],
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 612,
+          "output_tokens": 198
+        }
+      }
+    },
+    {
+      "name": "thinking comes first",
+      "end": "complete",
+      "text": "{\"points\": [{\"claim\": \"Nine returned lamps had a cracked shade.\", \"document\": \"D3\", \"quote\": \"9 had a cracked shade\"}, {\"claim\": \"Seven returned lamps were too tall.\", \"document\": \"D3\", \"quote\": \"7 were too tall\"}, {\"claim\": \"Six returned lamps were the wrong item.\", \"document\": \"D3\", \"quote\": \"6 were the wrong item\"}], \"missing\": [\"The documents don't say whether late deliveries or any other cause lead to returns. D1 and D2 mention late parcels but don't link them to returns.\", \"The documents don't say why the lamps had a cracked shade, were too tall, or were the wrong item.\"]}",
+      "tokens": [
+        612,
+        520
+      ],
+      "body": {
+        "id": "msg_01",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-haiku-5-5",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "c2ln"
+          },
+          {
+            "type": "text",
+            "text": "{\"points\": [{\"claim\": \"Nine returned lamps had a cracked shade.\", \"document\": \"D3\", \"quote\": \"9 had a cracked shade\"}, {\"claim\": \"Seven returned lamps were too tall.\", \"document\": \"D3\", \"quote\": \"7 were too tall\"}, {\"claim\": \"Six returned lamps were the wrong item.\", \"document\": \"D3\", \"quote\": \"6 were the wrong item\"}], \"missing\": [\"The documents don't say whether late deliveries or any other cause lead to returns. D1 and D2 mention late parcels but don't link them to returns.\", \"The documents don't say why the lamps had a cracked shade, were too tall, or were the wrong item.\"]}"
+          }
+        ],
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 612,
+          "output_tokens": 520
+        }
+      }
+    },
+    {
+      "name": "cut off",
+      "end": "cut off",
+      "text": null,
+      "tokens": [
+        612,
+        30
+      ],
+      "body": {
+        "id": "msg_01",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-haiku-5-5",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"points\": [{\"claim\": \"Nine returned lamps had a cracked shade.\", \"document\": \"D3\", \"quote\": \"9 had a cracked shade\"}, {"
+          }
+        ],
+        "stop_reason": "max_tokens",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 612,
+          "output_tokens": 30
+        }
+      }
+    },
+    {
+      "name": "cut off while thinking",
+      "end": "cut off",
+      "text": null,
+      "tokens": [
+        612,
+        800
+      ],
+      "body": {
+        "id": "msg_01",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-haiku-5-5",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "c2ln"
+          }
+        ],
+        "stop_reason": "max_tokens",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 612,
+          "output_tokens": 800
+        }
+      }
+    },
+    {
+      "name": "declined",
+      "end": "declined",
+      "text": null,
+      "tokens": [
+        612,
+        1
+      ],
+      "body": {
+        "id": "msg_01",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-haiku-5-5",
+        "content": [],
+        "stop_reason": "refusal",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 612,
+          "output_tokens": 1
+        }
+      }
+    },
+    {
+      "name": "a reason that we don't know",
+      "end": "unusable",
+      "text": null,
+      "tokens": [
+        612,
+        198
+      ],
+      "body": {
+        "id": "msg_01",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-haiku-5-5",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"points\": [{\"claim\": \"Nine returned lamps had a cracked shade.\", \"document\": \"D3\", \"quote\": \"9 had a cracked shade\"}, {"
+          }
+        ],
+        "stop_reason": "schema_enforcement_failed",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 612,
+          "output_tokens": 198
+        }
+      }
+    }
+  ],
+  "tools": {
+    "request": {
+      "path": "/v1/messages",
+      "headers": {
+        "x-api-key": "secret-key",
+        "anthropic-version": "2026-10-21"
+      },
+      "body": {
+        "model": "the-model",
+        "system": "Be brief.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Why?"
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let me look."
+              },
+              {
+                "type": "tool_use",
+                "id": "a",
+                "name": "read",
+                "input": {
+                  "id": "D1"
+                }
+              },
+              {
+                "type": "tool_use",
+                "id": "b",
+                "name": "read",
+                "input": {
+                  "id": "D9"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "a",
+                "content": "The text",
+                "is_error": false
+              },
+              {
+                "type": "tool_result",
+                "tool_use_id": "b",
+                "content": "Not there",
+                "is_error": true
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "name": "read",
+            "description": "Reads.",
+            "strict": true,
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "max_tokens": 1500,
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "reply": {
+      "id": "msg_03",
+      "type": "message",
+      "role": "assistant",
+      "model": "claude-haiku-5-5",
+      "content": [
+        {
+          "type": "text",
+          "text": "Two more."
+        },
+        {
+          "type": "tool_use",
+          "id": "c",
+          "name": "read",
+          "input": {
+            "id": "D2"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "d",
+          "name": "read",
+          "input": {
+            "id": "D3"
+          }
+        }
+      ],
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 700,
+        "output_tokens": 90
+      }
+    }
+  }
+}

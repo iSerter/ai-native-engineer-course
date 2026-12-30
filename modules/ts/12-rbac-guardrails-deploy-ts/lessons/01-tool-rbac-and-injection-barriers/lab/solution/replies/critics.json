@@ -1,0 +1,1016 @@
+{
+ "about": "30 real runs with two critics, up to 8 rounds each. \"open\" asks if the report is good enough to send. \"narrow\" asks which statements say more than the documents. \"check\" is what code found. In these runs, code looked for a number in all documents, not only in the one that a statement names.",
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-30",
+ "runs": [
+  {
+   "critic": "open",
+   "question": "What do our customers say about delivery?",
+   "documents": [
+    "D1",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "Customers often complain about late delivery. In November, 41 of 180 messages concerned late parcels, mostly from customers who ordered floor lamps [D1]. In week 47 call notes, three customers said they would order again if the delivery date had been right [D2]. One customer asked for Saturday deliveries [D2].",
+     "critic": {
+      "good_enough": true,
+      "problems": [
+       "The opening claim that customers 'often complain about late delivery' is a generalization. It rests on one month of messages (41 of 180, about 23%) and a small set of call notes, so 'often' should be backed by the figure itself or softened.",
+       "The report does not say how the two sources relate. D1 covers November messages and D2 covers week 47 call notes, and the report does not make clear whether they overlap or how much of the customer base they represent. A short note on coverage and sample size would help managers judge the evidence.",
+       "The 'three customers' and 'one customer' figures come from call notes, which is a very small sample. The report presents them without any caveat about how much weight they can bear.",
+       "The report answers a broad question ('what do customers say about delivery') from only two documents. It should state that the findings are limited to these two sources, so managers do not read them as the full picture."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critic": "open",
+   "question": "What do our customers say about delivery?",
+   "documents": [
+    "D1",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "Customers often complain about late parcels. In November, 41 of 180 messages concerned late delivery, mostly from customers who ordered floor lamps [D1]. In week 47 call notes, three customers said they would order again if the delivery date had been correct, and one asked for Saturday deliveries [D2].",
+     "critic": {
+      "good_enough": false,
+      "problems": [
+       "The opening claim 'Customers often complain about late parcels' overstates the evidence. In D1, 41 of 180 messages (about 23%) concern late parcels. That is a substantial minority, not a clear majority, so the wording should give the share and avoid 'often' or similar generalizations.",
+       "The two sources are treated as if they describe the same picture, but they cover different channels and periods: D1 is written customer messages from November, and D2 is phone call notes from week 47. The report should state the channel and period for each source.",
+       "The call-notes finding rests on only three customers who said they would order again and one request for Saturday deliveries. The report should say this is a small sample and cannot represent all customers.",
+       "'Mostly from customers who ordered floor lamps' is given without a count. D1 says most of the 41 late-parcel messages came from floor lamp buyers, so the report should say that explicitly (most of the 41) and not imply it is most of all 180 messages.",
+       "The report answers only part of the question, 'What do our customers say about delivery?'. It should state that it is based on these two documents only, so managers do not read it as a complete view of customer feedback on delivery.",
+       "Terminology is inconsistent: the report moves between 'late parcels', 'late delivery', and 'delivery date had been correct' (the source says 'right'). Using the source's terms consistently would make the findings easier to check."
+      ]
+     }
+    },
+    {
+     "report": "Based on two documents only [D1][D2]: in November's written customer messages, 41 of 180 (about 23%) concerned late parcels, most of the 41 from floor lamp buyers [D1]. In week 47 phone call notes, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2]. These three customers and one request form a small sample that cannot represent all customers [D2].",
+     "check": [
+      "the number 23 is not in the documents"
+     ]
+    },
+    {
+     "report": "Based on two documents only [D1][D2]: in November's written customer messages, 41 of 180 concerned late parcels, most of the 41 from floor lamp buyers [D1]. In week 47 phone call notes, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2]. These three customers and one request form a small sample that cannot represent all customers [D2].",
+     "critic": {
+      "good_enough": true,
+      "problems": [
+       "Minor: the report says 'phone call notes', but D2 is only titled 'Call notes'. The word 'phone' is not in the source, so it should be removed or the source should be checked.",
+       "Minor: the sentence claiming the sample 'cannot represent all customers' is an inference, but it is cited to [D2]. D2 does not say this. Either cite it as the author's own reading or drop the citation.",
+       "Minor: it is unclear whether the customer who asked for Saturday deliveries is one of the three who would order again or a separate customer. The report should not imply a count it cannot verify, e.g. 'three customers and one request' could be read as four people."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critic": "open",
+   "question": "What do our customers say about delivery?",
+   "documents": [
+    "D1",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "Customers complain about late parcels. In November, 41 of 180 messages concerned late deliveries [D1]. Most of these came from customers who ordered floor lamps [D1]. In week 47 call notes, three customers said they would order again if the delivery date had been right [D2]. One customer asked for Saturday deliveries [D2].",
+     "critic": {
+      "good_enough": true,
+      "problems": [
+       "Minor: the D2 point is about the delivery date being correct, not necessarily late. The report folds it into the late-parcel theme without saying so. Wording such as 'the delivery date was wrong or unreliable' would be more accurate.",
+       "Minor: D2 covers only three customers and one request from a week of call notes. The report should say these are small, anecdotal samples rather than a broad pattern.",
+       "Minor: 'Customers complain about late parcels' is stated as a general finding. It would be more precise to say that 41 of 180 November messages (about 23%) concerned late parcels.",
+       "Minor: D1 says 'most' of the late-parcel messages involved floor lamp orders but gives no count. The report should note that the exact number is not given."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critic": "open",
+   "question": "What do our customers say about delivery?",
+   "documents": [
+    "D1",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "Late parcels are the main delivery complaint. In November, 41 of 180 customer messages were about late parcels, mostly from customers who ordered floor lamps [D1]. In week 47 call notes, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+     "critic": {
+      "good_enough": false,
+      "problems": [
+       "The opening claim, \"Late parcels are the main delivery complaint,\" is not supported by the sources. D1 only says 41 of 180 November messages were about late parcels. Nothing shows how that compares with other delivery complaints, so the report should say only what the data shows.",
+       "The report does not state how limited the evidence is. It draws on one month of customer messages (D1) and the call notes from one week (D2, only three customers mentioned the delivery date and one asked for Saturday delivery). Managers need to know this is a small, partial sample and not a full picture of what customers say about delivery.",
+       "The report does not give the proportion (about 23%, 41 of 180), so managers have no sense of scale. Stating it would make the finding easier to judge.",
+       "The D2 points are about the delivery date being right, which is not the same as lateness. The report should not blur these into the late-parcel finding, or it should explain how they relate.",
+       "The floor-lamp link is stated as \"mostly from customers who ordered floor lamps.\" D1 says \"most of them\" without a number, so the report should not suggest a larger or more precise pattern than the source gives."
+      ]
+     }
+    },
+    {
+     "report": "In November, 41 of 180 customer messages (about 23%) were about late parcels [D1]. Most came from customers who ordered floor lamps, though no exact count is given [D1]. In week 47 calls, three customers said they would reorder if the delivery date had been right, and one asked for Saturday deliveries [D2]. Date accuracy is not the same as lateness [D2]. This covers one month of messages and one week of calls, a small partial sample [D1][D2].",
+     "check": [
+      "the number 23 is not in the documents"
+     ]
+    },
+    {
+     "report": "In November, 41 of 180 customer messages were about late parcels [D1]. Most came from customers who ordered floor lamps, though no exact count is given [D1]. In week 47 calls, three customers said they would reorder if the delivery date had been right, and one asked for Saturday deliveries [D2]. Date accuracy is not the same as lateness [D2]. This covers one month of messages and one week of calls, a small partial sample [D1][D2].",
+     "critic": {
+      "good_enough": false,
+      "problems": [
+       "The sentence \"Date accuracy is not the same as lateness [D2]\" is unsupported by its citation. D2 only says three customers would reorder if the delivery date had been right and one asked for Saturday delivery. It does not distinguish date accuracy from lateness, so the reader cannot tell what the claim means or why it matters. Either explain the point and tie it to the evidence, or remove it.",
+       "The report never gives a direct answer to the question \"What do our customers say about delivery?\" It lists facts from two sources but has no summary sentence. Managers need a short takeaway first, such as: late parcels are the main delivery complaint in November, and some customers want accurate delivery dates and Saturday delivery.",
+       "The report says most late-parcel messages came from floor lamp customers but gives no count, so the reader cannot judge how large that share is. Say explicitly that the count is not in the source, or drop the point if it cannot be quantified.",
+       "The report links the 41 late-parcel messages to the call notes without saying whether they describe the same problem. The two sources cover different channels and periods (November messages and week 47 calls), so the report should not imply they confirm each other.",
+       "The limitation sentence (\"a small partial sample\") is accurate but vague. It should say what is missing, such as the other months, the other weeks, and the other channels, so managers know how far the findings can be trusted."
+      ]
+     }
+    },
+    {
+     "report": "Late parcels were the main delivery complaint in November, and some customers want accurate dates and Saturday delivery [D1][D2]. In November, 41 of 180 messages were about late parcels [D1]. Most came from floor lamp customers, though no count is given [D1]. In week 47 calls, three customers said they would reorder if dates were right; one wanted Saturday delivery [D2]. These sources cover different channels and periods [D1][D2], so they do not confirm each other. Other months, weeks, and channels are missing [D1][D2].",
+     "critic": {
+      "good_enough": false,
+      "problems": [
+       "Citation error: the claim that some customers want accurate dates and Saturday delivery is cited to [D1][D2], but only D2 supports it (three customers would reorder if the date were right; one asked for Saturday delivery). D1 is about late parcels and says nothing about wanting accurate dates or Saturday delivery.",
+       "Overclaim: 'Late parcels were the main delivery complaint in November' is not supported. D1 counts only late parcels (41 of 180 messages) and gives no figures for other delivery complaints, so 'main' cannot be confirmed. The report should say that late parcels were the only delivery complaint category counted, or give the other categories if they exist.",
+       "Missing context for managers: the report does not state that 41 of 180 is about 23% of November messages. That proportion is the most useful number for judging how big the problem is.",
+       "The report leaves out the most important business finding from D2: three customers said they would order again if delivery dates had been right. This is a retention signal and should be stated directly, not only as a general wish for accurate dates.",
+       "Sample size not flagged: the call-note finding rests on three customers from one week, and the report does not warn that this is a very small sample that cannot represent customers in general.",
+       "Unclear source comparison: the report says the sources 'cover different channels and periods' and 'do not confirm each other'. Week 47 falls within November, so the periods overlap. The report should instead say that the two sources come from different channels (written messages and calls) and cover different amounts of time, and that they cannot be compared directly."
+      ]
+     }
+    },
+    {
+     "report": "In November, 41 of 180 messages (about 23%) were about late parcels, mostly from floor lamp customers [D1]. Late parcels were the only delivery complaint category counted [D1]. In week 47 calls, three customers said they would order again if delivery dates were right, a retention signal [D2]. One asked for Saturday deliveries [D2]. This is a small sample: three customers, one week. Messages and calls differ in channel and period, so they cannot be compared directly [D1][D2].",
+     "check": [
+      "the number 23 is not in the documents"
+     ]
+    },
+    {
+     "report": "In November, 41 of 180 messages were about late parcels, mostly from floor lamp customers [D1]. Late parcels were the only delivery complaint category counted [D1]. In week 47 calls, three customers said they would order again if delivery dates were right, a retention signal [D2]. One asked for Saturday deliveries [D2]. This is a small sample: three customers, one week. Messages and calls differ in channel and period, so they cannot be compared directly [D1][D2].",
+     "critic": {
+      "good_enough": false,
+      "problems": [
+       "The sentence 'Late parcels were the only delivery complaint category counted [D1]' is not supported by D1. D1 only says 41 of 180 November messages were about late parcels, and says nothing about what other categories were or were not counted. This claim must be removed or sourced.",
+       "'A retention signal' is the report's interpretation, not something D2 states. It should be labelled as interpretation or worded so it is clear the three customers said they would reorder, which is what D2 says.",
+       "The report does not clearly answer the question 'what do customers say about delivery'. It omits the main themes beyond late parcels and the Saturday request, such as the link between late parcels and floor lamp orders, which is only 'most of them' in D1 and should be stated as a partial, unquantified pattern.",
+       "The report gives no context for the 41 of 180 figure (about 23% of November messages), so managers cannot judge its size without doing the arithmetic themselves.",
+       "The caveat that messages and calls cannot be compared directly is sound, but the report then still presents both sources side by side without saying which findings come from which channel in a way managers can easily follow."
+      ]
+     }
+    },
+    {
+     "report": "Late parcels were a recurring theme: 41 of 180 November messages (about 23%) were about them [D1]. Most of these came from floor lamp buyers [D1]. In week 47 calls, three customers said they would order again if delivery dates had been right [D2]. One asked for Saturday deliveries [D2]. The call evidence is small: three customers, one week [D2]. Messages and calls come from different channels and periods, so they cannot be compared directly [D1][D2].",
+     "check": [
+      "the number 23 is not in the documents"
+     ]
+    },
+    {
+     "report": "Late parcels were a recurring theme: 41 of 180 November messages were about them [D1]. Most of these came from floor lamp buyers [D1]. In week 47 calls, three customers said they would order again if delivery dates had been right [D2]. One asked for Saturday deliveries [D2]. The call evidence is small: three customers, one week [D2]. Messages and calls come from different channels and periods, so they cannot be compared directly [D1][D2].",
+     "critic": {
+      "good_enough": false,
+      "problems": [
+       "The report says the messages (D1, November) and calls (D2, week 47) 'come from different periods'. Week 47 falls inside November, so the periods overlap. The correct point is that they come from different channels and cover different time spans, which makes direct comparison unreliable. Fix the wording.",
+       "'Cannot be compared directly' is stronger than the evidence supports. The sources can be compared with caution; the report should say the comparison is limited, not impossible.",
+       "'Late parcels were a recurring theme' rests on one month of messages (D1). The report should say it is based on November data only.",
+       "The answer is narrow for the question 'What do our customers say about delivery?'. It covers late parcels, delivery dates and one Saturday request. It should say plainly that these are the only delivery-related signals in the sources, and that the call evidence is three customers from one week, so the findings are not representative.",
+       "The claim that most late-parcel complaints came from floor lamp buyers is cited to D1, which says 'most of them came from customers who ordered floor lamps'. That is accurate, but the report should give the count or share if it is available, since 'most' alone is vague for managers."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critic": "open",
+   "question": "What do our customers say about delivery?",
+   "documents": [
+    "D1",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "Late parcels were the largest delivery complaint: 41 of 180 November customer messages concerned them [D1]. Most of these came from customers who ordered floor lamps [D1]. In week 47 call notes, three customers said they would order again if the delivery date had been right [D2]. One customer asked for Saturday deliveries [D2].",
+     "critic": {
+      "good_enough": false,
+      "problems": [
+       "The first sentence claims late parcels were 'the largest delivery complaint'. Document D1 only says 41 of 180 November messages were about late parcels. It does not compare them with other delivery complaints, so 'largest' is unsupported and should be removed or backed by a source.",
+       "The report does not state how small the call-note evidence is. D2 covers only three customers who said they would reorder and one who asked for Saturday delivery. Managers could read this as a broad trend, so the report should say the call-note evidence is limited.",
+       "The report does not say what the 41 of 180 figure means for the whole customer base. It is a share of messages in one month, not a share of customers or orders, and the report should say so to avoid overstating the problem.",
+       "The claim that 'most' late-parcel messages came from floor lamp customers has no count behind it. The report should give the number, or say that it is an impression from the messages."
+      ]
+     }
+    },
+    {
+     "report": "Late parcels concerned 41 of 180 November messages [D1]. This is a share of messages in one month, not of customers or orders [D1]. Most came from customers who ordered floor lamps, though no count is given, so this is an impression [D1]. In week 47 call notes, three customers said they would order again if the delivery date had been right [D2]. One customer asked for Saturday deliveries [D2]. This call-note evidence is limited [D2].",
+     "critic": {
+      "good_enough": false,
+      "problems": [
+       "The floor-lamp claim is mislabeled. D1 states as fact that most late-parcel messages came from floor-lamp orders, with no count given. The report calls this 'an impression', which misstates the source's status. It should say the source reports this pattern without figures, so its size is unverified.",
+       "'This call-note evidence is limited [D2]' is cited to D2, but D2 says nothing about limits. This is the author's own judgment and must be presented as such, with the reasons (three customers, one week, call notes).",
+       "The report never answers the question directly. Managers get a list of facts with no summary. It should open with a short answer, for example: late parcels are the most-cited delivery complaint in November messages, and a small set of call notes ties delivery timing to whether customers reorder.",
+       "The significance of the D2 finding is not drawn out. Three customers saying they would order again if the delivery date had been right links delivery timing to repeat purchase, which is the commercial point managers need, and the report leaves it implicit.",
+       "The scope is not stated. The answer rests on two documents: one month of messages and one week of call notes. The report should say that other delivery topics may exist outside these sources, so the picture is partial rather than complete."
+      ]
+     }
+    },
+    {
+     "report": "Late parcels are a frequent complaint, and some customers tie delivery timing to repeat orders [D1][D2]. In November, 41 of 180 messages concerned late parcels [D1]; most reportedly came from floor lamp orders, but no figures are given [D1]. In week 47, three customers said they would order again if the delivery date had been right [D2]. One asked for Saturday deliveries [D2]. Judgment: these sources cover one month and one week, so other delivery topics may exist.",
+     "critic": {
+      "good_enough": true,
+      "problems": [
+       "Citation mismatch: the claim that some customers tie delivery timing to repeat orders is cited to [D1][D2], but only D2 (call notes, week 47) supports it. D1 should be removed from that citation.",
+       "Minor conflation: D2 says the delivery date 'had been right', not that parcels were late. The report should not blur 'wrong delivery date' with 'late parcels' when describing the week 47 comments.",
+       "The '41 of 180' figure is given without a share (about 23%). Adding the percentage would make 'a frequent complaint' concrete rather than a judgment.",
+       "The 'reportedly' hedge on the floor lamp claim is unnecessary, since D1 states it directly. The sentence could just say most late-parcel messages came from floor lamp orders, with no breakdown figures given.",
+       "Scope is stated, but the report does not say that the sources are a month old relative to today's date (2026-12-30), which matters when managers read 'what customers say now'."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critic": "open",
+   "question": "What went wrong for our customers in November?",
+   "documents": [
+    "D1",
+    "D3",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "Late parcels were the subject of 41 of 180 customer messages in November, most from floor lamp orders [D1]. Of 22 returned lamps, 9 had cracked shades, 7 were too tall, and 6 were the wrong item [D3]. In week 47 call notes, three customers said they would reorder if delivery dates had been right, and one asked for Saturday deliveries [D2].",
+     "critic": {
+      "good_enough": true,
+      "problems": [
+       "No direct answer up front. The question is 'What went wrong for our customers in November?', but the report gives three data points and never states the conclusion. A one-sentence summary at the top, such as 'Late deliveries and lamp quality/accuracy problems were the main complaints,' would serve managers better.",
+       "The return reasons are listed but not interpreted. Cracked shades, lamps being too tall, and wrong items point to different causes (packaging, product description or sizing, picking errors). The report should say what these mean, or at least flag that the cause is not established by the data.",
+       "Sample sizes are not stated. The call notes cover only three customers who said they would reorder and one Saturday request, and the return figures cover 22 lamps. Managers need these caveats before treating them as trends.",
+       "The report does not give proportions. Late parcels were 41 of 180 messages (about 23%), and cracked shades were 9 of 22 returns (about 41%). Stating these would make the scale clear.",
+       "The report does not say that the link between the floor lamp complaints and the returned lamps is unknown. D3 does not say which products were returned, so the report should not imply they are the same lamps.",
+       "The date scope is unclear. D2 is 'week 47 call notes', not November as such. The report should say it is week 47 so the period is not assumed to match the November data."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critic": "open",
+   "question": "What went wrong for our customers in November?",
+   "documents": [
+    "D1",
+    "D3",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 41 of 180 customer messages concerned late parcels, mostly from floor lamp buyers [D1]. Of 22 returned lamps, 9 had cracked shades, 7 were too tall and 6 were the wrong item [D3]. In call notes, three customers said they would reorder if delivery dates had been right, and one asked for Saturday deliveries [D2].",
+     "critic": {
+      "good_enough": true,
+      "problems": [
+       "Minor: the report does not say that the three call-note customers and the single Saturday request are a very small sample, so managers could read them as broader evidence than they are.",
+       "Minor: 'Most of them came from customers who ordered floor lamps' is given without a count. The source does not say how many, so the report cannot show how strong the floor-lamp link is.",
+       "Minor: the report does not connect the problems. It does not say whether late-parcel complaints and lamp returns overlap, or whether the 9 cracked shades and 6 wrong items could be transit or fulfilment damage. Those are open questions, not findings, and should be labelled as such.",
+       "Minor: the call notes are labelled 'week 47' while the report is about November. The report should state that week 47 falls in November so the reader does not have to check.",
+       "Minor: the report gives no denominator for returns (22 lamps returned out of how many sold), so the return rate cannot be judged."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critic": "open",
+   "question": "What went wrong for our customers in November?",
+   "documents": [
+    "D1",
+    "D3",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "Late parcels drew 41 of 180 November customer messages, most of them from floor lamp orders [D1]. Of 22 returned lamps, 9 had cracked shades, 7 were too tall and 6 were the wrong item [D3]. In week 47 call notes, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+     "critic": {
+      "good_enough": true,
+      "problems": [
+       "Minor: the week 47 call notes (D2) cover one week, not all of November, but the report presents them alongside November figures without saying so. Add a note on the time scope.",
+       "Minor: the D2 evidence rests on three customers and one request. The report should say this is a small sample so managers don't read it as a trend.",
+       "Minor: the report gives the raw counts but no share for the main finding. Stating that late parcels were 41 of 180 messages (about 23%) would make it easier to read.",
+       "Minor: the report does not say what the findings mean for the business, such as whether the late-parcel and returns problems are separate issues or share a cause. A one-line takeaway would help the managers."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critic": "open",
+   "question": "What went wrong for our customers in November?",
+   "documents": [
+    "D1",
+    "D3",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 41 of 180 customer messages were about late parcels, mostly from customers who ordered floor lamps [D1]. Of 22 returned lamps, 9 had cracked shades, 7 were too tall, and 6 were the wrong item [D3]. In week 47 call notes, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+     "critic": {
+      "good_enough": true,
+      "problems": [
+       "Minor, not blocking: the report does not state the sample limits. The week 47 call notes cover only three customers, so the delivery-date point is anecdotal and should be labelled that way.",
+       "Minor, not blocking: the report lists the return reasons (cracked shades, too tall, wrong item) without saying what they mean for the shop. It does not note that cracked shades could come from transit damage, which would link them to the late-parcel problem, and it does not say whether that is verified. It also does not separate delivery problems from product or fulfilment problems.",
+       "Minor, not blocking: the 41 of 180 figure could include the percentage (about 23%) to make it easier for managers to read."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critic": "open",
+   "question": "What went wrong for our customers in November?",
+   "documents": [
+    "D1",
+    "D3",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "Late parcels were the subject of 41 of 180 November messages, mostly from floor lamp buyers [D1]. Of 22 returned lamps, 9 had cracked shades, 7 were too tall and 6 were the wrong item [D3]. In week 47 calls, three customers said they would reorder if delivery dates had been right, and one asked for Saturday deliveries [D2].",
+     "critic": {
+      "good_enough": false,
+      "problems": [
+       "The report never states a direct answer to 'what went wrong'. It lists three findings (late parcels, returns by cause, week 47 call notes) but does not say which problem matters most or how they relate. A manager needs a one-sentence conclusion first.",
+       "The week 47 evidence is weak: three customers said they would reorder and one asked for Saturday delivery. The report presents this with the same weight as the November message and return counts and gives no caveat about how small the sample is. It should be labelled as anecdotal.",
+       "The report gives counts without context. It says 41 of 180 messages were about late parcels but does not give the share (about 23%) or compare it to any previous month. It says 22 lamps were returned but does not say what share of lamps sold that is, so managers cannot judge whether the problem is large.",
+       "'Mostly from floor lamp buyers' is vague. D1 says 'most of them' without a number, so the report should say the exact figure is not given, or describe it as 'most (count not recorded)'. It should not imply a measured proportion.",
+       "The returns breakdown is not interpreted. Nine cracked shades is a packaging or product defect and seven 'too tall' is probably a listing or sizing information problem. Both are different from the late-delivery issue, and the report should say what each points to and what action it suggests.",
+       "The report does not say whether the late parcels and the returns are connected, or whether the delivery issue is the reason customers did not reorder. The call notes hint at a link, but the report should say that this is a hypothesis and not a confirmed cause."
+      ]
+     }
+    },
+    {
+     "report": "Late parcels were the top complaint: 41 of 180 November messages (about 23%), mostly from floor lamp buyers (count not recorded) [D1]. Of 22 returned lamps (sales volume unknown), 9 had cracked shades (probably packaging or defects), 7 were too tall (probably sizing information) and 6 were the wrong item (probably picking errors) [D3]. Three week 47 callers said they would reorder with right delivery dates; this small anecdotal sample only hints that delivery hurt repeat sales [D2].",
+     "check": [
+      "the number 23 is not in the documents"
+     ]
+    },
+    {
+     "report": "Late parcels were the top complaint: 41 of 180 November messages, mostly from floor lamp buyers (count not recorded) [D1]. Of 22 returned lamps (sales volume unknown), 9 had cracked shades (probably packaging or defects), 7 were too tall (probably sizing information) and 6 were the wrong item (probably picking errors) [D3]. Three week 47 callers said they would reorder with right delivery dates; this small anecdotal sample only hints that delivery hurt repeat sales [D2].",
+     "critic": {
+      "good_enough": false,
+      "problems": [
+       "\"Late parcels were the top complaint\" is not supported. D1 gives only one complaint category (41 of 180), so it cannot be ranked as the top complaint. Say it was the only category quantified, or add the other categories' counts.",
+       "The causes in the returns sentence (\"probably packaging or defects\", \"probably sizing information\", \"probably picking errors\") are not in any source. Even with the hedge, managers may act on them. Remove them or label them clearly as hypotheses to check, separate from the documented facts.",
+       "The report does not state the share of messages (41 of 180 is about 23%) or the share of returns (9 of 22 cracked shades is about 41%). These figures would help managers judge how serious each problem is.",
+       "D2 is about a wrong delivery date, not late delivery. The report folds it into the late-parcel story without noting that difference. Describe it as a delivery-date problem.",
+       "The answer to the question is not stated up front. The report lists data points but never summarises what went wrong for customers in November (late deliveries, the damaged or wrong-item returns, and the size problem). Add a short summary sentence at the start.",
+       "The report does not say how representative the data is or what is missing, beyond the unrecorded floor-lamp count and unknown sales volume. D2 covers only three calls from one week, and that limit is noted only briefly."
+      ]
+     }
+    },
+    {
+     "report": "November problems: late parcels, wrong delivery dates, damaged or unsuitable lamps, wrong items [D1][D2][D3]. Late parcels were the only complaint category counted: 41 of 180 messages (about 23%), mostly from floor lamp buyers [D1]. Of 22 returned lamps, 9 had cracked shades (about 41%), 7 were too tall, and 6 were the wrong item [D3]. Causes and sales volume are unrecorded. Three week 47 callers said they would reorder if the delivery date had been right [D2]. Small sample, one week [D2].",
+     "check": [
+      "the number 23 is not in the documents"
+     ]
+    },
+    {
+     "report": "November problems: late parcels, wrong delivery dates, damaged or unsuitable lamps, wrong items [D1][D2][D3]. Late parcels were the only complaint category counted: 41 of 180 messages, mostly from floor lamp buyers [D1]. Of 22 returned lamps, 9 had cracked shades (about 41%), 7 were too tall, and 6 were the wrong item [D3]. Causes and sales volume are unrecorded. Three week 47 callers said they would reorder if the delivery date had been right [D2]. Small sample, one week [D2].",
+     "critic": {
+      "good_enough": false,
+      "problems": [
+       "The claim 'Late parcels were the only complaint category counted' is not in any source. D1 only says 41 of 180 messages were about late parcels. The report should not say or imply that other categories were excluded or not counted.",
+       "The claim 'Causes and sales volume are unrecorded' is not stated in the documents. It is an assertion about what the company does or does not have on record, and it should be removed or attributed to the actual gap (e.g., 'the provided documents contain no sales volume or cause data').",
+       "'Small sample, one week [D2]' is cited to the week 47 call notes, but the report's main figures cover all of November (180 messages, 22 returns). The sample-size caveat should be stated for the data it actually applies to, with a citation that matches.",
+       "The list opens with 'wrong delivery dates' as a separate problem, but the only source for it is D2's three callers. It is mixed in with late parcels without explanation, which blurs whether the delivery-date issue is the same as lateness. The report should say how these relate.",
+       "The 139 messages that were not about late parcels (180 minus 41) are never characterized. The report says the complaints were 'late parcels, wrong delivery dates, damaged or unsuitable lamps, wrong items' but gives no breakdown of the rest, so readers cannot tell what share of customer problems each category represents.",
+       "The report does not clearly answer 'what went wrong' in priority order. The opening sentence is a flat list of four or more categories from three sources of different types (messages, returns, call notes) that are not comparable, and it does not say which problem is biggest or how the sources relate.",
+       "The 41% cracked-shade figure (9 of 22) is correct, but it is a share of returns, not of all lamps sold. The report should say it is a share of returned lamps so managers do not read it as a defect rate."
+      ]
+     }
+    },
+    {
+     "report": "41 of 180 November customer messages were about late parcels, mostly from floor lamp buyers [D1]. One week's call notes (week 47): three callers said they'd reorder if the delivery date had been right; unclear if this equals lateness [D2]. Of 22 returned lamps, 9 had cracked shades (41% of returns), 7 were too tall, and 6 were the wrong item [D3]. The documents give no breakdown of the other 139 messages and cannot rank these problems.",
+     "check": [
+      "the number 139 is not in the documents"
+     ]
+    },
+    {
+     "report": "41 of 180 November customer messages were about late parcels, mostly from floor lamp buyers [D1]. One week's call notes (week 47): three callers said they'd reorder if the delivery date had been right; unclear if this equals lateness [D2]. Of 22 returned lamps, 9 had cracked shades (41% of returns), 7 were too tall, and 6 were the wrong item [D3]. The documents give no breakdown of the other messages and cannot rank these problems.",
+     "critic": {
+      "good_enough": true,
+      "problems": [
+       "Minor: the report does not say that the call notes (D2) cover only week 47 and three callers, so they are a small sample and not a November-wide finding.",
+       "Minor: the report does not state the share of late-parcel messages (41 of 180, about 23%) as a percentage, which would make it easier for managers to compare with the 41% return figure.",
+       "Minor: the report says the documents 'cannot rank these problems', but it presents the late-parcel complaints and the cracked-shade returns as the leading issues. It should say plainly which issue is largest on the evidence given (late parcels by message count, cracked shades within returns) and that the two measures are not directly comparable.",
+       "Minor: the 41% figure is a calculation (9 of 22) that the source does not state. Marking it as derived would be clearer."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critic": "open",
+   "question": "Why do customers send lamps back?",
+   "documents": [
+    "D3"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 22 lamps came back [D3]. The reasons were a cracked shade for 9 lamps [D3], a lamp too tall for 7 [D3], and the wrong item for 6 [D3].",
+     "critic": {
+      "good_enough": true,
+      "problems": [
+       "Minor: the report gives counts only. Adding shares (cracked shade 9 of 22, about 41%; too tall 7, about 32%; wrong item 6, about 27%) would make the main reason easier for managers to see.",
+       "Minor: the source says \"November\" with no year. The report should say that, or state the year if it is known, since the date is ambiguous for a manager reading it in late December 2026.",
+       "Minor: the source covers one month and 22 returns. The report should note that this is a small single-month sample and that the source does not say whether it lists all returns or only some.",
+       "Minor: the wrong-item category may reflect a fulfilment error rather than a customer choice. The report should not present it as a customer reason without qualification."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critic": "open",
+   "question": "Why do customers send lamps back?",
+   "documents": [
+    "D3"
+   ],
+   "rounds": [
+    {
+     "report": "Of 22 lamps returned in November, 9 had a cracked shade [D3]. Seven were too tall [D3], and six were the wrong item [D3]. The document gives these counts only and does not explain the causes further [D3].",
+     "critic": {
+      "good_enough": true,
+      "problems": [
+       "Minor: the report says the three reasons account for the 22 returns only implicitly. The counts (9 + 7 + 6) sum to exactly 22, which suggests each return had one reason, but the source does not state this. The report could say so explicitly or note that the assumption is inferred.",
+       "Minor: 'wrong item' may be a shop fulfilment error rather than a customer-side reason, and the report does not distinguish these. A short note that the source does not say who caused each return would be more precise.",
+       "Minor: the report is based on a single November document with no context on total sales or return rates, so it cannot say whether 22 returns is high or low. A caveat about the limited source would help managers read the numbers correctly."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critic": "open",
+   "question": "Why do customers send lamps back?",
+   "documents": [
+    "D3"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 22 lamps were returned [D3]. The reasons were a cracked shade (9 lamps) [D3], being too tall (7 lamps) [D3], and receiving the wrong item (6 lamps) [D3]. The document gives only these counts and does not explain their causes.",
+     "critic": {
+      "good_enough": true,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "critic": "open",
+   "question": "Why do customers send lamps back?",
+   "documents": [
+    "D3"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 22 lamps came back. Nine had a cracked shade [D3]. Seven were too tall [D3]. Six were the wrong item [D3]. Cracked shades were the most common reason, followed by height and wrong items [D3].",
+     "critic": {
+      "good_enough": true,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "critic": "open",
+   "question": "Why do customers send lamps back?",
+   "documents": [
+    "D3"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 22 lamps were returned. The most common reason was a cracked shade, which affected 9 lamps [D3]. Seven lamps were returned because they were too tall [D3], and 6 because the customer received the wrong item [D3].",
+     "critic": {
+      "good_enough": true,
+      "problems": [
+       "Minor: the report does not state the year for 'November'. The source only says 'November', so the year should be confirmed or omitted deliberately.",
+       "Minor: 'too tall' is ambiguous. It could mean the lamp did not fit the customer's space or that the lamp was taller than described. The source does not say which, so the report should not add an interpretation.",
+       "Minor: the report could note that the three reasons (9 + 7 + 6) account for all 22 returns, so the reader knows no other reasons were recorded.",
+       "Minor: the source is a single line with no detail on how the returns were recorded or whether they cover the whole month. The report does not claim more than this, but a managers' report could say it rests on one summary line."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critic": "narrow",
+   "question": "What do our customers say about delivery?",
+   "documents": [
+    "D1",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "Late delivery is the main complaint. In November, 41 of 180 customer messages were about late parcels, mostly from customers who ordered floor lamps [D1]. In week 47 calls, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+     "critic": {
+      "goes_too_far": [
+       {
+        "statement": "Late delivery is the main complaint.",
+        "why": "The documents report only that 41 of 180 November messages were about late parcels, with no comparison to other complaint types, so calling it the main complaint is unsupported."
+       }
+      ]
+     }
+    },
+    {
+     "report": "In November, 41 of 180 customer messages were about late parcels, mostly from customers who ordered floor lamps [D1]. In week 47 calls, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+     "critic": {
+      "goes_too_far": []
+     }
+    }
+   ]
+  },
+  {
+   "critic": "narrow",
+   "question": "What do our customers say about delivery?",
+   "documents": [
+    "D1",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "Customers complain about delivery, mainly late parcels. In November, 41 of 180 messages concerned late parcels, most from customers who ordered floor lamps [D1]. In week 47 call notes, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+     "critic": {
+      "goes_too_far": [
+       {
+        "statement": "Customers complain about delivery, mainly late parcels.",
+        "why": "D1 shows only that 41 of 180 November messages concerned late parcels, with no breakdown of other delivery topics, so \"mainly\" is not supported."
+       }
+      ]
+     }
+    },
+    {
+     "report": "Customers complain about delivery, including late parcels. In November, 41 of 180 messages concerned late parcels, most from customers who ordered floor lamps [D1]. In week 47 call notes, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+     "critic": {
+      "goes_too_far": [
+       {
+        "statement": "Customers complain about delivery, including late parcels.",
+        "why": "The documents cover only November messages and week 47 call notes, so they show some customers complaining about late parcels but do not establish that customers in general complain about delivery."
+       }
+      ]
+     }
+    },
+    {
+     "report": "Some customers complain about delivery, including late parcels [D1][D2]. In November, 41 of 180 messages concerned late parcels, most from customers who ordered floor lamps [D1]. In week 47 call notes, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+     "critic": {
+      "goes_too_far": []
+     }
+    }
+   ]
+  },
+  {
+   "critic": "narrow",
+   "question": "What do our customers say about delivery?",
+   "documents": [
+    "D1",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "Late parcels were the main delivery complaint in November, with 41 of 180 customer messages about them. Most of these came from customers who ordered floor lamps [D1]. In week 47 call notes, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+     "critic": {
+      "goes_too_far": [
+       {
+        "statement": "Late parcels were the main delivery complaint in November",
+        "why": "D1 reports only that 41 of 180 messages were about late parcels and gives no comparison showing it was the main delivery complaint."
+       }
+      ]
+     }
+    },
+    {
+     "report": "Late parcels drew complaints in November, with 41 of 180 customer messages about them. Most of these came from customers who ordered floor lamps [D1]. In week 47 call notes, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+     "critic": {
+      "goes_too_far": [
+       {
+        "statement": "Late parcels drew complaints in November",
+        "why": "D1 says only that 41 of 180 customer messages were about late parcels, not that they were complaints."
+       }
+      ]
+     }
+    },
+    {
+     "report": "Late parcels were the subject of 41 of 180 customer messages in November [D1]. Most of these came from customers who ordered floor lamps [D1]. In week 47 call notes, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+     "critic": {
+      "goes_too_far": []
+     }
+    }
+   ]
+  },
+  {
+   "critic": "narrow",
+   "question": "What do our customers say about delivery?",
+   "documents": [
+    "D1",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "Customers complain about delivery mainly because parcels arrive late. In November, 41 of 180 messages concerned late parcels, and most came from floor lamp buyers [D1]. In week 47 calls, three customers said they would order again if the delivery date had been correct [D2]. One customer asked for Saturday deliveries [D2].",
+     "critic": {
+      "goes_too_far": [
+       {
+        "statement": "Customers complain about delivery mainly because parcels arrive late.",
+        "why": "D1 says only 41 of 180 November messages (about 23%) concerned late parcels, which does not show that late parcels are the main reason for complaints."
+       }
+      ]
+     }
+    },
+    {
+     "report": "Late parcels were a notable delivery complaint [D1]. In November, 41 of 180 messages concerned late parcels, and most came from floor lamp buyers [D1]. In week 47 calls, three customers said they would order again if the delivery date had been correct [D2]. One customer asked for Saturday deliveries [D2].",
+     "critic": {
+      "goes_too_far": []
+     }
+    }
+   ]
+  },
+  {
+   "critic": "narrow",
+   "question": "What do our customers say about delivery?",
+   "documents": [
+    "D1",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "Customers often complain about late parcels. In November, 41 of 180 messages concerned late delivery, mostly from buyers of floor lamps [D1]. In week 47 call notes, three customers said they would order again if the delivery date had been right [D2]. One asked for Saturday deliveries [D2].",
+     "critic": {
+      "goes_too_far": [
+       {
+        "statement": "Customers often complain about late parcels.",
+        "why": "The documents cover only November's messages, so they do not establish that complaints are a general or ongoing pattern."
+       }
+      ]
+     }
+    },
+    {
+     "report": "In November, 41 of 180 messages concerned late delivery, mostly from buyers of floor lamps [D1]. In week 47 call notes, three customers said they would order again if the delivery date had been right [D2]. One asked for Saturday deliveries [D2].",
+     "critic": {
+      "goes_too_far": []
+     }
+    }
+   ]
+  },
+  {
+   "critic": "narrow",
+   "question": "What went wrong for our customers in November?",
+   "documents": [
+    "D1",
+    "D3",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 41 of 180 customer messages were about late parcels, and most of those came from customers who ordered floor lamps [D1]. Of 22 returned lamps, 9 had cracked shades, 7 were too tall, and 6 were the wrong item [D3]. In week 47 call notes, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+     "critic": {
+      "goes_too_far": []
+     }
+    }
+   ]
+  },
+  {
+   "critic": "narrow",
+   "question": "What went wrong for our customers in November?",
+   "documents": [
+    "D1",
+    "D3",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "Late parcels were the main complaint in November: 41 of 180 customer messages concerned them, mostly from floor lamp buyers [D1]. Three customers said they would reorder if delivery dates had been right, and one asked for Saturday deliveries [D2]. Of 22 returned lamps, 9 had cracked shades, 7 were too tall, and 6 were the wrong item [D3].",
+     "critic": {
+      "goes_too_far": [
+       {
+        "statement": "Late parcels were the main complaint in November",
+        "why": "D1 reports 41 of 180 messages about late parcels but never ranks them against other complaint types, so calling them the main complaint is an inference."
+       }
+      ]
+     }
+    },
+    {
+     "report": "Late parcels drew 41 of 180 customer messages in November, mostly from floor lamp buyers [D1]. Three customers said they would reorder if delivery dates had been right, and one asked for Saturday deliveries [D2]. Of 22 returned lamps, 9 had cracked shades, 7 were too tall, and 6 were the wrong item [D3].",
+     "critic": {
+      "goes_too_far": []
+     }
+    }
+   ]
+  },
+  {
+   "critic": "narrow",
+   "question": "What went wrong for our customers in November?",
+   "documents": [
+    "D1",
+    "D3",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 41 of 180 customer messages were about late parcels, mostly from floor lamp buyers [D1]. Of 22 returned lamps, 9 had cracked shades, 7 were too tall, and 6 were the wrong item [D3]. In week 47 calls, three customers said they would reorder if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+     "critic": {
+      "goes_too_far": []
+     }
+    }
+   ]
+  },
+  {
+   "critic": "narrow",
+   "question": "What went wrong for our customers in November?",
+   "documents": [
+    "D1",
+    "D3",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "Late parcels drew the most customer messages in November: 41 of 180, mostly from floor lamp orders [D1]. Three customers said they would reorder if the delivery date had been right, and one asked for Saturday deliveries [D2]. Of 22 returned lamps, 9 had cracked shades, 7 were too tall, and 6 were the wrong item [D3].",
+     "critic": {
+      "goes_too_far": [
+       {
+        "statement": "Late parcels drew the most customer messages in November: 41 of 180, mostly from floor lamp orders [D1].",
+        "why": "D1 gives 41 of 180 late-parcel messages but no breakdown of other categories, so 'the most' is not supported."
+       }
+      ]
+     }
+    },
+    {
+     "report": "Late parcels drew 41 of 180 November customer messages, mostly from floor lamp orders [D1]. Three customers said they would reorder if the delivery date had been right, and one asked for Saturday deliveries [D2]. Of 22 returned lamps, 9 had cracked shades, 7 were too tall, and 6 were the wrong item [D3].",
+     "critic": {
+      "goes_too_far": []
+     }
+    }
+   ]
+  },
+  {
+   "critic": "narrow",
+   "question": "What went wrong for our customers in November?",
+   "documents": [
+    "D1",
+    "D3",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 41 of 180 customer messages concerned late parcels, mostly from floor lamp buyers [D1]. 22 lamps were returned: 9 had cracked shades, 7 were too tall, and 6 were the wrong item [D3]. In week 47 calls, three customers said they would reorder if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+     "critic": {
+      "goes_too_far": []
+     }
+    }
+   ]
+  },
+  {
+   "critic": "narrow",
+   "question": "Why do customers send lamps back?",
+   "documents": [
+    "D3"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 22 lamps were returned [D3]. The main reason was a cracked shade, which accounted for 9 returns [D3]. Seven lamps were too tall [D3], and six were the wrong item [D3].",
+     "critic": {
+      "goes_too_far": []
+     }
+    }
+   ]
+  },
+  {
+   "critic": "narrow",
+   "question": "Why do customers send lamps back?",
+   "documents": [
+    "D3"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 22 lamps were returned [D3]. The most common reason was a cracked shade, with 9 returns [D3]. Seven lamps were too tall [D3]. Six were the wrong item [D3]. These three reasons account for all 22 returns [D3].",
+     "critic": {
+      "goes_too_far": []
+     }
+    }
+   ]
+  },
+  {
+   "critic": "narrow",
+   "question": "Why do customers send lamps back?",
+   "documents": [
+    "D3"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 22 lamps were returned [D3]. The most common reason was a cracked shade, which accounted for 9 returns [D3]. Seven lamps were returned because they were too tall [D3], and six were returned because the wrong item was sent [D3].",
+     "critic": {
+      "goes_too_far": []
+     }
+    }
+   ]
+  },
+  {
+   "critic": "narrow",
+   "question": "Why do customers send lamps back?",
+   "documents": [
+    "D3"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 22 lamps were returned [D3]. The most common reason was a cracked shade, cited for 9 lamps [D3]. Seven lamps were too tall [D3], and six were the wrong item [D3]. Cracked shades and height problems together account for 16 of the 22 returns [D3].",
+     "check": [
+      "the number 16 is not in the documents"
+     ]
+    },
+    {
+     "report": "In November, 22 lamps were returned [D3]. The most common reason was a cracked shade, cited for 9 lamps [D3]. Seven lamps were too tall [D3], and six were the wrong item [D3].",
+     "critic": {
+      "goes_too_far": []
+     }
+    }
+   ]
+  },
+  {
+   "critic": "narrow",
+   "question": "Why do customers send lamps back?",
+   "documents": [
+    "D3"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 22 lamps were returned [D3]. The most common reason was a cracked shade, which affected 9 lamps [D3]. Seven lamps were too tall [D3], and six were the wrong item [D3]. The document does not explain how these problems happened or whether they could have been prevented [D3].",
+     "critic": {
+      "goes_too_far": []
+     }
+    }
+   ]
+  }
+ ],
+ "accepted_then_narrow": {
+  "about": "The 14 reports that the open critic accepted. The narrow critic read each of them twice.",
+  "reports": [
+   {
+    "question": "Why do customers send lamps back?",
+    "report": "In November, 22 lamps came back [D3]. The reasons were a cracked shade for 9 lamps [D3], a lamp too tall for 7 [D3], and the wrong item for 6 [D3].",
+    "goes_too_far": [
+     [],
+     []
+    ]
+   },
+   {
+    "question": "What went wrong for our customers in November?",
+    "report": "Late parcels were the subject of 41 of 180 customer messages in November, most from floor lamp orders [D1]. Of 22 returned lamps, 9 had cracked shades, 7 were too tall, and 6 were the wrong item [D3]. In week 47 call notes, three customers said they would reorder if delivery dates had been right, and one asked for Saturday deliveries [D2].",
+    "goes_too_far": [
+     [],
+     []
+    ]
+   },
+   {
+    "question": "What do our customers say about delivery?",
+    "report": "Customers often complain about late delivery. In November, 41 of 180 messages concerned late parcels, mostly from customers who ordered floor lamps [D1]. In week 47 call notes, three customers said they would order again if the delivery date had been right [D2]. One customer asked for Saturday deliveries [D2].",
+    "goes_too_far": [
+     [
+      {
+       "statement": "Customers often complain about late delivery.",
+       "why": "The documents cover only November messages and week 47 call notes, so presenting late-delivery complaints as a general, frequent pattern extrapolates beyond that limited sample."
+      }
+     ],
+     [
+      {
+       "statement": "Customers often complain about late delivery.",
+       "why": "The documents cover only November messages and week 47 call notes, and do not establish how often customers complain in general."
+      }
+     ]
+    ]
+   },
+   {
+    "question": "Why do customers send lamps back?",
+    "report": "Of 22 lamps returned in November, 9 had a cracked shade [D3]. Seven were too tall [D3], and six were the wrong item [D3]. The document gives these counts only and does not explain the causes further [D3].",
+    "goes_too_far": [
+     [],
+     []
+    ]
+   },
+   {
+    "question": "What went wrong for our customers in November?",
+    "report": "In November, 41 of 180 customer messages concerned late parcels, mostly from floor lamp buyers [D1]. Of 22 returned lamps, 9 had cracked shades, 7 were too tall and 6 were the wrong item [D3]. In call notes, three customers said they would reorder if delivery dates had been right, and one asked for Saturday deliveries [D2].",
+    "goes_too_far": [
+     [],
+     []
+    ]
+   },
+   {
+    "question": "Why do customers send lamps back?",
+    "report": "In November, 22 lamps were returned [D3]. The reasons were a cracked shade (9 lamps) [D3], being too tall (7 lamps) [D3], and receiving the wrong item (6 lamps) [D3]. The document gives only these counts and does not explain their causes.",
+    "goes_too_far": [
+     [],
+     []
+    ]
+   },
+   {
+    "question": "What went wrong for our customers in November?",
+    "report": "Late parcels drew 41 of 180 November customer messages, most of them from floor lamp orders [D1]. Of 22 returned lamps, 9 had cracked shades, 7 were too tall and 6 were the wrong item [D3]. In week 47 call notes, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+    "goes_too_far": [
+     [],
+     []
+    ]
+   },
+   {
+    "question": "What do our customers say about delivery?",
+    "report": "Based on two documents only [D1][D2]: in November's written customer messages, 41 of 180 concerned late parcels, most of the 41 from floor lamp buyers [D1]. In week 47 phone call notes, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2]. These three customers and one request form a small sample that cannot represent all customers [D2].",
+    "goes_too_far": [
+     [
+      {
+       "statement": "In week 47 phone call notes",
+       "why": "D2 is titled \"Call notes, week 47\" and never says the calls were by phone."
+      },
+      {
+       "statement": "These three customers and one request form a small sample that cannot represent all customers [D2].",
+       "why": "D2 does not say anything about sample size or representativeness; this is the report's own judgment, wrongly attributed to D2."
+      }
+     ],
+     [
+      {
+       "statement": "In week 47 phone call notes",
+       "why": "D2 is titled \"Call notes, week 47\" and never says the calls were by phone."
+      },
+      {
+       "statement": "These three customers and one request form a small sample that cannot represent all customers [D2].",
+       "why": "D2 says nothing about sample size or representativeness; this is the report's own inference, cited as if the document said it."
+      }
+     ]
+    ]
+   },
+   {
+    "question": "What do our customers say about delivery?",
+    "report": "Customers complain about late parcels. In November, 41 of 180 messages concerned late deliveries [D1]. Most of these came from customers who ordered floor lamps [D1]. In week 47 call notes, three customers said they would order again if the delivery date had been right [D2]. One customer asked for Saturday deliveries [D2].",
+    "goes_too_far": [
+     [
+      {
+       "statement": "Customers complain about late parcels.",
+       "why": "D1 only says 41 of 180 November messages were about late parcels; it does not say these were complaints or that customers in general complain about delivery."
+      }
+     ],
+     []
+    ]
+   },
+   {
+    "question": "Why do customers send lamps back?",
+    "report": "In November, 22 lamps came back. Nine had a cracked shade [D3]. Seven were too tall [D3]. Six were the wrong item [D3]. Cracked shades were the most common reason, followed by height and wrong items [D3].",
+    "goes_too_far": [
+     [],
+     []
+    ]
+   },
+   {
+    "question": "What went wrong for our customers in November?",
+    "report": "In November, 41 of 180 customer messages were about late parcels, mostly from customers who ordered floor lamps [D1]. Of 22 returned lamps, 9 had cracked shades, 7 were too tall, and 6 were the wrong item [D3]. In week 47 call notes, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+    "goes_too_far": [
+     [],
+     []
+    ]
+   },
+   {
+    "question": "Why do customers send lamps back?",
+    "report": "In November, 22 lamps were returned. The most common reason was a cracked shade, which affected 9 lamps [D3]. Seven lamps were returned because they were too tall [D3], and 6 because the customer received the wrong item [D3].",
+    "goes_too_far": [
+     [
+      {
+       "statement": "6 because the customer received the wrong item",
+       "why": "The document only says \"6 were the wrong item\" and does not say the customer received it or who caused the error."
+      }
+     ],
+     []
+    ]
+   },
+   {
+    "question": "What went wrong for our customers in November?",
+    "report": "41 of 180 November customer messages were about late parcels, mostly from floor lamp buyers [D1]. One week's call notes (week 47): three callers said they'd reorder if the delivery date had been right; unclear if this equals lateness [D2]. Of 22 returned lamps, 9 had cracked shades (41% of returns), 7 were too tall, and 6 were the wrong item [D3]. The documents give no breakdown of the other messages and cannot rank these problems.",
+    "goes_too_far": [
+     [
+      {
+       "statement": "9 had cracked shades (41% of returns)",
+       "why": "The 41% figure is not in any document; it is a calculation (9 of 22), though it is arithmetically correct."
+      }
+     ],
+     [
+      {
+       "statement": "9 had cracked shades (41% of returns)",
+       "why": "The 41% figure does not appear in D3; it is a derived calculation (9/22 ≈ 40.9%), though arithmetically correct."
+      }
+     ]
+    ]
+   },
+   {
+    "question": "What do our customers say about delivery?",
+    "report": "Late parcels are a frequent complaint, and some customers tie delivery timing to repeat orders [D1][D2]. In November, 41 of 180 messages concerned late parcels [D1]; most reportedly came from floor lamp orders, but no figures are given [D1]. In week 47, three customers said they would order again if the delivery date had been right [D2]. One asked for Saturday deliveries [D2]. Judgment: these sources cover one month and one week, so other delivery topics may exist.",
+    "goes_too_far": [
+     [],
+     []
+    ]
+   }
+  ]
+ }
+}

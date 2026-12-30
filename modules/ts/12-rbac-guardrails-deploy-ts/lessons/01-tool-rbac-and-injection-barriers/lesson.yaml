@@ -1,0 +1,22 @@
+id: ts/12-rbac-guardrails-deploy-ts/01-tool-rbac-and-injection-barriers
+title: "Lab: Enforcing Code-Level RBAC & Tool Poisoning Defenses"
+track: ts
+kind: lab
+duration_target_sec: 270
+status: in_review
+summary: The text of a tool changes in one night, and a real model copies a private document into it. Check roles where
+  the work is done, close the way out, and use only tools whose text a person has approved.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - rbac
+  - tool-poisoning
+  - prompt-injection
+prerequisites:
+  - core/12-security-guardrails-prod/01-prompt-and-indirect-injection-defense
+  - core/12-security-guardrails-prod/02-enforcing-rbac-outside-the-prompt
+  - ts/11-otel-tracing-and-budgets-ts/02-backoff-caching-and-user-budgets

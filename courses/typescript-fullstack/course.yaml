@@ -472,7 +472,7 @@ modules:
         track: ts
         kind: lab
         duration_target_sec: 270
-        status: planned
+        status: in_review
       - ref: ts/12-rbac-guardrails-deploy-ts/02-pii-redaction-and-prod-ship
         title: "Lab: PII Log Scrubbing, Monitoring & Zero-Downtime Rollout"
         track: ts
