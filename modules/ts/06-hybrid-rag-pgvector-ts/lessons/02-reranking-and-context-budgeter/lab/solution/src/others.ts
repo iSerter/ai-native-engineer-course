@@ -7,12 +7,13 @@ import { TRACKER_OFFERS, trackerService } from "./tracker-service.ts";
 
 const ATLAS_OFFERS = { "documents:read": "read your documents", "tasks:draft": "see your team's tasks and draft new ones" };
 
-async function freePort() {
-  const server = http.createServer();
-  await once(server.listen(0, "127.0.0.1"), "listening");
-  const { port } = server.address() as AddressInfo;
-  server.close();
-  return port;
+/** Asks for all ports before it lets go of the first, or the system could give us the same one twice. */
+async function freePorts() {
+  const servers = [http.createServer(), http.createServer(), http.createServer()];
+  for (const server of servers) await once(server.listen(0, "127.0.0.1"), "listening");
+  const [atlas, tracker, signIn] = servers.map((server) => (server.address() as AddressInfo).port) as [number, number, number];
+  for (const server of servers) server.close();
+  return { atlas, tracker, signIn };
 }
 
 /**
@@ -20,7 +21,7 @@ async function freePort() {
  * LOSE_ANSWERS=1 npm start: the tracker creates the first task without telling us. TOKEN_SECONDS=5 npm start: tokens end soon. Without `ports`, it finds free ones, for the tests.
  */
 export async function startOthers({ ports, secret = "only-for-the-lab", tokenSeconds, loseAnswers, log }: { ports?: { atlas: number; tracker: number; signIn: number }; secret?: string; tokenSeconds?: number; loseAnswers?: number; log?: (line: string) => void } = {}) {
-  const port = ports ?? { atlas: await freePort(), tracker: await freePort(), signIn: await freePort() };
+  const port = ports ?? await freePorts();
   const atlas = new URL(`http://127.0.0.1:${port.atlas}/mcp`), trackerUrl = new URL(`http://127.0.0.1:${port.tracker}/mcp`), issuer = `http://127.0.0.1:${port.signIn}`;
   const client: Client = { id: "atlas", secret, redirectUrl: new URL("/tracker/connected", atlas).href, issuer, server: trackerUrl };
   const signIn = await signInService(issuer, {
