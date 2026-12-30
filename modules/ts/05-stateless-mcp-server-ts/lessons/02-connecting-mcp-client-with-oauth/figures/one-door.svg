@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" role="img" aria-label="A token for the tracker opens the tracker, and not Atlas">
+<rect width="1200" height="380" rx="24" fill="#fff"/>
+<rect x="20" y="90" width="400" height="200" rx="20" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="3"/>
+<text x="48" y="136" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Daily Digest's token</text>
+<text x="48" y="182" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">sub    mia</text>
+<text x="48" y="220" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="700" fill="#0077AB" text-anchor="start" xml:space="preserve">aud    tracker</text>
+<text x="48" y="258" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">scope  tasks:read</text>
+<path d="M440 160L700 90M692.6 100.7L700 90L688.2 84.5" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M440 220L700 290M688.2 295.5L700 290L692.6 279.3" fill="none" stroke="#E5484D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="720" y="35" width="220" height="110" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="830" y="99" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="27" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">Tracker</text>
+<rect x="720" y="235" width="220" height="110" rx="20" fill="#FFF1F2" stroke="#E5484D" stroke-width="3"/>
+<text x="830" y="299" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="27" font-weight="700" fill="#C02A3C" text-anchor="middle" xml:space="preserve">Atlas</text>
+<text x="965" y="98" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Welcome</text>
+<text x="965" y="284" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#C02A3C" text-anchor="start" xml:space="preserve">Not made for</text>
+<text x="965" y="316" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#C02A3C" text-anchor="start" xml:space="preserve">this server</text>
+</svg>

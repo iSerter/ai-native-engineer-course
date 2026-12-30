@@ -1,0 +1,23 @@
+{
+  "from": "ts/05-stateless-mcp-server-ts/01-building-http-mcp-server-ts",
+  "changed": [
+    "demo/",
+    "package.json",
+    "package-lock.json",
+    "src/assistant.ts",
+    "src/confirm.ts",
+    "src/connections.ts",
+    "src/data.ts",
+    "src/main.ts",
+    "src/mcp.ts",
+    "src/others.ts",
+    "src/server.ts",
+    "src/sign-in-service.ts",
+    "src/tokens.ts",
+    "src/tools/workspace.ts",
+    "src/tracker.ts",
+    "src/tracker-service.ts",
+    "test/"
+  ],
+  "serves": true
+}

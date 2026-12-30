@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>One Token, One Door — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.bad, .bad { color: var(--ane-guardrail-ink); }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-text-primary); border-radius: 30px; font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bx.teal { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.gray { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .r { position: absolute; left: 120px; width: 1680px; display: grid; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { border: 0; font-size: 36px; font-weight: 400; }
+    .r.last { border-bottom: 2px solid var(--ane-border-subtle); }
+    .r .soft { font-weight: 400; }
+    .big { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .msg { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg p { font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: pre; }
+
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 820px; gap: 36px">
+          <p class="eyebrow">TypeScript Full-Stack · Module 5, lab 2</p>
+          <h1 style="font-size: 76px">One Token, One Door</h1>
+        </header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1250 505 L1400 505 M1380 486 L1400 505 L1380 524" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><div style="position: absolute; left: 960px; top: 400px; width: 270px; height: 210px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 36px; border: 5px solid var(--ane-text-primary); background: #fff; font-size: 48px; font-weight: 700">Token</div><div style="position: absolute; left: 1420px; top: 340px; width: 380px; height: 330px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 36px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 48px; font-weight: 700; color: var(--ane-deterministic-ink)">One server</div>
+        </div>
+        <aside class="notes">
+          In the last lab, other assistants came in with a fixed password, demo Mia. Now they sign in with OAuth, and so does Atlas when it uses another company's tracker. Ask the room: you get a token, the signature is right, and it hasn't expired. What else do you check?
+        </aside>
+      </section>
+
+      <!-- 2. Leak -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>One yes, two open doors</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>Mia lets Daily Digest see the tasks in the tracker</figcaption>
+            <pre data-lang="text" data-lines="3-4"><code>
+At the tracker:  Find out why floor lamps arrive late, …
+
+At Atlas:        41 of 180 messages in November were about late
+                 parcels. Most of them came from customers who …
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          Mia uses a small app, Daily Digest. It may see the team's tasks in the tracker, and nothing else. Mia agreed to that on the shop's sign-in page, and the app got a token. Then it tries the same token at Atlas, and reads a document. Mia never agreed to this.
+        </aside>
+      </section>
+
+      <!-- 3. Real -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>The token is real, and that was all we asked</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 290px; width: 900px;font-size: 52px; font-weight: 600">Made by our sign-in service?</p><p class="n " style="left: 1100px; top: 290px; width: 700px;font-size: 52px; font-weight: 700; color: var(--ane-text-primary)">Yes</p><p class="n " style="left: 120px; top: 410px; width: 900px;font-size: 52px; font-weight: 600">Still valid?</p><p class="n " style="left: 1100px; top: 410px; width: 700px;font-size: 52px; font-weight: 700; color: var(--ane-text-primary)">Yes</p><p class="n " style="left: 120px; top: 530px; width: 900px;font-size: 52px; font-weight: 600">For Mia?</p><p class="n " style="left: 1100px; top: 530px; width: 700px;font-size: 52px; font-weight: 700; color: var(--ane-text-primary)">Yes</p><p class="n " style="left: 120px; top: 690px; width: 900px;font-size: 52px; font-weight: 600">Made for Atlas?</p><p class="n step" style="left: 1100px; top: 690px; width: 700px;font-size: 52px; font-weight: 700; color: var(--ane-guardrail-ink)">Nobody asked</p>
+        </div>
+        <aside class="notes">
+          The token isn't forged. Our sign-in service really made it, it is for Mia, and it hasn't expired. Atlas checked all of that and opened the door. There is one question that nobody asked. Was it made for Atlas? It was made for the tracker.
+        </aside>
+      </section>
+
+      <!-- 4. Card -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>A token opens one door</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M760 440 L1060 360 M1035 347 L1060 360 L1045 384" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M760 610 L1060 690 M1020 650 L1060 690 L1008 706" fill="none" stroke="var(--ane-guardrail)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><div style="position: absolute; left: 120px; top: 330px; width: 620px; height: 390px; box-sizing: border-box; padding: 44px 48px; border-radius: 36px; border: 4px solid var(--ane-text-primary); background: #fff"><div style="font-size: 42px; font-weight: 700; margin-bottom: 30px">Daily Digest’s token</div><div style="font-family: var(--ane-font-mono); font-size: 36px; line-height: 1.75; ">sub&nbsp;&nbsp;&nbsp;&nbsp;mia</div><div style="font-family: var(--ane-font-mono); font-size: 36px; line-height: 1.75; font-weight: 700; color: var(--ane-deterministic-ink)">aud&nbsp;&nbsp;&nbsp;&nbsp;tracker</div><div style="font-family: var(--ane-font-mono); font-size: 36px; line-height: 1.75; ">scope&nbsp;&nbsp;tasks:read</div></div><div style="position: absolute; left: 1080px; top: 270px; width: 340px; height: 170px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Tracker</div><div style="position: absolute; left: 1080px; top: 610px; width: 340px; height: 170px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center; border-radius: 36px; border: 4px solid var(--ane-guardrail); background: var(--ane-guardrail-soft); font-size: 46px; font-weight: 700; line-height: 1.2">Atlas</div><p class="n " style="left: 1460px; top: 325px; width: 340px;font-size: 42px; font-weight: 600">Welcome</p><p class="n " style="left: 1460px; top: 640px; width: 360px;font-size: 42px; font-weight: 600; line-height: 1.3; color: var(--ane-guardrail-ink)">Not made for this server</p>
+        </div>
+        <aside class="notes">
+          Think of a hotel key card. It is real, and it opens one room. Three things are written on the token. For whom it is, for which server it was made, and what it allows. The A U D line says tracker. So the tracker says welcome, and Atlas has to say no.
+        </aside>
+      </section>
+
+      <!-- 5. Gate -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>The line that was missing</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/tokens.ts</figcaption>
+            <pre data-lang="ts" data-lines="3"><code>
+requireBearerAuth({
+  verifier: { verifyAccessToken: tokenReader(signIn) },
+  expectedResource: server, // http://127.0.0.1:4000/mcp
+  resourceMetadataUrl: about,
+});
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          The SDK has a gate for this. Our reader checks the signature and the end time, and reports for which server the token was made. The gate compares, but only if you tell it what to expect. The option isn't required. Without it, the SDK compares nothing, and there is no error and no warning. In the same step, each tool says which scope it needs. So an app that may read documents can't draft tasks.
+        </aside>
+      </section>
+
+      <!-- 6. Guest -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Atlas gets its own token</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M560 505 L720 505 M700 486 L720 505 L700 524" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M1200 505 L1360 505 M1340 486 L1360 505 L1340 524" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><div style="position: absolute; left: 120px; top: 410px; width: 420px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Other assistant</div><div style="position: absolute; left: 740px; top: 410px; width: 440px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Atlas</div><div style="position: absolute; left: 1380px; top: 410px; width: 420px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Tracker</div><p class="n " style="left: 480px; top: 320px; width: 320px;font-size: 36px; font-weight: 600; text-align: center">token for Atlas</p><p class="n " style="left: 1090px; top: 320px; width: 380px;font-size: 36px; font-weight: 600; text-align: center">token for the tracker</p><p class="n step" style="left: 120px; top: 720px; width: 1680px;font-size: 54px; font-weight: 700; text-align: center">Never the same one</p>
+        </div>
+        <aside class="notes">
+          Atlas is also a guest. It uses the tracker, to look at tasks and to create one when Mia says yes. The tracker is an MCP server too, and wants a token. Atlas may not pass on the one that it got, because that one was made for Atlas. So it sends Mia's browser to the sign-in page and gets its own. It asks to read and create tasks. The tracker also offers to delete them, and we don't ask for that.
+        </aside>
+      </section>
+
+      <!-- 7. State -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>The one who comes back must be the one who left</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/connections.ts, shortened</figcaption>
+            <pre data-lang="ts" data-lines="3"><code>
+const state = this.get(person, "state");
+this.set(person, "state", null); // works once
+if (!state || answer.get("state") !== state) return false;
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          After the click on yes, the browser comes back to Atlas with a code. But anybody can send a browser to that address. Omar could begin a sign-in, send the link to Mia, and try to get Mia's tracker into the wrong account. So we take the person from the browser's own session, never from the link. And we compare a random value, the state, that we saved when this person left. Omar's link doesn't fit Mia's session, and an old answer doesn't fit either. The SDK leaves this check to you.
+        </aside>
+      </section>
+
+      <!-- 8. Result -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Now each token does one job</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 290px; width: 1100px;font-size: 46px; font-weight: 600">The tracker’s token, at Atlas</p><p class="n " style="left: 1280px; top: 290px; width: 520px;font-size: 46px; font-weight: 700; color: var(--ane-guardrail-ink)">401</p><p class="n " style="left: 120px; top: 400px; width: 1100px;font-size: 46px; font-weight: 600">A token to read, used to draft</p><p class="n " style="left: 1280px; top: 400px; width: 520px;font-size: 46px; font-weight: 700; color: var(--ane-guardrail-ink)">403</p><p class="n " style="left: 120px; top: 510px; width: 1100px;font-size: 46px; font-weight: 600">Mia connects the tracker</p><p class="n " style="left: 1280px; top: 510px; width: 520px;font-size: 46px; font-weight: 700; color: var(--ane-text-primary)">Connected</p><p class="n " style="left: 120px; top: 620px; width: 1100px;font-size: 46px; font-weight: 600">Omar’s link, clicked by Mia</p><p class="n " style="left: 1280px; top: 620px; width: 520px;font-size: 46px; font-weight: 700; color: var(--ane-guardrail-ink)">Refused</p><p class="n " style="left: 120px; top: 730px; width: 1100px;font-size: 46px; font-weight: 600">Claude Code signs in</p><p class="n " style="left: 1280px; top: 730px; width: 520px;font-size: 46px; font-weight: 700; color: var(--ane-text-primary)">Connected</p>
+        </div>
+        <aside class="notes">
+          This is what the lab's tests and the demo show at the end. The tracker's token doesn't open Atlas. A token for reading can't draft. Mia can connect the tracker, and Omar's trick with the link fails. We also tried a real client, Claude Code. We gave it only the address, and the name under which our sign-in service knows it. It found the sign-in page by itself, asked for our two scopes, and was in.
+        </aside>
+      </section>
+
+      <!-- 9. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 72px; letter-spacing: -0.045em">A real token isn't enough. Check the person, the server and the job, every time.</h2>
+          <p class="lead">Now open lab/starter and watch one token open two doors</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then open the starter and run the demo first. You add the missing line and the scopes, and you write the begin and the end of the sign-in. You need no account, no key and no model.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

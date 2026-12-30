@@ -1,0 +1,41 @@
+import type { Document, Person } from "./data.ts";
+import type { Drafts } from "./drafts.ts";
+import type { Envelope } from "./envelope.ts";
+import { quoteIn, readableBy } from "./rules.ts";
+import { KEY_MS, NoAnswer, NotConnected, type Tracker } from "./tracker.ts";
+
+export type Confirmed =
+  | { status: "created"; task: string }
+  /** For the person, so these say what they can do next. */
+  | { status: "not found" | "changed" | "unknown" | "not connected"; message: string };
+
+/**
+ * Runs when a person presses "Create". It isn't in the model's list of tools, so a model can't say yes for them.
+ * It can run any number of times for one draft, and there is still only one task.
+ */
+export async function confirmDraft(deps: { documents: Document[]; drafts: Drafts; tracker: Tracker }, envelope: Envelope, person: Person, id: string): Promise<Confirmed> {
+  const draft = deps.drafts.find(person, id);
+  if (!draft) return { status: "not found", message: "This draft is no longer there. Please ask for new ones." };
+  if (draft.created) return { status: "created", task: draft.created };
+  if (draft.asked === null) {
+    // The draft may be old. Check again whatever can change.
+    const document = readableBy(person, deps.documents).find((one) => one.id === draft.document);
+    if (!document || !quoteIn(draft.quote, document.text)) return { status: "changed", message: "The document has changed since this was drafted. Please ask for new drafts." };
+    deps.drafts.markAsked(draft.id, Date.now());
+  } else if (Date.now() - draft.asked > KEY_MS) {
+    // The task may exist, but the tracker may have forgotten the key. Only a look can tell.
+    return { status: "unknown", message: "We never heard if this task was created. Please look in the tracker first." };
+  }
+  // From here on the task may exist, so ask with the same key until we know.
+  envelope.enter("action");
+  try {
+    // The key comes from the draft, so every click and every try for this draft has the same one.
+    const task = await envelope.wait(deps.tracker.create(person, { title: draft.title, because: draft.quote }, `task:${draft.id}`, envelope.signal));
+    deps.drafts.markCreated(draft.id, task);
+    return { status: "created", task };
+  } catch (error) {
+    if (error instanceof NotConnected) return { status: "not connected", message: "Atlas may not use your tracker yet. Open /tracker/connect, and then press Create again." };
+    if (!(error instanceof NoAnswer)) throw error;
+    return { status: "unknown", message: "We don't know yet if the task was created. Press Create again. You won't get it twice." };
+  }
+}

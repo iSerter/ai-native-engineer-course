@@ -1,0 +1,110 @@
+{
+  "model": "claude-haiku-5-5",
+  "recorded": "2026-12-30",
+  "documents": [
+    "D1",
+    "D2",
+    "D3"
+  ],
+  "replies": [
+    {
+      "question": "What do our customers say about delivery?",
+      "reply": {
+        "points": [
+          {
+            "claim": "Late parcels were the most common complaint in November.",
+            "document": "D1",
+            "quote": "41 of 180 messages in November were about late parcels"
+          },
+          {
+            "claim": "Most late-parcel complaints came from floor lamp buyers.",
+            "document": "D1",
+            "quote": "Most of them came from customers who ordered floor lamps."
+          },
+          {
+            "claim": "Customers would reorder if delivery dates had been correct.",
+            "document": "D2",
+            "quote": "would order again if the delivery date had been right"
+          },
+          {
+            "claim": "One customer asked for Saturday deliveries.",
+            "document": "D2",
+            "quote": "One asked for a delivery on Saturdays."
+          }
+        ],
+        "missing": [
+          "How many customers were interviewed in total; D2 mentions only three who spoke about reordering.",
+          "Whether the late parcels caused the returns; D3 lists only shade damage, height, and wrong items, not delivery."
+        ]
+      }
+    },
+    {
+      "question": "What do late parcels cost us, and what are we doing about it?",
+      "reply": {
+        "points": [
+          {
+            "claim": "41 of 180 November customer messages concerned late parcels.",
+            "document": "D1",
+            "quote": "41 of 180 messages in November were about late parcels."
+          },
+          {
+            "claim": "Most late-parcel messages came from floor lamp customers.",
+            "document": "D1",
+            "quote": "Most of them came from customers who ordered floor lamps."
+          },
+          {
+            "claim": "Three customers would reorder if delivery dates were correct.",
+            "document": "D2",
+            "quote": "Three customers said that they would order again if the delivery date had been right."
+          },
+          {
+            "claim": "One customer asked for Saturday deliveries; no company response.",
+            "document": "D2",
+            "quote": "One asked for a delivery on Saturdays."
+          }
+        ],
+        "missing": [
+          "No money figure or lost-sales estimate for late parcels is given.",
+          "No documented action taken or planned to fix late deliveries.",
+          "The returns data (D3) does not mention lateness, so it does not show any link to late parcels."
+        ]
+      }
+    },
+    {
+      "question": "Why do customers send lamps back?",
+      "reply": {
+        "points": [
+          {
+            "claim": "Lamps came back mainly for cracked shades, height, or wrong item.",
+            "document": "D3",
+            "quote": "9 had a cracked shade, 7 were too tall, 6 were the wrong item."
+          },
+          {
+            "claim": "Late deliveries drove many complaints, especially for floor lamps.",
+            "document": "D1",
+            "quote": "Most of them came from customers who ordered floor lamps."
+          },
+          {
+            "claim": "Wrong delivery dates made some customers less likely to reorder.",
+            "document": "D2",
+            "quote": "would order again if the delivery date had been right"
+          }
+        ],
+        "missing": [
+          "The documents do not give reasons for each returned lamp beyond the counts listed.",
+          "No note says whether late deliveries caused any of the returns themselves."
+        ]
+      }
+    },
+    {
+      "question": "What is our refund policy for students?",
+      "reply": {
+        "points": [],
+        "missing": [
+          "The company's refund policy for students is not in any of the documents.",
+          "The documents cover November customer messages, week 47 call notes, and November returns, but none mention student pricing or refunds."
+        ]
+      }
+    }
+  ]
+}

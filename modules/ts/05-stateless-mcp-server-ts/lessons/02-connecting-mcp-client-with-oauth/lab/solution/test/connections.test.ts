@@ -1,0 +1,125 @@
+import assert from "node:assert/strict";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { after, test } from "node:test";
+import { Connections } from "../src/connections.ts";
+import { people } from "../src/data.ts";
+import { startOthers } from "../src/others.ts";
+import { NotConnected, trackerAt } from "../src/tracker.ts";
+
+const [mia, omar] = people as [(typeof people)[0], (typeof people)[0]];
+const folder = mkdtempSync(join(tmpdir(), "atlas-")), stops: (() => void)[] = [];
+after(() => { stops.forEach((stop) => stop()); rmSync(folder, { recursive: true, force: true }); });
+let files = 0;
+async function setUp(tokenSeconds = 900) {
+  const others = await startOthers({ tokenSeconds }), file = join(folder, `${files++}.db`);
+  stops.push(others.stop);
+  return { ...others, connections: new Connections(file, others.client), copy: new Connections(file, others.client) };
+}
+/** Somebody clicks on the page of the sign-in service. Returns what it sends back with the browser. */
+async function click(address: URL | null, as: string) {
+  assert(address, "start returns the address of the sign-in");
+  const page = new URL(address);
+  page.searchParams.set("as", as);
+  return new URL((await fetch(page, { redirect: "manual" })).headers.get("location")!).searchParams;
+}
+
+test("TODO 2: the sign-in asks for one server and two scopes, and nothing more", async () => {
+  const { connections, client } = await setUp(), address = await connections.start(mia);
+  assert(address);
+  const ask = Object.fromEntries(address.searchParams);
+  assert.equal(address.origin, client.issuer);
+  assert.deepEqual([ask.client_id, ask.resource, ask.redirect_uri, ask.code_challenge_method], ["atlas", client.server.href, client.redirectUrl, "S256"]);
+  assert.deepEqual(ask.scope?.split(" ").sort(), ["tasks:create", "tasks:read"], "not tasks:delete");
+  assert(ask.state);
+  assert.notEqual((await connections.start(mia))!.searchParams.get("state"), ask.state, "a new one each time");
+  assert.doesNotMatch(address.href, /only-for-the-lab/, "the secret never travels through the browser");
+});
+
+test("TODO 3: after the sign-in, this person is connected, at every copy, and nobody else", async () => {
+  const { connections, copy, client } = await setUp();
+  assert.equal(connections.connected(mia), false);
+  assert.equal(await copy.finish(mia, await click(await connections.start(mia), "mia")), true, "the browser may come back to another copy");
+  assert.deepEqual([connections.connected(mia), copy.connected(mia), connections.connected(omar)], [true, true, false]);
+  assert.equal(await connections.start(mia), null, "no second sign-in");
+  assert.equal((await trackerAt(client.server, connections).list(mia, AbortSignal.timeout(2000))).length, 2);
+});
+
+test("TODO 3: an answer that belongs to another sign-in connects nobody", async () => {
+  const { connections } = await setUp();
+  const answer = await click(await connections.start(omar), "mia"); // Omar sends Mia a link, and Mia clicks yes
+  assert.equal(await connections.finish(mia, answer), false, "Mia's browser comes back, but Omar began");
+  await connections.start(mia);
+  assert.equal(await connections.finish(mia, answer), false);
+  const changed = await click(await connections.start(mia), "mia");
+  changed.delete("state");
+  assert.equal(await connections.finish(mia, changed), false);
+  const twice = await click(await connections.start(mia), "mia"), wrong = new URLSearchParams(twice);
+  wrong.set("state", "guess");
+  assert.equal(await connections.finish(mia, wrong), false);
+  assert.equal(await connections.finish(mia, twice), false, "after a wrong answer, begin again");
+  assert.deepEqual([connections.connected(mia), connections.connected(omar)], [false, false]);
+});
+
+test("TODO 3: a no, a wrong code or an answer from another service connects nobody", async () => {
+  const { connections } = await setUp();
+  assert.equal(await connections.finish(mia, await click(await connections.start(mia), "nobody")), false);
+  for (const [name, value] of [["code", "guess"], ["iss", "http://evil.example"]] as const) {
+    const answer = await click(await connections.start(mia), "mia");
+    answer.set(name, value);
+    assert.equal(await connections.finish(mia, answer), false, name);
+  }
+  assert.equal(connections.connected(mia), false);
+});
+
+test("TODO 3: after a wrong answer from the tracker, the next sign-in works again", async () => {
+  const { connections, tracker } = await setUp(), [listener] = tracker.server.listeners("request") as ((...args: any[]) => void)[];
+  let lie = true;
+  tracker.server.removeAllListeners("request").on("request", (request, response) => {
+    if (lie && request.url!.startsWith("/.well-known/")) response.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify({ resource: `http://${request.headers.host}/mcp`, authorization_servers: ["http://127.0.0.1:1"] }));
+    else listener!(request, response);
+  });
+  await assert.rejects(connections.start(mia));
+  lie = false;
+  assert.equal(await connections.finish(mia, await click(await connections.start(mia), "mia")), true);
+});
+
+test("TODO 3: two requests that need a new token at the same moment both work", async () => {
+  const { connections, copy, client } = await setUp(1), go = () => AbortSignal.timeout(4000);
+  await connections.finish(mia, await click(await connections.start(mia), "mia"));
+  for (let round = 0; round < 3; round++) {
+    await new Promise((next) => setTimeout(next, 1100));
+    const lists = await Promise.all([connections, copy, connections].map((one) => trackerAt(client.server, one).list(mia, go())));
+    assert.deepEqual(lists.map((one) => one.length), [2, 2, 2], `round ${round}`);
+    assert.equal(connections.connected(mia), true);
+  }
+});
+
+test("a token that allows too little is removed, so that a new sign-in can begin", async () => {
+  const { connections, client, signIn } = await setUp();
+  await connections.providerFor(mia).saveTokens({ access_token: await signIn.tokenFor({ app: "atlas", person: "mia", server: client.server.href, scope: "tasks:read" }), token_type: "Bearer" });
+  await assert.rejects(trackerAt(client.server, connections).create(mia, { title: "a", because: "b" }, "key", AbortSignal.timeout(3000)), NotConnected);
+  assert.equal(connections.connected(mia), false);
+});
+
+test("our secret goes only to the sign-in service that we know", async () => {
+  const { connections, client } = await setUp(), provider = connections.providerFor(mia);
+  assert.equal((await provider.clientInformation({ issuer: client.issuer }))!.client_id, "atlas");
+  assert.equal(await provider.clientInformation({ issuer: "http://evil.example" }), undefined);
+  assert.equal(await provider.clientInformation(), undefined);
+});
+
+test("TODO 3: when the token has ended, Atlas gets a new one by itself, until the person removes Atlas", async () => {
+  const { connections, client, signIn } = await setUp(1), tracker = trackerAt(client.server, connections), go = () => AbortSignal.timeout(3000);
+  assert.equal(await connections.finish(mia, await click(await connections.start(mia), "mia")), true);
+  const token = async () => (await connections.providerFor(mia).tokens())?.access_token, first = await token();
+  await new Promise((next) => setTimeout(next, 1100));
+  assert.equal((await tracker.list(mia, go())).length, 2);
+  assert.notEqual(await token(), first);
+  signIn.forgetApps();
+  await new Promise((next) => setTimeout(next, 1100));
+  await assert.rejects(tracker.list(mia, go()), NotConnected);
+  assert.equal(connections.connected(mia), false);
+  assert(await connections.start(mia), "so a new sign-in can begin");
+});

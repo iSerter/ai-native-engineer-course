@@ -1,0 +1,21 @@
+id: ts/05-stateless-mcp-server-ts/02-connecting-mcp-client-with-oauth
+title: "Lab: Connecting Atlas to External MCP Servers with OAuth"
+track: ts
+kind: lab
+duration_target_sec: 240
+status: in_review
+summary: A small app may see Mia's tasks, and uses the same token to read documents. Check which server a token was made
+  for, and let Atlas get its own token for the tracker with OAuth.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - mcp
+  - oauth
+  - security
+prerequisites:
+  - ts/05-stateless-mcp-server-ts/01-building-http-mcp-server-ts
+  - core/05-mcp-interop/03-mcp-auth-oauth-and-scoped-permissions

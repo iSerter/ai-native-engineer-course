@@ -1,0 +1,22 @@
+# How Claude Code 2.1.358 signed in to the lab's Atlas on 30 December 2026. Our stand-in services ran on the same computer.
+#
+#   claude mcp add --transport http --client-id claude-code --callback-port 4600 atlas http://127.0.0.1:4000/mcp
+#   claude mcp login atlas --no-browser
+#
+# A script played the browser and clicked "Yes, I am Mia". No model was used. Random values are left out.
+
+What Claude Code asked the sign-in service for. It found the address, the scopes and the resource by itself:
+  client_id              claude-code
+  resource               http://127.0.0.1:4000/mcp
+  scope                  documents:read tasks:draft
+  code_challenge_method  S256
+  redirect_uri           http://localhost:4600/callback
+
+What it said then:
+  Authenticated with "atlas". Its tools are now available in Claude Code.
+
+What Atlas recorded:
+  person null   about                (where to sign in)
+  person null   about
+  person mia    server/discover 200
+  person mia    tools/list 200
