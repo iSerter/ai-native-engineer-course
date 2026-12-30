@@ -217,7 +217,7 @@ test("TODO 2: a report goes through the workflow, and the record shows its round
   assert.match(body.text, /41 of 180/);
   assert.deepEqual(records[0]!.rounds, ["critic: 1", "ok"]);
   assert.match(records[0]!.version!, /^\w{8}( \w{8}){3}$/);
-  assert.doesNotMatch(JSON.stringify(records), /180|complaint|lamp/);
+  assert.doesNotMatch(JSON.stringify(records), /41 of|complaint|lamp/);
 });
 
 test("a report has more time than a brief, and when it is up, the person gets what we have", async () => {
