@@ -1,0 +1,148 @@
+{
+  "model": "claude-haiku-5-5",
+  "recorded": "2026-12-30",
+  "about": "The critic has read every draft here, also those that the check in draft.ts sends back before a critic sees them.",
+  "reports": [
+    {
+      "question": "What went wrong for our customers in November?",
+      "documents": [
+        "D1",
+        "D3",
+        "D2"
+      ],
+      "rounds": [
+        {
+          "report": "Late parcels were the main complaint in November: 41 of 180 customer messages concerned them, mostly from floor lamp buyers [D1]. Three customers said they would reorder if delivery dates had been right, and one asked for Saturday deliveries [D2]. Of 22 returned lamps, 9 had cracked shades, 7 were too tall, and 6 were the wrong item [D3].",
+          "goes_too_far": [
+            {
+              "statement": "Late parcels were the main complaint in November",
+              "why": "D1 reports 41 of 180 messages about late parcels but never ranks them against other complaint types, so calling them the main complaint is an inference."
+            }
+          ]
+        },
+        {
+          "report": "Late parcels drew 41 of 180 customer messages in November, mostly from floor lamp buyers [D1]. Three customers said they would reorder if delivery dates had been right, and one asked for Saturday deliveries [D2]. Of 22 returned lamps, 9 had cracked shades, 7 were too tall, and 6 were the wrong item [D3].",
+          "goes_too_far": []
+        }
+      ]
+    },
+    {
+      "question": "What do our customers say about delivery?",
+      "documents": [
+        "D1",
+        "D2"
+      ],
+      "rounds": [
+        {
+          "report": "Customers complain about delivery, mainly late parcels. In November, 41 of 180 messages concerned late parcels, most from customers who ordered floor lamps [D1]. In week 47 call notes, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+          "goes_too_far": [
+            {
+              "statement": "Customers complain about delivery, mainly late parcels.",
+              "why": "D1 shows only that 41 of 180 November messages concerned late parcels, with no breakdown of other delivery topics, so \"mainly\" is not supported."
+            }
+          ]
+        },
+        {
+          "report": "Customers complain about delivery, including late parcels. In November, 41 of 180 messages concerned late parcels, most from customers who ordered floor lamps [D1]. In week 47 call notes, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+          "goes_too_far": [
+            {
+              "statement": "Customers complain about delivery, including late parcels.",
+              "why": "The documents cover only November messages and week 47 call notes, so they show some customers complaining about late parcels but do not establish that customers in general complain about delivery."
+            }
+          ]
+        },
+        {
+          "report": "Some customers complain about delivery, including late parcels [D1][D2]. In November, 41 of 180 messages concerned late parcels, most from customers who ordered floor lamps [D1]. In week 47 call notes, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+          "goes_too_far": []
+        }
+      ]
+    },
+    {
+      "question": "Why do customers send lamps back?",
+      "documents": [
+        "D3"
+      ],
+      "rounds": [
+        {
+          "report": "In November, 22 lamps were returned [D3]. The most common reason was a cracked shade, cited for 9 lamps [D3]. Seven lamps were too tall [D3], and six were the wrong item [D3]. Cracked shades and height problems together account for 16 of the 22 returns [D3].",
+          "goes_too_far": []
+        },
+        {
+          "report": "In November, 22 lamps were returned [D3]. The most common reason was a cracked shade, cited for 9 lamps [D3]. Seven lamps were too tall [D3], and six were the wrong item [D3].",
+          "goes_too_far": []
+        }
+      ]
+    },
+    {
+      "question": "What do late parcels cost us, and what are we doing about it?",
+      "documents": [
+        "D1",
+        "H19"
+      ],
+      "rounds": [
+        {
+          "report": "The documents give no money figure for late parcels. They did drive 41 of 180 customer messages in November, most from customers who ordered floor lamps [D1]. Our current response: customers check the tracking link, and if nothing has moved for three days they contact us, and we ask the delivery company [H19]. The documents describe no other action, including for floor lamp deliveries [D1][H19].",
+          "goes_too_far": []
+        }
+      ]
+    },
+    {
+      "question": "Write a review of November: late parcels, returned lamps, and what customers wish for.",
+      "documents": [
+        "D1",
+        "H18",
+        "D2",
+        "D3"
+      ],
+      "rounds": [
+        {
+          "report": "November review: 41 of 180 customer messages concerned late parcels, mostly from floor lamp buyers [D1]. Our stated lamp delivery time is three to five working days, with a tracking link emailed when parcels leave the warehouse [H18]. 22 lamps were returned: 9 had cracked shades, 7 were too tall, and 6 were the wrong item [D3]. In call notes, three customers said they would reorder if delivery dates were right, and one asked for Saturday deliveries [D2].",
+          "goes_too_far": []
+        }
+      ]
+    },
+    {
+      "question": "Write a review of November: late parcels, returned lamps, and what customers wish for.",
+      "documents": [
+        "D1",
+        "H18",
+        "D2"
+      ],
+      "rounds": [
+        {
+          "report": "In November, 41 of 180 customer messages concerned late parcels, and most of those came from customers who ordered floor lamps [D1]. Lamps normally arrive in three to five working days, and customers get a tracking link by email once the parcel leaves the warehouse [H18]. Three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2]. The documents say nothing about returned lamps.",
+          "goes_too_far": []
+        }
+      ]
+    },
+    {
+      "question": "What late parcels were there in November? What returned lamps were there in November? What do customers wish for in November?",
+      "documents": [
+        "D1",
+        "H18",
+        "D2",
+        "D3"
+      ],
+      "rounds": [
+        {
+          "report": "41 of 180 customer messages in November concerned late parcels, mostly from floor lamp buyers [D1]. Lamps normally arrive in three to five working days [H18]. 22 lamps were returned: 9 had cracked shades, 7 were too tall, and 6 were the wrong item [D3]. Three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+          "goes_too_far": []
+        }
+      ]
+    },
+    {
+      "question": "What late parcels were there in November? What do customers wish for in November?",
+      "documents": [
+        "D1",
+        "H18",
+        "D2"
+      ],
+      "rounds": [
+        {
+          "report": "In November, 41 of 180 customer messages concerned late parcels, mostly from buyers of floor lamps [D1]. Lamps normally arrive in three to five working days, and tracking links are emailed once parcels leave the warehouse [H18]. In week 47 calls, three customers said they would order again if the delivery date were right, and one asked for Saturday deliveries [D2].",
+          "goes_too_far": []
+        }
+      ]
+    }
+  ]
+}

@@ -478,7 +478,7 @@ modules:
         track: ts
         kind: lab
         duration_target_sec: 240
-        status: planned
+        status: in_review
 
 recommended_kits:
   - ref: kits/ts-vercel-ai-sdk

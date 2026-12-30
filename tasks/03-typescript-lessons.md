@@ -1,6 +1,6 @@
 # Task 3: TypeScript lessons
 
-**Status:** In progress. Modules 1 to 11 are in review. Needs the [pilot module](./01-pilot-module.md). Each module also needs its [core lessons](./02-core-lessons.md) first.
+**Status:** In progress. All 12 modules are in review. Needs the [pilot module](./01-pilot-module.md). Each module also needs its [core lessons](./02-core-lessons.md) first.
 
 ## Goal
 
@@ -29,7 +29,7 @@ The number is the lesson count. The text is what the learner has at the end.
 - [x] `ts/09-ai-native-ux-streaming-ui` (4): Streaming Next.js/React interface with tool status indicators, inline citations, and approval diff cards.
 - [x] `ts/10-ci-eval-harness-ts` (2): CI-ready TypeScript eval suite combining deterministic assertions and LLM-as-a-judge rubrics.
 - [x] `ts/11-otel-tracing-and-budgets-ts` (2): OpenTelemetry-instrumented Atlas Workspace with token budgets, a cache for repeated questions, and self-hosted Docker telemetry option.
-- [ ] `ts/12-rbac-guardrails-deploy-ts` (2): Production-hardened Atlas Workspace with code-level RBAC, PII log redaction, and deployment checklist.
+- [x] `ts/12-rbac-guardrails-deploy-ts` (2): Production-hardened Atlas Workspace with code-level RBAC, PII log redaction, and deployment checklist.
 
 ## Done when
 

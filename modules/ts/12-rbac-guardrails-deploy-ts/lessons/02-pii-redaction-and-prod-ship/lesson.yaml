@@ -1,0 +1,21 @@
+id: ts/12-rbac-guardrails-deploy-ts/02-pii-redaction-and-prod-ship
+title: "Lab: PII Log Scrubbing, Monitoring & Zero-Downtime Rollout"
+track: ts
+kind: lab
+duration_target_sec: 240
+status: in_review
+summary: On release day, 10 of 64 questions get no answer, and an error message writes a customer's name into the log.
+  Log where an error happened, let each copy finish its work, and give the new prompt to a few people first.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - pii
+  - deployment
+  - rollouts
+prerequisites:
+  - core/12-security-guardrails-prod/03-pii-redaction-and-zero-downtime-rollouts
+  - ts/12-rbac-guardrails-deploy-ts/01-tool-rbac-and-injection-barriers

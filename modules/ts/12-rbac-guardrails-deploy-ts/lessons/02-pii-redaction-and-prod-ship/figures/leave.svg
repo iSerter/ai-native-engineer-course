@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" role="img" aria-label="1. /ready says no. 2. Wait 5 seconds, and still answer. 3. Nobody new gets in. 4. The last answers go out, for at most 20 seconds. 5. The process ends.">
+<rect width="1200" height="250" rx="24" fill="#fff"/>
+<rect x="20" y="60" width="200" height="130" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="120" y="115" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">/ready: 503</text>
+<text x="120" y="152" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">at once</text>
+<path d="M226 125L262 125M252.1 133.4L262 125L252.1 116.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="268" y="60" width="220" height="130" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="378" y="115" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">Wait</text>
+<text x="378" y="152" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">and still answer</text>
+<path d="M494 125L530 125M520.1 133.4L530 125L520.1 116.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="536" y="60" width="200" height="130" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="636" y="115" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">Close</text>
+<text x="636" y="152" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">nobody new</text>
+<path d="M742 125L778 125M768.1 133.4L778 125L768.1 116.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="784" y="60" width="220" height="130" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="894" y="115" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">Last answers</text>
+<text x="894" y="152" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">20 s at most</text>
+<path d="M1010 125L1046 125M1036.1 133.4L1046 125L1036.1 116.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1052" y="60" width="128" height="130" rx="20" fill="#fff" stroke="#1D1D1F" stroke-width="3"/>
+<text x="1116" y="134" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">End</text>
+</svg>

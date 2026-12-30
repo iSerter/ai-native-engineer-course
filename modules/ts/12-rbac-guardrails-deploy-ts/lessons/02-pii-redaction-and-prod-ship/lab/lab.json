@@ -1,0 +1,13 @@
+{
+  "from": "ts/12-rbac-guardrails-deploy-ts/01-tool-rbac-and-injection-barriers",
+  "changed": [
+    "demo/",
+    "deploy/",
+    "drizzle/",
+    "package.json",
+    "prompts/brief-next.md",
+    "src/",
+    "test/"
+  ],
+  "serves": true
+}

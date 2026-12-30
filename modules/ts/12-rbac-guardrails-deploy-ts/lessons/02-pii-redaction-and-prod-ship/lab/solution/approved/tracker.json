@@ -1,0 +1,12 @@
+[
+  {
+    "name": "search_tasks",
+    "description": "Finds tasks of your team by a few words.",
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": { "query": { "type": "string", "maxLength": 100 } },
+      "required": ["query"]
+    }
+  }
+]
