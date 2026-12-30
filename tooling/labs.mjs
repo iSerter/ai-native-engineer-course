@@ -9,7 +9,7 @@
  *   pnpm labs:check                  all labs
  *   pnpm labs:check ts/01            only labs whose name contains "ts/01"
  *   pnpm labs:check --files          only compare files, install and run nothing
- *   pnpm labs:check --part=2/4       only the second of four parts, so that CI can spread the work over several computers
+ *   pnpm labs:check --part=2/8       only the second of eight parts, so that CI can spread the work over several computers
  *
  * lab/lab.json: { "from": "ts/<module>/<lesson>" or null, "changed": ["src/file.ts", "src/new-folder/"], "serves": true if `npm start` is a server }
  */
@@ -24,10 +24,10 @@ const args = process.argv.slice(2);
 const filesOnly = args.includes("--files");
 const filter = args.find((arg) => !arg.startsWith("--")) ?? "";
 const [part, parts] = (args.find((arg) => arg.startsWith("--part="))?.slice(7) ?? "1/1").split("/").map(Number);
-if (!(part >= 1 && part <= parts)) { console.error("✗ --part needs two numbers, such as --part=2/4"); process.exit(1); }
+if (!(part >= 1 && part <= parts)) { console.error("✗ --part needs two numbers, such as --part=2/8"); process.exit(1); }
 const SKIP = new Set(["node_modules", ".DS_Store", ".env", "atlas-data"]);
 const DATABASE = /\.db(-wal|-shm|-journal)?$/; // a lab that ran leaves its database behind
-const AT_ONCE = 3;
+const AT_ONCE = process.env.CI ? 1 : 3; // some tests measure time, and the small computers of CI were too slow for three labs at once
 
 const labDir = (name) => {
   const [track, module, lesson] = name.split("/");
@@ -125,6 +125,12 @@ async function startServer(cwd) {
   return { ok, output };
 }
 
+/** The reporter lists the failed tests again at the end, with their errors. Without that list, the last lines have to do. */
+function whatFailed(output) {
+  const at = output.lastIndexOf("✖ failing tests:");
+  return (at < 0 ? output.trim().split("\n").slice(-12) : output.slice(at).trim().split("\n").slice(0, 80)).join("\n      ");
+}
+
 async function runLab(name) {
   const problems = [], tail = (text) => text.trim().split("\n").slice(-12).join("\n      ");
   for (const part of ["starter", "solution"]) {
@@ -135,7 +141,7 @@ async function runLab(name) {
     if (!types.ok) problems.push(`${part}: type check failed\n      ${tail(types.output)}`);
     const tests = await run("npm", ["test", "--", "--test-reporter=spec"], cwd);
     const failed = Number(tests.output.match(/^ℹ fail (\d+)/m)?.[1] ?? NaN), passed = Number(tests.output.match(/^ℹ pass (\d+)/m)?.[1] ?? 0);
-    if (part === "solution" && (!tests.ok || !passed)) problems.push(`solution: tests failed\n      ${tail(tests.output)}`);
+    if (part === "solution" && (!tests.ok || !passed)) problems.push(`solution: tests failed\n      ${whatFailed(tests.output)}`);
     if (part === "starter" && !(failed > 0)) problems.push("starter: no test fails, so there is nothing to do");
     const { serves } = JSON.parse(fs.readFileSync(path.join(labDir(name), "lab.json"), "utf8"));
     const start = await (serves ? startServer(cwd) : run("npm", ["run", "-s", "start"], cwd));
