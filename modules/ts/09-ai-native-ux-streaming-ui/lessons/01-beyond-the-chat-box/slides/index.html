@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Send It. Send What? — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.bad, .bad { color: var(--ane-guardrail-ink); }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-text-primary); border-radius: 30px; font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bx.teal { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.gray { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .r { position: absolute; left: 120px; width: 1680px; display: grid; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { border: 0; font-size: 36px; font-weight: 400; }
+    .r.last { border-bottom: 2px solid var(--ane-border-subtle); }
+    .r .soft { font-weight: 400; }
+    .big { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .msg { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg p { font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: pre; }
+
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 820px; gap: 36px">
+          <p class="eyebrow">TypeScript Full-Stack · Module 9, lesson 1</p>
+          <h1 style="font-size: 76px">Send It. Send What?</h1>
+        </header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 1000px; top: 250px; width: 700px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Review<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">with three sentences</span></div><div style="position: absolute; left: 1000px; top: 560px; width: 700px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Review<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">with two sentences</span></div>
+        </div>
+        <aside class="notes">
+          Mia has two versions of a report in a chat, and writes: send it. Which one goes out? That question has nothing to do with the model. It comes from the chat box. In this lesson we look for a better place for the work.
+        </aside>
+      </section>
+
+      <!-- 2. The chat -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Mia wants a review for Omar</h2></header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 900px; top: 230px; width: 900px; height: 96px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-text-primary); background: #fff; font-size: 36px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-text-primary)">Write a review of November for Omar.</div><div style="position: absolute; left: 120px; top: 346px; width: 1300px; height: 96px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 32px; font-weight: 500; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)"><span>41 of 180 … late parcels. 22 lamps <b style="color: var(--ane-guardrail-ink)">were returned</b>. One customer asked for Saturday …</span></div><div style="position: absolute; left: 900px; top: 462px; width: 900px; height: 96px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-text-primary); background: #fff; font-size: 36px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-text-primary)">Leave out the Saturday deliveries.</div><div style="position: absolute; left: 120px; top: 578px; width: 1300px; height: 96px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 32px; font-weight: 500; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)"><span>41 of 180 … late parcels. 22 lamps <b style="color: var(--ane-guardrail-ink)">came back</b>.</span></div><div style="position: absolute; left: 1400px; top: 694px; width: 400px; height: 96px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-text-primary); background: #fff; font-size: 36px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-text-primary)">Send it.</div><p class="n step" style="left: 120px; top: 850px; width: 1680px;font-size: 64px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-guardrail-ink)">Send what?</p>
+        </div>
+        <aside class="notes">
+          Atlas can write reports and mail them, and now it gets a page. The first idea is usually a chat, so let's play it through. Mia asks for a review of November. Atlas writes it. Mia wants one sentence out, and Atlas writes the whole review again. Then Mia says: send it. Send what? There are two reviews in this chat. And did only one sentence change? No: the lamps were returned, and now they came back. That is harmless, but Mia only finds out by scrolling up and comparing. And our program has to guess what "it" means.
+        </aside>
+      </section>
+
+      <!-- 3. List and thing -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>A chat is a list. A review is a thing.</h2></header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 120px; top: 260px; width: 800px; height: 390px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-text-primary); background: #fff; font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-text-primary)">A list<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">sorted by time, and nothing in it changes</span></div><div style="position: absolute; left: 1000px; top: 260px; width: 800px; height: 390px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">A thing<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">has a text, sources and a state</span></div><p class="n step" style="left: 120px; top: 750px; width: 1680px;font-size: 50px; font-weight: 700; letter-spacing: -0.02em">Give the thing one place on the page, and change it there.</p>
+        </div>
+        <aside class="notes">
+          Here is what went wrong. A chat is a list. It is sorted by time, and what is in it doesn't change. But a review is a thing. It has a text, it has sources, and it has a state, and all of these do change. So give it one place on the page, and change it there. Then there is only one review, and only one thing that Mia can send.
+        </aside>
+      </section>
+
+      <!-- 4. Sort -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Sort what Mia does</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 1fr 1.1fr 1.2fr"><span class="">Mia wants to</span><span class="">In the chat</span><span class="">On the page</span></div><div class="r " style="top: 306px; height: 108px; grid-template-columns: 1fr 1.1fr 1.2fr"><span style="font-weight: 700">know how far it is</span><span style="font-weight: 400">"I'm working on it…"</span><span style="font-weight: 600">"2 of 3 parts found"</span></div><div class="r " style="top: 414px; height: 108px; grid-template-columns: 1fr 1.1fr 1.2fr"><span style="font-weight: 700">check a number</span><span style="font-weight: 400">ask, and trust the answer</span><span style="font-weight: 600">click, and read the document</span></div><div class="r " style="top: 522px; height: 108px; grid-template-columns: 1fr 1.1fr 1.2fr"><span style="font-weight: 700">change a sentence</span><span style="font-weight: 400">get a whole new text</span><span style="font-weight: 600">change this sentence</span></div><div class="r " style="top: 630px; height: 108px; grid-template-columns: 1fr 1.1fr 1.2fr"><span style="font-weight: 700">say yes</span><span style="font-weight: 400">"Send it"</span><span style="font-weight: 600">a button under this text</span></div><div class="r last" style="top: 738px; height: 108px; grid-template-columns: 1fr 1.1fr 1.2fr"><span style="font-weight: 700">ask for something new</span><span style="font-weight: 600">type it</span><span style="font-weight: 600">type it</span></div>
+        </div>
+        <aside class="notes">
+          Take everything that Mia wants to do, and look at it in both worlds. How far is it? In the chat, "I'm working on it". On the page, one line that changes. Where does this number come from? In the chat, Mia asks and has to trust the next answer. On the page, Mia clicks on it and reads the sentence in the document. Changing a sentence, saying yes: the page is better each time. But look at the last row. To ask for something new, typing is right. The text box stays.
+        </aside>
+      </section>
+
+      <!-- 5. Rule -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Buttons or a text box?</h2></header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 120px; top: 260px; width: 800px; height: 330px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">You know all answers<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">show them as buttons</span></div><div style="position: absolute; left: 1000px; top: 260px; width: 800px; height: 330px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-text-primary); background: #fff; font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-text-primary)">You don't know them<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">let people type</span></div><p class="n " style="left: 120px; top: 680px; width: 800px;font-size: 52px; text-align: center">Send / Don't send</p><p class="n " style="left: 1000px; top: 680px; width: 800px;font-size: 52px; text-align: center">What went wrong in November?</p>
+        </div>
+        <aside class="notes">
+          So here is the rule. If you know all possible answers, show them. Send, and don't send, are two buttons. If you don't know the answers, let people type. Nobody can make a button for every question about November.
+        </aside>
+      </section>
+
+      <!-- 6. States -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>List the states before you build</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 0.8fr 1.6fr 1fr"><span class="">State</span><span class="">What Mia sees</span><span class="">What Mia can do</span></div><div class="r " style="top: 306px; height: 72px; grid-template-columns: 0.8fr 1.6fr 1fr"><span style="font-weight: 700">queued</span><span style="font-weight: 400">"Starts soon"</span><span style="font-weight: 400">close the page</span></div><div class="r " style="top: 378px; height: 72px; grid-template-columns: 0.8fr 1.6fr 1fr"><span style="font-weight: 700">running</span><span style="font-weight: 400">the step, and what it found so far</span><span style="font-weight: 400">close the page</span></div><div class="r " style="top: 450px; height: 72px; grid-template-columns: 0.8fr 1.6fr 1fr"><span style="font-weight: 700">waiting</span><span style="font-weight: 400">the text, its sources, the reader</span><span style="font-weight: 400">change it, send it, or don't</span></div><div class="r " style="top: 522px; height: 72px; grid-template-columns: 0.8fr 1.6fr 1fr"><span style="font-weight: 700">answered</span><span style="font-weight: 400">"Your answer is saved"</span><span style="font-weight: 400">close the page</span></div><div class="r " style="top: 594px; height: 72px; grid-template-columns: 0.8fr 1.6fr 1fr"><span style="font-weight: 700">done</span><span style="font-weight: 400">the text, and what became of the mail</span><span style="font-weight: 400">copy it</span></div><div class="r " style="top: 666px; height: 72px; grid-template-columns: 0.8fr 1.6fr 1fr"><span style="font-weight: 700">nothing found</span><span style="font-weight: 400">"Your documents say nothing about this"</span><span style="font-weight: 400">ask in other words</span></div><div class="r " style="top: 738px; height: 72px; grid-template-columns: 0.8fr 1.6fr 1fr"><span style="font-weight: 700">too long</span><span style="font-weight: 400">which document it couldn't read</span><span style="font-weight: 400">ask for less</span></div><div class="r last" style="top: 810px; height: 72px; grid-template-columns: 0.8fr 1.6fr 1fr"><span style="font-weight: 700">stopped, failed</span><span style="font-weight: 400">that it didn't work, and doesn't count</span><span style="font-weight: 400">try again</span></div>
+        </div>
+        <aside class="notes">
+          Before you build the first component, write down every state that the work can be in. It is tempting to build only the row "done", because that is the one in every demo. But in the other rows, Mia decides if Atlas can be trusted. Look at "answered". In our database, the report is queued again after Mia's yes. If the page then says "starts soon", Mia thinks that the answer got lost. So a row here isn't always a status in the database. And if the last column is empty, Mia is stuck.
+        </aside>
+      </section>
+
+      <!-- 7. Compiler -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>Let the compiler check the list</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>ReportCard.tsx</figcaption>
+            <pre data-lang="tsx" data-lines="7"><code>
+function ReportCard({ report }: { report: Report }) {
+  switch (report.status) {
+    case "queued":  return &lt;Queued /&gt;;
+    case "running": return &lt;Running step={report.step} /&gt;;
+    // … one case for each status
+    default:
+      report satisfies never;
+      return &lt;Unknown /&gt;; // "Please reload the page"
+  }
+}
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          TypeScript can check that no status is missing. The component has one case for each. In the default case, we say that nothing can be left. If page and server share this type, a new status no longer compiles, until the page has an answer to it. The line below it is for tabs that were open before we deployed. They run the old page, and get the new status.
+        </aside>
+      </section>
+
+      <!-- 8. Facts -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Show what the program knows</h2></header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 120px; top: 260px; width: 800px; height: 130px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 38px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">One part is missing</div><div style="position: absolute; left: 120px; top: 420px; width: 800px; height: 130px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 38px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">One document was too long</div><div style="position: absolute; left: 120px; top: 580px; width: 800px; height: 130px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 38px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">No critic has read this</div><div style="position: absolute; left: 1000px; top: 260px; width: 800px; height: 450px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-guardrail); background: var(--ane-guardrail-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-guardrail-ink)">"92% sure"<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">more text from the model</span></div><p class="n step" style="left: 120px; top: 800px; width: 1680px;font-size: 46px; font-weight: 600">Our code knows the left side for sure.</p>
+        </div>
+        <aside class="notes">
+          The model can't know some facts about its report. One part was never written. One document was too long to read. No critic has read the text. Our code knows this for sure, so code says it. A gap belongs in the text itself, because Omar has to know about it too. But don't ask the model how sure it is. Ninety-two percent looks like a measurement. It is just more text from the model, and studies often find it too high.
+        </aside>
+      </section>
+
+      <!-- 9. Test -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Test every text with three questions</h2></header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 120px; top: 230px; width: 860px; height: 590px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: #fff; font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: "></div><p class="n " style="left: 170px; top: 262px; width: 760px;font-size: 44px; font-weight: 700; letter-spacing: -0.03em">Review of November</p><div style="position: absolute; left: 170px; top: 350px; width: 760px; height: 210px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 40px; font-weight: 500; letter-spacing: -0.02em; color: var(--ane-probabilistic-ink)"><span style="line-height: 1.4">41 of 180 messages were about<br>late parcels. <b>22</b> lamps came back.</span></div><div style="position: absolute; left: 170px; top: 670px; width: 300px; height: 100px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Send</div><div style="position: absolute; left: 500px; top: 670px; width: 430px; height: 100px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Don't send</div><svg viewBox="0 0 1920 1080" style="position: absolute; left: 0; top: 0; width: 1920px; height: 1080px"><path d="M1130 400 L960 430 M983 445 L960 430 L977 408" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M1130 560 L960 520 M976 543 L960 520 L984 506" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M1130 720 L960 720 M980 739 L960 720 L980 701" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><p class="n " style="left: 1160px; top: 345px; width: 640px;font-size: 34px; line-height: 1.35"><strong style="font-size: 46px; letter-spacing: -0.03em">Can I see why?</strong><br>Mia clicks on the 22</p><p class="n " style="left: 1160px; top: 510px; width: 640px;font-size: 34px; line-height: 1.35"><strong style="font-size: 46px; letter-spacing: -0.03em">Can I repair it?</strong><br>Mia changes one sentence</p><p class="n " style="left: 1160px; top: 675px; width: 640px;font-size: 34px; line-height: 1.35"><strong style="font-size: 46px; letter-spacing: -0.03em">Can I ignore it?</strong><br>Mia closes it, and nothing is sent</p><p class="n " style="left: 120px; top: 865px; width: 1680px;font-size: 32px">Guidelines 11, 9 and 8 of Microsoft's Guidelines for Human-AI Interaction</p>
+        </div>
+        <aside class="notes">
+          Microsoft has published eighteen guidelines for products with AI. Three of them make a good test for each row that shows a text. Can I ignore it? Mia closes the report, and nothing is sent. Can I repair it? Mia changes one sentence, without a new request. Can I see why? Mia clicks on the twenty-two and reads where it comes from. The chat from the beginning fails the second and the third.
+        </aside>
+      </section>
+
+      <!-- 10. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 64px; letter-spacing: -0.045em">Give the work one place on the page that shows its state, and keep the text box for what no button can say.</h2>
+          <p class="lead">Now write down the states of your own feature</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Before the first lab, take a feature with AI that you know, and write down its states: what people see, and what they can do. If a row is empty, you have found something to build. In the next lab we start with the first rows, and show the work while it happens.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

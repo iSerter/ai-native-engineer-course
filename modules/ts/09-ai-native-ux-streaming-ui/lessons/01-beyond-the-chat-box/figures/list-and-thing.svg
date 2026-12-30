@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-label="A chat is a list of messages, a page can show one thing and its state">
+<rect width="1200" height="540" rx="24" fill="#fff"/>
+<text x="20" y="40" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Chat: a list</text>
+<rect x="190" y="70" width="330" height="58" rx="20" fill="#fff" stroke="#1D1D1F" stroke-width="3"/>
+<text x="355" y="107" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Write a review for Omar</text>
+<rect x="20" y="148" width="330" height="58" rx="20" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="185" y="185" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#6D3FD1" text-anchor="middle" xml:space="preserve">Review, 3 sentences</text>
+<rect x="190" y="226" width="330" height="58" rx="20" fill="#fff" stroke="#1D1D1F" stroke-width="3"/>
+<text x="355" y="263" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Leave out the Saturdays</text>
+<rect x="20" y="304" width="330" height="58" rx="20" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="185" y="341" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#6D3FD1" text-anchor="middle" xml:space="preserve">Review, 2 sentences</text>
+<rect x="390" y="382" width="130" height="58" rx="20" fill="#fff" stroke="#1D1D1F" stroke-width="3"/>
+<text x="455" y="419" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Send it</text>
+<text x="20" y="420" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#C02A3C" text-anchor="start" xml:space="preserve">Which one?</text>
+<text x="640" y="40" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Page: a thing</text>
+<rect x="640" y="70" width="540" height="358" rx="20" fill="#fff" stroke="#009CE0" stroke-width="3"/>
+<text x="670" y="120" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Review of November</text>
+<rect x="990" y="86" width="160" height="50" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="1070" y="119" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">waiting</text>
+<rect x="670" y="160" width="480" height="100" rx="20" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="690" y="200" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#6D3FD1" text-anchor="start" xml:space="preserve">41 of 180 messages were about</text>
+<text x="690" y="236" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#6D3FD1" text-anchor="start" xml:space="preserve">late parcels. 22 lamps came back.</text>
+<text x="670" y="308" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#0077AB" text-anchor="start" xml:space="preserve">Sources: D1, D3</text>
+<text x="1150" y="308" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#0077AB" text-anchor="end" xml:space="preserve">For: Omar</text>
+<rect x="670" y="340" width="160" height="58" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="750" y="377" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">Send</text>
+<rect x="850" y="340" width="200" height="58" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="950" y="377" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">Don't send</text>
+<rect x="640" y="456" width="540" height="58" rx="20" fill="#fff" stroke="#1D1D1F" stroke-width="3"/>
+<text x="670" y="493" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Ask for something new</text>
+</svg>

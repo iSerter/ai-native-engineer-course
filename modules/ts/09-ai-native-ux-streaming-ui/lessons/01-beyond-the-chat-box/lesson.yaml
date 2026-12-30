@@ -1,0 +1,19 @@
+id: ts/09-ai-native-ux-streaming-ui/01-beyond-the-chat-box
+title: "Beyond the Chat Box: Designing AI-Native Surfaces"
+track: ts
+kind: concept
+duration_target_sec: 180
+status: in_review
+summary: Mia writes "Send it", and there are two versions of the report in the chat. Give the work one place on the
+  page that shows its state, and list all states before you build the first component.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: false
+tags:
+  - ux
+  - react
+  - typescript
+prerequisites:
+  - ts/08-checkpoints-queues-hitl-ts/02-approval-interrupts-and-job-queue

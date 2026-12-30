@@ -346,7 +346,7 @@ modules:
         track: ts
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
       - ref: ts/09-ai-native-ux-streaming-ui/02-streaming-tokens-and-partial-objects
         title: "Lab: Streaming Tokens, Partial Objects & Tool Status States"
         track: ts
