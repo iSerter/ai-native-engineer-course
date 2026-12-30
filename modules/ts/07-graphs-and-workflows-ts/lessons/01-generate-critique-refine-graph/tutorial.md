@@ -6,7 +6,7 @@
 
 Mia asks Atlas what went wrong for our customers in November. The brief begins like this:
 
-> Late parcels were the biggest complaint, mostly from floor lamp buyers [D1].
+> Late parcels were the top customer complaint in November [D1].
 
 Atlas has checked the quote behind it, and the quote is real: "41 of 180 messages in November were about late parcels". But nobody knows what the other 139 messages were about. The sentence says more than the document, and our check of the quote can't see that.
 

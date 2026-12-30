@@ -134,19 +134,24 @@
         "D3",
         "D2",
         "H16",
-        "H23"
+        "H15"
       ],
       "reply": {
         "points": [
           {
-            "claim": "Late parcels were the biggest complaint, mostly from floor lamp buyers.",
+            "claim": "Late parcels were the top customer complaint in November.",
             "document": "D1",
             "quote": "41 of 180 messages in November were about late parcels"
           },
           {
-            "claim": "Lamps were returned for cracked shades, wrong height, or wrong item.",
+            "claim": "Most late-parcel complaints came from floor lamp buyers.",
+            "document": "D1",
+            "quote": "Most of them came from customers who ordered floor lamps."
+          },
+          {
+            "claim": "22 lamps were returned, mostly for cracked shades, height, or wrong item.",
             "document": "D3",
-            "quote": "9 had a cracked shade, 7 were too tall, 6 were the wrong item"
+            "quote": "9 had a cracked shade, 7 were too tall, 6 were the wrong item."
           },
           {
             "claim": "Some customers said wrong delivery dates would stop them reordering.",
@@ -155,8 +160,9 @@
           }
         ],
         "missing": [
-          "The documents do not say why parcels were late or whether the delivery problem has been fixed.",
-          "No cause is given for the cracked shades or the lamps that were too tall."
+          "The cause of the late parcels is not stated in the documents.",
+          "The documents do not show whether the lamp returns were linked to the late deliveries.",
+          "There is no total of November orders, so the complaint and return rates cannot be calculated."
         ]
       }
     }
