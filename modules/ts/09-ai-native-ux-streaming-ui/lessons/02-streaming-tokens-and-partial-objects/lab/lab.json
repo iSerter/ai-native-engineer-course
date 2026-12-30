@@ -1,0 +1,21 @@
+{
+  "from": "ts/08-checkpoints-queues-hitl-ts/02-approval-interrupts-and-job-queue",
+  "changed": [
+    "demo/",
+    "package-lock.json",
+    "package.json",
+    "src/brief.ts",
+    "src/data.ts",
+    "src/events.ts",
+    "src/llm/",
+    "src/main.ts",
+    "src/model.ts",
+    "src/models.ts",
+    "src/page.ts",
+    "src/server.ts",
+    "test/",
+    "tsconfig.json",
+    "web/"
+  ],
+  "serves": true
+}

@@ -352,7 +352,7 @@ modules:
         track: ts
         kind: lab
         duration_target_sec: 270
-        status: planned
+        status: in_review
       - ref: ts/09-ai-native-ux-streaming-ui/03-inline-citations-and-uncertainty-ux
         title: "Lab: Inline Citations, Failure States & One-Click Undo/Edit"
         track: ts

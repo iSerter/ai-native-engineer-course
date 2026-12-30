@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Show the Work — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.bad, .bad { color: var(--ane-guardrail-ink); }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-text-primary); border-radius: 30px; font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bx.teal { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.gray { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .r { position: absolute; left: 120px; width: 1680px; display: grid; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { border: 0; font-size: 36px; font-weight: 400; }
+    .r.last { border-bottom: 2px solid var(--ane-border-subtle); }
+    .r .soft { font-weight: 400; }
+    .big { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .msg { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg p { font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: pre; }
+
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 820px; gap: 36px">
+          <p class="eyebrow">TypeScript Full-Stack · Module 9, lab 2</p>
+          <h1 style="font-size: 76px">Show the Work</h1>
+        </header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 1000px; top: 250px; width: 700px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Writing …<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">found 5 documents</span></div><div style="position: absolute; left: 1000px; top: 560px; width: 700px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Late parcels …<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">the first point, checked</span></div>
+        </div>
+        <aside class="notes">
+          Mia asks a question and looks at an empty page. Is Atlas working, or is it broken? The model has already written the first good sentence, but we wait for the last one before we show anything. In this lab, Atlas gets its page, and the page shows the work while it happens.
+        </aside>
+      </section>
+
+      <!-- 2. Waiting -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>What does Mia see until it is finished?</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 230px; width: 1600px;font-size: 40px; font-weight: 700">Now</p><div style="position: absolute; left: 120px; top: 290px; width: 1590px; height: 130px; box-sizing: border-box; border-radius: 20px; border: 5px solid var(--ane-guardrail); background: var(--ane-guardrail-soft); display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700; letter-spacing: -0.02em; color: var(--ane-guardrail-ink)">an empty page</div><p class="n " style="left: 1740px; top: 325px; width: 160px;font-size: 40px; font-weight: 700">1.6 s</p><div class="step"><p class="n " style="left: 120px; top: 500px; width: 1600px;font-size: 40px; font-weight: 700">With the same reply</p><div style="position: absolute; left: 120px; top: 560px; width: 390px; height: 130px; box-sizing: border-box; border-radius: 20px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700; letter-spacing: -0.02em; color: var(--ane-deterministic-ink)">writing</div><div style="position: absolute; left: 520px; top: 560px; width: 140px; height: 130px; box-sizing: border-box; border-radius: 20px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700; letter-spacing: -0.02em; color: var(--ane-deterministic-ink)">1</div><div style="position: absolute; left: 670px; top: 560px; width: 340px; height: 130px; box-sizing: border-box; border-radius: 20px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700; letter-spacing: -0.02em; color: var(--ane-deterministic-ink)">2 points</div><div style="position: absolute; left: 1020px; top: 560px; width: 190px; height: 130px; box-sizing: border-box; border-radius: 20px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700; letter-spacing: -0.02em; color: var(--ane-deterministic-ink)">3</div><div style="position: absolute; left: 1220px; top: 560px; width: 490px; height: 130px; box-sizing: border-box; border-radius: 20px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700; letter-spacing: -0.02em; color: var(--ane-deterministic-ink)">4 points</div><p class="n " style="left: 1740px; top: 595px; width: 160px;font-size: 40px; font-weight: 700">done</p></div><p class="n " style="left: 120px; top: 800px; width: 1680px;font-size: 36px">A saved reply, played as fast as another real one. With a slow model, it can take 9 seconds.</p>
+        </div>
+        <aside class="notes">
+          Mia asks what customers say about delivery. The brief is there after one point six seconds, and with a slow model it can take up to nine. Until then, Mia sees nothing. Is Atlas working, or is it broken? But the first good sentence was there after zero point four seconds. We just didn't show it. So let's show the work while it happens.
+        </aside>
+      </section>
+
+      <!-- 3. Raw text -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Can we just pass the text on?</h2></header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 120px; top: 240px; width: 1680px; height: 150px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)"><span style="font-family: var(--ane-font-mono); font-size: 34px; font-weight: 500; letter-spacing: -0.02em">{"points": [{"claim": "Late parcels were a maj</span></div><p class="n step" style="left: 120px; top: 470px; width: 1680px;font-size: 46px; letter-spacing: -0.02em"><strong>It is half an object.</strong> Mia can't read JSON.</p><p class="n step" style="left: 120px; top: 590px; width: 1680px;font-size: 46px; letter-spacing: -0.02em"><strong>Nobody has checked it.</strong> The quote may be invented.</p><p class="n step" style="left: 120px; top: 710px; width: 1680px;font-size: 46px; letter-spacing: -0.02em"><strong>It may be rejected.</strong> Then we throw all of it away.</p>
+        </div>
+        <aside class="notes">
+          The obvious way is to pass the text on to the page, just as it comes. In our app, it looks like this. That is half a JSON object. Nobody has checked the quotes in it. And a reply can still break our rules in its last line. Then we throw all of it away and ask again. So something has to stand between the model and the page: our code.
+        </aside>
+      </section>
+
+      <!-- 4. State -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>Send a whole state</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/brief.ts</figcaption>
+            <pre data-lang="ts" data-lines="5"><code>
+type Running = {
+  status: "running";
+  step: "search" | "write";
+  documents: string[]; // the titles
+  text: string;        // only points that code has checked
+  attempt: number;     // 2 if the first try didn't work
+};
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          Our code sends states. One state says everything that the page has to show. Which step is it? Which documents did we find? What is the text so far? And is this the second try? These steps are the status of our tools. Code knows them for sure, so no model has to tell us what it is doing. And the page imports this type from the server, so both sides always agree.
+        </aside>
+      </section>
+
+      <!-- 5. Replace -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Why the whole state, and not the news?</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 1.1fr 1fr 1fr"><span class="">What happens</span><span class="">The page adds up news</span><span class="">The page replaces states</span></div><div class="r " style="top: 306px; height: 130px; grid-template-columns: 1.1fr 1fr 1fr"><span style="font-weight: 700">First reply: two points</span><span style="font-weight: 400">2 points</span><span style="color: var(--ane-deterministic-ink); font-weight: 700">2 points</span></div><div class="r " style="top: 436px; height: 130px; grid-template-columns: 1.1fr 1fr 1fr"><span style="font-weight: 700">It is rejected</span><span style="color: var(--ane-guardrail-ink); font-weight: 700">2 points</span><span style="color: var(--ane-deterministic-ink); font-weight: 700">0 points</span></div><div class="r last" style="top: 566px; height: 130px; grid-template-columns: 1.1fr 1fr 1fr"><span style="font-weight: 700">Second reply: two points</span><span style="color: var(--ane-guardrail-ink); font-weight: 700">4 points, 2 are old</span><span style="color: var(--ane-deterministic-ink); font-weight: 700">2 points</span></div><p class="n step" style="left: 120px; top: 780px; width: 1680px;font-size: 46px; font-weight: 600">The page doesn't add anything up. It shows the newest state.</p>
+        </div>
+        <aside class="notes">
+          Why do we send the whole text each time, and not only the new point? Look at what happens when the first reply is rejected. A page that adds up the news still shows the two old points, and then it adds two new ones. Four points, and two of them come from a reply that we threw away. A page that replaces states can't make this mistake. The new state has no points, so there are none.
+        </aside>
+      </section>
+
+      <!-- 6. Checked -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>Show only what is checked</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/brief.ts, shortened</figcaption>
+            <pre data-lang="ts" data-lines="2"><code>
+const onText = (reply: string, attempt: number) =&gt; {
+  const text = textOf(finishedPoints(reply, plan.read));
+  if (text !== now.text || attempt !== now.attempt)
+    tell(now = { ...now, text, attempt });
+};
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          Each time when the model has written a bit more, we look at everything so far. Finished points is a function from module three. It returns the points that are complete, and whose quotes are really in the documents. So Mia never sees half a claim, or an invented quote. If there is something new, we send a state. If not, we send nothing.
+        </aside>
+      </section>
+
+      <!-- 7. Cuts -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>The network cuts where it likes</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 215px; width: 1680px;font-size: 36px">What we send: two events</p><div style="position: absolute; left: 120px; top: 270px; width: 900px; height: 120px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)"><span style="font-family: var(--ane-font-mono); font-size: 32px; font-weight: 500">data: {"step":"write","text":""}</span></div><div style="position: absolute; left: 1040px; top: 270px; width: 760px; height: 120px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)"><span style="font-family: var(--ane-font-mono); font-size: 32px; font-weight: 500">data: {"step":"write", …}</span></div><p class="n " style="left: 120px; top: 450px; width: 1680px;font-size: 36px">What arrives: three pieces</p><div style="position: absolute; left: 120px; top: 505px; width: 500px; height: 120px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-text-primary); background: #fff; font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-text-primary)"><span style="font-family: var(--ane-font-mono); font-size: 32px; font-weight: 500">data: {"step":"wri</span></div><div style="position: absolute; left: 640px; top: 505px; width: 640px; height: 120px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-text-primary); background: #fff; font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-text-primary)"><span style="font-family: var(--ane-font-mono); font-size: 32px; font-weight: 500">te","text":""}⏎⏎data: {"s</span></div><div style="position: absolute; left: 1300px; top: 505px; width: 500px; height: 120px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-text-primary); background: #fff; font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-text-primary)"><span style="font-family: var(--ane-font-mono); font-size: 32px; font-weight: 500">tep":"write", …}</span></div><p class="n step" style="left: 120px; top: 710px; width: 1680px;font-size: 56px; font-weight: 700; letter-spacing: -0.03em">Keep the last line until the rest of it is here.</p><p class="n step" style="left: 120px; top: 810px; width: 1680px;font-size: 40px">Even one letter can be cut: an "ö" has two bytes.</p>
+        </div>
+        <aside class="notes">
+          We send each state as one line of JSON, with the word data in front of it. That is called a server-sent event. But the network knows nothing about our events. It cuts the stream wherever it likes. A piece can be half an event, or the end of one and the start of the next. So the reader keeps the last line until the rest of it is here. Even a letter can be cut in two. On your own computer you often don't see this, so the tests cut the stream at every possible place.
+        </aside>
+      </section>
+
+      <!-- 8. Last state -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>The last state decides</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>web/ask.ts, shortened</figcaption>
+            <pre data-lang="ts" data-lines="8-9"><code>
+let last: Shown = START;
+try {
+  const response = await fetch("/briefs", { …, signal });
+  for await (const state of eventsIn(response.body)) show(last = state);
+} catch {
+  if (signal.aborted) return; // Mia has pressed Stop
+}
+if (last.status === "running")
+  show({ status: "stopped", reason: "connection lost", text: last.text });
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          As soon as the first state is out, the code two hundred is out too, and we can't take it back. So every bad ending has to be a state: too late, daily limit, failed. But one ending can't be sent, because the server is gone. Then the stream just stops. Only the page can notice that. If the last state still says running, the page says that the connection is lost. Without these two lines, Mia waits forever.
+        </aside>
+      </section>
+
+      <!-- 9. Watch -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Three runs, seen from the page</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 1.1fr 1fr 1fr"><span class="">What happens</span><span class="">Points on the page</span><span class="">The last state</span></div><div class="r " style="top: 306px; height: 130px; grid-template-columns: 1.1fr 1fr 1fr"><span style="font-weight: 700">A normal day</span><span style="font-weight: 400">4 points</span><span style="font-weight: 400">done</span></div><div class="r " style="top: 436px; height: 130px; grid-template-columns: 1.1fr 1fr 1fr"><span style="font-weight: 700">The first reply is rejected</span><span style="font-weight: 400">4, then 0, then 4</span><span style="font-weight: 400">done</span></div><div class="r last" style="top: 566px; height: 130px; grid-template-columns: 1.1fr 1fr 1fr"><span style="font-weight: 700">The connection breaks</span><span style="font-weight: 400">3 points</span><span style="font-weight: 400">connection lost</span></div><p class="n " style="left: 120px; top: 780px; width: 1680px;font-family: var(--ane-font-mono); font-size: 40px">npm run watch</p>
+        </div>
+        <aside class="notes">
+          The lab has a small program that prints what the page shows, state by state. On a normal day, four points appear one after the other. If the first reply is rejected, the points disappear, the page says why, and four new ones come. And if the connection breaks, the points stay, and the page says that it isn't finished. You can also see all of this in your browser.
+        </aside>
+      </section>
+
+      <!-- 10. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 60px; letter-spacing: -0.045em">Send the page the whole state each time, show only the points that code has checked, and let the last state decide.</h2>
+          <p class="lead">Now open lab/starter and watch the brief appear</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then open the starter, start the app, and ask a question on the page. It gets stuck. First you read the events that come in pieces. Then you send each checked point. And at the end, you make sure that the page notices when the stream breaks off. You need no model and no key.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

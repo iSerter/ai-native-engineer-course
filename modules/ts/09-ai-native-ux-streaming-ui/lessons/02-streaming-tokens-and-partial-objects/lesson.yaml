@@ -1,0 +1,21 @@
+id: ts/09-ai-native-ux-streaming-ui/02-streaming-tokens-and-partial-objects
+title: "Lab: Streaming Tokens, Partial Objects & Tool Status States"
+track: ts
+kind: lab
+duration_target_sec: 270
+status: in_review
+summary: Mia looks at an empty page until the brief is finished. Stream whole states to a React page, show each point as
+  soon as code has checked it, and notice when the stream breaks off.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - react
+  - streaming
+  - ux
+prerequisites:
+  - ts/09-ai-native-ux-streaming-ui/01-beyond-the-chat-box
+  - ts/03-zod-contracts-and-retries/02-self-healing-parse-retry-loop

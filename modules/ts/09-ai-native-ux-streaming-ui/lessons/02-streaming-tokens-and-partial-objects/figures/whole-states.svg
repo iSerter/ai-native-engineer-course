@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-label="The model writes JSON in pieces, and code turns them into whole states for the page">
+<rect width="1200" height="460" rx="24" fill="#fff"/>
+<text x="20" y="40" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">The model writes</text>
+<rect x="320" y="60" width="240" height="80" rx="20" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="440" y="108" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#6D3FD1" text-anchor="middle" xml:space="preserve">{"points": [{"cla</text>
+<rect x="570" y="60" width="330" height="80" rx="20" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="735" y="108" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#6D3FD1" text-anchor="middle" xml:space="preserve">im": "Late parcels …"}, {</text>
+<rect x="910" y="60" width="270" height="80" rx="20" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="1045" y="108" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#6D3FD1" text-anchor="middle" xml:space="preserve">"claim": … }]}</text>
+<path d="M735 148L735 222M726.6 212.1L735 222L743.4 212.1" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1045 148L1045 222M1036.6 212.1L1045 222L1053.4 212.1" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20" y="200" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">The page shows</text>
+<rect x="20" y="230" width="270" height="170" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="155" y="275" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">searching</text>
+<rect x="320" y="230" width="270" height="170" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="455" y="275" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">writing</text>
+<text x="455" y="318" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">5 documents</text>
+<text x="455" y="352" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">no point yet</text>
+<rect x="620" y="230" width="270" height="170" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="755" y="275" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">writing</text>
+<text x="755" y="318" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">5 documents</text>
+<text x="755" y="352" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">1 point</text>
+<rect x="920" y="230" width="270" height="170" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="1055" y="275" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">done</text>
+<text x="1055" y="318" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">4 points</text>
+<text x="1055" y="352" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">what is missing</text>
+<text x="20" y="440" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Each state is whole. It replaces the one before it.</text>
+</svg>

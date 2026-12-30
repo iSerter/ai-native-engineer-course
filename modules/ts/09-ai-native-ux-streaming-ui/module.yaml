@@ -7,5 +7,8 @@ status: drafting
 learning_objectives:
   - Decide what belongs in a text box and what belongs on the page.
   - Give every state of an AI job its own words and its own next step.
+  - Show the steps and the checked parts of a reply while the model still writes.
+  - Notice a stream that breaks off, and say so.
 lessons:
   - 01-beyond-the-chat-box
+  - 02-streaming-tokens-and-partial-objects

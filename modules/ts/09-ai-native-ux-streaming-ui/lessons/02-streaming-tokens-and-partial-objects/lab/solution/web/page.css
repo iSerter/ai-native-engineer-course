@@ -1,0 +1,14 @@
+body { font: 17px/1.55 system-ui, sans-serif; color: #18181b; background: #f4f4f5; margin: 0; }
+main { max-width: 640px; margin: 0 auto; padding: 48px 20px; }
+h1 { font-size: 20px; margin: 0 0 28px; }
+h2 { font-size: 19px; margin: 0 0 12px; }
+form { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 24px; }
+label { grid-column: 1 / -1; }
+input, button { font: inherit; padding: 8px 14px; border: 1px solid #a1a1aa; border-radius: 8px; background: #fff; }
+button { cursor: pointer; }
+.card { background: #fff; border: 1px solid #d4d4d8; border-radius: 14px; padding: 22px; }
+.card button { margin-right: 8px; }
+.card button[aria-disabled="true"] { color: #71717a; border-color: #d4d4d8; cursor: default; }
+.draft { border-left: 3px solid #a78bfa; padding-left: 14px; }
+.note { color: #52525b; }
+.note ul { margin: 4px 0 16px; padding-left: 20px; }
