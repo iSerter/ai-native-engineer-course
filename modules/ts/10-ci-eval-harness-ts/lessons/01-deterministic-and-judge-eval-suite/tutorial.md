@@ -112,7 +112,7 @@ We read the 16 briefs that the judge had stopped. We think that 14 of them reall
         says too much ("the top complaint"): Late parcels were …
 ```
 
-Now we know what to work on. The model reads "41 of 180", and turns it into a ranking. In the next lab, we change the prompt and see if that helps.
+Now we know what to work on. The model reads "41 of 180", and turns it into a ranking. In [the next lab](../02-github-actions-eval-gate/tutorial.md), we change the prompt and see if that helps.
 
 ---
 

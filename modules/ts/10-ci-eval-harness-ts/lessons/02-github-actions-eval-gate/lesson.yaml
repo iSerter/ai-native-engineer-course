@@ -1,0 +1,21 @@
+id: ts/10-ci-eval-harness-ts/02-github-actions-eval-gate
+title: "Lab: Gating Prompt & Model PRs in GitHub Actions"
+track: ts
+kind: lab
+duration_target_sec: 240
+status: in_review
+summary: A new line in the prompt gives us more good briefs, and still breaks a question that always worked. Build the
+  gate that notices, run it on every pull request, and measure how often it blocks a change that changes nothing.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - evals
+  - github-actions
+  - regression-testing
+prerequisites:
+  - core/10-evals-datasets-regression/03-ci-regression-gates-for-prompts
+  - ts/10-ci-eval-harness-ts/01-deterministic-and-judge-eval-suite

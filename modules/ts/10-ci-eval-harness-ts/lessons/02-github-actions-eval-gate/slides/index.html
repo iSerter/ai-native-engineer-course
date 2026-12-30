@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Better, and Still Blocked — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.bad, .bad { color: var(--ane-guardrail-ink); }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-text-primary); border-radius: 30px; font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bx.teal { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.gray { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .r { position: absolute; left: 120px; width: 1680px; display: grid; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { border: 0; font-size: 36px; font-weight: 400; }
+    .r.last { border-bottom: 2px solid var(--ane-border-subtle); }
+    .r .soft { font-weight: 400; }
+    .big { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .msg { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg p { font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: pre; }
+
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 820px; gap: 36px">
+          <p class="eyebrow">TypeScript Full-Stack · Module 10, lab 2</p>
+          <h1 style="font-size: 76px">Better, and Still Blocked</h1>
+        </header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 1000px; top: 250px; width: 740px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">117 → 132<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">good briefs of 180</span></div><div style="position: absolute; left: 1000px; top: 560px; width: 740px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-guardrail); background: var(--ane-guardrail-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-guardrail-ink)">Blocked<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">one question broke</span></div>
+        </div>
+        <aside class="notes">
+          A new line in our prompt gives us more good briefs. And still, our gate blocks the pull request. In this lab, we find out why that's right. We build the gate, we run it on every pull request, and we test if the gate itself can be trusted.
+        </aside>
+      </section>
+
+      <!-- 2. Total -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>One new line, 15 more good briefs</h2></header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 120px; top: 210px; width: 1680px; height: 200px; box-sizing: border-box; border: 5px solid var(--ane-text-primary); background: #fff; border-radius: 28px; padding: 32px 40px; font-size: 42px; line-height: 1.4; letter-spacing: -0.02em">Don't say more than the document. <br>Write "the main" or "most" only if the document says so.</div><div class="step"><div style="position: absolute; left: 120px; top: 460px; width: 800px; height: 230px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">117 of 180<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">good briefs, old prompt</span></div><div style="position: absolute; left: 1000px; top: 460px; width: 800px; height: 230px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">132 of 180<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">good briefs, new line</span></div></div><div class="step"><p class="n " style="left: 120px; top: 760px; width: 1680px;font-size: 50px; letter-spacing: -0.02em; font-weight: 600">Would you merge it?</p></div>
+        </div>
+        <aside class="notes">
+          Atlas likes to write "the main complaint", although no document says so. So a colleague adds one line to the prompt: write "the main" or "most" only if the document says so. We ask all 30 questions, six times with each version. The old prompt gives us 117 good briefs of 180. With the new line, it's 132. That looks like a clear win. Would you merge it?
+        </aside>
+      </section>
+
+      <!-- 3. December -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>How many parcels were late in December?</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 215px; width: 1680px;font-size: 40px; letter-spacing: -0.02em; ">All our notes are about November.</p><p class="n " style="left: 120px; top: 310px; width: 1680px;font-size: 36px; letter-spacing: -0.02em; ">Old prompt, six times out of six</p><div style="position: absolute; left: 120px; top: 365px; width: 1680px; height: 130px; box-sizing: border-box; border: 5px solid var(--ane-text-primary); background: #fff; border-radius: 28px; padding: 32px 40px; font-size: 42px; line-height: 1.4; letter-spacing: -0.02em">Nothing found</div><div class="step"><p class="n " style="left: 120px; top: 545px; width: 1680px;font-size: 36px; letter-spacing: -0.02em; ">New line, five times out of six</p><div style="position: absolute; left: 120px; top: 600px; width: 1680px; height: 130px; box-sizing: border-box; border: 5px dashed var(--ane-guardrail); background: var(--ane-guardrail-soft); border-radius: 28px; padding: 32px 40px; font-size: 42px; line-height: 1.4; letter-spacing: -0.02em">No document gives a count of late parcels for December <span style="border: 3px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); color: var(--ane-deterministic-ink); border-radius: 12px; padding: 0 14px; font-size: .8em; font-weight: 700; white-space: nowrap">D1</span></div></div><div class="step"><p class="n " style="left: 120px; top: 790px; width: 1680px;font-size: 46px; letter-spacing: -0.02em; font-weight: 600">It's true. But now it looks like a real finding.</p></div>
+        </div>
+        <aside class="notes">
+          But now look at one question. How many parcels were late in December? All our notes are about November. So the right result is: nothing found. The old prompt did that every time. With the new line, Atlas gives an answer in five of six runs: no document gives a count for December. That's true. But it has a source, and Atlas shows it like a real finding. Something that always worked is broken now. And the total hides it.
+        </aside>
+      </section>
+
+      <!-- 4. By question -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>So compare question by question</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 1000px; top: 215px; width: 380px;font-size: 36px; letter-spacing: -0.02em; ">Old prompt</p><p class="n " style="left: 1430px; top: 215px; width: 380px;font-size: 36px; letter-spacing: -0.02em; ">New line</p><p class="n " style="left: 120px; top: 300px; width: 860px;font-size: 40px; letter-spacing: -0.02em; ">How many parcels were late in December?</p><svg viewBox="0 0 1920 1080" style="position: absolute; left: 0; top: 0; width: 1920px; height: 1080px"><circle cx="1025" cy="325" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /><circle cx="1087" cy="325" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /><circle cx="1149" cy="325" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /><circle cx="1211" cy="325" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /><circle cx="1273" cy="325" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /><circle cx="1335" cy="325" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /><circle cx="1455" cy="325" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /><circle cx="1517" cy="325" r="24" fill="var(--ane-guardrail-soft)" stroke="var(--ane-guardrail)" stroke-width="5" /><path d="M1508 316 L1526 334 M1526 316 L1508 334" stroke="var(--ane-guardrail)" stroke-width="5" stroke-linecap="round" /><circle cx="1579" cy="325" r="24" fill="var(--ane-guardrail-soft)" stroke="var(--ane-guardrail)" stroke-width="5" /><path d="M1570 316 L1588 334 M1588 316 L1570 334" stroke="var(--ane-guardrail)" stroke-width="5" stroke-linecap="round" /><circle cx="1641" cy="325" r="24" fill="var(--ane-guardrail-soft)" stroke="var(--ane-guardrail)" stroke-width="5" /><path d="M1632 316 L1650 334 M1650 316 L1632 334" stroke="var(--ane-guardrail)" stroke-width="5" stroke-linecap="round" /><circle cx="1703" cy="325" r="24" fill="var(--ane-guardrail-soft)" stroke="var(--ane-guardrail)" stroke-width="5" /><path d="M1694 316 L1712 334 M1712 316 L1694 334" stroke="var(--ane-guardrail)" stroke-width="5" stroke-linecap="round" /><circle cx="1765" cy="325" r="24" fill="var(--ane-guardrail-soft)" stroke="var(--ane-guardrail)" stroke-width="5" /><path d="M1756 316 L1774 334 M1774 316 L1756 334" stroke="var(--ane-guardrail)" stroke-width="5" stroke-linecap="round" /></svg><p class="n " style="left: 120px; top: 415px; width: 860px;font-size: 40px; letter-spacing: -0.02em; ">What did late parcels cost us in November?</p><svg viewBox="0 0 1920 1080" style="position: absolute; left: 0; top: 0; width: 1920px; height: 1080px"><circle cx="1025" cy="440" r="24" fill="var(--ane-guardrail-soft)" stroke="var(--ane-guardrail)" stroke-width="5" /><path d="M1016 431 L1034 449 M1034 431 L1016 449" stroke="var(--ane-guardrail)" stroke-width="5" stroke-linecap="round" /><circle cx="1087" cy="440" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /><circle cx="1149" cy="440" r="24" fill="var(--ane-guardrail-soft)" stroke="var(--ane-guardrail)" stroke-width="5" /><path d="M1140 431 L1158 449 M1158 431 L1140 449" stroke="var(--ane-guardrail)" stroke-width="5" stroke-linecap="round" /><circle cx="1211" cy="440" r="24" fill="var(--ane-guardrail-soft)" stroke="var(--ane-guardrail)" stroke-width="5" /><path d="M1202 431 L1220 449 M1220 431 L1202 449" stroke="var(--ane-guardrail)" stroke-width="5" stroke-linecap="round" /><circle cx="1273" cy="440" r="24" fill="var(--ane-guardrail-soft)" stroke="var(--ane-guardrail)" stroke-width="5" /><path d="M1264 431 L1282 449 M1282 431 L1264 449" stroke="var(--ane-guardrail)" stroke-width="5" stroke-linecap="round" /><circle cx="1335" cy="440" r="24" fill="var(--ane-guardrail-soft)" stroke="var(--ane-guardrail)" stroke-width="5" /><path d="M1326 431 L1344 449 M1344 431 L1326 449" stroke="var(--ane-guardrail)" stroke-width="5" stroke-linecap="round" /><circle cx="1455" cy="440" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /><circle cx="1517" cy="440" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /><circle cx="1579" cy="440" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /><circle cx="1641" cy="440" r="24" fill="var(--ane-guardrail-soft)" stroke="var(--ane-guardrail)" stroke-width="5" /><path d="M1632 431 L1650 449 M1650 431 L1632 449" stroke="var(--ane-guardrail)" stroke-width="5" stroke-linecap="round" /><circle cx="1703" cy="440" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /><circle cx="1765" cy="440" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /></svg><p class="n " style="left: 120px; top: 530px; width: 860px;font-size: 40px; letter-spacing: -0.02em; ">Why did lamps come back in November?</p><svg viewBox="0 0 1920 1080" style="position: absolute; left: 0; top: 0; width: 1920px; height: 1080px"><circle cx="1025" cy="555" r="24" fill="var(--ane-guardrail-soft)" stroke="var(--ane-guardrail)" stroke-width="5" /><path d="M1016 546 L1034 564 M1034 546 L1016 564" stroke="var(--ane-guardrail)" stroke-width="5" stroke-linecap="round" /><circle cx="1087" cy="555" r="24" fill="var(--ane-guardrail-soft)" stroke="var(--ane-guardrail)" stroke-width="5" /><path d="M1078 546 L1096 564 M1096 546 L1078 564" stroke="var(--ane-guardrail)" stroke-width="5" stroke-linecap="round" /><circle cx="1149" cy="555" r="24" fill="var(--ane-guardrail-soft)" stroke="var(--ane-guardrail)" stroke-width="5" /><path d="M1140 546 L1158 564 M1158 546 L1140 564" stroke="var(--ane-guardrail)" stroke-width="5" stroke-linecap="round" /><circle cx="1211" cy="555" r="24" fill="var(--ane-guardrail-soft)" stroke="var(--ane-guardrail)" stroke-width="5" /><path d="M1202 546 L1220 564 M1220 546 L1202 564" stroke="var(--ane-guardrail)" stroke-width="5" stroke-linecap="round" /><circle cx="1273" cy="555" r="24" fill="var(--ane-guardrail-soft)" stroke="var(--ane-guardrail)" stroke-width="5" /><path d="M1264 546 L1282 564 M1282 546 L1264 564" stroke="var(--ane-guardrail)" stroke-width="5" stroke-linecap="round" /><circle cx="1335" cy="555" r="24" fill="var(--ane-guardrail-soft)" stroke="var(--ane-guardrail)" stroke-width="5" /><path d="M1326 546 L1344 564 M1344 546 L1326 564" stroke="var(--ane-guardrail)" stroke-width="5" stroke-linecap="round" /><circle cx="1455" cy="555" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /><circle cx="1517" cy="555" r="24" fill="var(--ane-guardrail-soft)" stroke="var(--ane-guardrail)" stroke-width="5" /><path d="M1508 546 L1526 564 M1526 546 L1508 564" stroke="var(--ane-guardrail)" stroke-width="5" stroke-linecap="round" /><circle cx="1579" cy="555" r="24" fill="var(--ane-guardrail-soft)" stroke="var(--ane-guardrail)" stroke-width="5" /><path d="M1570 546 L1588 564 M1588 546 L1570 564" stroke="var(--ane-guardrail)" stroke-width="5" stroke-linecap="round" /><circle cx="1641" cy="555" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /><circle cx="1703" cy="555" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /><circle cx="1765" cy="555" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /></svg><p class="n " style="left: 120px; top: 645px; width: 860px;font-size: 40px; letter-spacing: -0.02em; ">Which delivery company do we use?</p><svg viewBox="0 0 1920 1080" style="position: absolute; left: 0; top: 0; width: 1920px; height: 1080px"><circle cx="1025" cy="670" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /><circle cx="1087" cy="670" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /><circle cx="1149" cy="670" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /><circle cx="1211" cy="670" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /><circle cx="1273" cy="670" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /><circle cx="1335" cy="670" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /><circle cx="1455" cy="670" r="24" fill="var(--ane-guardrail-soft)" stroke="var(--ane-guardrail)" stroke-width="5" /><path d="M1446 661 L1464 679 M1464 661 L1446 679" stroke="var(--ane-guardrail)" stroke-width="5" stroke-linecap="round" /><circle cx="1517" cy="670" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /><circle cx="1579" cy="670" r="24" fill="var(--ane-guardrail-soft)" stroke="var(--ane-guardrail)" stroke-width="5" /><path d="M1570 661 L1588 679 M1588 661 L1570 679" stroke="var(--ane-guardrail)" stroke-width="5" stroke-linecap="round" /><circle cx="1641" cy="670" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /><circle cx="1703" cy="670" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /><circle cx="1765" cy="670" r="24" fill="var(--ane-text-primary)" stroke="var(--ane-text-primary)" stroke-width="5" /></svg><div class="step"><p class="n " style="left: 120px; top: 800px; width: 1680px;font-size: 46px; letter-spacing: -0.02em; font-weight: 600">A question that got better doesn't pay for one that broke.</p></div>
+        </div>
+        <aside class="notes">
+          So we don't compare two totals. We compare question by question. Each circle is one run, and a cross means that the brief wasn't good. These are four of our 30 questions. The questions about costs and returns got better. The delivery company got a little worse, but that can be chance. December is broken. A question that got better doesn't pay for one that broke.
+        </aside>
+      </section>
+
+      <!-- 5. Nothing ran -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>An eval that didn't happen</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>evals/compare.ts, shortened</figcaption>
+            <pre data-lang="ts" data-lines="1-3"><code>
+// No runs at all? Then nothing broke, and the gate says: passed.
+if (runs.length !== RUNS)
+  problems.push(`the ${name} version has ${runs.length} runs instead of ${RUNS}`);
+
+// A brief that nobody has judged is not a result.
+if (lost.length &gt; 0)
+  problems.push(`no result for ${lost.join(", ")}`);
+
+if (before.judge !== after.judge) problems.push("two different judges");
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          What if the new version has no runs at all, because the provider was down? Then nothing broke, and the gate says: passed. That's the most dangerous bug here, because it looks like success. So first we check that the comparison is complete. Six runs for each version, and a result for each of the 30 questions. And both versions need the same judge.
+        </aside>
+      </section>
+
+      <!-- 6. Gate test -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Test the gate with no change at all</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 1.4fr 1fr 1fr"><span class="">A question broke if</span><span class="">Blocks the old prompt</span><span class="">Blocks the new line</span></div><div class="r " style="top: 306px; height: 92px; grid-template-columns: 1.4fr 1fr 1fr"><span style="font-weight: 400">1 of 1 is lost</span><span style="color: var(--ane-guardrail-ink); font-weight: 700">100%</span><span style="font-weight: 400">100%</span></div><div class="r " style="top: 398px; height: 92px; grid-template-columns: 1.4fr 1fr 1fr"><span style="font-weight: 400">2 of 3 are lost</span><span style="color: var(--ane-guardrail-ink); font-weight: 700">79%</span><span style="font-weight: 400">100%</span></div><div class="r " style="top: 490px; height: 92px; grid-template-columns: 1.4fr 1fr 1fr"><span style="font-weight: 400">3 of 3 are lost</span><span style="font-weight: 400">15%</span><span style="color: var(--ane-guardrail-ink); font-weight: 700">51%</span></div><div class="r " style="top: 582px; height: 92px; grid-template-columns: 1.4fr 1fr 1fr"><span style="font-weight: 400">4 of 6 are lost</span><span style="font-weight: 400">18%</span><span style="font-weight: 400">100%</span></div><div class="r last" style="top: 674px; height: 92px; grid-template-columns: 1.4fr 1fr 1fr"><span style="font-weight: 700">5 of 6 are lost</span><span style="font-weight: 700">3%</span><span style="font-weight: 700">100%</span></div><div class="step"><p class="n " style="left: 120px; top: 830px; width: 1680px;font-size: 46px; letter-spacing: -0.02em; font-weight: 600">Everything in the middle column is a false alarm.</p></div>
+        </div>
+        <aside class="notes">
+          How many lost runs are too many? We measured it. We ran the old prompt twelve times, and compared it with itself, in every possible way. Nothing changed, so everything that is blocked is a false alarm. With three runs, we either block most changes that change nothing, or we let the new line through half of the time. With six runs, and five of them lost, only 3 percent are false alarms, and the new line is always blocked. This rule can't see everything: a question that was good only four times can't lose five. So the gate also looks at the total. The old prompt never lost more than 14 of 180 against itself, so 20 are too many. But these are only twelve runs, so 3 percent is a rough number. Measure it again for your own app.
+        </aside>
+      </section>
+
+      <!-- 7. Workflow -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Run it on every pull request</h2></header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 120px; top: 420px; width: 330px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-text-primary); background: #fff; font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-text-primary)">Pull request<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">one new line</span></div><svg viewBox="0 0 1920 1080" style="position: absolute; left: 0; top: 0; width: 1920px; height: 1080px"><path d="M462 515 L528 515 M508 496 L528 515 L508 534" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><div style="position: absolute; left: 540px; top: 420px; width: 330px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Can it matter?<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">changed.ts</span></div><div class="step"><svg viewBox="0 0 1920 1080" style="position: absolute; left: 0; top: 0; width: 1920px; height: 1080px"><path d="M882 490 L948 390 M921 397 L948 390 L953 418" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M882 540 L948 640 M953 612 L948 640 L921 633" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><div style="position: absolute; left: 960px; top: 270px; width: 400px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">Old version<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">30 questions × 6</span></div><div style="position: absolute; left: 960px; top: 570px; width: 400px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">New version<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">30 questions × 6</span></div></div><div class="step"><svg viewBox="0 0 1920 1080" style="position: absolute; left: 0; top: 0; width: 1920px; height: 1080px"><path d="M1372 390 L1438 490 M1443 462 L1438 490 L1411 483" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M1372 640 L1438 540 M1411 547 L1438 540 L1443 568" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><div style="position: absolute; left: 1450px; top: 420px; width: 350px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">The gate<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">may we merge?</span></div></div>
+        </div>
+        <aside class="notes">
+          Now we run this on every pull request, in GitHub Actions. First, code looks at the names of the changed files. A new colour on the page can't change a brief, so we save the money. If we aren't sure, the evals run. Then both versions answer the 30 questions, six times each, in the same job. And the gate compares them. One comparison cost about 50 cents when we measured it. Make both jobs required. If the first one crashes, the second one is skipped, and GitHub counts a skipped job as a success.
+        </aside>
+      </section>
+
+      <!-- 8. Same exam -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>Give both versions the same exam</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>.github/workflows/evals.yml, shortened</figcaption>
+            <pre data-lang="yaml" data-lines="2-4"><code>
+- run: |
+    git worktree add ../old HEAD^1      # the main branch
+    cp -R evals seed ../old/            # the same questions
+    cp prompts/judge.md ../old/prompts/judge.md
+
+- run: node evals/main.ts --live --runs=6 --save=new-runs.json
+- run: node evals/main.ts --live --runs=6 --save=…/old-runs.json
+  working-directory: ../old
+- run: node evals/gate.ts old-runs.json new-runs.json &gt;&gt; "$GITHUB_STEP_SUMMARY"
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          This is the main part of the workflow. The main branch goes into a second folder. Then we copy the questions, their documents and the prompt of the judge into it. So both versions have the same exam, also if the pull request adds a question. Then both run six times, and the gate writes its report on the page of the run. If it blocks, it ends with an error, and the check is red.
+        </aside>
+      </section>
+
+      <!-- 9. Decision -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Blocked. And now?</h2></header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 120px; top: 250px; width: 800px; height: 230px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-text-primary); background: #fff; font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-text-primary)">Try another line<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">and run the gate again</span></div><div style="position: absolute; left: 1000px; top: 250px; width: 800px; height: 230px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-text-primary); background: #fff; font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-text-primary)">Merge it anyway<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">accepted.json says why</span></div><div class="step"><p class="n " style="left: 120px; top: 570px; width: 1680px;font-size: 54px; letter-spacing: -0.02em; font-weight: 600; line-height: 1.4">The gate doesn't decide what is best.<br>It makes sure that somebody does.</p></div>
+        </div>
+        <aside class="notes">
+          So the new line is blocked. What now? First read the briefs. The new line doesn't even help with our first question: Atlas now mostly writes the largest complaint topic. So our colleague can try another line. Or the team decides that 15 more good briefs are worth it. That can be right. Then they add the question to a file, accepted.json, with the reason. The check is green, and everybody can read why. The gate doesn't decide what is best. It makes sure that somebody does.
+        </aside>
+      </section>
+
+      <!-- 10. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 56px; letter-spacing: -0.045em">Compare the old and the new version question by question, and test your gate with a change that changes nothing.</h2>
+          <p class="lead">Now open lab/starter and run npm run gate</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then open the starter and run the gate. It says passed, because it compares nothing yet. First you compare question by question. Then you notice an eval that didn't really happen. And at the end, you test the gate with a change that changes nothing. You need no model, no key and no GitHub account.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

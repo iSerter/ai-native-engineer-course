@@ -2,12 +2,14 @@ id: ts/10-ci-eval-harness-ts
 track: ts
 title: CI Eval Harness (TypeScript)
 summary: Our tests check our code, but nobody checks what the model writes. Test the briefs with code and with a judge,
-  and test the judge too.
-status: drafting
+  test the judge too, and stop a pull request that makes a question worse.
+status: in_review
 learning_objectives:
   - Write down questions with a known right answer, also some that the documents can't answer.
   - Let code check everything about a reply that is a fact.
   - Ask a model one clear question about the rest, and count its no only with proof.
   - Compare a judge with people before you believe it.
+  - Compare two versions of a prompt question by question in GitHub Actions, and measure how often the gate is wrong.
 lessons:
   - 01-deterministic-and-judge-eval-suite
+  - 02-github-actions-eval-gate

@@ -1,0 +1,11 @@
+{
+  "from": "ts/10-ci-eval-harness-ts/01-deterministic-and-judge-eval-suite",
+  "changed": [
+    ".github/",
+    "evals/",
+    "package.json",
+    "test/evals.test.ts",
+    "test/gate.test.ts"
+  ],
+  "serves": true
+}

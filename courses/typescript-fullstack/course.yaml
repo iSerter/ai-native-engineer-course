@@ -402,7 +402,7 @@ modules:
         track: ts
         kind: lab
         duration_target_sec: 240
-        status: planned
+        status: in_review
 
   - number: 11
     slug: observability-tracing-cost-control
