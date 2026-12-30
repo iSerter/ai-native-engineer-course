@@ -1,12 +1,14 @@
 id: ts/07-graphs-and-workflows-ts
 track: ts
 title: Workflows with LangGraph.js
-summary: Teach Atlas Workspace to write reports. One model writes and another one criticizes, and later several work at
-  the same time.
-status: drafting
+summary: Teach Atlas Workspace to write reports. One model writes and another
+  one criticizes, and later several work at the same time.
+status: in_review
 learning_objectives:
-  - Build a loop of writing, checking and criticizing in which code decides when it ends.
+  - Build a loop of writing, checking and criticizing in which code decides when
+    it ends.
   - Ask a critic a question that can be answered with "nothing found".
   - Keep the work of the steps that succeeded when a later one fails.
 lessons:
   - 01-generate-critique-refine-graph
+  - 02-parallel-research-fanout-fanin

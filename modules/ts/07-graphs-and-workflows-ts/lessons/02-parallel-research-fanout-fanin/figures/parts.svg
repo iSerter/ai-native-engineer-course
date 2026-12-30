@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-label="Plan, three parts at the same time, gather, write">
+<rect width="1200" height="440" rx="24" fill="#fff"/>
+<rect x="20" y="155" width="170" height="110" rx="20" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="105" y="204" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#6D3FD1" text-anchor="middle" xml:space="preserve">Plan</text>
+<text x="105" y="238" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">3 questions</text>
+<path d="M200 186L268 90M269.1 103.0L268 90L255.4 93.3" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="280" y="30" width="250" height="100" rx="20" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="405" y="74" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#6D3FD1" text-anchor="middle" xml:space="preserve">Late parcels</text>
+<text x="405" y="108" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">found</text>
+<path d="M540 90L608 186M595.4 182.7L608 186L609.1 173.0" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200 210L268 210M258.1 218.4L268 210L258.1 201.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="280" y="160" width="250" height="100" rx="20" fill="#FFF1F2" stroke="#E5484D" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="405" y="204" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#C02A3C" text-anchor="middle" xml:space="preserve">Returned lamps</text>
+<text x="405" y="238" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">failed</text>
+<path d="M540 210L608 210M598.1 218.4L608 210L598.1 201.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200 234L268 330M255.4 326.7L268 330L269.1 317.0" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="280" y="290" width="250" height="100" rx="20" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="405" y="334" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#6D3FD1" text-anchor="middle" xml:space="preserve">Wishes</text>
+<text x="405" y="368" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">found</text>
+<path d="M540 330L608 234M609.1 247.0L608 234L595.4 237.3" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="620" y="155" width="190" height="110" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="715" y="204" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">Gather</text>
+<text x="715" y="238" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">waits for all</text>
+<path d="M820 190L908 130M904.5 142.5L908 130L895.1 128.7" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M820 230L908 290M895.1 291.3L908 290L904.5 277.5" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="920" y="65" width="260" height="110" rx="20" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="1050" y="114" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#6D3FD1" text-anchor="middle" xml:space="preserve">Write</text>
+<text x="1050" y="148" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">2 found parts</text>
+<rect x="920" y="245" width="260" height="110" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="1050" y="294" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#0077AB" text-anchor="middle" xml:space="preserve">Gap line</text>
+<text x="1050" y="328" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">“could not look up”</text>
+</svg>

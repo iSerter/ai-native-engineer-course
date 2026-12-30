@@ -1,0 +1,20 @@
+{
+  "from": "ts/07-graphs-and-workflows-ts/01-generate-critique-refine-graph",
+  "changed": [
+    "demo/",
+    "package.json",
+    "prompts/",
+    "replies/",
+    "seed/",
+    "src/brief.ts",
+    "src/draft.ts",
+    "src/envelope.ts",
+    "src/main.ts",
+    "src/models.ts",
+    "src/report-models.ts",
+    "src/report.ts",
+    "src/server.ts",
+    "test/"
+  ],
+  "serves": true
+}

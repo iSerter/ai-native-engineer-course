@@ -1,0 +1,21 @@
+id: ts/07-graphs-and-workflows-ts/02-parallel-research-fanout-fanin
+title: "Lab: Parallel Fan-Out/Fan-In with Typed Shared State"
+track: ts
+kind: lab
+duration_target_sec: 240
+status: in_review
+summary: Three parts of a report are looked up at the same time, one of them fails, and the report says that there is
+  nothing to report. Give every part a typed result, and let code say what is missing.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - agents
+  - langgraph
+  - parallelism
+prerequisites:
+  - ts/07-graphs-and-workflows-ts/01-generate-critique-refine-graph
+  - core/07-stateful-agent-orchestration/03-typed-shared-state-vs-message-arrays
