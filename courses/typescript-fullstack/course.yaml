@@ -396,7 +396,7 @@ modules:
         track: ts
         kind: lab
         duration_target_sec: 270
-        status: planned
+        status: in_review
       - ref: ts/10-ci-eval-harness-ts/02-github-actions-eval-gate
         title: "Lab: Gating Prompt & Model PRs in GitHub Actions"
         track: ts

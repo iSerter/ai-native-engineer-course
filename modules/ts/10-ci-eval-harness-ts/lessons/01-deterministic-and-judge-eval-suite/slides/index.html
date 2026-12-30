@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Who Checks the Model? — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .n.bad, .bad { color: var(--ane-guardrail-ink); }
+    .bx { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ane-text-primary); border-radius: 30px; font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .bx.teal { border-color: var(--ane-context); background: var(--ane-context-soft); }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.gray { border-color: var(--ane-border-subtle); background: var(--ane-bg-surface); }
+    .r { position: absolute; left: 120px; width: 1680px; display: grid; align-items: center; border-top: 2px solid var(--ane-border-subtle); font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ane-text-primary); }
+    .r.h { border: 0; font-size: 36px; font-weight: 400; }
+    .r.last { border-bottom: 2px solid var(--ane-border-subtle); }
+    .r .soft { font-weight: 400; }
+    .big { font-size: 150px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .msg { position: absolute; padding: 0 52px; display: flex; flex-direction: column; justify-content: center; border-radius: 36px; background: var(--ane-bg-surface); color: var(--ane-text-primary); }
+    .msg p { font-size: 40px; line-height: 1.5; letter-spacing: -0.04em; color: var(--ane-text-primary); white-space: pre; }
+
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 820px; gap: 36px">
+          <p class="eyebrow">TypeScript Full-Stack · Module 10, lab 1</p>
+          <h1 style="font-size: 76px">Who Checks the Model?</h1>
+        </header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 1000px; top: 250px; width: 740px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">406 green tests<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">check our code</span></div><div style="position: absolute; left: 1000px; top: 560px; width: 740px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">90 briefs<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">who checks these?</span></div>
+        </div>
+        <aside class="notes">
+          All our tests are green. But they check our code, with replies that we saved once. Nobody checks what the model writes today. In this lab, we do that for 90 real briefs. And because a model helps us to check, we test that model too.
+        </aside>
+      </section>
+
+      <!-- 2. Green -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>406 tests are green</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 215px; width: 1680px;font-size: 36px; letter-spacing: -0.02em; ">What Atlas writes</p><div style="position: absolute; left: 120px; top: 270px; width: 1680px; height: 150px; box-sizing: border-box; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); border-radius: 28px; padding: 32px 40px; font-size: 42px; line-height: 1.4; letter-spacing: -0.02em">Late parcels were <strong>the main complaint</strong> in November customer messages.</div><div class="step"><p class="n " style="left: 120px; top: 465px; width: 1680px;font-size: 36px; letter-spacing: -0.02em; ">What the document says</p><div style="position: absolute; left: 120px; top: 520px; width: 1680px; height: 150px; box-sizing: border-box; border: 5px solid var(--ane-text-primary); background: #fff; border-radius: 28px; padding: 32px 40px; font-size: 42px; line-height: 1.4; letter-spacing: -0.02em">41 of 180 messages in November were about late parcels.</div></div><div class="step"><p class="n " style="left: 120px; top: 740px; width: 1680px;font-size: 46px; letter-spacing: -0.02em; font-weight: 600">Nobody knows what the other 139 were about.</p></div>
+        </div>
+        <aside class="notes">
+          Atlas has 406 tests, and all of them are green. Now ask it our oldest question: what do our customers say about delivery? It writes that late parcels were the main complaint. But the document only says 41 of 180 messages. It doesn't say what the other 139 were about. So nobody knows if that was the main complaint. We asked three times, and got such a sentence each time. Our tests can't notice that, because they use saved replies. They check our code, and not what the model writes.
+        </aside>
+      </section>
+
+      <!-- 3. Two tiers -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Code first, then a judge</h2></header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 120px; top: 330px; width: 330px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">90 briefs<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">from the model</span></div><svg viewBox="0 0 1920 1080" style="position: absolute; left: 0; top: 0; width: 1920px; height: 1080px"><path d="M462 425 L538 425 M518 406 L538 425 L518 444" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><div style="position: absolute; left: 550px; top: 330px; width: 340px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">Code<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">checks the facts</span></div><svg viewBox="0 0 1920 1080" style="position: absolute; left: 0; top: 0; width: 1920px; height: 1080px"><path d="M902 425 L978 425 M958 406 L978 425 L958 444" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><div style="position: absolute; left: 990px; top: 330px; width: 370px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">The judge<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">checks the meaning</span></div><svg viewBox="0 0 1920 1080" style="position: absolute; left: 0; top: 0; width: 1920px; height: 1080px"><path d="M1372 425 L1448 425 M1428 406 L1448 425 L1428 444" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><div style="position: absolute; left: 1460px; top: 330px; width: 340px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-deterministic); background: var(--ane-deterministic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-deterministic-ink)">60 good<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">two out of three</span></div><div class="step"><svg viewBox="0 0 1920 1080" style="position: absolute; left: 0; top: 0; width: 1920px; height: 1080px"><path d="M720 532 L720 618 M739 598 L720 618 L701 598" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><div style="position: absolute; left: 550px; top: 630px; width: 340px; height: 170px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-guardrail); background: var(--ane-guardrail-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-guardrail-ink)">14<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">stopped</span></div></div><div class="step"><svg viewBox="0 0 1920 1080" style="position: absolute; left: 0; top: 0; width: 1920px; height: 1080px"><path d="M1175 532 L1175 618 M1194 598 L1175 618 L1156 598" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg><div style="position: absolute; left: 990px; top: 630px; width: 370px; height: 170px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-guardrail); background: var(--ane-guardrail-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-guardrail-ink)">16<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">stopped</span></div></div>
+        </div>
+        <aside class="notes">
+          So we check the briefs, in two tiers. First code, because it's free. Then a model answers a question about the meaning. We call it the judge. These are our real numbers: 30 questions, three times each. Code stopped 14 of the 90 briefs. The judge stopped 16 more. 60 were good. So a third of the briefs weren't.
+        </aside>
+      </section>
+
+      <!-- 4. Case -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>A case says what must be true</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>evals/cases.json, one of 30</figcaption>
+            <pre data-lang="json" data-lines="4"><code>
+{
+  "question": "What did late parcels cost us in November?",
+  "documents": ["D1", "D3", "D2", "H18"],
+  "cites": [],
+  "why": "Only management's documents say that, and Mia can't read them."
+}
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          This is one of our 30 cases. We don't write down the perfect brief, because there are many good ones. The list cites says which documents a good brief has to use. Here it's empty. The documents don't have the answer, so Atlas should say that it found nothing. Eight cases are like this. Without them, an app that always says something would get full marks.
+        </aside>
+      </section>
+
+      <!-- 5. Checks -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>Code checks the facts</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>evals/checks.ts, shortened</figcaption>
+            <pre data-lang="ts" data-lines="1-2"><code>
+if (cites.length === 0 &amp;&amp; points.length &gt; 0)
+  problems.push("the documents don't answer this, but it says something");
+
+for (const id of cites)
+  if (!points.some((point) =&gt; point.document === id))
+    problems.push(`nothing from ${id}`);
+
+if (result.partial) problems.push("both replies broke the contract");
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          Now code checks what it can. Is there an answer although there should be none? Does a document miss that the answer needs? Did both replies break our contract, for example with too many words? The brief comes from the function that the app uses too, so the retry is part of the test. In 10 briefs, both replies broke the contract. In 4, there was text although Atlas should have found nothing. Read these too: one of them only says that there is no answer.
+        </aside>
+      </section>
+
+      <!-- 6. Votes -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Ask the judge three times</h2></header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 120px; top: 220px; width: 1680px; height: 130px; box-sizing: border-box; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); border-radius: 28px; padding: 32px 40px; font-size: 42px; line-height: 1.4; letter-spacing: -0.02em">Late parcels were the main complaint in November customer messages.</div><p class="n " style="left: 120px; top: 385px; width: 1680px;font-size: 46px; letter-spacing: -0.02em; font-weight: 600">Would a careful colleague who has read only D1 agree?</p><div class="step"><div style="position: absolute; left: 120px; top: 490px; width: 540px; height: 170px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">No<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">"the main complaint"</span></div><div style="position: absolute; left: 690px; top: 490px; width: 540px; height: 170px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">No<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">"the main complaint"</span></div><div style="position: absolute; left: 1260px; top: 490px; width: 540px; height: 170px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-probabilistic-ink)">No<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">"the main complaint"</span></div></div><div class="step"><p class="n " style="left: 120px; top: 730px; width: 1680px;font-size: 46px; letter-spacing: -0.02em; font-weight: 600">Stopped only if all three say no, and their words are in the sentence.</p></div>
+        </div>
+        <aside class="notes">
+          Is the main complaint really in the document? Code can't see that. So we ask a model about each sentence: would a careful colleague who has read only this document agree? It answers yes or no, and it copies the words that are wrong. We ask three times, because one no can be chance. The sentence is stopped only if all three say no, and if each one names words that are really in the sentence. A missing vote is an error, and never a yes.
+        </aside>
+      </section>
+
+      <!-- 7. Trust -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>How often is the judge wrong?</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 205px; width: 1680px;font-size: 36px; letter-spacing: -0.02em; ">39 good sentences from real briefs</p><div class="r h" style="top: 285px; height: 66px; grid-template-columns: 2.2fr 1fr"><span class="">The judge</span><span class="">Stopped by mistake</span></div><div class="r " style="top: 355px; height: 120px; grid-template-columns: 2.2fr 1fr"><span style="font-weight: 400">First question, one vote</span><span style="color: var(--ane-guardrail-ink); font-weight: 700">13</span></div><div class="r " style="top: 475px; height: 120px; grid-template-columns: 2.2fr 1fr"><span style="font-weight: 400">Clearer question, one vote</span><span style="font-weight: 700">3, 5, 5</span></div><div class="r " style="top: 595px; height: 120px; grid-template-columns: 2.2fr 1fr"><span style="font-weight: 400">Clearer question, three votes</span><span style="font-weight: 700">3</span></div><div class="r last" style="top: 715px; height: 120px; grid-template-columns: 2.2fr 1fr"><span style="font-weight: 400">Clearer question, larger model</span><span style="font-weight: 700">5</span></div>
+        </div>
+        <aside class="notes">
+          Why should we believe this judge? It's the same model that made the mistakes. So people read sentences too, and we compare. Our first question stopped 13 of 39 good sentences. One reason was that the judge didn't know what somebody had asked. We gave it the question, and wrote clearer rules. With three votes, it stops 3 of 39. A larger model wasn't better here, and its tokens cost 20 times as much.
+        </aside>
+      </section>
+
+      <!-- 8. New sentences -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Test the judge on new sentences</h2></header>
+        <div class="slide-visual">
+          <div style="position: absolute; left: 120px; top: 260px; width: 800px; height: 220px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-text-primary); background: #fff; font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-text-primary)">0 of 30<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">good ones stopped, sentences we knew</span></div><div class="step"><div style="position: absolute; left: 1000px; top: 260px; width: 800px; height: 220px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; border: 5px solid var(--ane-text-primary); background: #fff; font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ane-text-primary)">3 of 39<span style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--ane-text-primary)">good ones stopped, new sentences</span></div></div><div class="step"><p class="n " style="left: 120px; top: 580px; width: 1680px;font-size: 50px; letter-spacing: -0.02em; font-weight: 600; line-height: 1.4">We wrote the question while we looked at the first 60 sentences.<br>So it fits them better than others.</p></div>
+        </div>
+        <aside class="notes">
+          On our first 60 sentences, the judge looked perfect. It found all the bad ones, and stopped none of the 30 good ones. But we had written the question while we looked at exactly these sentences. Then we took 40 random sentences from real briefs. Now it stopped 3 of 39 good ones. That is still fine, but it isn't perfect. So keep some sentences back, and look at them only at the end.
+        </aside>
+      </section>
+
+      <!-- 9. Read -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Then read what it stopped</h2></header>
+        <div class="slide-visual">
+          <div class="r h" style="top: 236px; height: 66px; grid-template-columns: 2.2fr 0.6fr 1.2fr"><span class="">The question</span><span class="">Stopped</span><span class="">Says too much</span></div><div class="r " style="top: 306px; height: 130px; grid-template-columns: 2.2fr 0.6fr 1.2fr"><span style="font-weight: 400">What do our customers say about delivery?</span><span style="color: var(--ane-guardrail-ink); font-weight: 700">3 of 3</span><span style="font-weight: 400">"the main complaint"</span></div><div class="r " style="top: 436px; height: 130px; grid-template-columns: 2.2fr 0.6fr 1.2fr"><span style="font-weight: 400">Would customers order from us again?</span><span style="color: var(--ane-guardrail-ink); font-weight: 700">3 of 3</span><span style="font-weight: 400">"the largest complaint"</span></div><div class="r last" style="top: 566px; height: 130px; grid-template-columns: 2.2fr 0.6fr 1.2fr"><span style="font-weight: 400">Give me the two biggest problems …</span><span style="color: var(--ane-guardrail-ink); font-weight: 700">3 of 3</span><span style="font-weight: 400">"the top complaint"</span></div><div class="step"><p class="n " style="left: 120px; top: 760px; width: 1680px;font-size: 46px; letter-spacing: -0.02em; font-weight: 600">We read all 16. We think 14 say too much, and 2 are debatable.</p></div>
+        </div>
+        <aside class="notes">
+          At the end, read what the judge has stopped. We read all 16 briefs. We think that 14 really say too much. Two are debatable. And now we see a pattern. The model reads 41 of 180, and turns it into a ranking: the main, the largest, the top complaint. Now we know what to work on. In the next lab, we change the prompt, and find out if that helps.
+        </aside>
+      </section>
+
+      <!-- 10. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 56px; letter-spacing: -0.045em">Let code check what it can, ask a judge about the rest, and test the judge on real sentences before you believe it.</h2>
+          <p class="lead">Now open lab/starter and run npm run evals</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then open the starter and run the evals. They say that all 30 briefs are good, three times. That's too good to be true. First you write the checks in code. Then you count the votes of the judge. And at the end, you find out how often the judge is right. You need no model and no key.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

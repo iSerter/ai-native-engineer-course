@@ -1,0 +1,12 @@
+{
+  "from": "ts/09-ai-native-ux-streaming-ui/04-generative-ui-approval-cards",
+  "changed": [
+    "evals/",
+    "package.json",
+    "src/llm/next.ts",
+    "prompts/judge.md",
+    "test/evals.test.ts",
+    "tsconfig.json"
+  ],
+  "serves": true
+}

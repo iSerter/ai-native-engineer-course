@@ -1,0 +1,22 @@
+id: ts/10-ci-eval-harness-ts/01-deterministic-and-judge-eval-suite
+title: "Lab: Building a Two-Tier Eval Harness in TypeScript"
+track: ts
+kind: lab
+duration_target_sec: 270
+status: in_review
+summary: 406 green tests, and still a third of the briefs aren't good. Check 90 real briefs with code first and a model
+  as the judge second, and find out how far you can trust that judge.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - typescript
+  - evals
+  - llm-judge
+  - golden-dataset
+prerequisites:
+  - core/10-evals-datasets-regression/01-building-golden-datasets
+  - core/10-evals-datasets-regression/02-two-tier-evals-code-and-llm-judges
+  - ts/09-ai-native-ux-streaming-ui/04-generative-ui-approval-cards

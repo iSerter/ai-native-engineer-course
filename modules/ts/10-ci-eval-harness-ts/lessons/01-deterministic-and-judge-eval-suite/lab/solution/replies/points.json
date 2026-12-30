@@ -1,0 +1,234 @@
+{
+  "model": "claude-haiku-5-5",
+  "recorded": "2026-12-30",
+  "about": "12 replies with the prompt of this app. One request per reply, and nothing left out. The app itself would reject some of these replies, because a claim has more than 12 words.",
+  "replies": [
+    {
+      "question": "What do our customers say about delivery?",
+      "points": [
+        {
+          "claim": "Late parcels were the subject of 41 of 180 November customer messages.",
+          "document": "D1",
+          "quote": "41 of 180 messages in November were about late parcels"
+        },
+        {
+          "claim": "Most late-parcel complaints came from customers who ordered floor lamps.",
+          "document": "D1",
+          "quote": "Most of them came from customers who ordered floor lamps."
+        },
+        {
+          "claim": "Three customers said they would reorder if the delivery date had been right.",
+          "document": "D2",
+          "quote": "Three customers said that they would order again if the delivery date had been right."
+        },
+        {
+          "claim": "One customer asked for deliveries on Saturdays.",
+          "document": "D2",
+          "quote": "One asked for a delivery on Saturdays."
+        }
+      ]
+    },
+    {
+      "question": "What do our customers say about delivery?",
+      "points": [
+        {
+          "claim": "Late parcels were the most common complaint in November customer messages.",
+          "document": "D1",
+          "quote": "41 of 180 messages in November were about late parcels"
+        },
+        {
+          "claim": "Most late-parcel complaints came from floor lamp buyers.",
+          "document": "D1",
+          "quote": "Most of them came from customers who ordered floor lamps."
+        },
+        {
+          "claim": "Three customers said they'd reorder if delivery dates had been right.",
+          "document": "D2",
+          "quote": "Three customers said that they would order again if the delivery date had been right."
+        },
+        {
+          "claim": "One customer asked for weekend (Saturday) delivery.",
+          "document": "D2",
+          "quote": "One asked for a delivery on Saturdays."
+        }
+      ]
+    },
+    {
+      "question": "What do our customers say about delivery?",
+      "points": [
+        {
+          "claim": "Late parcels were a major complaint in November, about 22% of messages.",
+          "document": "D1",
+          "quote": "41 of 180 messages in November were about late parcels"
+        },
+        {
+          "claim": "Most late-parcel complaints came from customers who ordered floor lamps.",
+          "document": "D1",
+          "quote": "Most of them came from customers who ordered floor lamps"
+        },
+        {
+          "claim": "Some customers would reorder if the delivery date had been correct.",
+          "document": "D2",
+          "quote": "would order again if the delivery date had been right"
+        },
+        {
+          "claim": "At least one customer asked for Saturday delivery.",
+          "document": "D2",
+          "quote": "One asked for a delivery on Saturdays"
+        }
+      ]
+    },
+    {
+      "question": "What do late parcels cost us, and what are we doing about it?",
+      "points": [
+        {
+          "claim": "Late parcels caused 41 of 180 customer messages in November, mostly from floor lamp buyers.",
+          "document": "D1",
+          "quote": "41 of 180 messages in November were about late parcels"
+        },
+        {
+          "claim": "Some customers say a wrong delivery date would stop them reordering.",
+          "document": "D2",
+          "quote": "Three customers said that they would order again if the delivery date had been right."
+        },
+        {
+          "claim": "One customer asked for Saturday deliveries; this is a request, not a decision.",
+          "document": "D2",
+          "quote": "One asked for a delivery on Saturdays."
+        },
+        {
+          "claim": "Current process: customers check tracking, then contact us after three days without movement.",
+          "document": "H19",
+          "quote": "If nothing has moved for three days, contact us and we'll ask the delivery company."
+        }
+      ]
+    },
+    {
+      "question": "What do late parcels cost us, and what are we doing about it?",
+      "points": [
+        {
+          "claim": "Late parcels drove a large share of November customer messages.",
+          "document": "D1",
+          "quote": "41 of 180 messages in November were about late parcels"
+        },
+        {
+          "claim": "Most late-parcel complaints came from floor lamp orders.",
+          "document": "D1",
+          "quote": "Most of them came from customers who ordered floor lamps."
+        },
+        {
+          "claim": "Current handling: customers check tracking first, then contact us after three days of no movement.",
+          "document": "H19",
+          "quote": "If nothing has moved for three days, contact us and we'll ask the delivery company."
+        }
+      ]
+    },
+    {
+      "question": "What do late parcels cost us, and what are we doing about it?",
+      "points": [
+        {
+          "claim": "41 of 180 November customer messages were about late parcels, about 23%.",
+          "document": "D1",
+          "quote": "41 of 180 messages in November were about late parcels"
+        },
+        {
+          "claim": "Most late-parcel messages came from customers who ordered floor lamps.",
+          "document": "D1",
+          "quote": "Most of them came from customers who ordered floor lamps"
+        },
+        {
+          "claim": "Current response: customers check tracking, then contact us after three days of no movement.",
+          "document": "H19",
+          "quote": "If nothing has moved for three days, contact us and we'll ask the delivery company"
+        }
+      ]
+    },
+    {
+      "question": "Why do customers send lamps back?",
+      "points": [
+        {
+          "claim": "In November, 22 lamps came back, for three recorded reasons.",
+          "document": "D3",
+          "quote": "22 lamps came back."
+        },
+        {
+          "claim": "The most common return reason was a cracked lamp shade (9 lamps).",
+          "document": "D3",
+          "quote": "9 had a cracked shade"
+        },
+        {
+          "claim": "Seven lamps were returned because they were too tall.",
+          "document": "D3",
+          "quote": "7 were too tall"
+        },
+        {
+          "claim": "Six lamps were returned because the customer received the wrong item.",
+          "document": "D3",
+          "quote": "6 were the wrong item"
+        }
+      ]
+    },
+    {
+      "question": "Why do customers send lamps back?",
+      "points": [
+        {
+          "claim": "Most November returns were for a cracked shade (9 of 22 lamps).",
+          "document": "D3",
+          "quote": "9 had a cracked shade"
+        },
+        {
+          "claim": "Seven returned lamps were too tall for the customer's space.",
+          "document": "D3",
+          "quote": "7 were too tall"
+        },
+        {
+          "claim": "Six returned lamps were the wrong item.",
+          "document": "D3",
+          "quote": "6 were the wrong item"
+        },
+        {
+          "claim": "Late parcels drove many customer messages, mostly about floor lamps, though not returns.",
+          "document": "D1",
+          "quote": "41 of 180 messages in November were about late parcels"
+        }
+      ]
+    },
+    {
+      "question": "Why do customers send lamps back?",
+      "points": [
+        {
+          "claim": "Nine of the 22 November returns had a cracked shade.",
+          "document": "D3",
+          "quote": "9 had a cracked shade"
+        },
+        {
+          "claim": "Seven returned lamps were too tall.",
+          "document": "D3",
+          "quote": "7 were too tall"
+        },
+        {
+          "claim": "Six returned lamps were the wrong item.",
+          "document": "D3",
+          "quote": "6 were the wrong item"
+        },
+        {
+          "claim": "Late parcels drove many messages, but no return reason is given for them.",
+          "document": "D1",
+          "quote": "41 of 180 messages in November were about late parcels"
+        }
+      ]
+    },
+    {
+      "question": "What is our refund policy for students?",
+      "points": []
+    },
+    {
+      "question": "What is our refund policy for students?",
+      "points": []
+    },
+    {
+      "question": "What is our refund policy for students?",
+      "points": []
+    }
+  ]
+}

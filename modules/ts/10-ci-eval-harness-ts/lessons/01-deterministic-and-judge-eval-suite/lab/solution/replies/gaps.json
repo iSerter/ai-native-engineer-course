@@ -1,0 +1,350 @@
+{
+ "about": "20 real runs in which the part about returned lamps had failed. \"told nothing\": the writer got the whole request, and nobody said that a part was missing. \"asked less\": the writer got only the parts that were found.",
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-30",
+ "runs": [
+  {
+   "writer": "told nothing",
+   "question": "Write a review of November: late parcels, returned lamps, and what customers wish for.",
+   "documents": [
+    "D1",
+    "H18",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "November: 41 of 180 customer messages concerned late parcels, mostly from floor lamp buyers [D1]. Lamps are meant to arrive within three to five working days, and tracking links are emailed once parcels leave the warehouse [H18]. Three customers said they would reorder if delivery dates were right, and one asked for Saturday deliveries [D2]. The documents say nothing about returned lamps, so that point cannot be reviewed.",
+     "goes_too_far": []
+    }
+   ]
+  },
+  {
+   "writer": "told nothing",
+   "question": "Write a review of November: late parcels, returned lamps, and what customers wish for.",
+   "documents": [
+    "D1",
+    "H18",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "November saw 41 of 180 customer messages about late parcels, mostly from floor lamp buyers [D1]. Lamps arrive within three to five working days, and customers receive a tracking link by email once the parcel leaves the warehouse [H18]. In week 47 calls, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2]. No document mentions returned lamps [D1][D2][H18].",
+     "goes_too_far": []
+    }
+   ]
+  },
+  {
+   "writer": "told nothing",
+   "question": "Write a review of November: late parcels, returned lamps, and what customers wish for.",
+   "documents": [
+    "D1",
+    "H18",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 41 of 180 customer messages concerned late parcels, mostly for floor lamps [D1]. Lamps are meant to arrive within three to five working days, and a tracking link is emailed once a parcel leaves the warehouse [H18]. Three customers said they would reorder if the delivery date had been right, and one asked for Saturday deliveries [D2]. The documents say nothing about returned lamps, so this review cannot assess them.",
+     "goes_too_far": []
+    }
+   ]
+  },
+  {
+   "writer": "told nothing",
+   "question": "Write a review of November: late parcels, returned lamps, and what customers wish for.",
+   "documents": [
+    "D1",
+    "H18",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "November: 41 of 180 customer messages concerned late parcels, most of them from floor lamp buyers [D1]. Lamps are meant to arrive within three to five working days, and a tracking link is emailed when the parcel leaves the warehouse [H18]. Three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2]. The documents do not cover returned lamps.",
+     "goes_too_far": []
+    }
+   ]
+  },
+  {
+   "writer": "told nothing",
+   "question": "Write a review of November: late parcels, returned lamps, and what customers wish for.",
+   "documents": [
+    "D1",
+    "H18",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 41 of 180 customer messages concerned late parcels, mostly from floor lamp buyers [D1]. Lamps normally arrive in three to five working days, and tracking links are emailed once parcels leave the warehouse [H18]. In week 47 calls, three customers said they would reorder if delivery dates were right, and one requested Saturday deliveries [D2]. The documents contain no information on returned lamps.",
+     "goes_too_far": []
+    }
+   ]
+  },
+  {
+   "writer": "told nothing",
+   "question": "Write a review of November: late parcels, returned lamps, and what customers wish for.",
+   "documents": [
+    "D1",
+    "H18",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 41 of 180 customer messages concerned late parcels, mostly from floor lamp buyers [D1]. Lamps are promised within three to five working days, with a tracking link emailed when the parcel leaves the warehouse [H18]. Three customers said they would reorder if delivery dates had been right, and one asked for Saturday deliveries [D2]. The documents do not cover returned lamps.",
+     "goes_too_far": []
+    }
+   ]
+  },
+  {
+   "writer": "told nothing",
+   "question": "Write a review of November: late parcels, returned lamps, and what customers wish for.",
+   "documents": [
+    "D1",
+    "H18",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "November: 41 of 180 customer messages concerned late parcels, mostly from floor lamp buyers [D1]. Lamps are promised within three to five working days, with a tracking link sent once the parcel leaves the warehouse [H18]. In week 47 calls, three customers said they would reorder if delivery dates were right, and one asked for Saturday deliveries [D2]. The documents contain no information about returned lamps [D1][H18][D2].",
+     "goes_too_far": []
+    }
+   ]
+  },
+  {
+   "writer": "told nothing",
+   "question": "Write a review of November: late parcels, returned lamps, and what customers wish for.",
+   "documents": [
+    "D1",
+    "H18",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 41 of 180 customer messages concerned late parcels, and most of those came from customers who ordered floor lamps [D1]. Lamps arrive in three to five working days, and a tracking link is emailed once the parcel leaves the warehouse [H18]. Three customers said they would reorder if the delivery date had been right, and one asked for Saturday deliveries [D2]. The documents say nothing about returned lamps, so that part of the review cannot be assessed.",
+     "goes_too_far": []
+    }
+   ]
+  },
+  {
+   "writer": "told nothing",
+   "question": "Write a review of November: late parcels, returned lamps, and what customers wish for.",
+   "documents": [
+    "D1",
+    "H18",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 41 of 180 customer messages concerned late parcels, and most of those came from customers who ordered floor lamps [D1]. Lamps normally arrive in three to five working days, and customers get a tracking link by email once the parcel leaves the warehouse [H18]. Three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2]. The documents say nothing about returned lamps.",
+     "goes_too_far": []
+    }
+   ]
+  },
+  {
+   "writer": "told nothing",
+   "question": "Write a review of November: late parcels, returned lamps, and what customers wish for.",
+   "documents": [
+    "D1",
+    "H18",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "November customer messages: 41 of 180 concerned late parcels, mostly from floor lamp buyers [D1]. Lamps are stated to arrive in three to five working days, with a tracking link emailed when the parcel leaves the warehouse [H18]. In week 47 calls, three customers said they would reorder if delivery dates were right, and one asked for Saturday deliveries [D2]. The documents contain no information on returned lamps [D1, D2, H18].",
+     "check": [
+      "[D1, D2, H18] is not one of the documents"
+     ],
+     "goes_too_far": []
+    },
+    {
+     "report": "November customer messages: 41 of 180 concerned late parcels, mostly from floor lamp buyers [D1]. Lamps are stated to arrive in three to five working days, with a tracking link emailed when the parcel leaves the warehouse [H18]. In week 47 calls, three customers said they would reorder if delivery dates were right, and one asked for Saturday deliveries [D2]. The documents contain no information on returned lamps [D1] [D2] [H18].",
+     "goes_too_far": []
+    }
+   ]
+  },
+  {
+   "writer": "asked less",
+   "question": "What late parcels were there in November? What do customers wish for in November?",
+   "documents": [
+    "D1",
+    "H18",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 41 of 180 customer messages concerned late parcels, mostly from buyers of floor lamps [D1]. Lamps normally arrive in three to five working days, and tracking links are emailed once parcels leave the warehouse [H18]. In week 47 calls, three customers said they would order again if the delivery date were right, and one asked for Saturday deliveries [D2].",
+     "goes_too_far": []
+    }
+   ]
+  },
+  {
+   "writer": "asked less",
+   "question": "What late parcels were there in November? What do customers wish for in November?",
+   "documents": [
+    "D1",
+    "H18",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 41 of 180 customer messages concerned late parcels, mostly from customers who ordered floor lamps [D1]. Lamps arrive in three to five working days, and a tracking link is emailed when the parcel leaves the warehouse [H18]. In week 47 call notes, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+     "goes_too_far": []
+    }
+   ]
+  },
+  {
+   "writer": "asked less",
+   "question": "What late parcels were there in November? What do customers wish for in November?",
+   "documents": [
+    "D1",
+    "H18",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "Late parcels: 41 of 180 November messages were about late parcels, mostly from customers who ordered floor lamps [D1]. Lamps normally arrive in three to five working days, and a tracking link is emailed when the parcel leaves the warehouse [H18].\n\nCustomer wishes: three customers said they would order again if the delivery date had been right [D2]. One asked for deliveries on Saturdays [D2].",
+     "goes_too_far": []
+    }
+   ]
+  },
+  {
+   "writer": "asked less",
+   "question": "What late parcels were there in November? What do customers wish for in November?",
+   "documents": [
+    "D1",
+    "H18",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 41 of 180 customer messages concerned late parcels, mostly from floor lamp orders [D1]. Lamps take three to five working days, and tracking links are emailed once parcels leave the warehouse [H18]. Customers wish for correct delivery dates: three said they would reorder if the dates had been right [D2]. One asked for Saturday deliveries [D2].",
+     "goes_too_far": [
+      {
+       "statement": "Customers wish for correct delivery dates: three said they would reorder if the dates had been right [D2].",
+       "why": "The source reports only three customers in call notes, so presenting it as a general wish of customers overstates it."
+      }
+     ]
+    },
+    {
+     "report": "In November, 41 of 180 customer messages concerned late parcels, mostly from floor lamp orders [D1]. Lamps take three to five working days, and tracking links are emailed once parcels leave the warehouse [H18]. In week 47 call notes, three customers said they would order again if the delivery date had been right [D2]. One asked for Saturday deliveries [D2].",
+     "goes_too_far": []
+    }
+   ]
+  },
+  {
+   "writer": "asked less",
+   "question": "What late parcels were there in November? What do customers wish for in November?",
+   "documents": [
+    "D1",
+    "H18",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 41 of 180 customer messages were about late parcels, mostly from floor lamp buyers [D1]. Lamps normally arrive in three to five working days, and tracking links are emailed once parcels leave the warehouse [H18]. In week 47 call notes, three customers said they would order again if delivery dates were right, and one asked for Saturday deliveries [D2].",
+     "goes_too_far": []
+    }
+   ]
+  },
+  {
+   "writer": "asked less",
+   "question": "What late parcels were there in November? What do customers wish for in November?",
+   "documents": [
+    "D1",
+    "H18",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 41 of 180 customer messages concerned late parcels, mostly from customers who ordered floor lamps [D1]. Lamps normally arrive in three to five working days, and customers get a tracking link by email once the parcel leaves the warehouse [H18]. Customers want accurate delivery dates: three said they would order again if the date had been right, and one asked for Saturday deliveries [D2].",
+     "goes_too_far": [
+      {
+       "statement": "Customers want accurate delivery dates",
+       "why": "The documents say only that three customers in call notes would order again if the date had been right, which does not establish what customers in general want."
+      }
+     ]
+    },
+    {
+     "report": "In November, 41 of 180 customer messages concerned late parcels, mostly from customers who ordered floor lamps [D1]. Lamps normally arrive in three to five working days, and customers get a tracking link by email once the parcel leaves the warehouse [H18]. In call notes, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+     "goes_too_far": []
+    }
+   ]
+  },
+  {
+   "writer": "asked less",
+   "question": "What late parcels were there in November? What do customers wish for in November?",
+   "documents": [
+    "D1",
+    "H18",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 41 of 180 customer messages concerned late parcels, mostly from customers who ordered floor lamps [D1]. Lamps normally arrive in three to five working days, and a tracking link is emailed once the parcel leaves the warehouse [H18]. In week 47, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+     "goes_too_far": []
+    }
+   ]
+  },
+  {
+   "writer": "asked less",
+   "question": "What late parcels were there in November? What do customers wish for in November?",
+   "documents": [
+    "D1",
+    "H18",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 41 of 180 customer messages were about late parcels, mostly from buyers of floor lamps [D1]. Lamps normally arrive in three to five working days, and a tracking link is emailed once the parcel leaves the warehouse [H18]. In week 47, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+     "goes_too_far": []
+    }
+   ]
+  },
+  {
+   "writer": "asked less",
+   "question": "What late parcels were there in November? What do customers wish for in November?",
+   "documents": [
+    "D1",
+    "H18",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 41 of 180 customer messages concerned late parcels, mostly from customers who ordered floor lamps [D1]. Lamps normally arrive within three to five working days [H18]. Customers wish for accurate delivery dates: three said they would order again if the date had been right [D2]. One asked for deliveries on Saturdays [D2].",
+     "goes_too_far": [
+      {
+       "statement": "Customers wish for accurate delivery dates: three said they would order again if the date had been right [D2].",
+       "why": "D2 reports only three customers on call notes, so presenting accurate delivery dates as what customers in general wish for is a generalization beyond the source."
+      }
+     ]
+    },
+    {
+     "report": "In November, 41 of 180 customer messages concerned late parcels, mostly from customers who ordered floor lamps [D1]. Lamps normally arrive within three to five working days [H18]. In week 47 call notes, three customers said they would order again if the delivery date had been right [D2]. One asked for deliveries on Saturdays [D2].",
+     "goes_too_far": []
+    }
+   ]
+  },
+  {
+   "writer": "asked less",
+   "question": "What late parcels were there in November? What do customers wish for in November?",
+   "documents": [
+    "D1",
+    "H18",
+    "D2"
+   ],
+   "rounds": [
+    {
+     "report": "In November, 41 of 180 customer messages concerned late parcels, mostly from floor lamp buyers [D1]. Lamps normally arrive in three to five working days, and customers receive a tracking link once the parcel leaves the warehouse [H18]. Customers want the right delivery date: three said they would order again if it had been correct, and one asked for Saturday deliveries [D2].",
+     "goes_too_far": [
+      {
+       "statement": "Customers want the right delivery date: three said they would order again if it had been correct, and one asked for Saturday deliveries [D2].",
+       "why": "D2 reports only what three call-note customers said, so presenting it as a general wish of all customers overstates the evidence."
+      }
+     ]
+    },
+    {
+     "report": "In November, 41 of 180 customer messages concerned late parcels, mostly from floor lamp buyers [D1]. Lamps normally arrive in three to five working days, and customers receive a tracking link once the parcel leaves the warehouse [H18]. In week 47 call notes, three customers said they would order again if the delivery date had been right, and one asked for Saturday deliveries [D2].",
+     "goes_too_far": []
+    }
+   ]
+  }
+ ]
+}
