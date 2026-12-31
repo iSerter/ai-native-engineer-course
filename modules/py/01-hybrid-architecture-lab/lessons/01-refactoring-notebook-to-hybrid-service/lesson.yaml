@@ -1,0 +1,20 @@
+id: py/01-hybrid-architecture-lab/01-refactoring-notebook-to-hybrid-service
+title: "Lab: Refactoring a Notebook Prototype into a Hybrid FastAPI Service"
+track: py
+kind: lab
+duration_target_sec: 240
+status: in_review
+summary: A notebook puts all orders into a prompt and lets the model add them up. It is usually right, and nobody can tell
+  when it isn't. Turn it into a FastAPI service where the model only reads the question.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - python
+  - fastapi
+  - pydantic
+  - architecture
+prerequisites:
+  - core/01-ai-native-mindset/01-probabilistic-vs-deterministic

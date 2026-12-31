@@ -1,0 +1,116 @@
+{
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-31",
+ "replies": [
+  {
+   "question": "How many lamps came back in November?",
+   "reply": {
+    "measure": "returns",
+    "lamp": null,
+    "reason": null,
+    "month": "2026-11",
+    "by": null,
+    "not_covered": null
+   }
+  },
+  {
+   "question": "How much money did we refund for lamps that came back in November?",
+   "reply": {
+    "measure": "refunds",
+    "lamp": null,
+    "reason": null,
+    "month": "2026-11",
+    "by": null,
+    "not_covered": null
+   }
+  },
+  {
+   "question": "Which lamp has the highest return rate, and what is it?",
+   "reply": {
+    "measure": "return_rate",
+    "lamp": null,
+    "reason": null,
+    "month": null,
+    "by": "lamp",
+    "not_covered": null
+   }
+  },
+  {
+   "question": "What did the returned Arden lamps from November cost us?",
+   "reply": {
+    "measure": "cost_of_returns",
+    "lamp": "Arden",
+    "reason": null,
+    "month": "2026-11",
+    "by": null,
+    "not_covered": null
+   }
+  },
+  {
+   "question": "Why do customers send the Grove back?",
+   "reply": {
+    "measure": "returns",
+    "lamp": "Grove",
+    "reason": null,
+    "month": null,
+    "by": "reason",
+    "not_covered": null
+   }
+  },
+  {
+   "question": "How many shades cracked last month, and did the new box help?",
+   "reply": {
+    "measure": "returns",
+    "lamp": null,
+    "reason": "cracked shade",
+    "month": "2026-11",
+    "by": null,
+    "not_covered": "Whether the new box helped: the query has no packaging or box-change field, so it cannot compare cracked-shade returns before and after the switch."
+   }
+  },
+  {
+   "question": "Did more lamps break in November than in October?",
+   "reply": {
+    "measure": "returns",
+    "lamp": null,
+    "reason": "cracked shade",
+    "month": null,
+    "by": "month",
+    "not_covered": null
+   }
+  },
+  {
+   "question": "Which customer complains the most?",
+   "reply": {
+    "measure": "returns",
+    "lamp": null,
+    "reason": null,
+    "month": null,
+    "by": "reason",
+    "not_covered": "Customers aren't tracked in the data, so complaints by customer can't be counted. This shows returns by reason, the closest available measure of complaints."
+   }
+  },
+  {
+   "question": "Best seller this autumn?",
+   "reply": {
+    "measure": "orders",
+    "lamp": null,
+    "reason": null,
+    "month": null,
+    "by": "lamp",
+    "not_covered": null
+   }
+  },
+  {
+   "question": "How much did we sell in November after refunds?",
+   "reply": {
+    "measure": "sales",
+    "lamp": null,
+    "reason": null,
+    "month": "2026-11",
+    "by": null,
+    "not_covered": "Net figure after refunds isn't a single measure. This query returns November gross sales only; the refunds for November must be subtracted separately."
+   }
+  }
+ ]
+}

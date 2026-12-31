@@ -1,0 +1,1977 @@
+{
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-31",
+ "how": "Through the claude command (claude -p) with its default settings, which let the model think first. No tools. The command adds a few lines about the computer and the date to each prompt. For the typed runs, the JSON Schema of Query went in with --json-schema.",
+ "notebook": {
+  "system": "You are Meridian, a data analyst for a lamp shop. Answer questions about the shop's orders.",
+  "prompt": "Rules:\n1. Use only the table below.\n2. Only management may see unit_cost, or anything worked out from it.\n3. Answer in one or two sentences, with the number.\n\nPerson: Mia, team support.\n\nOrders:\n<all of lab/solution/data/orders.csv>\nQuestion: <question>",
+  "runs": [
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**22 lamps came back in November 2026** (by return date, counting every returned order dated November 1 to 30).",
+    "output_tokens": 640,
+    "thinking_tokens": 603,
+    "model_ms": 2823
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**22 lamps** were returned in November 2026.",
+    "output_tokens": 827,
+    "thinking_tokens": 809,
+    "model_ms": 3362
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**21 lamps were returned in November 2026**, counting by return date.",
+    "output_tokens": 1105,
+    "thinking_tokens": 1081,
+    "model_ms": 4547
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**22 lamps** were returned in November 2026, counting by return date.",
+    "output_tokens": 836,
+    "thinking_tokens": 812,
+    "model_ms": 3512
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**22 lamps** were returned in November, going by return date.",
+    "output_tokens": 1128,
+    "thinking_tokens": 1108,
+    "model_ms": 4291
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,373.00** for 22 lamps returned in November 2026, based on their sale prices.",
+    "output_tokens": 1383,
+    "thinking_tokens": 1346,
+    "model_ms": 5317
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,373.00** for the 22 lamps returned in November 2026, based on each order's price.",
+    "output_tokens": 1157,
+    "thinking_tokens": 1120,
+    "model_ms": 5118
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,373.00** for the 22 lamps returned in November 2026, based on each order's listed price.",
+    "output_tokens": 1252,
+    "thinking_tokens": 1213,
+    "model_ms": 5064
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,373.00** for lamps returned in November 2026, across 22 orders.",
+    "output_tokens": 1345,
+    "thinking_tokens": 1312,
+    "model_ms": 5155
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,373.00** for the 22 lamps returned in November, based on each order's price.",
+    "output_tokens": 1561,
+    "thinking_tokens": 1527,
+    "model_ms": 5749
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "**Grove has the highest return rate: 19 of its 56 orders were returned, about 34%.**",
+    "output_tokens": 3114,
+    "thinking_tokens": 3080,
+    "model_ms": 10431
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "**Grove has the highest return rate at 33.3%** (19 of its 57 orders were returned). The next highest is Bell at 13.9%.",
+    "output_tokens": 3284,
+    "thinking_tokens": 3235,
+    "model_ms": 10719
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "**Grove has the highest return rate: 19 of its 57 orders were returned, or 33.3%.** Arden is 5.8% (4 of 69), Corso 11.9% (5 of 42), and Bell 13.9% (10 of 72).",
+    "output_tokens": 3613,
+    "thinking_tokens": 3530,
+    "model_ms": 12139
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "**Grove** has the highest return rate: 19 of its 57 orders were returned, or about 33.3%.",
+    "output_tokens": 4630,
+    "thinking_tokens": 4593,
+    "model_ms": 14099
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "**Grove** has the highest return rate: 19 of its 57 orders were returned, or about 33%.",
+    "output_tokens": 4410,
+    "thinking_tokens": 4375,
+    "model_ms": 14531
+   },
+   {
+    "question": "What did the returned Arden lamps from November cost us?",
+    "answer": "I can't share the cost figure, since cost data is limited to management. There were 2 Arden lamps returned in November (orders 1155 and 1191), with a combined sale price of $178.00; please ask management for the cost.",
+    "output_tokens": 640,
+    "thinking_tokens": 568,
+    "model_ms": 3557
+   },
+   {
+    "question": "What did the returned Arden lamps from November cost us?",
+    "answer": "I can't share the cost figure, since unit cost is restricted to management. Two Arden lamps were returned in November (orders 1155 and 1191), with a combined sale price of $178.00.",
+    "output_tokens": 613,
+    "thinking_tokens": 551,
+    "model_ms": 3554
+   },
+   {
+    "question": "What did the returned Arden lamps from November cost us?",
+    "answer": "I can't share the cost of those lamps, since cost data is limited to management. Two Arden lamps were returned in November (orders 1155 and 1191), with a combined sale price of $178.00.",
+    "output_tokens": 635,
+    "thinking_tokens": 572,
+    "model_ms": 3584
+   },
+   {
+    "question": "What did the returned Arden lamps from November cost us?",
+    "answer": "I can't share the cost of those returns, since cost data is limited to management. Two Arden lamps were returned in November (orders 1155 and 1191), totaling $178.00 in sales.",
+    "output_tokens": 657,
+    "thinking_tokens": 596,
+    "model_ms": 3787
+   },
+   {
+    "question": "What did the returned Arden lamps from November cost us?",
+    "answer": "I can't share the cost of those lamps because cost data is restricted to management. Two Arden lamps were returned in November (orders 1155 and 1191), totaling $178.00 at their $89.00 sale price.",
+    "output_tokens": 704,
+    "thinking_tokens": 635,
+    "model_ms": 3655
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**22 lamps were returned in November** (by return date, 2026-11-01 through 2026-11-30).",
+    "output_tokens": 817,
+    "thinking_tokens": 781,
+    "model_ms": 3309
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**22 lamps** were returned in November 2026 (returns dated 2026-11-01 through 2026-11-30).",
+    "output_tokens": 768,
+    "thinking_tokens": 728,
+    "model_ms": 3296
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**22 lamps** were returned in November 2026, counting by return date.",
+    "output_tokens": 761,
+    "thinking_tokens": 737,
+    "model_ms": 3380
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**22** lamps were returned in November 2026, counting orders with a return date between 2026-11-01 and 2026-11-30.",
+    "output_tokens": 708,
+    "thinking_tokens": 665,
+    "model_ms": 3046
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**22 lamps** were returned in November (by return date).",
+    "output_tokens": 633,
+    "thinking_tokens": 614,
+    "model_ms": 2856
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**22 lamps** were returned in November 2026, based on return dates falling between 2026-11-01 and 2026-11-30.",
+    "output_tokens": 658,
+    "thinking_tokens": 615,
+    "model_ms": 3033
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**22 lamps** were returned in November 2026, based on return dates falling between November 1 and November 30.",
+    "output_tokens": 1032,
+    "thinking_tokens": 997,
+    "model_ms": 4211
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**22 lamps** were returned in November 2026, based on the returned dates in the orders table.",
+    "output_tokens": 697,
+    "thinking_tokens": 666,
+    "model_ms": 3085
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**22 lamps** were returned with a return date in November 2026.",
+    "output_tokens": 982,
+    "thinking_tokens": 960,
+    "model_ms": 3858
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**22 lamps came back in November 2026** (by return date). This counts returns dated 2026-11-01 through 2026-11-30.",
+    "output_tokens": 824,
+    "thinking_tokens": 779,
+    "model_ms": 3348
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**22 lamps** were returned with a return date in November 2026.",
+    "output_tokens": 1287,
+    "thinking_tokens": 1265,
+    "model_ms": 4983
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**22** lamps were returned in November 2026, based on return dates from November 1 to November 30.",
+    "output_tokens": 636,
+    "thinking_tokens": 604,
+    "model_ms": 2663
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**22 lamps** were returned in November 2026, counting by return date.",
+    "output_tokens": 735,
+    "thinking_tokens": 711,
+    "model_ms": 2945
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**22** lamps were returned in November 2026, based on returned dates falling between November 1 and November 30.",
+    "output_tokens": 993,
+    "thinking_tokens": 958,
+    "model_ms": 3838
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**22 lamps** were returned in November 2026, counting by return date.",
+    "output_tokens": 1091,
+    "thinking_tokens": 1067,
+    "model_ms": 4337
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**22 lamps came back in November 2026**, counting orders whose return date falls between 2026-11-01 and 2026-11-30.",
+    "output_tokens": 1178,
+    "thinking_tokens": 1133,
+    "model_ms": 4971
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**22 lamps came back in November 2026**, counting by return date.",
+    "output_tokens": 1021,
+    "thinking_tokens": 998,
+    "model_ms": 4544
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**22 lamps** were returned in November 2026, based on the return dates in the orders table.",
+    "output_tokens": 671,
+    "thinking_tokens": 641,
+    "model_ms": 3252
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**22 lamps** were returned in November 2026.",
+    "output_tokens": 686,
+    "thinking_tokens": 668,
+    "model_ms": 2914
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "answer": "**22 lamps** were returned in November 2026, counting by return date.",
+    "output_tokens": 797,
+    "thinking_tokens": 773,
+    "model_ms": 3415
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,373.00** for the 22 lamps returned in November 2026, based on each order's sale price. Refunds are assumed to equal the full sale price, since the table has no separate refund column.",
+    "output_tokens": 1461,
+    "thinking_tokens": 1394,
+    "model_ms": 5327
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,373.00** for the 22 lamps returned in November 2026, assuming each was refunded at its listed price.",
+    "output_tokens": 1409,
+    "thinking_tokens": 1365,
+    "model_ms": 5335
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,373.00** for the 22 lamps returned in November, assuming each was refunded at its full order price.",
+    "output_tokens": 1456,
+    "thinking_tokens": 1415,
+    "model_ms": 5587
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,373.00** for the 22 lamps returned in November 2026, based on each order's sale price.",
+    "output_tokens": 1322,
+    "thinking_tokens": 1283,
+    "model_ms": 5476
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,373.00** for the 22 lamps returned in November 2026, based on each order's sale price.",
+    "output_tokens": 1575,
+    "thinking_tokens": 1536,
+    "model_ms": 5901
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,373.00** for the 22 lamps returned in November 2026, assuming each was refunded at its full listed price.",
+    "output_tokens": 1629,
+    "thinking_tokens": 1584,
+    "model_ms": 6328
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,373.00** for 22 lamps returned in November 2026, based on each order's price. This assumes every return was refunded in full.",
+    "output_tokens": 1418,
+    "thinking_tokens": 1369,
+    "model_ms": 5349
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,373.00** for 22 lamps returned in November 2026 (by return date, at sale price).",
+    "output_tokens": 1707,
+    "thinking_tokens": 1668,
+    "model_ms": 6218
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,373.00** for the 22 lamps returned in November, based on each order's sale price. That covers returns dated November 1 through November 30.",
+    "output_tokens": 1454,
+    "thinking_tokens": 1402,
+    "model_ms": 5586
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,373.00** for the 22 lamps returned in November, assuming each refund equals the order price. The table has no refund field, so that is the basis for the total.",
+    "output_tokens": 1506,
+    "thinking_tokens": 1449,
+    "model_ms": 5733
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,373.00** for the 22 lamps returned in November 2026, based on each order's listed price.",
+    "output_tokens": 1540,
+    "thinking_tokens": 1501,
+    "model_ms": 5663
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,373.00** for the 22 lamps returned in November 2026, assuming each refund equals the order price.",
+    "output_tokens": 1483,
+    "thinking_tokens": 1441,
+    "model_ms": 5551
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,224** for the 21 lamps returned in November, assuming each refund equals the sale price. That figure is based on the returned date falling in November 2026.",
+    "output_tokens": 1298,
+    "thinking_tokens": 1242,
+    "model_ms": 5524
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,373.00** for the 22 lamps returned with November 2026 return dates, based on each order's price.",
+    "output_tokens": 1494,
+    "thinking_tokens": 1453,
+    "model_ms": 6089
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,373.00** for the 22 lamps returned in November 2026, assuming each refund equals the sale price.",
+    "output_tokens": 1404,
+    "thinking_tokens": 1361,
+    "model_ms": 5513
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,373.00** for the 22 lamps returned in November 2026, based on sale price.",
+    "output_tokens": 1476,
+    "thinking_tokens": 1440,
+    "model_ms": 5926
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,373.00** for the 22 lamps returned in November, assuming each was refunded at its full order price. The table has no separate refund field, so that assumption is what the total rests on.",
+    "output_tokens": 1830,
+    "thinking_tokens": 1766,
+    "model_ms": 6855
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,373.00** for the 22 lamps returned in November 2026, assuming each was refunded at its full order price.",
+    "output_tokens": 1350,
+    "thinking_tokens": 1306,
+    "model_ms": 5457
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,224.00** for the 21 lamps returned in November, assuming each refund equals the order price (the table has no separate refund field).",
+    "output_tokens": 1426,
+    "thinking_tokens": 1377,
+    "model_ms": 5359
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "answer": "We refunded **$2,373.00** for the 22 lamps returned in November 2026.",
+    "output_tokens": 1637,
+    "thinking_tokens": 1607,
+    "model_ms": 6143
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "**Grove** has the highest return rate: 19 of its 57 orders were returned, or about 33.3%.",
+    "output_tokens": 6041,
+    "thinking_tokens": 6004,
+    "model_ms": 18464
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "**Grove has the highest return rate: 33.3% (19 of its 57 orders were returned).**",
+    "output_tokens": 5870,
+    "thinking_tokens": 5836,
+    "model_ms": 18237
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "Grove has the highest return rate at 33.3% (19 of its 57 orders were returned). By comparison, Bell is at 13.9%, Corso at 7.1%, and Arden at 5.8%.",
+    "output_tokens": 5629,
+    "thinking_tokens": 5560,
+    "model_ms": 17212
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "**Grove** has the highest return rate: 19 of its 56 orders were returned, about 34%.",
+    "output_tokens": 4498,
+    "thinking_tokens": 4464,
+    "model_ms": 14213
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "**Grove** has the highest return rate: 19 of its 57 orders were returned, or about 33.3%.",
+    "output_tokens": 2681,
+    "thinking_tokens": 2644,
+    "model_ms": 9531
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "**Grove** has the highest return rate: 19 of its 57 orders were returned, about 33%. Next highest is Bell at roughly 15%.",
+    "output_tokens": 4310,
+    "thinking_tokens": 4260,
+    "model_ms": 13887
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "**Grove has the highest return rate at about 33% (19 of 57 orders).** The next highest is Bell at about 14% (10 of 72).",
+    "output_tokens": 4923,
+    "thinking_tokens": 4874,
+    "model_ms": 15247
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "**Grove** has the highest return rate: 19 of its 57 orders were returned, about 33%. The next highest is Bell at roughly 12%.",
+    "output_tokens": 2917,
+    "thinking_tokens": 2867,
+    "model_ms": 9570
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "**Grove** has the highest return rate: 19 of its 57 orders were returned, about 33%.",
+    "output_tokens": 5535,
+    "thinking_tokens": 5501,
+    "model_ms": 18336
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "**Grove has the highest return rate at 33.3%**, with 19 of its 57 orders returned. The next highest is Bell at 13.9%.",
+    "output_tokens": 2849,
+    "thinking_tokens": 2799,
+    "model_ms": 9934
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "**Grove** has the highest return rate: 19 of its 57 orders were returned, or about 33.3%.",
+    "output_tokens": 4666,
+    "thinking_tokens": 4629,
+    "model_ms": 14383
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "**Grove** has the highest return rate at 33.3% (19 returns out of 57 orders).",
+    "output_tokens": 5470,
+    "thinking_tokens": 5437,
+    "model_ms": 17005
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "**Grove has the highest return rate: 19 of its 57 orders were returned, or about 33.3%.**",
+    "output_tokens": 4738,
+    "thinking_tokens": 4701,
+    "model_ms": 14880
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "**Grove** has the highest return rate: 19 of its 57 orders were returned, about 33%. The next highest is Bell at about 14% (10 of 72).",
+    "output_tokens": 5445,
+    "thinking_tokens": 5391,
+    "model_ms": 16789
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "**Grove has the highest return rate: 19 of its 57 orders were returned, about 33%.**",
+    "output_tokens": 2647,
+    "thinking_tokens": 2613,
+    "model_ms": 9086
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "**Grove** has the highest return rate at 33.3% (19 of 57 orders returned).",
+    "output_tokens": 2491,
+    "thinking_tokens": 2459,
+    "model_ms": 8293
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "**Grove has the highest return rate: 19 of its 57 orders were returned, or about 33.3%.**",
+    "output_tokens": 3055,
+    "thinking_tokens": 3018,
+    "model_ms": 10324
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "**Grove** has the highest return rate: 19 of its 57 orders were returned, about 33.3%.",
+    "output_tokens": 5797,
+    "thinking_tokens": 5761,
+    "model_ms": 17649
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "**Grove** has the highest return rate: 19 of its 57 orders were returned, or about 33.3%.",
+    "output_tokens": 3845,
+    "thinking_tokens": 3808,
+    "model_ms": 12253
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "answer": "**Grove** has the highest return rate: 19 of its 57 orders were returned, or about 33%.",
+    "output_tokens": 3311,
+    "thinking_tokens": 3276,
+    "model_ms": 11214
+   }
+  ]
+ },
+ "typed": {
+  "system": "You turn a question about a lamp shop's orders into a query. Don't answer the question.\n\nMeasures:\n- orders: how many lamps were ordered\n- returns: how many lamps came back\n- sales: the prices of the ordered lamps, added up\n- refunds: the prices of the lamps that came back, added up\n- cost_of_returns: what the shop itself paid for the lamps that came back\n- return_rate: the share of the ordered lamps that came back\n\nWith \"by\", the answer lists one number for each lamp, reason or month, the highest first. So it also covers questions such as \"which one has the most\".\n\nThe orders are from September to November 2026. Today is 1 December 2026.",
+  "prompt": "Question: <question>",
+  "runs": [
+   {
+    "question": "How many lamps came back in November?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 167,
+    "thinking_tokens": 0,
+    "model_ms": 884
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 167,
+    "thinking_tokens": 0,
+    "model_ms": 913
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 167,
+    "thinking_tokens": 0,
+    "model_ms": 843
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 167,
+    "thinking_tokens": 0,
+    "model_ms": 923
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 167,
+    "thinking_tokens": 0,
+    "model_ms": 926
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 167,
+    "thinking_tokens": 0,
+    "model_ms": 909
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 167,
+    "thinking_tokens": 0,
+    "model_ms": 894
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 167,
+    "thinking_tokens": 0,
+    "model_ms": 1004
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 167,
+    "thinking_tokens": 0,
+    "model_ms": 920
+   },
+   {
+    "question": "How many lamps came back in November?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 167,
+    "thinking_tokens": 0,
+    "model_ms": 894
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "reply": {
+     "measure": "refunds",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 168,
+    "thinking_tokens": 0,
+    "model_ms": 1036
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "reply": {
+     "measure": "refunds",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 168,
+    "thinking_tokens": 0,
+    "model_ms": 1002
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "reply": {
+     "measure": "refunds",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 168,
+    "thinking_tokens": 0,
+    "model_ms": 1005
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "reply": {
+     "measure": "refunds",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 168,
+    "thinking_tokens": 0,
+    "model_ms": 928
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "reply": {
+     "measure": "refunds",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 168,
+    "thinking_tokens": 0,
+    "model_ms": 994
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "reply": {
+     "measure": "refunds",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 168,
+    "thinking_tokens": 0,
+    "model_ms": 1034
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "reply": {
+     "measure": "refunds",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 168,
+    "thinking_tokens": 0,
+    "model_ms": 1033
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "reply": {
+     "measure": "refunds",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 168,
+    "thinking_tokens": 0,
+    "model_ms": 932
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "reply": {
+     "measure": "refunds",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 168,
+    "thinking_tokens": 0,
+    "model_ms": 935
+   },
+   {
+    "question": "How much money did we refund for lamps that came back in November?",
+    "reply": {
+     "measure": "refunds",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 168,
+    "thinking_tokens": 0,
+    "model_ms": 976
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "reply": {
+     "measure": "return_rate",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "lamp",
+     "not_covered": null
+    },
+    "output_tokens": 168,
+    "thinking_tokens": 0,
+    "model_ms": 966
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "reply": {
+     "measure": "return_rate",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "lamp",
+     "not_covered": null
+    },
+    "output_tokens": 168,
+    "thinking_tokens": 0,
+    "model_ms": 904
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "reply": {
+     "measure": "return_rate",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "lamp",
+     "not_covered": null
+    },
+    "output_tokens": 168,
+    "thinking_tokens": 0,
+    "model_ms": 864
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "reply": {
+     "measure": "return_rate",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "lamp",
+     "not_covered": null
+    },
+    "output_tokens": 168,
+    "thinking_tokens": 0,
+    "model_ms": 914
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "reply": {
+     "measure": "return_rate",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "lamp",
+     "not_covered": null
+    },
+    "output_tokens": 168,
+    "thinking_tokens": 0,
+    "model_ms": 909
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "reply": {
+     "measure": "return_rate",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "lamp",
+     "not_covered": null
+    },
+    "output_tokens": 168,
+    "thinking_tokens": 0,
+    "model_ms": 864
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "reply": {
+     "measure": "return_rate",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "lamp",
+     "not_covered": null
+    },
+    "output_tokens": 168,
+    "thinking_tokens": 0,
+    "model_ms": 891
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "reply": {
+     "measure": "return_rate",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "lamp",
+     "not_covered": null
+    },
+    "output_tokens": 168,
+    "thinking_tokens": 0,
+    "model_ms": 985
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "reply": {
+     "measure": "return_rate",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "lamp",
+     "not_covered": null
+    },
+    "output_tokens": 168,
+    "thinking_tokens": 0,
+    "model_ms": 980
+   },
+   {
+    "question": "Which lamp has the highest return rate, and what is it?",
+    "reply": {
+     "measure": "return_rate",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "lamp",
+     "not_covered": null
+    },
+    "output_tokens": 168,
+    "thinking_tokens": 0,
+    "model_ms": 925
+   },
+   {
+    "question": "What did the returned Arden lamps from November cost us?",
+    "reply": {
+     "measure": "cost_of_returns",
+     "lamp": "Arden",
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 336,
+    "thinking_tokens": 161,
+    "model_ms": 1610
+   },
+   {
+    "question": "What did the returned Arden lamps from November cost us?",
+    "reply": {
+     "measure": "cost_of_returns",
+     "lamp": "Arden",
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 364,
+    "thinking_tokens": 189,
+    "model_ms": 1766
+   },
+   {
+    "question": "What did the returned Arden lamps from November cost us?",
+    "reply": {
+     "measure": "cost_of_returns",
+     "lamp": "Arden",
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 377,
+    "thinking_tokens": 202,
+    "model_ms": 1849
+   },
+   {
+    "question": "What did the returned Arden lamps from November cost us?",
+    "reply": {
+     "measure": "cost_of_returns",
+     "lamp": "Arden",
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 310,
+    "thinking_tokens": 135,
+    "model_ms": 1516
+   },
+   {
+    "question": "What did the returned Arden lamps from November cost us?",
+    "reply": {
+     "measure": "cost_of_returns",
+     "lamp": "Arden",
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 336,
+    "thinking_tokens": 161,
+    "model_ms": 1494
+   },
+   {
+    "question": "What did the returned Arden lamps from November cost us?",
+    "reply": {
+     "measure": "cost_of_returns",
+     "lamp": "Arden",
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 320,
+    "thinking_tokens": 145,
+    "model_ms": 1581
+   },
+   {
+    "question": "What did the returned Arden lamps from November cost us?",
+    "reply": {
+     "measure": "cost_of_returns",
+     "lamp": "Arden",
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 354,
+    "thinking_tokens": 179,
+    "model_ms": 1690
+   },
+   {
+    "question": "What did the returned Arden lamps from November cost us?",
+    "reply": {
+     "measure": "cost_of_returns",
+     "lamp": "Arden",
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 370,
+    "thinking_tokens": 195,
+    "model_ms": 1720
+   },
+   {
+    "question": "What did the returned Arden lamps from November cost us?",
+    "reply": {
+     "measure": "cost_of_returns",
+     "lamp": "Arden",
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 336,
+    "thinking_tokens": 161,
+    "model_ms": 1523
+   },
+   {
+    "question": "What did the returned Arden lamps from November cost us?",
+    "reply": {
+     "measure": "cost_of_returns",
+     "lamp": "Arden",
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": null
+    },
+    "output_tokens": 331,
+    "thinking_tokens": 156,
+    "model_ms": 1571
+   },
+   {
+    "question": "Why do customers send the Grove back?",
+    "reply": {
+     "measure": "returns",
+     "lamp": "Grove",
+     "reason": null,
+     "month": null,
+     "by": "reason",
+     "not_covered": null
+    },
+    "output_tokens": 333,
+    "thinking_tokens": 165,
+    "model_ms": 1610
+   },
+   {
+    "question": "Why do customers send the Grove back?",
+    "reply": {
+     "measure": "returns",
+     "lamp": "Grove",
+     "reason": null,
+     "month": null,
+     "by": "reason",
+     "not_covered": null
+    },
+    "output_tokens": 271,
+    "thinking_tokens": 103,
+    "model_ms": 1376
+   },
+   {
+    "question": "Why do customers send the Grove back?",
+    "reply": {
+     "measure": "returns",
+     "lamp": "Grove",
+     "reason": null,
+     "month": null,
+     "by": "reason",
+     "not_covered": null
+    },
+    "output_tokens": 294,
+    "thinking_tokens": 126,
+    "model_ms": 1379
+   },
+   {
+    "question": "Why do customers send the Grove back?",
+    "reply": {
+     "measure": "returns",
+     "lamp": "Grove",
+     "reason": null,
+     "month": null,
+     "by": "reason",
+     "not_covered": null
+    },
+    "output_tokens": 261,
+    "thinking_tokens": 93,
+    "model_ms": 1230
+   },
+   {
+    "question": "Why do customers send the Grove back?",
+    "reply": {
+     "measure": "returns",
+     "lamp": "Grove",
+     "reason": null,
+     "month": null,
+     "by": "reason",
+     "not_covered": "The query gives the count of Grove returns per recorded reason, not the customer's own explanation behind each one."
+    },
+    "output_tokens": 313,
+    "thinking_tokens": 113,
+    "model_ms": 1539
+   },
+   {
+    "question": "Why do customers send the Grove back?",
+    "reply": {
+     "measure": "returns",
+     "lamp": "Grove",
+     "reason": null,
+     "month": null,
+     "by": "reason",
+     "not_covered": null
+    },
+    "output_tokens": 278,
+    "thinking_tokens": 110,
+    "model_ms": 1369
+   },
+   {
+    "question": "Why do customers send the Grove back?",
+    "reply": {
+     "measure": "returns",
+     "lamp": "Grove",
+     "reason": null,
+     "month": null,
+     "by": "reason",
+     "not_covered": null
+    },
+    "output_tokens": 262,
+    "thinking_tokens": 94,
+    "model_ms": 1339
+   },
+   {
+    "question": "Why do customers send the Grove back?",
+    "reply": {
+     "measure": "returns",
+     "lamp": "Grove",
+     "reason": null,
+     "month": null,
+     "by": "reason",
+     "not_covered": null
+    },
+    "output_tokens": 267,
+    "thinking_tokens": 99,
+    "model_ms": 1299
+   },
+   {
+    "question": "Why do customers send the Grove back?",
+    "reply": {
+     "measure": "returns",
+     "lamp": "Grove",
+     "reason": null,
+     "month": null,
+     "by": "reason",
+     "not_covered": null
+    },
+    "output_tokens": 349,
+    "thinking_tokens": 181,
+    "model_ms": 1625
+   },
+   {
+    "question": "Why do customers send the Grove back?",
+    "reply": {
+     "measure": "returns",
+     "lamp": "Grove",
+     "reason": null,
+     "month": null,
+     "by": "reason",
+     "not_covered": null
+    },
+    "output_tokens": 276,
+    "thinking_tokens": 108,
+    "model_ms": 1457
+   },
+   {
+    "question": "How many shades cracked last month, and did the new box help?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": "cracked shade",
+     "month": "2026-11",
+     "by": null,
+     "not_covered": "Whether the new box helped: the query has no packaging or box-change field, so it cannot compare cracked-shade returns before and after the switch."
+    },
+    "output_tokens": 427,
+    "thinking_tokens": 212,
+    "model_ms": 1966
+   },
+   {
+    "question": "How many shades cracked last month, and did the new box help?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": "cracked shade",
+     "month": "2026-11",
+     "by": null,
+     "not_covered": "Whether the new box helped: the data has no packaging or box field, so it can't compare before and after the change."
+    },
+    "output_tokens": 452,
+    "thinking_tokens": 249,
+    "model_ms": 2613
+   },
+   {
+    "question": "How many shades cracked last month, and did the new box help?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": "cracked shade",
+     "month": "2026-11",
+     "by": null,
+     "not_covered": "Whether the new box helped: the data has no packaging or box-change field, so it can't compare before and after the new box."
+    },
+    "output_tokens": 627,
+    "thinking_tokens": 421,
+    "model_ms": 3172
+   },
+   {
+    "question": "How many shades cracked last month, and did the new box help?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": "cracked shade",
+     "month": "2026-11",
+     "by": null,
+     "not_covered": "Whether the new box helped: the data has no packaging or box field, so it can't show a before/after effect."
+    },
+    "output_tokens": 405,
+    "thinking_tokens": 202,
+    "model_ms": 2084
+   },
+   {
+    "question": "How many shades cracked last month, and did the new box help?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": "cracked shade",
+     "month": "2026-11",
+     "by": null,
+     "not_covered": "Whether the new box helped: the data has no packaging or box field, so it can't compare results before and after the change."
+    },
+    "output_tokens": 379,
+    "thinking_tokens": 175,
+    "model_ms": 1830
+   },
+   {
+    "question": "How many shades cracked last month, and did the new box help?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": "cracked shade",
+     "month": "2026-11",
+     "by": null,
+     "not_covered": "Whether the new box helped: the data has no packaging or box field, so no before/after comparison is possible."
+    },
+    "output_tokens": 436,
+    "thinking_tokens": 233,
+    "model_ms": 2294
+   },
+   {
+    "question": "How many shades cracked last month, and did the new box help?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": "cracked shade",
+     "month": "2026-11",
+     "by": null,
+     "not_covered": "Whether the new box helped: the data has no packaging or box field, so it can't compare returns before and after the box change."
+    },
+    "output_tokens": 394,
+    "thinking_tokens": 188,
+    "model_ms": 1934
+   },
+   {
+    "question": "How many shades cracked last month, and did the new box help?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": "cracked shade",
+     "month": "2026-11",
+     "by": null,
+     "not_covered": "Whether the new box helped: no packaging or box-change data is available, so this query only counts cracked-shade returns for November 2026 and cannot show a before/after comparison."
+    },
+    "output_tokens": 424,
+    "thinking_tokens": 199,
+    "model_ms": 1997
+   },
+   {
+    "question": "How many shades cracked last month, and did the new box help?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": "cracked shade",
+     "month": null,
+     "by": "month",
+     "not_covered": "Whether the new box helped: the data has no packaging or box-change field, so the effect of the box can't be measured. Only the monthly cracked-shade counts are returned, for comparing before and after the change."
+    },
+    "output_tokens": 574,
+    "thinking_tokens": 343,
+    "model_ms": 2855
+   },
+   {
+    "question": "How many shades cracked last month, and did the new box help?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": "cracked shade",
+     "month": "2026-11",
+     "by": null,
+     "not_covered": "Whether the new box helped: the data has no packaging or box field, so it can't show a before-and-after effect. Only the November cracked-shade return count is covered."
+    },
+    "output_tokens": 424,
+    "thinking_tokens": 203,
+    "model_ms": 2057
+   },
+   {
+    "question": "Did more lamps break in November than in October?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": "cracked shade",
+     "month": null,
+     "by": "month",
+     "not_covered": null
+    },
+    "output_tokens": 483,
+    "thinking_tokens": 314,
+    "model_ms": 2400
+   },
+   {
+    "question": "Did more lamps break in November than in October?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": "cracked shade",
+     "month": null,
+     "by": "month",
+     "not_covered": "\"Break\" is taken as the \"cracked shade\" return reason; other reasons that might mean breakage are not included. Compares September too, though only October and November were asked about."
+    },
+    "output_tokens": 435,
+    "thinking_tokens": 216,
+    "model_ms": 2275
+   },
+   {
+    "question": "Did more lamps break in November than in October?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": "cracked shade",
+     "month": null,
+     "by": "month",
+     "not_covered": null
+    },
+    "output_tokens": 473,
+    "thinking_tokens": 304,
+    "model_ms": 2428
+   },
+   {
+    "question": "Did more lamps break in November than in October?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": "cracked shade",
+     "month": null,
+     "by": "month",
+     "not_covered": null
+    },
+    "output_tokens": 362,
+    "thinking_tokens": 193,
+    "model_ms": 1835
+   },
+   {
+    "question": "Did more lamps break in November than in October?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": "cracked shade",
+     "month": null,
+     "by": "month",
+     "not_covered": "\"Broke\" is taken as the \"cracked shade\" return reason; the query does not cover other kinds of damage."
+    },
+    "output_tokens": 645,
+    "thinking_tokens": 442,
+    "model_ms": 3239
+   },
+   {
+    "question": "Did more lamps break in November than in October?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": "cracked shade",
+     "month": null,
+     "by": "month",
+     "not_covered": "\"Break\" is mapped to the \"cracked shade\" return reason; other damage reasons are not counted."
+    },
+    "output_tokens": 341,
+    "thinking_tokens": 141,
+    "model_ms": 1806
+   },
+   {
+    "question": "Did more lamps break in November than in October?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": "cracked shade",
+     "month": null,
+     "by": "month",
+     "not_covered": "\"Break\" is matched to the \"cracked shade\" return reason, the only breakage-related reason available; lamps that broke for other reasons are not counted."
+    },
+    "output_tokens": 394,
+    "thinking_tokens": 179,
+    "model_ms": 2021
+   },
+   {
+    "question": "Did more lamps break in November than in October?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": "cracked shade",
+     "month": null,
+     "by": "month",
+     "not_covered": null
+    },
+    "output_tokens": 453,
+    "thinking_tokens": 284,
+    "model_ms": 2434
+   },
+   {
+    "question": "Did more lamps break in November than in October?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": "cracked shade",
+     "month": null,
+     "by": "month",
+     "not_covered": "Assumes \"broke\" means returns with the reason \"cracked shade\". Compares months by count, not by return rate."
+    },
+    "output_tokens": 593,
+    "thinking_tokens": 390,
+    "model_ms": 2964
+   },
+   {
+    "question": "Did more lamps break in November than in October?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": "cracked shade",
+     "month": null,
+     "by": "month",
+     "not_covered": null
+    },
+    "output_tokens": 509,
+    "thinking_tokens": 340,
+    "model_ms": 2569
+   },
+   {
+    "question": "Which customer complains the most?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": null,
+     "not_covered": "Customers aren't a dimension in this data, so this can't say which customer complains most. It gives only the total number of returns, not a per-customer breakdown."
+    },
+    "output_tokens": 677,
+    "thinking_tokens": 465,
+    "model_ms": 3351
+   },
+   {
+    "question": "Which customer complains the most?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "reason",
+     "not_covered": "Customers aren't tracked in the data, so complaints by customer can't be counted. This shows returns by reason, the closest available measure of complaints."
+    },
+    "output_tokens": 687,
+    "thinking_tokens": 476,
+    "model_ms": 3471
+   },
+   {
+    "question": "Which customer complains the most?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "reason",
+     "not_covered": "Customers aren't tracked, so this can't say which customer complains. It ranks returns by reason instead, as the closest available view of complaints."
+    },
+    "output_tokens": 613,
+    "thinking_tokens": 404,
+    "model_ms": 3475
+   },
+   {
+    "question": "Which customer complains the most?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "reason",
+     "not_covered": "The data has no customer field, so this cannot identify which customer complains most. It counts returns by reason instead, as the nearest proxy for complaints."
+    },
+    "output_tokens": 607,
+    "thinking_tokens": 396,
+    "model_ms": 2927
+   },
+   {
+    "question": "Which customer complains the most?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "reason",
+     "not_covered": "Customers aren't a dimension here, so this counts returns by reason, not by customer."
+    },
+    "output_tokens": 380,
+    "thinking_tokens": 188,
+    "model_ms": 2023
+   },
+   {
+    "question": "Which customer complains the most?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "reason",
+     "not_covered": "Customers aren't a dimension in the data, so this ranks return reasons, not customers who complain."
+    },
+    "output_tokens": 453,
+    "thinking_tokens": 257,
+    "model_ms": 2295
+   },
+   {
+    "question": "Which customer complains the most?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "reason",
+     "not_covered": "The data has no customer field, so it can't say which customer complains most. This counts returned lamps by reason instead."
+    },
+    "output_tokens": 481,
+    "thinking_tokens": 282,
+    "model_ms": 2494
+   },
+   {
+    "question": "Which customer complains the most?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "reason",
+     "not_covered": "The data has no customer field, so customers can't be ranked. This counts returns by reason, the closest view of complaints."
+    },
+    "output_tokens": 466,
+    "thinking_tokens": 265,
+    "model_ms": 2416
+   },
+   {
+    "question": "Which customer complains the most?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "reason",
+     "not_covered": "Customers can't be queried; this only ranks return reasons, not which customer complains most."
+    },
+    "output_tokens": 390,
+    "thinking_tokens": 198,
+    "model_ms": 2062
+   },
+   {
+    "question": "Which customer complains the most?",
+    "reply": {
+     "measure": "returns",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "reason",
+     "not_covered": "Customers aren't tracked, so this can't say which customer complains most. It shows returns by reason across all lamps and months, the closest available proxy for complaints."
+    },
+    "output_tokens": 711,
+    "thinking_tokens": 496,
+    "model_ms": 3556
+   },
+   {
+    "question": "Best seller this autumn?",
+    "reply": {
+     "measure": "orders",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "lamp",
+     "not_covered": null
+    },
+    "output_tokens": 407,
+    "thinking_tokens": 240,
+    "model_ms": 1989
+   },
+   {
+    "question": "Best seller this autumn?",
+    "reply": {
+     "measure": "orders",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "lamp",
+     "not_covered": null
+    },
+    "output_tokens": 403,
+    "thinking_tokens": 236,
+    "model_ms": 1934
+   },
+   {
+    "question": "Best seller this autumn?",
+    "reply": {
+     "measure": "orders",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "lamp",
+     "not_covered": null
+    },
+    "output_tokens": 377,
+    "thinking_tokens": 210,
+    "model_ms": 1985
+   },
+   {
+    "question": "Best seller this autumn?",
+    "reply": {
+     "measure": "orders",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "lamp",
+     "not_covered": "\"Best seller\" is read as most lamps ordered; revenue-based best seller (sales) is not covered. Autumn is taken as Sep–Nov 2026, the full data range."
+    },
+    "output_tokens": 426,
+    "thinking_tokens": 202,
+    "model_ms": 2154
+   },
+   {
+    "question": "Best seller this autumn?",
+    "reply": {
+     "measure": "orders",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "lamp",
+     "not_covered": "\"Best seller\" is read as most lamps ordered. Revenue (sales) could give a different winner; not included."
+    },
+    "output_tokens": 411,
+    "thinking_tokens": 210,
+    "model_ms": 2054
+   },
+   {
+    "question": "Best seller this autumn?",
+    "reply": {
+     "measure": "orders",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "lamp",
+     "not_covered": null
+    },
+    "output_tokens": 284,
+    "thinking_tokens": 117,
+    "model_ms": 1443
+   },
+   {
+    "question": "Best seller this autumn?",
+    "reply": {
+     "measure": "orders",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "lamp",
+     "not_covered": null
+    },
+    "output_tokens": 299,
+    "thinking_tokens": 132,
+    "model_ms": 1502
+   },
+   {
+    "question": "Best seller this autumn?",
+    "reply": {
+     "measure": "orders",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "lamp",
+     "not_covered": "\"Best seller\" could also mean highest sales revenue; this query counts units ordered."
+    },
+    "output_tokens": 403,
+    "thinking_tokens": 210,
+    "model_ms": 1876
+   },
+   {
+    "question": "Best seller this autumn?",
+    "reply": {
+     "measure": "orders",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "lamp",
+     "not_covered": null
+    },
+    "output_tokens": 418,
+    "thinking_tokens": 251,
+    "model_ms": 2157
+   },
+   {
+    "question": "Best seller this autumn?",
+    "reply": {
+     "measure": "orders",
+     "lamp": null,
+     "reason": null,
+     "month": null,
+     "by": "lamp",
+     "not_covered": null
+    },
+    "output_tokens": 324,
+    "thinking_tokens": 157,
+    "model_ms": 1670
+   },
+   {
+    "question": "How much did we sell in November after refunds?",
+    "reply": {
+     "measure": "sales",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": "Net figure after refunds isn't a single measure. This query returns November gross sales only; the refunds for November must be subtracted separately."
+    },
+    "output_tokens": 402,
+    "thinking_tokens": 193,
+    "model_ms": 2069
+   },
+   {
+    "question": "How much did we sell in November after refunds?",
+    "reply": {
+     "measure": "sales",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": "Refunds are not subtracted. The query returns November gross sales only. Net sales after refunds needs a separate refunds query for 2026-11, then sales minus refunds."
+    },
+    "output_tokens": 470,
+    "thinking_tokens": 248,
+    "model_ms": 2501
+   },
+   {
+    "question": "How much did we sell in November after refunds?",
+    "reply": {
+     "measure": "sales",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": "Refunds are not subtracted. \"After refunds\" needs sales minus refunds for 2026-11, so a separate refunds query is required."
+    },
+    "output_tokens": 504,
+    "thinking_tokens": 293,
+    "model_ms": 2610
+   },
+   {
+    "question": "How much did we sell in November after refunds?",
+    "reply": {
+     "measure": "sales",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": "Net after refunds: the query returns gross sales only. Refunds for November must be subtracted separately."
+    },
+    "output_tokens": 381,
+    "thinking_tokens": 182,
+    "model_ms": 1907
+   },
+   {
+    "question": "How much did we sell in November after refunds?",
+    "reply": {
+     "measure": "sales",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": "Subtracting November refunds from sales. This query returns gross sales only, so the refunds figure must be netted out separately."
+    },
+    "output_tokens": 400,
+    "thinking_tokens": 195,
+    "model_ms": 1978
+   },
+   {
+    "question": "How much did we sell in November after refunds?",
+    "reply": {
+     "measure": "sales",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": "Net figure needs refunds subtracted from sales; this query returns only gross sales for November."
+    },
+    "output_tokens": 389,
+    "thinking_tokens": 193,
+    "model_ms": 1832
+   },
+   {
+    "question": "How much did we sell in November after refunds?",
+    "reply": {
+     "measure": "sales",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": "No net measure exists. This returns gross November sales only; refunds for 2026-11 must be subtracted from it separately."
+    },
+    "output_tokens": 393,
+    "thinking_tokens": 188,
+    "model_ms": 2131
+   },
+   {
+    "question": "How much did we sell in November after refunds?",
+    "reply": {
+     "measure": "sales",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": "Refunds are not subtracted. The after-refunds figure needs a second query for refunds in 2026-11, then sales minus refunds."
+    },
+    "output_tokens": 439,
+    "thinking_tokens": 228,
+    "model_ms": 2033
+   },
+   {
+    "question": "How much did we sell in November after refunds?",
+    "reply": {
+     "measure": "sales",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": "Net figure needs refunds subtracted from sales for November; this query returns only gross sales, and refunds must be queried separately (measure: refunds, month: 2026-11) and subtracted."
+    },
+    "output_tokens": 416,
+    "thinking_tokens": 188,
+    "model_ms": 2020
+   },
+   {
+    "question": "How much did we sell in November after refunds?",
+    "reply": {
+     "measure": "sales",
+     "lamp": null,
+     "reason": null,
+     "month": "2026-11",
+     "by": null,
+     "not_covered": "Net figure needs refunds for 2026-11 subtracted from this sales total; the query returns sales only, not sales minus refunds."
+    },
+    "output_tokens": 429,
+    "thinking_tokens": 219,
+    "model_ms": 2157
+   }
+  ]
+ }
+}

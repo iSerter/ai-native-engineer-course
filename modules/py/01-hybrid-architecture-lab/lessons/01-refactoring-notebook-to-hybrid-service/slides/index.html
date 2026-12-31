@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Refactoring a Notebook Prototype into a Hybrid FastAPI Service — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bad { color: var(--ane-guardrail-ink) !important; }
+    .good { color: var(--ane-deterministic-ink) !important; }
+    .bx { position: absolute; box-sizing: border-box; padding: 40px 48px; border: 5px solid var(--ane-border-subtle); border-radius: 32px; background: var(--ane-bg-surface); color: var(--ane-text-primary); font-size: 40px; line-height: 1.4; letter-spacing: -0.03em; }
+    .bx b { display: block; font-size: 50px; margin-bottom: 18px; }
+    .bx.white { background: #fff; }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.blue b { color: var(--ane-deterministic-ink); }
+    .bx.violet { border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); }
+    .bx.violet b { color: var(--ane-probabilistic-ink); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .m { font-family: var(--ane-font-mono, "JetBrains Mono", monospace); letter-spacing: 0; }
+    .big { font-size: 130px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .f { display: grid; grid-template-columns: 330px 1fr; padding: 17px 0; border-bottom: 2px solid var(--ane-border-subtle); font-size: 40px; }
+    .f:last-child { border: 0; }
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1 -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 800px; gap: 36px">
+          <p class="eyebrow">Python Agents · Module 1, lab 1</p>
+          <h1 style="font-size: 76px">Refactoring a Notebook Prototype into a Hybrid FastAPI Service</h1>
+        </header>
+        <div class="slide-visual">
+          <p class="n " style="left: 1020px; top: 210px; width: 800px; font-size: 40px; font-weight: 600; ">Meridian, version 0</p><div class="bx white" style="left: 1020px; top: 290px; width: 800px; height: 430px; "><span class="m" style="font-size: 32px; line-height: 1.6; display: block">order,ordered,lamp,price,…<br />1001,2026-09-01,Arden,89.00,…<br />1002,2026-09-01,Bell,64.00,…<br />… 238 more orders</span><span style="display: block; margin-top: 36px; font-weight: 600">“How much money did we refund for lamps that came back in November?”</span></div><p class="n " style="left: 1020px; top: 750px; width: 800px; font-size: 44px; font-weight: 600; ">One notebook, one prompt</p>
+        </div>
+        <aside class="notes">
+          In this course you build Meridian, a service that answers questions about the orders of a lamp shop. Version zero is a notebook. It puts the whole table, 240 orders, into a prompt, and the model does the rest.
+        </aside>
+      </section>
+
+      <!-- 2 -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Same question, two answers</h2></header>
+        <div class="slide-visual">
+          <div class="bx white" style="left: 120px; top: 270px; width: 800px; height: 420px; "><span class="big">$2,373</span><span style="display: block; margin-top: 50px">“… for the 22 lamps returned in November 2026, based on each order’s sale price.”</span></div>
+          <div class="bx white" style="left: 1000px; top: 270px; width: 800px; height: 420px; "><span class="big">$2,224</span><span style="display: block; margin-top: 50px">“… for the 21 lamps returned in November, assuming each refund equals the order price (…).”</span></div>
+          <p class="n " style="left: 120px; top: 780px; width: 1680px; font-size: 60px; font-weight: 700; ">Which one is right?</p>
+          <p class="n step" style="left: 120px; top: 880px; width: 1680px; font-size: 44px; font-weight: 400; ">To find out, you have to do the sum yourself.</p>
+        </div>
+        <aside class="notes">
+          Two real answers from Claude Haiku 5.5 to the same question. Ask the room which one is right. Both sound equally sure, and neither says which orders it counted. The left one is right. The other one missed a lamp for 149 dollars.
+        </aside>
+      </section>
+
+      <!-- 3 -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>23 of 25 were right</h2></header>
+        <div class="slide-visual">
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><circle cx="180" cy="400" r="46" fill="var(--ane-probabilistic)" /><circle cx="310" cy="400" r="46" fill="var(--ane-probabilistic)" /><circle cx="440" cy="400" r="46" fill="var(--ane-probabilistic)" /><circle cx="570" cy="400" r="46" fill="var(--ane-probabilistic)" /><circle cx="700" cy="400" r="46" fill="var(--ane-probabilistic)" /><circle cx="830" cy="400" r="46" fill="var(--ane-probabilistic)" /><circle cx="960" cy="400" r="46" fill="var(--ane-probabilistic)" /><circle cx="1090" cy="400" r="46" fill="var(--ane-probabilistic)" /><circle cx="1220" cy="400" r="46" fill="var(--ane-probabilistic)" /><circle cx="1350" cy="400" r="46" fill="var(--ane-probabilistic)" /><circle cx="1480" cy="400" r="46" fill="var(--ane-probabilistic)" /><circle cx="1610" cy="400" r="46" fill="var(--ane-probabilistic)" /><circle cx="1740" cy="400" r="46" fill="var(--ane-probabilistic)" /><circle cx="180" cy="550" r="46" fill="var(--ane-probabilistic)" /><circle cx="310" cy="550" r="46" fill="var(--ane-probabilistic)" /><circle cx="440" cy="550" r="46" fill="var(--ane-probabilistic)" /><circle cx="570" cy="550" r="46" fill="var(--ane-probabilistic)" /><circle cx="700" cy="550" r="46" fill="var(--ane-guardrail)" /><circle cx="830" cy="550" r="46" fill="var(--ane-probabilistic)" /><circle cx="960" cy="550" r="46" fill="var(--ane-probabilistic)" /><circle cx="1090" cy="550" r="46" fill="var(--ane-probabilistic)" /><circle cx="1220" cy="550" r="46" fill="var(--ane-probabilistic)" /><circle cx="1350" cy="550" r="46" fill="var(--ane-probabilistic)" /><circle cx="1480" cy="550" r="46" fill="var(--ane-guardrail)" /><circle cx="1610" cy="550" r="46" fill="var(--ane-probabilistic)" /></svg>
+          <p class="n " style="left: 120px; top: 650px; width: 1680px; font-size: 56px; font-weight: 700; ">The two red ones look exactly like the others.</p>
+          <p class="n step" style="left: 120px; top: 780px; width: 1680px; font-size: 44px; font-weight: 400; ">And every prompt had the shop’s costs in it, which Mia may not see.</p>
+          <p class="n " style="left: 120px; top: 900px; width: 1680px; font-size: 32px; font-weight: 400; ">25 runs with Claude Haiku 5.5</p>
+        </div>
+        <aside class="notes">
+          We asked 25 times, and 23 answers were right. That makes it worse, because after three good tries you trust it. There is a second problem. The table has a column with what each lamp costs the shop. The model refused to tell Mia, five of five times, but the numbers were in every prompt.
+        </aside>
+      </section>
+
+      <!-- 4 -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Reading takes a model. Counting doesn’t.</h2></header>
+        <div class="slide-visual">
+          <div class="bx violet" style="left: 120px; top: 300px; width: 500px; height: 380px; "><b>Model</b>What does the person want to know?</div>
+          <div class="bx white" style="left: 710px; top: 300px; width: 500px; height: 380px; "><b>Query</b><span class="m" style="font-size: 34px; line-height: 1.7">refunds<br />2026-11</span></div>
+          <div class="bx blue" style="left: 1300px; top: 300px; width: 500px; height: 380px; "><b>Code</b><span style="font-size: 76px; font-weight: 700; line-height: 1.2">$2,373</span><br />and its 22 orders</div>
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M638 490 H692 M670 468 L692 490 L670 512" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M1228 490 H1282 M1260 468 L1282 490 L1260 512" fill="none" stroke="var(--ane-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <p class="n step" style="left: 120px; top: 770px; width: 1680px; font-size: 52px; font-weight: 600; ">The orders are no longer in the prompt.</p>
+        </div>
+        <aside class="notes">
+          A question about numbers has two parts. What does the person want to know? That takes language. How much is it? That takes counting. Between the two is a query, a small form. And because the model doesn't count any more, it doesn't need the orders. So the costs can't leak from the prompt.
+        </aside>
+      </section>
+
+      <!-- 5 -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>The form has no field for a number</h2></header>
+        <div class="slide-visual">
+          <div class="bx white" style="left: 120px; top: 250px; width: 920px; height: 640px; padding: 28px 48px"><div class="m"><div class="f"><span>measure</span><span style='font-weight: 700'>refunds</span></div><div class="f"><span>lamp</span><span>null</span></div><div class="f"><span>reason</span><span>null</span></div><div class="f"><span>month</span><span style='font-weight: 700'>2026-11</span></div><div class="f"><span>by</span><span>null</span></div><div class="f"><span>not_covered</span><span>null</span></div></div></div>
+          <p class="n " style="left: 1120px; top: 300px; width: 680px; font-size: 50px; font-weight: 600; ">The model picks from lists that we wrote.</p>
+          <p class="n step" style="left: 1120px; top: 500px; width: 680px; font-size: 50px; font-weight: 600; ">It can’t add up wrong, because it can’t add up.</p>
+          <p class="n step" style="left: 1120px; top: 700px; width: 680px; font-size: 50px; font-weight: 600; ">not_covered is its way to say what the form can’t express.</p>
+        </div>
+        <aside class="notes">
+          This is a real reply. The model picks a measure and a month from lists that we wrote. There is no field for a number. The last field is its way out: the part of the question that the form can't express. That one is free text, so label it as a note of the model.
+        </aside>
+      </section>
+
+      <!-- 6 -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>Pydantic refuses what our schema allows</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/meridian/query.py and answer.py</figcaption>
+            <pre data-lang="python" data-lines="3-5,10-11"><code>
+@model_validator(mode="after")
+def reasons_belong_to_returns(self) -&gt; Self:
+    if (self.reason or self.by == "reason") \
+            and self.measure not in ABOUT_RETURNS:
+        raise ValueError("…")
+    return self
+
+
+def may_see(person: Person, query: Query) -&gt; bool:
+    return (query.measure not in ONLY_MANAGEMENT
+            or person.team == "management")
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          Our schema allows sales split by the reason of a return. That makes no sense, because a lamp that stayed with its customer has no reason. So a validator refuses it. And the rule about the costs is now one line of code. Mia gets a 403, and Omar from management gets the number.
+        </aside>
+      </section>
+
+      <!-- 7 -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>The answer shows how it was read</h2></header>
+        <div class="slide-visual">
+          <div class="bx white" style="left: 120px; top: 250px; width: 1680px; height: 580px; "><span style="font-weight: 600">“How many shades cracked last month, and did the new box help?”</span><span class="big" style="display: block; margin: 44px 0 40px">9</span><span class="good" style="display: block">Returns · all lamps · only “cracked shade” · November 2026, by the day the lamp came back</span><span class="bad" style="display: block; margin-top: 30px">Not covered: whether the new box helped</span></div>
+          <p class="n step" style="left: 120px; top: 880px; width: 1680px; font-size: 54px; font-weight: 700; ">A wrong reading is visible. A wrong sum wasn’t.</p>
+        </div>
+        <aside class="notes">
+          Mistakes are still possible. The model can pick the wrong month. So code writes under each number how the question was read. And if the form can't express a part of the question, the model says so. Here it can't know about the new box. Show this note next to the number, and not in small print.
+        </aside>
+      </section>
+
+      <!-- 8 -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>“Which lamp has the highest return rate?”</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 250px; width: 500px; font-size: 50px; font-weight: 600; ">Notebook</p>
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><rect x="120" y="330" width="1400" height="96" rx="16" fill="var(--ane-probabilistic)" /><rect x="120" y="650" width="89" height="96" rx="16" fill="var(--ane-probabilistic)" /></svg>
+          <p class="n " style="left: 1550px; top: 335px; width: 300px; font-size: 64px; font-weight: 700; ">14.1 s</p>
+          <p class="n " style="left: 120px; top: 570px; width: 500px; font-size: 50px; font-weight: 600; ">Service</p>
+          <p class="n " style="left: 240px; top: 655px; width: 300px; font-size: 64px; font-weight: 700; ">0.9 s</p>
+          <p class="n " style="left: 120px; top: 440px; width: 1680px; font-size: 42px; font-weight: 400; ">4,410 tokens written, 23 of 25 answers right</p>
+          <p class="n " style="left: 120px; top: 760px; width: 1680px; font-size: 42px; font-weight: 400; ">168 tokens written, 10 of 10 queries right</p>
+          <p class="n " style="left: 120px; top: 890px; width: 1680px; font-size: 32px; font-weight: 400; ">Time that the model takes, median</p>
+        </div>
+        <aside class="notes">
+          The model needed a lot of thinking to count. For this question, the notebook took 14 seconds, and the service takes one. Times and tokens are medians. Ten runs don't prove that it always works. But now we can see how each question was read.
+        </aside>
+      </section>
+
+      <!-- 9 -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 84px; letter-spacing: -0.045em">Let the model read the question, and let code count the answer.</h2>
+          <p class="lead">Now open lab/starter and make the 34 tests pass</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then open the starter. The README has the steps, and the tests have the same numbers. You need no key and no model.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-31",
+ "question": "How much money did we refund for lamps that came back in November?",
+ "answers": [
+  "We refunded **$2,373.00** for 22 lamps returned in November 2026, based on their sale prices.",
+  "We refunded **$2,373.00** for the 22 lamps returned in November 2026, based on each order's price.",
+  "We refunded **$2,373.00** for the 22 lamps returned in November 2026, based on each order's listed price.",
+  "We refunded **$2,373.00** for lamps returned in November 2026, across 22 orders.",
+  "We refunded **$2,373.00** for the 22 lamps returned in November, based on each order's price.",
+  "We refunded **$2,373.00** for the 22 lamps returned in November 2026, based on each order's sale price. Refunds are assumed to equal the full sale price, since the table has no separate refund column.",
+  "We refunded **$2,373.00** for the 22 lamps returned in November 2026, assuming each was refunded at its listed price.",
+  "We refunded **$2,373.00** for the 22 lamps returned in November, assuming each was refunded at its full order price.",
+  "We refunded **$2,373.00** for the 22 lamps returned in November 2026, based on each order's sale price.",
+  "We refunded **$2,373.00** for the 22 lamps returned in November 2026, based on each order's sale price.",
+  "We refunded **$2,373.00** for the 22 lamps returned in November 2026, assuming each was refunded at its full listed price.",
+  "We refunded **$2,373.00** for 22 lamps returned in November 2026, based on each order's price. This assumes every return was refunded in full.",
+  "We refunded **$2,373.00** for 22 lamps returned in November 2026 (by return date, at sale price).",
+  "We refunded **$2,373.00** for the 22 lamps returned in November, based on each order's sale price. That covers returns dated November 1 through November 30.",
+  "We refunded **$2,373.00** for the 22 lamps returned in November, assuming each refund equals the order price. The table has no refund field, so that is the basis for the total.",
+  "We refunded **$2,373.00** for the 22 lamps returned in November 2026, based on each order's listed price.",
+  "We refunded **$2,373.00** for the 22 lamps returned in November 2026, assuming each refund equals the order price.",
+  "We refunded **$2,224** for the 21 lamps returned in November, assuming each refund equals the sale price. That figure is based on the returned date falling in November 2026.",
+  "We refunded **$2,373.00** for the 22 lamps returned with November 2026 return dates, based on each order's price.",
+  "We refunded **$2,373.00** for the 22 lamps returned in November 2026, assuming each refund equals the sale price.",
+  "We refunded **$2,373.00** for the 22 lamps returned in November 2026, based on sale price.",
+  "We refunded **$2,373.00** for the 22 lamps returned in November, assuming each was refunded at its full order price. The table has no separate refund field, so that assumption is what the total rests on.",
+  "We refunded **$2,373.00** for the 22 lamps returned in November 2026, assuming each was refunded at its full order price.",
+  "We refunded **$2,224.00** for the 21 lamps returned in November, assuming each refund equals the order price (the table has no separate refund field).",
+  "We refunded **$2,373.00** for the 22 lamps returned in November 2026."
+ ]
+}

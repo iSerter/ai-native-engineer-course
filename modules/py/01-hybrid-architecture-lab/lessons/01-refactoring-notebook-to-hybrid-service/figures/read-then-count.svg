@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" role="img" aria-label="The model reads the question and writes a query. Code checks it and counts the orders.">
+<rect width="1200" height="470" rx="24" fill="#fff"/>
+<rect x="40" y="36" width="1120" height="84" rx="20" fill="#F5F5F7" stroke="#F5F5F7" stroke-width="3"/>
+<text x="600" y="88" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="27" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">“How much money did we refund for lamps that came back in November?”</text>
+<path d="M200 128L200 172M191.6 162.1L200 172L208.4 162.1" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="184" width="320" height="210" rx="20" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="72" y="236" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#6D3FD1" text-anchor="start" xml:space="preserve">Model</text>
+<text x="72" y="290" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">What does the</text>
+<text x="72" y="326" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">person want to know?</text>
+<path d="M372 289L428 289M418.1 297.4L428 289L418.1 280.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="440" y="184" width="320" height="210" rx="20" fill="#fff" stroke="#C7C7CE" stroke-width="3"/>
+<text x="472" y="236" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">Query</text>
+<text x="472" y="290" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">measure: refunds</text>
+<text x="472" y="326" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">month:   2026-11</text>
+<path d="M772 289L828 289M818.1 297.4L828 289L818.1 280.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="840" y="184" width="320" height="210" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="872" y="236" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#0077AB" text-anchor="start" xml:space="preserve">Code</text>
+<text x="872" y="290" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="34" font-weight="700" fill="#1D1D1F" text-anchor="start" xml:space="preserve">$2,373.00</text>
+<text x="872" y="336" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">from these 22 orders</text>
+<text x="200" y="438" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">reads</text>
+<text x="600" y="438" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">no field for a number</text>
+<text x="1000" y="438" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="middle" xml:space="preserve">checks and counts</text>
+</svg>
