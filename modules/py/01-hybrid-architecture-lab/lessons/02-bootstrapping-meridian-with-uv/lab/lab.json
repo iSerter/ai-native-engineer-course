@@ -1,0 +1,18 @@
+{
+  "from": "py/01-hybrid-architecture-lab/01-refactoring-notebook-to-hybrid-service",
+  "changed": [
+    ".env.example",
+    ".python-version",
+    "demo/slow_day.py",
+    "pyproject.toml",
+    "src/meridian/answer.py",
+    "src/meridian/app.py",
+    "src/meridian/envelope.py",
+    "src/meridian/main.py",
+    "src/meridian/model.py",
+    "src/meridian/settings.py",
+    "uv.lock",
+    "tests/"
+  ],
+  "serves": true
+}

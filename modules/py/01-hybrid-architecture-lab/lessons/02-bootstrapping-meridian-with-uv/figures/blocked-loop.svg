@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="With a blocking call, Mia's deadline at 0.9 seconds passes and Omar waits 2.8 seconds. With a thread, Omar's answer comes at once and Mia's deadline works.">
+<rect width="1200" height="560" rx="24" fill="#fff"/>
+<text x="40" y="58" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#C02A3C" text-anchor="start" xml:space="preserve">The call blocks the event loop</text>
+<text x="40" y="126" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">Mia</text>
+<rect x="200" y="90" width="900" height="56" rx="14" fill="#FFF1F2" stroke="#E5484D" stroke-width="3"/>
+<text x="494" y="126" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">blocking call, 3 s</text>
+<text x="40" y="206" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">Omar</text>
+<rect x="260" y="170" width="840" height="56" rx="14" fill="#fff" stroke="#C7C7CE" stroke-width="3"/>
+<text x="494" y="206" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">waits 2.8 s for an answer that takes 3 ms</text>
+<text x="40" y="318" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#0077AB" text-anchor="start" xml:space="preserve">The call has its own thread</text>
+<text x="40" y="386" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">Mia</text>
+<rect x="200" y="350" width="270" height="56" rx="14" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="224" y="386" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">waits</text>
+<text x="490" y="386" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">“too late”, at 0.9 s</text>
+<text x="40" y="466" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="400" fill="#55555B" text-anchor="start" xml:space="preserve">Omar</text>
+<rect x="260" y="430" width="14" height="56" rx="14" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="292" y="466" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">“22”, at once</text>
+<path d="M470 78V242" stroke="#1D1D1F" stroke-width="3" stroke-dasharray="4 8" stroke-linecap="round"/>
+<path d="M470 338V500" stroke="#1D1D1F" stroke-width="3" stroke-dasharray="4 8" stroke-linecap="round"/>
+<text x="470" y="532" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Mia's deadline (demo: ten times faster)</text>
+</svg>

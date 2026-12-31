@@ -1,0 +1,33 @@
+[project]
+name = "meridian"
+version = "0.1.0"
+description = "Meridian Agent Service: answers questions about a lamp shop's orders."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.170.8",
+    "httpx2>=2.18.4",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+meridian = "meridian.main:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.1,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["src", "tests", "demo"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

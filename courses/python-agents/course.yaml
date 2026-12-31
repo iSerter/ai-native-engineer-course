@@ -53,13 +53,13 @@ modules:
         track: py
         kind: lab
         duration_target_sec: 240
-        status: planned
+        status: in_review
       - ref: py/01-hybrid-architecture-lab/02-bootstrapping-meridian-with-uv
         title: "Lab: Bootstrapping Meridian Agent Service with uv & Typed Envelopes"
         track: py
         kind: lab
         duration_target_sec: 240
-        status: planned
+        status: in_review
 
   - number: 2
     slug: model-routing-provider-agnostic-apis

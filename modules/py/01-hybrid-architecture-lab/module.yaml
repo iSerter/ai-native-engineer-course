@@ -1,0 +1,14 @@
+id: py/01-hybrid-architecture-lab
+track: py
+title: Hybrid Architecture Lab
+summary: Start Meridian Agent Service. Turn a notebook that lets a model add up
+  orders into a FastAPI service that counts them itself, then give every request
+  a deadline and a record.
+status: in_review
+learning_objectives:
+  - Let a model turn a question into a typed query, and let code compute the answer.
+  - Check a model's reply with Pydantic, including rules that aren't in its JSON Schema.
+  - Keep a deadline in asyncio, even when a call blocks or ignores that it should stop.
+lessons:
+  - 01-refactoring-notebook-to-hybrid-service
+  - 02-bootstrapping-meridian-with-uv

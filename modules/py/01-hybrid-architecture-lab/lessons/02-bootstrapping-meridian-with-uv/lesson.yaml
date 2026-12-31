@@ -1,0 +1,21 @@
+id: py/01-hybrid-architecture-lab/02-bootstrapping-meridian-with-uv
+title: "Lab: Bootstrapping Meridian Agent Service with uv & Typed Envelopes"
+track: py
+kind: lab
+duration_target_sec: 240
+status: in_review
+summary: When a page gives up, FastAPI keeps working, and one blocking call can hold up everybody. Give each request an
+  envelope with a deadline and a record, and keep the event loop free to enforce it.
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+  lab: true
+tags:
+  - python
+  - fastapi
+  - asyncio
+  - uv
+prerequisites:
+  - core/01-ai-native-mindset/03-anatomy-of-an-ai-request
+  - py/01-hybrid-architecture-lab/01-refactoring-notebook-to-hybrid-service

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-label="An envelope around the whole request. It holds an ID, a deadline and one ending.">
+<rect width="1200" height="400" rx="24" fill="#fff"/>
+<rect x="40" y="90" width="1120" height="200" rx="20" fill="#EEF8FD" stroke="#009CE0" stroke-width="3"/>
+<text x="72" y="66" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#0077AB" text-anchor="start" xml:space="preserve">Envelope</text>
+<rect x="72" y="140" width="236" height="100" rx="20" fill="#fff" stroke="#C7C7CE" stroke-width="3"/>
+<text x="190" y="199" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Read the request</text>
+<path d="M312 190L338 190M328.1 198.4L338 190L328.1 181.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="342" y="140" width="236" height="100" rx="20" fill="#F5F1FE" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="460" y="199" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Ask the model</text>
+<path d="M582 190L608 190M598.1 198.4L608 190L598.1 181.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="612" y="140" width="236" height="100" rx="20" fill="#fff" stroke="#C7C7CE" stroke-width="3"/>
+<text x="730" y="199" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Check the reply</text>
+<path d="M852 190L878 190M868.1 198.4L878 190L868.1 181.6" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="882" y="140" width="236" height="100" rx="20" fill="#fff" stroke="#C7C7CE" stroke-width="3"/>
+<text x="1000" y="199" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="600" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">Count</text>
+
+<text x="40" y="346" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#1D1D1F" text-anchor="start" xml:space="preserve">an ID from the start</text>
+<text x="600" y="346" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#1D1D1F" text-anchor="middle" xml:space="preserve">one deadline for everything</text>
+<text x="1160" y="346" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#1D1D1F" text-anchor="end" xml:space="preserve">one ending, one record</text>
+</svg>

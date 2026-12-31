@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bootstrapping Meridian Agent Service with uv & Typed Envelopes — AI-Native Engineer</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    .abs { position: absolute; }
+    .n { position: absolute; font-size: 44px; line-height: 1.35; letter-spacing: -0.03em; color: var(--ane-text-primary); }
+    .bad { color: var(--ane-guardrail-ink) !important; }
+    .good { color: var(--ane-deterministic-ink) !important; }
+    .bx { position: absolute; box-sizing: border-box; padding: 40px 48px; border: 5px solid var(--ane-border-subtle); border-radius: 32px; background: var(--ane-bg-surface); color: var(--ane-text-primary); font-size: 40px; line-height: 1.4; letter-spacing: -0.03em; }
+    .bx b { display: block; font-size: 50px; margin-bottom: 18px; }
+    .bx.white { background: #fff; }
+    .bx.blue { border-color: var(--ane-deterministic); background: var(--ane-deterministic-soft); }
+    .bx.blue b { color: var(--ane-deterministic-ink); }
+    .bx.violet { border: 5px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); }
+    .bx.violet b { color: var(--ane-probabilistic-ink); }
+    .bx.red { border-color: var(--ane-guardrail); background: var(--ane-guardrail-soft); }
+    .m { font-family: var(--ane-font-mono, "JetBrains Mono", monospace); letter-spacing: 0; }
+    .big { font-size: 130px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+    .f { display: grid; grid-template-columns: 330px 1fr; padding: 17px 0; border-bottom: 2px solid var(--ane-border-subtle); font-size: 40px; }
+    .f:last-child { border: 0; }
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1 -->
+      <section class="slide desk" data-layout="visual" style="justify-content: center">
+        <header class="slide-head" style="max-width: 800px; gap: 36px">
+          <p class="eyebrow">Python Agents · Module 1, lab 2</p>
+          <h1 style="font-size: 76px">Bootstrapping Meridian Agent Service with uv &amp; Typed Envelopes</h1>
+        </header>
+        <div class="slide-visual">
+          <p class="n " style="left: 1020px; top: 210px; width: 800px; font-size: 40px; font-weight: 600; ">A slow day</p><div class="bx white" style="left: 1020px; top: 290px; width: 800px; height: 430px; "><div class="f"><span>First try</span><span class="bad">page gave up</span></div><div class="f"><span>Second try</span><span class="bad">page gave up</span></div><div class="f"><span>Third try</span><span class="bad">page gave up</span></div><div class="f"><span>In the log</span><span style="font-weight: 700">nothing</span></div></div><p class="n " style="left: 1020px; top: 750px; width: 800px; font-size: 44px; font-weight: 600; ">What do you tell Mia?</p>
+        </div>
+        <aside class="notes">
+          Meridian counts correctly now. Then the model has a slow day. Mia asks three times, and the page gives up three times. Mia writes to support, and there is nothing to look up.
+        </aside>
+      </section>
+
+      <!-- 2 -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>The page has gone. FastAPI works on.</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 282px; width: 200px; font-size: 48px; font-weight: 600; ">Page</p>
+          <div class="bx white" style="left: 340px; top: 260px; width: 280px; height: 110px; padding: 0 32px; display: flex; align-items: center; white-space: nowrap; border-radius: 24px;">waits</div>
+          <p class="n " style="left: 650px; top: 290px; width: 500px; font-size: 44px; font-weight: 400; ">gone</p>
+          <p class="n " style="left: 120px; top: 452px; width: 200px; font-size: 48px; font-weight: 600; ">Model</p>
+          <div class="bx violet" style="left: 340px; top: 430px; width: 1400px; height: 110px; padding: 0 32px; display: flex; align-items: center; white-space: nowrap; border-radius: 24px;padding-left: 310px;">still working for a page that is closed</div>
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M620 240 V570" stroke="var(--ane-text-primary)" stroke-width="5" stroke-dasharray="6 14" stroke-linecap="round" /></svg>
+          <p class="n " style="left: 120px; top: 660px; width: 900px; font-size: 44px; font-weight: 400; "><span class="big">3</span></p>
+          <p class="n " style="left: 300px; top: 690px; width: 1400px; font-size: 46px; font-weight: 600; ">model calls still running,<br />after three tries</p>
+          <p class="n step" style="left: 120px; top: 880px; width: 1680px; font-size: 50px; font-weight: 700; ">Your function doesn’t stop by itself.</p>
+        </div>
+        <aside class="notes">
+          FastAPI does not stop your function when the page goes away. We tried it: after three tries, three model calls were still running, all of them for a page that was closed.
+        </aside>
+      </section>
+
+      <!-- 3 -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>One envelope for each request</h2></header>
+        <div class="slide-visual">
+          <div class="bx blue" style="left: 120px; top: 280px; width: 1680px; height: 330px; "><b style="font-size: 44px">Envelope</b></div>
+          <div class="bx white" style="left: 170px; top: 400px; width: 365px; height: 150px; padding: 0; display: flex; align-items: center; justify-content: center"><span style="font-weight: 600">Read</span></div>
+          <div class="bx violet" style="left: 575px; top: 400px; width: 365px; height: 150px; padding: 0; display: flex; align-items: center; justify-content: center"><span style="font-weight: 600">Model</span></div>
+          <div class="bx white" style="left: 980px; top: 400px; width: 365px; height: 150px; padding: 0; display: flex; align-items: center; justify-content: center"><span style="font-weight: 600">Check</span></div>
+          <div class="bx white" style="left: 1385px; top: 400px; width: 365px; height: 150px; padding: 0; display: flex; align-items: center; justify-content: center"><span style="font-weight: 600">Count</span></div>
+          <p class="n " style="left: 120px; top: 680px; width: 540px; font-size: 50px; font-weight: 600; ">An ID<br />from the start</p>
+          <p class="n " style="left: 690px; top: 680px; width: 540px; font-size: 50px; font-weight: 600; ">One deadline<br />for everything</p>
+          <p class="n " style="left: 1260px; top: 680px; width: 540px; font-size: 50px; font-weight: 600; ">One ending,<br />one record</p>
+        </div>
+        <aside class="notes">
+          So we put each request into an envelope. It has an ID from the start. It has one deadline for everything, and that is earlier than the moment when the page gives up. And it ends exactly once, and leaves a record.
+        </aside>
+      </section>
+
+      <!-- 4 -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>The record answers support</h2></header>
+        <div class="slide-visual">
+          <div class="bx white" style="left: 120px; top: 250px; width: 1100px; height: 620px; padding: 30px 48px"><div class="m"><div class="f"><span>id</span><span style="font-weight: 400">cec0d579-…</span></div><div class="f"><span>person</span><span style="font-weight: 400">mia</span></div><div class="f"><span>stage</span><span class='bad' style="font-weight: 700">model</span></div><div class="f"><span>outcome</span><span class='bad' style="font-weight: 700">too late</span></div><div class="f"><span>problem</span><span style="font-weight: 400">null</span></div><div class="f"><span>ms</span><span style="font-weight: 400">input 15, model 8986</span></div></div></div>
+          <p class="n " style="left: 1300px; top: 290px; width: 500px; font-size: 50px; font-weight: 600; ">The model was slow, and not our code.</p>
+          <p class="n step" style="left: 1300px; top: 540px; width: 500px; font-size: 50px; font-weight: 600; ">The question isn’t in it.</p>
+        </div>
+        <aside class="notes">
+          This is a real record, with a model that needs fifteen seconds. One look answers support: the model was slow, and not our code. The question is not in there, because a log should hold only what you need.
+        </aside>
+      </section>
+
+      <!-- 5 -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Wait, but not forever</h2></header>
+        <div class="slide-visual">
+          <div class="bx white" style="left: 120px; top: 250px; width: 800px; height: 330px; "><b class="m" style="font-size: 40px">asyncio.timeout(0.5)</b>cancels the work, and waits until it has really stopped</div>
+          <div class="bx blue" style="left: 1000px; top: 250px; width: 800px; height: 330px; "><b class="m" style="font-size: 40px">asyncio.wait(…, timeout=0.5)</b>comes back in time. We answer the page, and then cancel</div>
+          <p class="n " style="left: 120px; top: 620px; width: 800px; font-size: 44px; font-weight: 400; "><span class="big bad">2.5 s</span></p>
+          <p class="n " style="left: 1000px; top: 620px; width: 800px; font-size: 44px; font-weight: 400; "><span class="big good">0.5 s</span></p>
+          <p class="n " style="left: 120px; top: 820px; width: 1680px; font-size: 42px; font-weight: 400; ">Until we have an answer, if the work ignores that it should stop</p>
+          <p class="n step" style="left: 120px; top: 900px; width: 1680px; font-size: 50px; font-weight: 700; ">A bare “except:” around a retry is enough.</p>
+        </div>
+        <aside class="notes">
+          We run two tasks: our app, and one that listens and ends when the page has gone. Then we wait for whatever comes first, or for the deadline. Why not asyncio dot timeout? It cancels the work and then waits until the work has really stopped. If some code ignores that, for example with a bare except around a retry, you wait too. We tried it with half a second, and got the answer after two and a half. Asyncio dot wait only comes back in time, and the rest is up to us.
+        </aside>
+      </section>
+
+      <!-- 6 -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>Who watches the clock? The event loop.</h2></header>
+        <div class="slide-visual">
+          <p class="n " style="left: 120px; top: 282px; width: 200px; font-size: 48px; font-weight: 600; ">Mia</p>
+          <div class="bx red" style="left: 340px; top: 260px; width: 1320px; height: 110px; padding: 0 32px; display: flex; align-items: center; white-space: nowrap; border-radius: 24px;">blocking call, 3 s</div>
+          <p class="n " style="left: 120px; top: 452px; width: 200px; font-size: 48px; font-weight: 600; ">Omar</p>
+          <div class="bx white" style="left: 428px; top: 430px; width: 1232px; height: 110px; padding: 0 32px; display: flex; align-items: center; white-space: nowrap; border-radius: 24px;">waits 2.8 s</div>
+          <svg class="abs" style="left: 0; top: 0; width: 1920px; height: 1080px" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M736 240 V600" stroke="var(--ane-text-primary)" stroke-width="5" stroke-dasharray="6 14" stroke-linecap="round" /></svg>
+          <p class="n " style="left: 436px; top: 610px; width: 600px; font-size: 36px; font-weight: 400; text-align: center">Mia’s deadline (0.9 s in the demo)</p>
+          <p class="n bad" style="left: 120px; top: 760px; width: 1680px; font-size: 60px; font-weight: 700; ">Omar’s record says: 3 ms</p>
+          <p class="n step" style="left: 120px; top: 870px; width: 1680px; font-size: 44px; font-weight: 400; ">The clock only started when the loop was free again.</p>
+        </div>
+        <aside class="notes">
+          The envelope is in place now. But all requests share one thread, the event loop. The times are from our demo, which is ten times faster than real life. It also watches the deadlines. Here, Mia's call uses a client without async. It holds the loop for three seconds. Mia's deadline passes, and nobody looks. Omar only wants a quick number, and waits 2.8 seconds. And Omar's own record says three milliseconds, because the clock only starts when the loop gets to the request.
+        </aside>
+      </section>
+
+      <!-- 7 -->
+      <section class="slide" data-layout="code">
+        <header class="slide-head"><h2>Give a blocking call its own thread</h2></header>
+        <div class="slide-body">
+          <figure class="code" data-theme="ink">
+            <figcaption>src/meridian/model.py</figcaption>
+            <pre data-lang="python" data-lines="3,7"><code>
+# before: the same result, and the server stands still
+async def __call__(self, question: str) -&gt; object:
+    return self.ask(question)
+
+# after
+async def __call__(self, question: str) -&gt; object:
+    return await asyncio.to_thread(self.ask, question)
+</code></pre>
+          </figure>
+        </div>
+        <aside class="notes">
+          One line. Both versions give the same result, and both pass the type check. Only the second one keeps the loop free. The thread itself can't be stopped, so give the old client a timeout of its own.
+        </aside>
+      </section>
+
+      <!-- 8 -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head"><h2>The slow day again</h2></header>
+        <div class="slide-visual">
+          <div class="abs" style="left: 120px; top: 250px; width: 1680px; font-size: 46px; letter-spacing: -0.03em; color: var(--ane-text-primary)"><div style="display: grid; grid-template-columns: 800px 440px 440px; padding: 24px 0; border-bottom: 2px solid var(--ane-border-subtle); font-weight: 700"><span></span><span>Before</span><span style="font-weight: 700">After</span></div><div style="display: grid; grid-template-columns: 800px 440px 440px; padding: 24px 0; border-bottom: 2px solid var(--ane-border-subtle)"><span>Mia sees</span><span class='bad'>nothing</span><span class='good' style="font-weight: 700">“too late”</span></div><div style="display: grid; grid-template-columns: 800px 440px 440px; padding: 24px 0; border-bottom: 2px solid var(--ane-border-subtle)"><span>Model calls still running</span><span class='bad'>3</span><span class='good' style="font-weight: 700">0</span></div><div style="display: grid; grid-template-columns: 800px 440px 440px; padding: 24px 0; border-bottom: 2px solid var(--ane-border-subtle)"><span>Records</span><span class='bad'>0</span><span class='good' style="font-weight: 700">3</span></div><div style="display: grid; grid-template-columns: 800px 440px 440px; padding: 24px 0; border-bottom: 2px solid var(--ane-border-subtle)"><span>Omar waits</span><span class='bad'>2.8 s</span><span class='good' style="font-weight: 700">under 0.1 s</span></div></div>
+          <p class="n step" style="left: 120px; top: 890px; width: 1680px; font-size: 54px; font-weight: 700; ">The model is still slow. Now we know it.</p>
+        </div>
+        <aside class="notes">
+          The same slow day again. The model is still slow. But Mia sees why, no call runs for nobody, there are three records, and Omar doesn't wait for Mia. You can play this in the lab: the demo runs in a few seconds.
+        </aside>
+      </section>
+
+      <!-- 9 -->
+      <section class="slide" data-layout="takeaway" data-theme="ink">
+        <header class="slide-head">
+          <h2 style="font-size: 84px; letter-spacing: -0.045em">Give every request one deadline and one record, and keep the event loop free to enforce them.</h2>
+          <p class="lead">Now open lab/starter and make the 50 tests pass</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect class="d-solid" x="10" y="10" width="360" height="360" rx="52" style="stroke-width: 9" />
+            <circle class="d-dashed" cx="190" cy="190" r="122" style="stroke-width: 6" />
+          </svg>
+        </div>
+        <aside class="notes">
+          Read it once. Then open the starter. uv sync and uv run are the only commands that you need to start. Twelve tests fail, and the README has the steps.
+        </aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>
