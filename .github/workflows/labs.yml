@@ -25,4 +25,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+      # The Python labs promise to work from 3.12 on, so test them on that one.
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
       - run: node tooling/labs.mjs --part=${{ matrix.part }}/8

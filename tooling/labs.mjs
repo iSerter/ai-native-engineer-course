@@ -11,7 +11,9 @@
  *   pnpm labs:check --files          only compare files, install and run nothing
  *   pnpm labs:check --part=2/8       only the second of eight parts, so that CI can spread the work over several computers
  *
- * lab/lab.json: { "from": "ts/<module>/<lesson>" or null, "changed": ["src/file.ts", "src/new-folder/"], "serves": true if `npm start` is a server }
+ * lab/lab.json: { "from": "ts/<module>/<lesson>" or null, "changed": ["src/file.ts", "src/new-folder/"], "serves": true if the start command is a server }
+ *
+ * TypeScript labs need npm. Python labs need uv, which also gets the right Python.
  */
 import { execFile, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -25,15 +27,43 @@ const filesOnly = args.includes("--files");
 const filter = args.find((arg) => !arg.startsWith("--")) ?? "";
 const [part, parts] = (args.find((arg) => arg.startsWith("--part="))?.slice(7) ?? "1/1").split("/").map(Number);
 if (!(part >= 1 && part <= parts)) { console.error("✗ --part needs two numbers, such as --part=2/8"); process.exit(1); }
-const SKIP = new Set(["node_modules", ".DS_Store", ".env", "atlas-data"]);
+const SKIP = new Set(["node_modules", ".DS_Store", ".env", "atlas-data", ".venv", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache"]);
 const DATABASE = /\.db(-wal|-shm|-journal)?$/; // a lab that ran leaves its database behind
 const AT_ONCE = process.env.CI ? 1 : 3; // some tests measure time, and the small computers of CI were too slow for three labs at once
+
+/** What differs between the languages. `failed` and `passed` count tests in the output, and `broken` finds tests that could not even start. */
+const count = (output, pattern) => Number(output.match(pattern)?.[1] ?? 0);
+const TRACKS = {
+  ts: {
+    project: "package.json", lock: "package-lock.json", installed: "node_modules",
+    install: ["npm", "ci", "--no-audit", "--no-fund", "--prefer-offline"],
+    types: ["npm", "run", "-s", "typecheck"],
+    test: ["npm", "test", "--", "--test-reporter=spec"],
+    start: ["npm", "run", "-s", "start"],
+    failed: (output) => count(output, /^ℹ fail (\d+)/m),
+    passed: (output) => count(output, /^ℹ pass (\d+)/m),
+    broken: () => false,
+    failures: "✖ failing tests:",
+  },
+  py: {
+    project: "pyproject.toml", lock: "uv.lock", installed: ".venv",
+    install: ["uv", "sync", "--locked"],
+    types: ["uv", "run", "--no-sync", "mypy"],
+    test: ["uv", "run", "--no-sync", "pytest", "--color=no", "-p", "no:cacheprovider"],
+    start: ["uv", "run", "--no-sync", "meridian"],
+    failed: (output) => count(output, /^=+ .*?(\d+) failed\b.* =+$/m),
+    passed: (output) => count(output, /^=+ .*?(\d+) passed\b.* =+$/m),
+    broken: (output) => /^=+ .*\d+ errors?\b.* =+$/m.test(output),
+    failures: "= FAILURES =",
+  },
+};
+const trackOf = (name) => TRACKS[name.split("/")[0]];
 
 const labDir = (name) => {
   const [track, module, lesson] = name.split("/");
   return path.join(ROOT, "modules", track, module, "lessons", lesson, "lab");
 };
-const names = ["ts"].flatMap((track) =>
+const names = Object.keys(TRACKS).flatMap((track) =>
   fs.globSync(`modules/${track}/*/lessons/*/lab`, { cwd: ROOT }).map((dir) => {
     const parts = dir.split(path.sep);
     return `${parts[1]}/${parts[2]}/${parts[4]}`;
@@ -49,7 +79,7 @@ function listFiles(dir, base = dir) {
 
 function compareFiles(name) {
   const dir = labDir(name), problems = [], configFile = path.join(dir, "lab.json");
-  for (const part of ["starter", "solution"]) if (!fs.existsSync(path.join(dir, part, "package.json"))) problems.push(`${part}/package.json is missing`);
+  for (const part of ["starter", "solution"]) if (!fs.existsSync(path.join(dir, part, trackOf(name).project))) problems.push(`${part}/${trackOf(name).project} is missing`);
   if (!fs.existsSync(configFile)) return [...problems, "lab.json is missing"];
   if (problems.length) return problems;
   const { from, changed = [] } = JSON.parse(fs.readFileSync(configFile, "utf8"));
@@ -68,25 +98,26 @@ function compareFiles(name) {
   return problems;
 }
 
-const run = (command, commandArgs, cwd) => new Promise((resolve) => {
+const run = ([command, ...commandArgs], cwd) => new Promise((resolve) => {
   const env = { ...process.env, CI: "1", OLLAMA_MODEL: "" };
   delete env.NODE_TEST_CONTEXT;
+  delete env.VIRTUAL_ENV;
   execFile(command, commandArgs, { cwd, env, timeout: 180_000, maxBuffer: 2e7 }, (error, stdout, stderr) => resolve({ ok: !error, output: `${stdout}${stderr}` }));
 });
 
-/** Installs only if package-lock.json has changed since the last time. */
-async function install(cwd) {
-  const lock = path.join(cwd, "package-lock.json"), stamp = path.join(cwd, "node_modules", ".labs-check");
-  if (!fs.existsSync(lock)) return { ok: false, output: "package-lock.json is missing" };
-  const hash = createHash("sha256").update(fs.readFileSync(lock)).digest("hex");
+/** Installs only if the lock file or the project file has changed since the last time. */
+async function install(track, cwd) {
+  const lock = path.join(cwd, track.lock), stamp = path.join(cwd, track.installed, ".labs-check");
+  if (!fs.existsSync(lock)) return { ok: false, output: `${track.lock} is missing` };
+  const hash = createHash("sha256").update(fs.readFileSync(lock)).update(fs.readFileSync(path.join(cwd, track.project))).digest("hex");
   if (fs.existsSync(stamp) && fs.readFileSync(stamp, "utf8") === hash) return { ok: true, output: "" };
-  const result = await run("npm", ["ci", "--no-audit", "--no-fund", "--prefer-offline"], cwd);
+  const result = await run(track.install, cwd);
   if (result.ok) fs.writeFileSync(stamp, hash);
   return result;
 }
 
 const servers = new Set();
-/** Ends npm and the server that it started, which share a process group. */
+/** Ends npm or uv, and the server that it started, which share a process group. */
 function signal(child, name) {
   try { process.kill(-child.pid, name); } catch (error) { if (error.code !== "ESRCH") throw error; }
 }
@@ -94,7 +125,7 @@ for (const [name, code] of [["SIGINT", 130], ["SIGTERM", 143]]) process.on(name,
 process.on("exit", () => servers.forEach((child) => signal(child, "SIGKILL")));
 
 /** Starts a server on a free port, waits up to 20 seconds for any answer, and stops it again. */
-async function startServer(cwd) {
+async function startServer(track, cwd) {
   // Below the ports that the system gives out itself, because some labs also use the ports 100 and 300 higher.
   let port = 0;
   while (!port) {
@@ -103,7 +134,7 @@ async function startServer(cwd) {
       const probe = net.createServer().once("error", () => resolve(0)).listen(candidate, "127.0.0.1", () => probe.close(() => resolve(candidate)));
     });
   }
-  const child = spawn("npm", ["run", "-s", "start"], { cwd, env: { ...process.env, PORT: String(port), OLLAMA_MODEL: "" }, detached: true });
+  const child = spawn(track.start[0], track.start.slice(1), { cwd, env: { ...process.env, PORT: String(port), OLLAMA_MODEL: "" }, detached: true });
   servers.add(child);
   let output = "", exited = false;
   const gone = new Promise((resolve) => {
@@ -125,27 +156,28 @@ async function startServer(cwd) {
   return { ok, output };
 }
 
-/** The reporter lists the failed tests again at the end, with their errors. Without that list, the last lines have to do. */
-function whatFailed(output) {
-  const at = output.lastIndexOf("✖ failing tests:");
+/** Both reporters list the failed tests with their errors. Without that list, the last lines have to do. */
+function whatFailed(track, output) {
+  const at = output.lastIndexOf(track.failures);
   return (at < 0 ? output.trim().split("\n").slice(-12) : output.slice(at).trim().split("\n").slice(0, 80)).join("\n      ");
 }
 
 async function runLab(name) {
-  const problems = [], tail = (text) => text.trim().split("\n").slice(-12).join("\n      ");
+  const problems = [], track = trackOf(name), tail = (text) => text.trim().split("\n").slice(-12).join("\n      ");
   for (const part of ["starter", "solution"]) {
     const cwd = path.join(labDir(name), part);
-    const installed = await install(cwd);
-    if (!installed.ok) { problems.push(`${part}: npm ci failed\n      ${tail(installed.output)}`); continue; }
-    const types = await run("npm", ["run", "-s", "typecheck"], cwd);
+    const installed = await install(track, cwd);
+    if (!installed.ok) { problems.push(`${part}: install failed\n      ${tail(installed.output)}`); continue; }
+    const types = await run(track.types, cwd);
     if (!types.ok) problems.push(`${part}: type check failed\n      ${tail(types.output)}`);
-    const tests = await run("npm", ["test", "--", "--test-reporter=spec"], cwd);
-    const failed = Number(tests.output.match(/^ℹ fail (\d+)/m)?.[1] ?? NaN), passed = Number(tests.output.match(/^ℹ pass (\d+)/m)?.[1] ?? 0);
-    if (part === "solution" && (!tests.ok || !passed)) problems.push(`solution: tests failed\n      ${whatFailed(tests.output)}`);
-    if (part === "starter" && !(failed > 0)) problems.push("starter: no test fails, so there is nothing to do");
+    const tests = await run(track.test, cwd);
+    const failed = track.failed(tests.output), passed = track.passed(tests.output);
+    if (part === "solution" && (!tests.ok || !passed)) problems.push(`solution: tests failed\n      ${whatFailed(track, tests.output)}`);
+    if (part === "starter" && track.broken(tests.output)) problems.push(`starter: some tests can't even start\n      ${tail(tests.output)}`);
+    else if (part === "starter" && !(failed > 0)) problems.push("starter: no test fails, so there is nothing to do");
     const { serves } = JSON.parse(fs.readFileSync(path.join(labDir(name), "lab.json"), "utf8"));
-    const start = await (serves ? startServer(cwd) : run("npm", ["run", "-s", "start"], cwd));
-    if (!start.ok) problems.push(`${part}: npm start failed\n      ${tail(start.output)}`);
+    const start = await (serves ? startServer(track, cwd) : run(track.start, cwd));
+    if (!start.ok) problems.push(`${part}: start failed\n      ${tail(start.output)}`);
   }
   return problems;
 }
