@@ -1,0 +1,73 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #fo-q { left: 100px; top: 96px; width: 470px; font-size: 76px; font-weight: 700; letter-spacing: -0.045em; line-height: 1.16; }
+    #fo-q b { font-weight: 700; border-radius: 18px; padding: 0 10px; margin: 0 -10px; }
+    #fo-code .hl { border-radius: 14px; padding: 12px 18px; margin: -12px -18px; }
+    #fo-code { left: 640px; top: 90px; width: 1190px; height: 900px; border-radius: 48px; background: #1d1d1f; }
+    .fo-row { left: 60px; font-size: 46px; line-height: 1; color: #f5f5f7; white-space: pre; }
+    .fo-row em { font-style: normal; color: #98989f; }
+    .fo-row u { text-decoration: none; color: #6ccbf3; }
+    .fo-val { left: 790px; width: 350px; height: 92px; border-radius: 26px; border: 5px dashed #a78bfa; background: #271f3f; color: #e2d8fe; display: grid; place-items: center; font-size: 50px; }
+    .fo-null { border-color: #55555b; background: none; color: #98989f; }
+    #fo-num { left: 110px; top: 780px; width: 470px; height: 150px; border-radius: 34px; background: var(--ane-guardrail); color: #fff; display: grid; place-items: center; font-size: 96px; font-weight: 750; letter-spacing: -0.05em; }
+    #fo-bar { left: 640px; width: 14px; height: 108px; border-radius: 7px; background: var(--ane-guardrail); top: 240px; }
+  </style>
+  <div id="root" data-composition-id="form" data-width="1920" data-height="1080">
+    <div class="stage">
+      <p id="fo-q" class="abs">How much money did we <b>refund</b> for lamps that came back in <b>November</b>?</p>
+      <div id="fo-code" class="abs">
+        <p id="fo-head" class="abs fo-row mono hl" style="top: 70px"><u>class</u> Query(BaseModel):</p>
+        <div id="fo-rows"></div>
+      </div>
+      <div id="fo-bar" class="abs"></div>
+      <div id="fo-num" class="abs" data-layout-allow-overlap>$2,373</div>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("form");
+      const E = film.ease;
+      const $ = (s) => document.querySelector(s);
+      const rows = [["measure", "Measure", "refunds"], ["lamp", "Lamp", "null"], ["reason", "Reason", "null"], ["month", "Month", "2026-11"], ["by", "Literal[…]", "null"], ["not_covered", "str", "null"]];
+      $("#fo-rows").innerHTML = rows.map(([name, type, value], i) => `<p class="abs fo-row mono" style="top:${196 + i * 114}px">  ${name}: <em>${type} | None</em></p><div id="fo-v${i}" class="abs fo-val mono ${value === "null" ? "fo-null" : ""}" style="top:${174 + i * 114}px">${value}</div>`).join("");
+      tl.fromTo("#fo-q", { x: -640 }, { x: 0, duration: 0.6, ease: E.enter }, 0);
+      tl.fromTo("#fo-code", { y: 1100 }, { y: 0, duration: 0.7, ease: E.enter }, cue("form", -0.7));
+      tl.fromTo("#fo-code .fo-row", { clipPath: "inset(-10% 100% -20% 0)" }, { clipPath: "inset(-10% 0% -20% 0)", duration: 0.35, stagger: 0.09, ease: "none" }, cue("form", -0.2));
+      tl.fromTo("#fo-head", { backgroundColor: "rgba(47,180,236,0)" }, { backgroundColor: "rgba(47,180,236,0.32)", duration: 0.2, yoyo: true, repeat: 1, repeatDelay: 1, ease: "none" }, cue("class", -0.05));
+      // The model reads: first the whole question goes quiet, then the two words that matter stand out
+      tl.to("#fo-q", { color: "#7c7d88", duration: 0.4, ease: "none" }, cue("line2", 0));
+      tl.to("#fo-q b", { color: "#5b2fc4", backgroundColor: "#e4dafd", duration: 0.3, stagger: 0.8, ease: "none" }, cue("line2", 0.9));
+      // The model's words travel from the question into the form
+      const fill = (i, when) => {
+        const y = 174 + i * 114 + 90;
+        tl.fromTo(`#fo-v${i}`, { x: -1200, y: (i ? 480 : 240) - y, scale: 0.7, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.55, ease: E.enter }, when);
+      };
+      fill(0, cue("measure", -0.25));
+      fill(3, cue("month", -0.15));
+      [1, 2, 4, 5].forEach((i, n) => tl.fromTo(`#fo-v${i}`, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, cue("month", 0.35 + n * 0.09)));
+      // A number tries every field, and none of them takes it
+      const n = cue("number", -0.5), out = cue("nowhere", -0.05);
+      tl.fromTo("#fo-num", { x: -640, y: 0 }, { x: 0, duration: 0.45, ease: E.enter }, n);
+      tl.fromTo("#fo-bar", { opacity: 0, y: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, n + 0.5);
+      const step = (out - n - 0.5) / 6;
+      tl.to("#fo-num", { y: -565, duration: 0.3, ease: E.move }, n + 0.25);
+      for (let i = 0; i < 6; i++) {
+        const when = n + 0.55 + i * step;
+        if (i) tl.to("#fo-num", { y: -565 + i * 114, duration: step * 0.5, ease: "power2.inOut" }, when - step * 0.35);
+        tl.set("#fo-bar", { y: 16 + i * 114 }, when - 0.02);
+        tl.to("#fo-num", { x: 34, duration: step * 0.3, yoyo: true, repeat: 1, ease: "power2.in" }, when + step * 0.15);
+      }
+      tl.to("#fo-bar", { opacity: 0, duration: 0.1, ease: "none" }, out + 0.1);
+      tl.to("#fo-num", { y: 560, rotation: -16, duration: 0.55, ease: "power2.in" }, out + 0.1);
+      // What is left is a query: solid, checked, and handed to code
+      tl.to("#fo-v0, #fo-v3", { borderStyle: "solid", borderColor: "#2fb4ec", backgroundColor: "#10384c", color: "#dff4fd", duration: 0.3, stagger: 0.35, ease: "none" }, cue("nowhere", 1.6));
+      const w = cue("wrong", -0.2);
+      tl.fromTo("#fo-code", { boxShadow: "0 0 0 0px #009ce0" }, { boxShadow: "0 0 0 16px #009ce0", duration: 0.35, ease: E.enter }, w);
+      tl.to("#fo-q", { x: -640, duration: 0.4, ease: E.exit }, end - 0.45);
+      tl.to("#fo-code", { y: -1100, duration: 0.45, ease: E.exit }, end - 0.45);
+      tl.to({}, { duration: 0.01 }, end - 0.01);
+      window.__timelines["form"] = tl;
+    }
+  </script>
+</template>

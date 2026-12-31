@@ -1,0 +1,72 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #fl-svg { left: 0; top: 0; width: 1920px; height: 1080px; }
+    #fl-count { left: 60px; top: 48px; font-size: 130px; font-weight: 750; letter-spacing: -0.055em; line-height: 1; }
+    #fl-world { inset: 0; transform-origin: 50% 50%; }
+    #fl-net { left: 24px; top: 186px; width: 1872px; height: 850px; border-radius: 110px; border: 10px dashed var(--ane-probabilistic); }
+    #fl-model { left: 90px; top: 330px; width: 420px; height: 420px; border-radius: 210px; display: grid; place-items: center; font-size: 84px; color: var(--ane-probabilistic-ink); }
+    .fl-slip { width: 232px; height: 150px; border-radius: 22px; background: #fff; display: grid; place-items: center; font-size: 58px; font-weight: 700; letter-spacing: -0.045em; }
+    .fl-red { position: absolute; inset: 0; border-radius: 22px; background: var(--ane-guardrail); color: #fff; display: grid; place-items: center; }
+    #fl-big { left: 110px; top: 110px; width: 1700px; height: 860px; border-radius: 80px; background: var(--ane-guardrail); color: #fff; }
+    #fl-big p { position: absolute; left: 90px; top: 90px; font-size: 270px; font-weight: 750; letter-spacing: -0.06em; line-height: 1; }
+    #fl-big small { position: absolute; left: 104px; top: 430px; font-size: 130px; font-weight: 650; letter-spacing: -0.045em; line-height: 1; }
+    #fl-gap { position: absolute; right: 90px; top: 280px; width: 420px; height: 504px; }
+  </style>
+  <div id="root" data-composition-id="floor" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="fl-world" class="abs"><svg id="fl-svg" class="abs" viewBox="0 0 1920 1080"></svg><div id="fl-net" class="abs" data-layout-allow-overlap></div></div>
+      <p id="fl-count" class="abs">240 orders</p>
+      <div id="fl-model" class="abs prob big">Model</div>
+      <div id="fl-slips"></div>
+      <div id="fl-big" class="abs" data-layout-allow-overlap><p>$2,224.00</p><small>21 lamps</small>
+        <svg id="fl-gap" viewBox="0 0 60 72"><path d="M20 8H40L48 34H12Z M20 69H40M30 69V34" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 3.4" stroke-linecap="round" stroke-linejoin="round" /><text x="30" y="29" text-anchor="middle" font-size="19" font-weight="750" fill="#fff">?</text></svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("floor");
+      const E = film.ease;
+      const $ = (s) => document.querySelector(s);
+      const svg = $("#fl-svg");
+      shop.floor(svg, "fl");
+      const all = [900, 330, 1920];
+      // From four lamps to the whole shop
+      tl.fromTo(svg, { y: 900 }, { y: 0, duration: 0.7, ease: E.enter }, 0);
+      shop.camera(tl, svg, [262, 236, 420], [420, 260, 700], 0, cue("shop", -0.2), "none");
+      shop.camera(tl, svg, [420, 260, 700], all, cue("shop", -0.2), cue("orders", 0.3) - cue("shop", -0.2), E.camera);
+      tl.fromTo("#fl-count", { clipPath: "inset(0 100% -20% 0)" }, { clipPath: "inset(0 0% -20% 0)", duration: 0.45, ease: E.enter }, cue("orders", -0.1));
+
+      // Each order is a lamp: a wave runs through the shop
+      for (let i = 0; i < 240; i++) tl.to(`#fl-off${i}`, { y: -13, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out" }, cue("orders", 0.75) + (i % 24) * 0.055 + Math.floor(i / 24) * 0.05);
+
+      // One dashed line around everything, and all of it goes into the model
+      tl.fromTo("#fl-net", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.5, ease: E.enter }, cue("all", -0.15));
+      const a = cue("add", -0.4);
+      tl.to("#fl-count", { opacity: 0, duration: 0.2, ease: "none" }, a);
+      tl.to("#fl-world", { scale: 0.2, x: -660, duration: 0.65, ease: E.move }, a);
+      tl.fromTo("#fl-model", { scale: 0 }, { scale: 1, duration: 0.5, ease: E.land }, a + 0.42);
+      tl.to("#fl-world", { opacity: 0, duration: 0.12, ease: "none" }, a + 0.62);
+
+      // The 25 real answers, in the order in which they came
+      const wrong = [17, 23];
+      $("#fl-slips").innerHTML = Array.from({ length: 25 }, (_, i) => `<div id="fl-s${i}" class="abs fl-slip" style="left:${600 + (i % 5) * 250}px;top:${110 + Math.floor(i / 5) * 174}px">$2,373${wrong.includes(i) ? `<div class="fl-red" data-layout-allow-overlap>$2,224</div>` : ""}</div>`).join("");
+      const t = cue("line4", -0.55), last = cue("missing", -0.5);
+      for (let i = 0; i < 25; i++) {
+        const when = t + ((last - t) * i) / 25;
+        tl.fromTo(`#fl-s${i}`, { x: 300 - (600 + (i % 5) * 250) - 116, y: 540 - (110 + Math.floor(i / 5) * 174) - 75, scale: 0, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.4, ease: E.enter }, when);
+      }
+      tl.fromTo(".fl-red", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1.06, duration: 0.25, stagger: 0.2, ease: E.land }, cue("missing", -0.1));
+
+      // One of the two wrong answers fills the frame, with a gap that nobody can name
+      const w = cue("line5", -0.35);
+      tl.fromTo("#fl-big", { x: 0, y: 260, scale: 0.13, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.55, ease: E.enter }, w);
+      tl.fromTo("#fl-gap", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: E.land }, cue("which", 0.15));
+      tl.to("#fl-model, .fl-slip", { opacity: 0, duration: 0.2, ease: "none" }, w + 0.3);
+      tl.to("#fl-big", { y: 1050, duration: 0.45, ease: E.exit }, end - 0.45);
+      tl.to({}, { duration: 0.01 }, end - 0.01);
+      window.__timelines["floor"] = tl;
+    }
+  </script>
+</template>

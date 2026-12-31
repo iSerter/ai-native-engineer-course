@@ -1,0 +1,136 @@
+{
+  "music": {
+    "prompt": "Minimal warm underscore for a calm documentary, 90 BPM, soft felt piano pulse, muted plucked synth, gentle round bass, light brushed percussion, sparse, steady, curious, instrumental, no vocals, clean mix",
+    "seconds": 180,
+    "seed": 42,
+    "under": 0.2,
+    "open": 0.42,
+    "gap": 1.1,
+    "fadeIn": 0.3,
+    "fadeOut": 2.6,
+    "moments": [
+      {
+        "from": "block.stuck",
+        "to": "block.free",
+        "v": 0
+      },
+      {
+        "from": "deadline.passed",
+        "to": "deadline.end-0.1",
+        "v": 0.06
+      }
+    ]
+  },
+  "effects": {
+    "tick": {
+      "prompt": "single short soft mechanical counter click, dry, close microphone",
+      "seconds": 2,
+      "seed": 5,
+      "keep": 0.25
+    },
+    "paper": {
+      "prompt": "single quick paper sheet slide across a desk, short whoosh, dry foley",
+      "seconds": 3,
+      "seed": 8,
+      "keep": 0.6,
+      "attack": 0.12
+    },
+    "wrong": {
+      "prompt": "single low muted wooden thud, dull, short, dry, tense",
+      "seconds": 3,
+      "seed": 13,
+      "keep": 0.7
+    },
+    "flip": {
+      "prompt": "single wooden tile flipping over and clicking into place, crisp, dry",
+      "seconds": 2,
+      "seed": 19,
+      "keep": 0.45
+    },
+    "snap": {
+      "prompt": "single clean latch click, small metal lock closing, crisp, dry",
+      "seconds": 2,
+      "seed": 23,
+      "keep": 0.45
+    },
+    "close": {
+      "prompt": "single deep soft vault door closing thump, short, controlled low end, dry",
+      "seconds": 3,
+      "seed": 31,
+      "keep": 1.0
+    },
+    "watch": {
+      "prompt": "mechanical stopwatch ticking fast and steady, close microphone, dry",
+      "seconds": 5,
+      "seed": 41,
+      "keep": 3.0
+    }
+  },
+  "hits": [
+    {
+      "at": "clocks.line2",
+      "effect": "paper",
+      "volume": 0.26
+    },
+    {
+      "at": "clocks.stopwatch",
+      "effect": "watch",
+      "volume": 0.3
+    },
+    {
+      "at": "clocks.seconds",
+      "effect": "snap",
+      "volume": 0.38
+    },
+    {
+      "at": "outside.arrives+0.2",
+      "effect": "paper",
+      "volume": 0.28
+    },
+    {
+      "at": "outside.line3+0.2",
+      "effect": "watch",
+      "volume": 0.24
+    },
+    {
+      "at": "block.stuck",
+      "effect": "close",
+      "volume": 0.42
+    },
+    {
+      "at": "block.free",
+      "effect": "snap",
+      "volume": 0.36
+    },
+    {
+      "at": "deadline.passed",
+      "effect": "wrong",
+      "volume": 0.36
+    },
+    {
+      "at": "fix.line3+0.2",
+      "effect": "flip",
+      "volume": 0.32
+    },
+    {
+      "at": "fix.thread",
+      "effect": "snap",
+      "volume": 0.34
+    },
+    {
+      "at": "replay.omar",
+      "effect": "tick",
+      "volume": 0.4
+    },
+    {
+      "at": "replay.late",
+      "effect": "snap",
+      "volume": 0.32
+    },
+    {
+      "at": "replay.timeout",
+      "effect": "close",
+      "volume": 0.36
+    }
+  ]
+}

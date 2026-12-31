@@ -1,0 +1,125 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #co-svg { left: 0; top: 0; width: 1920px; height: 1080px; }
+    #co-top { left: 0; top: 0; width: 1920px; height: 214px; background: #ececf0; }
+    #co-n, #co-sum { top: 44px; font-size: 144px; font-weight: 750; letter-spacing: -0.055em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ane-deterministic-ink); }
+    #co-n { left: 66px; } #co-sum { right: 66px; }
+    #co-code { left: 60px; top: 60px; width: 1800px; height: 270px; border-radius: 44px; background: #1d1d1f; color: #f5f5f7; font-size: 42px; line-height: 88px; padding: 46px 48px; white-space: pre; }
+    #co-code div { width: fit-content; padding: 0 18px; margin-left: -18px; border-radius: 16px; }
+    .co-tag { height: 84px; padding: 0 26px; border-radius: 22px; background: #fff; border: 5px solid var(--ane-deterministic); display: grid; place-items: center; font-size: 50px; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="count" data-width="1920" data-height="1080">
+    <div class="stage">
+      <svg id="co-svg" class="abs" viewBox="0 0 1920 1080"></svg>
+      <div id="co-top" class="abs" data-layout-allow-overlap><p id="co-n" class="abs">0 lamps</p><p id="co-sum" class="abs">$0.00</p></div>
+      <div id="co-code" class="abs mono" data-layout-allow-overlap><div id="co-l1">(query.measure not in ABOUT_RETURNS or order.returned is not None)</div><div id="co-l2">and query.month in (None, month_of(query, order))</div></div>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("count");
+      const E = film.ease;
+      const $ = (s) => document.querySelector(s);
+      const svg = $("#co-svg");
+      const lit = shop.back(11);
+      const three = lit.filter((i) => shop.ORDERS[i][1] === 3);
+      shop.floor(svg, "co", lit);
+      const mid = (i) => { const [x, y] = shop.at(i); return [x + 30, y + 36]; };
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      const tag = (i, id, text, cls) => { const [x, y] = mid(i); return `<g id="${id}" class="${cls}" opacity="0"><rect x="${x - 26}" y="${y + 21}" width="52" height="19" rx="5" fill="#fff" stroke="#009ce0" stroke-width="1.6"/><text x="${x}" y="${y + 35}" text-anchor="middle" font-size="13" font-weight="600" fill="#1d1d1f" font-family="JetBrains Mono">${text}</text></g>`; };
+      // The two lamps on the right stand next to each other, so their badges move apart
+      const out = { [three[0]]: [1060, 230], [three[1]]: [1590, 500], [three[2]]: [450, 540] };
+      const near = [136, 137, 140, 141, 113, 122, 123, 124];
+      g.innerHTML =
+        `<rect id="co-walk" x="0" y="0" width="${shop.W}" height="${shop.H}" rx="10" fill="none" stroke="#009ce0" stroke-width="4"/>` +
+        near.map((i) => tag(i, `co-o${i}`, "#" + shop.ORDERS[i][0], "co-order")).join("") +
+        three.map((i) => { const [x, y] = mid(i); const [cx, cy] = out[i]; return `<g id="co-big${i}" class="co-big" opacity="0"><path d="M${x} ${y}L${cx} ${cy}" stroke="#009ce0" stroke-width="6"/><circle cx="${x}" cy="${y}" r="12" fill="#009ce0"/><circle cx="${cx}" cy="${cy}" r="134" fill="#fff" stroke="#009ce0" stroke-width="6"/><g transform="translate(${cx - 70} ${cy - 116}) scale(2.3)">${shop.lamp(3, true)}</g><text id="co-p${i}" x="${cx}" y="${cy + 108}" text-anchor="middle" font-size="58" font-weight="750" letter-spacing="-2.5" fill="#1d1d1f">$149</text></g>`; }).join("") +
+        `<g id="co-doubt" opacity="0"><circle r="150" fill="none" stroke="#e5484d" stroke-width="10"/></g>` +
+        three.map((i) => { const [x, y] = out[i]; return `<text class="co-ask" opacity="0" x="${x + 150}" y="${y - 40}" text-anchor="middle" font-size="190" font-weight="750" fill="#c02a3c">?</text>`; }).join("");
+      svg.append(g);
+
+      const all = [900, 330, 1920];
+      const cell = (i) => ({ x: (i % shop.COLS) * shop.W, y: Math.floor(i / shop.COLS) * shop.H });
+      // Close: code asks its two questions of one lamp after the other, and #1098 is the first to say yes twice
+      const close = (i, w = 460) => [mid(i)[0] + 40, mid(i)[1] - 52, w];
+      tl.fromTo(svg, { y: 900 }, { y: 0, duration: 0.7, ease: E.enter }, 0);
+      shop.camera(tl, svg, close(92), close(97), 0, cue("november", 0.1), E.camera);
+      const from = cue("code", 0), to = cue("november", -0.05);
+      [92, 93, 94, 95, 96, 97].forEach((i, n) => {
+        if (n === 0) tl.set("#co-walk", cell(i), 0);
+        else tl.to("#co-walk", { ...cell(i), duration: 0.22, ease: E.move }, from + ((to - from) * n) / 5.6);
+      });
+      tl.fromTo("#co-code", { y: -460 }, { y: 0, duration: 0.55, ease: E.enter }, cue("code", -0.35));
+      tl.set("#co-l1, #co-l2", { opacity: 0.55 }, 0);
+      const say = (id, when) => tl.to(id, { opacity: 1, backgroundColor: "#0b4a66", duration: 0.2, ease: "none" }, when);
+      say("#co-l1", cue("back", -0.15));
+      say("#co-l2", cue("november", -0.15));
+      const on = (i, when) => {
+        tl.to(`#co-on${i}`, { opacity: 1, duration: 0.08, ease: "none" }, when);
+        tl.to(`#co-off${i}`, { opacity: 0, duration: 0.08, ease: "none" }, when);
+      };
+      const o = cue("on", -0.05);
+      on(97, o);
+
+      // Far: the same two questions for everybody. The counters only move when a light goes on
+      const far = o + 0.55, done = cue("lamps", -0.15);
+      tl.to("#co-code", { y: -460, duration: 0.4, ease: E.exit }, far + 0.05);
+      shop.camera(tl, svg, close(97), all, far, 0.95, E.camera);
+      tl.fromTo("#co-top", { y: -230 }, { y: 0, duration: 0.45, ease: E.enter }, far + 0.45);
+      const start = far + 0.7;
+      const walk = { i: 97 };
+      tl.to(walk, { i: 239, duration: done - start, ease: "none", onUpdate: () => { const c = cell(Math.round(walk.i)); gsap.set("#co-walk", c); } }, start);
+      tl.to("#co-walk", { opacity: 0, duration: 0.15, ease: "none" }, done);
+      const show = { k: 1 };
+      const write = () => { const some = lit.slice(0, Math.round(show.k)); $("#co-n").textContent = `${some.length} lamp${some.length === 1 ? "" : "s"}`; $("#co-sum").textContent = shop.money(shop.sum(some)); };
+      write();
+      lit.forEach((i, n) => {
+        if (!n) return;
+        const when = start + ((done - start) * (i - 97)) / 142;
+        on(i, when);
+        tl.fromTo(`#co-on${i}`, { scale: 1.5, svgOrigin: "30 60" }, { scale: 1, duration: 0.3, ease: E.land, immediateRender: false }, when);
+        tl.to(show, { k: n + 1, duration: 0.01, ease: "none", onUpdate: write }, when);
+      });
+      tl.fromTo("#co-n", { scale: 1, transformOrigin: "0% 50%" }, { scale: 1.14, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out" }, cue("lamps", -0.02));
+      tl.fromTo("#co-sum", { scale: 1, transformOrigin: "100% 50%" }, { scale: 1.14, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out" }, cue("total", -0.02));
+
+      lit.forEach((i, n) => tl.to(`#co-on${i}`, { scale: 1.45, svgOrigin: "30 60", duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out" }, cue("total", 0.5) + n * 0.05));
+
+      // Every light can be looked up
+      const k = cue("line4", 0.1);
+      const row = [1340, 372, 860];
+      shop.camera(tl, svg, all, row, k, 0.7, E.camera);
+      tl.to(".co-order", { opacity: 1, duration: 0.12, stagger: 0.33, ease: "none" }, k + 0.5);
+
+      // Three of them could be the one that the notebook missed
+      const t = cue("three", -0.45);
+      tl.to(".co-order", { opacity: 0, duration: 0.15, ease: "none" }, t);
+      shop.camera(tl, svg, row, all, t, 0.7, E.camera);
+      tl.to(".co-on, .co-off", { opacity: (_, el) => (el.classList.contains("co-on") ? 0.3 : lit.includes(+el.id.slice(6)) ? 0 : 0.3), duration: 0.3, ease: "none" }, t + 0.4);
+      three.forEach((i, n) => {
+        const [x, y] = mid(i);
+        const when = t + 0.6 + n * 0.45;
+        tl.to(`#co-big${i}`, { opacity: 1, duration: 0.05, ease: "none" }, when);
+        tl.fromTo(`#co-big${i}`, { scale: 0.1, svgOrigin: `${x} ${y}` }, { scale: 1, duration: 0.45, ease: E.land }, when);
+        tl.to(`#co-p${i}`, { fill: "#0077ab", scale: 1.16, transformOrigin: "50% 50%", duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out" }, t + 2.3 + n * 0.45);
+      });
+      const d = cue("one", -0.25), stop = cue("never", 0);
+      const [x0, y0] = out[three[0]];
+      tl.set("#co-doubt", { x: x0, y: y0 }, 0);
+      tl.to("#co-doubt", { opacity: 1, duration: 0.05, ease: "none" }, d);
+      const hops = Math.max(3, Math.floor((stop - d) / 0.55));
+      for (let h = 1; h <= hops; h++) {
+        const [x, y] = out[three[h % 3]];
+        tl.to("#co-doubt", { x, y, duration: 0.3, ease: E.move }, d + (h * (stop - d - 0.3)) / hops);
+      }
+      tl.to("#co-doubt", { opacity: 0, duration: 0.15, ease: "none" }, stop + 0.1);
+      tl.to(".co-ask", { opacity: 1, duration: 0.12, stagger: 0.1, ease: "none" }, stop + 0.1);
+      tl.to(".co-ask, .co-big", { opacity: 0, duration: 0.2, ease: "none" }, end - 0.35);
+      tl.to(".co-on", { opacity: 1, duration: 0.25, ease: "none" }, end - 0.3);
+      tl.to(".co-off", { opacity: (_, el) => (lit.includes(+el.id.slice(6)) ? 0 : 1), duration: 0.25, ease: "none" }, end - 0.3);
+      tl.to({}, { duration: 0.01 }, end - 0.01);
+      window.__timelines["count"] = tl;
+    }
+  </script>
+</template>

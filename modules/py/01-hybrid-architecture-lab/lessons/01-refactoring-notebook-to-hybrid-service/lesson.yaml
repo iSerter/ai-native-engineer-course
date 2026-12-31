@@ -4,12 +4,13 @@ track: py
 kind: lab
 duration_target_sec: 240
 status: in_review
-summary: A notebook puts all orders into a prompt and lets the model add them up. It is usually right, and nobody can tell
-  when it isn't. Turn it into a FastAPI service where the model only reads the question.
+summary: A notebook puts all orders into a prompt and lets the model add them
+  up. It is usually right, and nobody can tell when it isn't. Turn it into a
+  FastAPI service where the model only reads the question.
 deliverables:
   tutorial: true
   slides: true
-  video: false
+  video: true
   lab: true
 tags:
   - python

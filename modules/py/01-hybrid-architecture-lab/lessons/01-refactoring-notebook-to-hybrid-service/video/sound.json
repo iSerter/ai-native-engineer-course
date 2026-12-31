@@ -1,0 +1,161 @@
+{
+  "music": {
+    "prompt": "Minimal warm underscore for a calm documentary, 90 BPM, soft felt piano pulse, muted plucked synth, gentle round bass, light brushed percussion, sparse, steady, curious, instrumental, no vocals, clean mix",
+    "seconds": 190,
+    "seed": 42,
+    "under": 0.2,
+    "open": 0.42,
+    "gap": 1.1,
+    "fadeIn": 0.3,
+    "fadeOut": 2.6,
+    "moments": [
+      {
+        "from": "two.wrong-0.1",
+        "to": "two.end-0.1",
+        "v": 0.06
+      },
+      {
+        "from": "count.one-0.1",
+        "to": "count.voiceEnd",
+        "v": 0.06
+      }
+    ]
+  },
+  "effects": {
+    "tick": {
+      "prompt": "single short soft mechanical counter click, dry, close microphone",
+      "seconds": 2,
+      "seed": 5,
+      "keep": 0.25
+    },
+    "paper": {
+      "prompt": "single quick paper sheet slide across a desk, short whoosh, dry foley",
+      "seconds": 3,
+      "seed": 8,
+      "keep": 0.6,
+      "attack": 0.12
+    },
+    "suck": {
+      "prompt": "short soft reverse whoosh ending abruptly, clean, no reverb tail",
+      "seconds": 3,
+      "seed": 11,
+      "keep": 0.8,
+      "attack": 0.35
+    },
+    "wrong": {
+      "prompt": "single low muted wooden thud, dull, short, dry, tense",
+      "seconds": 3,
+      "seed": 13,
+      "keep": 0.7
+    },
+    "deal": {
+      "prompt": "deck of playing cards riffle shuffle, fast flutter, dry close microphone",
+      "seconds": 4,
+      "seed": 17,
+      "keep": 2.6,
+      "attack": 0.1
+    },
+    "flip": {
+      "prompt": "single wooden tile flipping over and clicking into place, crisp, dry",
+      "seconds": 2,
+      "seed": 19,
+      "keep": 0.45
+    },
+    "snap": {
+      "prompt": "single clean latch click, small metal lock closing, crisp, dry",
+      "seconds": 2,
+      "seed": 23,
+      "keep": 0.45
+    },
+    "wall": {
+      "prompt": "many small cards hitting a solid board one after another, soft patter, dry foley",
+      "seconds": 4,
+      "seed": 29,
+      "keep": 2.4,
+      "attack": 0.1
+    },
+    "lamp": {
+      "prompt": "single soft desk lamp switch click, warm, close microphone, dry",
+      "seconds": 2,
+      "seed": 37,
+      "keep": 0.35
+    }
+  },
+  "hits": [
+    {
+      "at": "two.second-0.1",
+      "effect": "paper",
+      "volume": 0.28
+    },
+    {
+      "at": "two.wrong+1.7",
+      "effect": "wrong",
+      "volume": 0.4
+    },
+    {
+      "at": "floor.add",
+      "effect": "suck",
+      "volume": 0.32
+    },
+    {
+      "at": "floor.line4-0.4",
+      "effect": "deal",
+      "volume": 0.32
+    },
+    {
+      "at": "floor.missing",
+      "effect": "wrong",
+      "volume": 0.4
+    },
+    {
+      "at": "form.number+0.4",
+      "effect": "tick",
+      "volume": 0.3
+    },
+    {
+      "at": "form.nowhere+0.1",
+      "effect": "paper",
+      "volume": 0.28
+    },
+    {
+      "at": "form.wrong",
+      "effect": "snap",
+      "volume": 0.36
+    },
+    {
+      "at": "count.on",
+      "effect": "lamp",
+      "volume": 0.6
+    },
+    {
+      "at": "count.lamps",
+      "effect": "snap",
+      "volume": 0.3
+    },
+    {
+      "at": "count.three+0.2",
+      "effect": "flip",
+      "volume": 0.3
+    },
+    {
+      "at": "misread.october",
+      "effect": "flip",
+      "volume": 0.32
+    },
+    {
+      "at": "misread.see",
+      "effect": "snap",
+      "volume": 0.3
+    },
+    {
+      "at": "runs.right-0.6",
+      "effect": "wall",
+      "volume": 0.3
+    },
+    {
+      "at": "takeaway.count",
+      "effect": "lamp",
+      "volume": 0.65
+    }
+  ]
+}

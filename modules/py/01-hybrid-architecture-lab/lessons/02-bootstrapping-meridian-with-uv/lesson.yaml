@@ -4,12 +4,13 @@ track: py
 kind: lab
 duration_target_sec: 240
 status: in_review
-summary: When a page gives up, FastAPI keeps working, and one blocking call can hold up everybody. Give each request an
-  envelope with a deadline and a record, and keep the event loop free to enforce it.
+summary: When a page gives up, FastAPI keeps working, and one blocking call can
+  hold up everybody. Give each request an envelope with a deadline and a record,
+  and keep the event loop free to enforce it.
 deliverables:
   tutorial: true
   slides: true
-  video: false
+  video: true
   lab: true
 tags:
   - python

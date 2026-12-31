@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #de-svg { inset: 0; width: 1920px; height: 1080px; }
+    #de-mia { left: 100px; top: 78px; font-size: 110px; font-weight: 720; letter-spacing: -0.05em; line-height: 1; }
+    .de-l { font-size: 62px; font-weight: 680; letter-spacing: -0.035em; line-height: 1; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="deadline" data-width="1920" data-height="1080">
+    <div class="stage">
+      <p id="de-mia" class="abs">Mia’s request</p>
+      <svg id="de-svg" class="abs" viewBox="0 0 1920 1080">
+        <path id="de-env" d="M160 540V330a60 60 0 0 1 60-60H1740a60 60 0 0 1 60 60V750a60 60 0 0 1-60 60H220a60 60 0 0 1-60-60Z" pathLength="1000" stroke-dasharray="1000" fill="#fff" stroke="#009ce0" stroke-width="16" />
+        <g id="de-axis" fill="#55555b" font-size="46" font-weight="600"></g>
+        <rect id="de-bar" x="260" y="470" width="1500" height="150" rx="34" fill="#f8c9cc" stroke="#e5484d" stroke-width="10" />
+        <text id="de-call" x="790" y="566" font-size="60" font-weight="680" letter-spacing="-2" fill="#8f1d2c">the call holds the loop</text>
+        <path id="de-line" d="M728 300V780" stroke="#1d1d1f" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 30" />
+        <g id="de-hand" transform="translate(728 545)"><circle r="112" fill="#141416" stroke="#e5484d" stroke-width="12"/><path d="M0 0V-62M-20 -46L0 -68L20 -46" fill="none" stroke="#ff9ea3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><circle r="17" fill="#ff9ea3"/></g>
+      </svg>
+      <p id="de-id" class="abs de-l mono" style="left: 220px; top: 300px; color: var(--ane-deterministic-ink)">ID</p>
+      <p id="de-dl" class="abs de-l" style="left: 760px; top: 300px">deadline 0.9 s</p>
+      <p id="de-rec" class="abs de-l" style="right: 160px; top: 850px; color: var(--ane-deterministic-ink)">one record</p>
+      <p id="de-late" class="abs de-l" style="left: 160px; top: 930px; font-size: 92px; color: var(--ane-guardrail-ink)">Answered after 3.0 s</p>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("deadline");
+      const E = film.ease;
+      const $ = (s) => document.querySelector(s);
+      // The axis: 0 to 3 seconds, 520 px a second
+      const X = 260, S = 520, at = (s) => X + s * S;
+
+      $("#de-axis").innerHTML = [0, 1, 2].map((s) => `<text x="${at(s)}" y="740" text-anchor="middle">${s} s</text>`).join("");
+      tl.fromTo("#de-mia", { x: -900 }, { x: 0, duration: 0.55, ease: E.enter }, 0.05);
+      const show = (sel, when) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, when);
+      const env = cue("envelope", -1.5);
+      tl.fromTo("#de-env", { strokeDashoffset: 1000, fillOpacity: 0 }, { strokeDashoffset: 0, fillOpacity: 1, duration: 1.3, ease: E.move }, env);
+      tl.fromTo("#de-id", { x: -400, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: E.enter }, cue("id", -0.1));
+      tl.fromTo("#de-line", { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.35, ease: E.move }, cue("limit", -0.1));
+      show("#de-dl", cue("limit", 0));
+      tl.fromTo("#de-rec", { y: -160, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: E.enter }, cue("record", -0.1));
+      show("#de-axis", cue("line3", -0.3));
+      // The bar runs in real time, straight through the deadline
+      const go = cue("passed", -0.95);
+      tl.set("#de-call", { opacity: 0 }, 0);
+      tl.fromTo("#de-bar", { attr: { width: 0 }, opacity: 0 }, { attr: { width: 34 }, opacity: 1, duration: 0.05, ease: "none" }, go);
+      tl.to("#de-bar", { attr: { width: 1500 }, duration: 2.9, ease: "none" }, go + 0.05);
+      show("#de-call", go + 2.3);
+      tl.to("#de-dl", { color: "#c02a3c", duration: 0.15, ease: "none" }, go + 0.9);
+      tl.to("#de-line", { attr: { stroke: "#c02a3c" }, duration: 0.15, ease: "none" }, go + 0.9);
+      show("#de-late", go + 2.95);
+      // Who should have looked? The hand, and it is inside the bar
+      const c = cue("clock", 0.35);
+      tl.to("#de-call", { opacity: 0, duration: 0.2, ease: "none" }, c - 0.1);
+      tl.fromTo("#de-hand", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, c);
+      tl.fromTo("#de-hand", { scale: 0, svgOrigin: "728 545" }, { scale: 1, duration: 0.45, ease: E.land }, c);
+      // The dark face of the loop grows until it is the next scene
+      tl.to("#de-mia, #de-id, #de-dl, #de-rec, #de-late", { opacity: 0, duration: 0.2, ease: "none" }, end - 0.5);
+      tl.to("#de-hand", { scale: 16, duration: 0.5, ease: "power3.in" }, end - 0.5);
+      tl.to("#de-hand path, #de-hand circle:last-child", { opacity: 0, duration: 0.15, ease: "none" }, end - 0.4);
+      tl.to({}, { duration: 0.01 }, end - 0.01);
+      window.__timelines["deadline"] = tl;
+    }
+  </script>
+</template>

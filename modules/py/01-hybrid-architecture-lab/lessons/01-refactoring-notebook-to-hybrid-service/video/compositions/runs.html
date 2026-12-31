@@ -1,0 +1,57 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .ru-q { left: 90px; width: 640px; font-size: 62px; font-weight: 650; letter-spacing: -0.035em; line-height: 1.12; height: 140px; display: flex; align-items: center; }
+    .ru-dot { width: 92px; height: 92px; border-radius: 46px; border: 7px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); }
+    .ru-ok { position: absolute; inset: -7px; border-radius: 46px; background: var(--ane-deterministic); display: grid; place-items: center; }
+    .ru-ok svg { width: 56px; height: 56px; }
+    #ru-h { left: 90px; top: 80px; font-size: 92px; font-weight: 720; letter-spacing: -0.045em; line-height: 1.05; }
+    .ru-n { left: 90px; font-size: 62px; font-weight: 650; letter-spacing: -0.035em; line-height: 1; }
+    .ru-bar { left: 90px; height: 170px; border-radius: 26px; background: var(--ane-probabilistic); transform-origin: 0 50%; }
+    .ru-t { font-size: 150px; font-weight: 750; letter-spacing: -0.055em; line-height: 1; white-space: nowrap; }
+    #ru-foot { left: 90px; top: 970px; font-size: 44px; font-weight: 550; letter-spacing: -0.02em; line-height: 1; color: #55555b; }
+  </style>
+  <div id="root" data-composition-id="runs" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="ru-a" class="abs" style="inset: 0"></div>
+      <div id="ru-b" class="abs" style="inset: 0">
+        <p id="ru-h" class="abs">“Which lamp has the highest return rate?”</p>
+        <p class="abs ru-n" style="top: 270px">Notebook</p>
+        <div id="ru-b1" class="abs ru-bar" style="top: 350px; width: 1330px"></div><p id="ru-t1" class="abs ru-t" style="left: 1450px; top: 362px">14.1 s</p>
+        <p class="abs ru-n" style="top: 620px">Service</p>
+        <div id="ru-b2" class="abs ru-bar" style="top: 700px; width: 85px"></div><p id="ru-t2" class="abs ru-t" style="left: 215px; top: 712px">0.9 s</p>
+        <p id="ru-foot" class="abs">What the model needs. Medians of 25 and of 10 runs with Claude Haiku 5.5</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("runs");
+      const E = film.ease;
+      const $ = (s) => document.querySelector(s);
+      const qs = ["How many lamps came back?", "How much did we refund?", "Which lamp has the highest return rate?"];
+      const tick = `<svg viewBox="0 0 56 56"><path d="M12 30l11 11 21-26" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      $("#ru-a").innerHTML = qs.map((q, r) => `<p class="abs ru-q" id="ru-q${r}" style="top:${180 + r * 290}px">${q}</p>` + Array.from({ length: 10 }, (_, n) => `<div class="abs ru-dot" id="ru-d${r}-${n}" style="left:${770 + n * 108}px;top:${204 + r * 290}px"><div class="ru-ok" data-layout-allow-overlap>${tick}</div></div>`).join("")).join("");
+      qs.forEach((_, r) => tl.fromTo(`#ru-q${r}`, { x: -760 }, { x: 0, duration: 0.55, ease: E.enter }, 0.05 + r * 0.12));
+      const t = cue("ten", -0.7), ok = cue("right", -0.75);
+      for (let r = 0; r < 3; r++) for (let n = 0; n < 10; n++) {
+        tl.fromTo(`#ru-d${r}-${n}`, { scale: 0 }, { scale: 1, duration: 0.3, ease: E.land }, t + n * 0.09 + r * 0.05);
+        tl.fromTo(`#ru-d${r}-${n} .ru-ok`, { scale: 0 }, { scale: 1, duration: 0.3, ease: E.land }, ok + n * 0.07 + r * 0.1);
+      }
+      // An eleventh place in each row stays open: nobody knows the next one
+      const p = cue("proof", -0.2);
+      tl.to(".ru-ok", { opacity: 0.25, duration: 0.3, ease: "none" }, p);
+      const f = cue("faster", -0.45);
+      tl.to("#ru-a", { y: -1080, duration: 0.55, ease: E.move }, f);
+      tl.fromTo("#ru-b", { y: 1080 }, { y: 0, duration: 0.55, ease: E.move }, f);
+      const s = f + 0.65, q = cue("quick", -0.3);
+      tl.fromTo("#ru-b1", { scaleX: 0 }, { scaleX: 1, duration: cue("slow", 0.1) - s, ease: "none" }, s);
+      tl.fromTo("#ru-t1", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none" }, cue("slow", 0.1));
+      tl.fromTo("#ru-b2", { scaleX: 0 }, { scaleX: 1, duration: 0.11, ease: "none" }, q);
+      tl.fromTo("#ru-t2", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none" }, q + 0.11);
+      tl.to("#ru-b", { opacity: 0, duration: 0.3, ease: "none" }, end - 0.32);
+      tl.to({}, { duration: 0.01 }, end - 0.01);
+      window.__timelines["runs"] = tl;
+    }
+  </script>
+</template>

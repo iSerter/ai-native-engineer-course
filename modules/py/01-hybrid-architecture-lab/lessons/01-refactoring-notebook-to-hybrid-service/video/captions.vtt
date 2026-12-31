@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.650 --> 00:00:02.470
+Same question. Same data.
+
+00:00:02.470 --> 00:00:03.334
+Same model.
+
+00:00:03.334 --> 00:00:07.072
+Two thousand, three hundred and seventy-three dollars.
+
+00:00:07.213 --> 00:00:09.976
+Two thousand, two hundred and twenty-four.
+
+00:00:10.314 --> 00:00:14.624
+One of them is wrong. And both sound completely sure.
+
+00:00:15.456 --> 00:00:20.519
+We asked how much money we refunded, for lamps that came back in November.
+
+00:00:20.664 --> 00:00:25.765
+So this is the shop. Two hundred and forty orders, and each one is a lamp.
+
+00:00:26.099 --> 00:00:30.838
+Our notebook puts all of them into one prompt, and lets the model add them
+
+00:00:30.838 --> 00:00:31.679
+up.
+
+00:00:31.679 --> 00:00:34.041
+We tried it twenty-five times.
+
+00:00:34.041 --> 00:00:36.165
+Twice, a lamp was missing.
+
+00:00:36.405 --> 00:00:39.165
+Which one? The answer doesn't say.
+
+00:00:40.112 --> 00:00:42.112
+Look at the question again.
+
+00:00:42.112 --> 00:00:43.556
+It has two parts.
+
+00:00:43.690 --> 00:00:47.261
+What do we want to know? That takes language.
+
+00:00:47.447 --> 00:00:50.380
+How much is it? That takes counting.
+
+00:00:50.626 --> 00:00:53.624
+The notebook gave both parts to the model.
+
+00:00:54.545 --> 00:00:57.405
+So now, the model only gets a form.
+
+00:00:57.405 --> 00:01:00.446
+In Python, that's a small Pydantic class.
+
+00:01:00.686 --> 00:01:03.256
+The model reads the question, and fills it in.
+
+00:01:03.256 --> 00:01:05.440
+Refunds. November.
+
+00:01:05.774 --> 00:01:07.976
+And where does it write the number?
+
+00:01:08.422 --> 00:01:11.384
+Nowhere. There is no field for it.
+
+00:01:11.507 --> 00:01:14.824
+It can't add up wrong, because it can't add up.
+
+00:01:15.956 --> 00:01:18.069
+Now code walks the floor.
+
+00:01:18.069 --> 00:01:20.717
+Did this lamp come back? In November?
+
+00:01:20.762 --> 00:01:22.597
+Then the light goes on.
+
+00:01:25.697 --> 00:01:30.523
+Twenty-two lamps. Two thousand, three hundred and seventy-three dollars.
+
+00:01:30.880 --> 00:01:34.011
+And every light is an order that you can look up.
+
+00:01:34.445 --> 00:01:37.706
+Three of them cost a hundred and forty-nine dollars.
+
+00:01:37.706 --> 00:01:39.900
+The notebook missed one of these.
+
+00:01:40.023 --> 00:01:44.377
+Nobody can say which. It never told us what it counted.
+
+00:01:45.489 --> 00:01:47.775
+Can the model still misread a question?
+
+00:01:48.012 --> 00:01:49.253
+Yes, it can.
+
+00:01:49.638 --> 00:01:54.728
+Say it writes October. Then other lamps light up, and we get a wrong
+
+00:01:54.728 --> 00:01:55.728
+number.
+
+00:01:55.823 --> 00:01:59.380
+But code also writes how the question was read.
+
+00:01:59.380 --> 00:02:00.704
+So you can see it.
+
+00:02:00.926 --> 00:02:04.667
+A wrong sum was hidden. A wrong reading isn't.
+
+00:02:05.676 --> 00:02:09.506
+So we asked again. Three questions, ten times each.
+
+00:02:09.506 --> 00:02:11.506
+All thirty queries were right.
+
+00:02:11.747 --> 00:02:14.270
+That's no proof that it always works.
+
+00:02:14.270 --> 00:02:15.862
+But it's also faster.
+
+00:02:16.024 --> 00:02:19.846
+For one question, the notebook needed fourteen seconds.
+
+00:02:19.846 --> 00:02:22.271
+Filling in the form takes less than one.
+
+00:02:23.489 --> 00:02:28.044
+Let the model read the question, and let code count the answer.
+
+00:02:29.066 --> 00:02:32.054
+Next, the model has a slow day.

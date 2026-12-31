@@ -1,0 +1,71 @@
+/* Shared look of the film. A desk (light grey), paper that lies on it, and code on dark panels. */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #ececf0;
+  font-family: var(--ane-font-body);
+  font-optical-sizing: none; /* marks and masks are measured against the text cut of Inter */
+  color: var(--ane-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+}
+
+/* Every scene: one full-frame stage that owns its ground colour */
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #ececf0;
+}
+
+.stage > .world {
+  position: absolute;
+  inset: 0;
+}
+
+.abs {
+  position: absolute;
+}
+
+.paper {
+  position: absolute;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(20, 20, 30, 0.06), 0 30px 60px rgba(20, 20, 30, 0.14);
+}
+
+.mono {
+  font-family: var(--ane-font-mono);
+  font-variant-ligatures: none;
+  letter-spacing: -0.01em;
+}
+
+.big {
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+.det {
+  border: 6px solid var(--ane-deterministic);
+}
+
+.prob {
+  border: 6px dashed var(--ane-probabilistic);
+  background: var(--ane-probabilistic-soft);
+}

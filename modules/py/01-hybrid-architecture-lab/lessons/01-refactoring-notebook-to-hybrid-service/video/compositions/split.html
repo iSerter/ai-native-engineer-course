@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #sp-q { left: 110px; top: 84px; width: 1720px; font-size: 158px; font-weight: 720; letter-spacing: -0.055em; line-height: 1.24; }
+    #sp-q span { position: relative; display: inline-block; white-space: nowrap; }
+    #sp-q i { position: absolute; inset: 6px -22px 2px -18px; border-radius: 34px; z-index: -1; /* the stage is a stacking context */ }
+    #sp-stage { z-index: 0; }
+    .sp-w i { border: 8px dashed var(--ane-probabilistic); background: var(--ane-probabilistic-soft); }
+    #sp-how i.d { border: 8px solid var(--ane-deterministic); background: #e3f4fc; }
+    .sp-l { top: 915px; font-size: 92px; font-weight: 720; letter-spacing: -0.045em; line-height: 1; }
+    #sp-l1 { right: 110px; color: var(--ane-probabilistic-ink); } #sp-l2 { left: 110px; color: var(--ane-deterministic-ink); }
+    #sp-net { left: 44px; top: 44px; width: 1832px; height: 992px; border-radius: 120px; border: 12px dashed var(--ane-probabilistic); }
+  </style>
+  <div id="root" data-composition-id="split" data-width="1920" data-height="1080">
+    <div class="stage" id="sp-stage">
+      <p id="sp-q" class="abs"><span id="sp-how"><i class="d"></i>How much</span> money did we <span class="sp-w"><i></i>refund</span> for <span class="sp-w"><i></i>lamps that came back</span> <span class="sp-w"><i></i>in November?</span></p>
+      <p id="sp-l1" class="abs sp-l">needs language</p>
+      <p id="sp-l2" class="abs sp-l">needs counting</p>
+      <div id="sp-net" class="abs" data-layout-allow-overlap></div>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("split");
+      const E = film.ease;
+      const $ = (s) => document.querySelector(s);
+      tl.fromTo("#sp-q", { y: -900 }, { y: 0, duration: 0.6, ease: E.enter }, 0);
+      tl.to("#sp-q", { color: "#7c7d88", duration: 0.4, ease: "none" }, cue("question", 0.9));
+      const grow = (sel, when, stagger = 0) => tl.fromTo(sel, { clipPath: "inset(0 100% 0 0 round 34px)" }, { clipPath: "inset(0 0% 0 0 round 34px)", duration: 0.4, stagger, ease: E.move }, when);
+      tl.to(".sp-w", { color: "#1d1d1f", duration: 0.2, stagger: 0.45, ease: "none" }, cue("what", 0.15));
+      tl.to("#sp-how", { color: "#1d1d1f", duration: 0.2, ease: "none" }, cue("how", 0));
+      grow(".sp-w i", cue("what", 0.1), 0.45);
+      tl.fromTo("#sp-l1", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.4, ease: E.enter }, cue("language", -0.1));
+      grow("#sp-how i", cue("how", -0.05));
+      tl.fromTo("#sp-l2", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.4, ease: E.enter }, cue("counting", -0.1));
+      // The notebook drew one line around both, so the counting became the model's job too
+      const b = cue("both", -0.3);
+      tl.to("#sp-l1, #sp-l2", { opacity: 0, duration: 0.25, ease: "none" }, b);
+      tl.fromTo("#sp-net", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.5, ease: E.enter }, b + 0.05);
+      tl.to("#sp-how i", { backgroundColor: "#fdecec", borderColor: "#e5484d", duration: 0.25, ease: "none" }, b + 0.35);
+      tl.to("#sp-net", { opacity: 0, scale: 1.15, duration: 0.3, ease: E.exit }, end - 0.4);
+      // The question steps aside for the form
+      tl.to("#sp-q", { x: -700, scale: 0.36, transformOrigin: "0% 50%", opacity: 0, duration: 0.45, ease: E.exit }, end - 0.45);
+      tl.to({}, { duration: 0.01 }, end - 0.01);
+      window.__timelines["split"] = tl;
+    }
+  </script>
+</template>

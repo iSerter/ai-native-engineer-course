@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #bl-stage { background: #141416; }
+    #bl-ring { left: 60px; top: 0; width: 1080px; height: 1080px; }
+
+    #bl-t { left: 1150px; top: 170px; font-size: 300px; font-weight: 750; letter-spacing: -0.06em; line-height: 1; color: #ff9ea3; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    #bl-t2 { left: 1165px; top: 490px; font-size: 72px; font-weight: 650; letter-spacing: -0.035em; line-height: 1.12; color: #f5f5f7; white-space: nowrap; }
+    #bl-call { left: 1110px; top: 740px; width: 720px; height: 200px; border-radius: 44px; border: 6px dashed #a78bfa; background: #271f3f; color: #e2d8fe; font-size: 62px; font-weight: 650; letter-spacing: -0.035em; line-height: 1.14; display: grid; place-items: center; text-align: center; }
+    #bl-rec { left: 1110px; top: 170px; width: 720px; height: 740px; border-radius: 50px; background: #29292d; color: #f5f5f7; }
+    #bl-rec b { position: absolute; left: 60px; top: 60px; font-size: 76px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+    #bl-rec p { position: absolute; left: 50px; top: 190px; font-size: 270px; font-weight: 750; letter-spacing: -0.06em; line-height: 1; color: #6ccbf3; white-space: nowrap; }
+    #bl-rec small { position: absolute; left: 60px; top: 530px; font-size: 62px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; color: #ff9ea3; }
+  </style>
+  <div id="root" data-composition-id="block" data-width="1920" data-height="1080">
+    <div class="stage" id="bl-stage">
+      <svg id="bl-ring" class="abs" viewBox="-480 -480 960 960" data-layout-allow-overflow></svg>
+      <p id="bl-t" class="abs">0.0 s</p>
+      <p id="bl-t2" class="abs">and nobody else<br />gets a turn</p>
+      <div id="bl-call" class="abs">Mia’s call to the model,<br />without async</div>
+      <div id="bl-rec" class="abs" data-layout-allow-overlap><b>Omar’s record</b><p>3 ms</p><small id="bl-miss">2.8 s at the door<br />are not in here</small></div>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("block");
+      const E = film.ease;
+      const $ = (s) => document.querySelector(s);
+      $("#bl-ring").innerHTML = ring.draw("bl", ["", "", "Mia", "Omar", "", ""]);
+      const state = { at: 4, done: {}, bit: 160 };
+      tl.set("#bl-hand", { rotation: 240, svgOrigin: "0 0" }, 0);
+      tl.set("#bl-n2 text, #bl-n3 text", { opacity: 0 }, 0);
+      const m = cue("mia", -0.1), stuck = cue("stuck", -0.1), free = cue("free", 0);
+      tl.to("#bl-n2 text", { opacity: 1, duration: 0.2, ease: "none" }, m);
+      tl.to("#bl-n2 > circle:first-child", { attr: { stroke: "#a78bfa", fill: "#271f3f", "stroke-dasharray": "26 20" }, duration: 0.2, ease: "none" }, m);
+      tl.fromTo("#bl-call", { x: 860 }, { x: 0, duration: 0.6, ease: E.enter }, cue("sync", -1.6));
+      // The hand goes round, and then into Mia's call
+      const pace = (stuck - 0.1) / 16;
+      ring.turn(tl, "bl", state, 0.05, 16, pace, [2, 3]);
+      // Everything stops. Only the clock runs, in real time
+      const p = { s: 0 };
+      const from = free - 3.05;
+      tl.to("#bl-n2 > circle:first-child", { attr: { stroke: "#e5484d", fill: "#5a1d24", "stroke-dasharray": "26 0" }, duration: 0.12, ease: "none" }, stuck);
+      tl.to("#bl-hand path", { attr: { stroke: "#e5484d" }, duration: 0.12, ease: "none" }, stuck);
+      tl.to("#bl-n0, #bl-n1, #bl-n4, #bl-n5", { opacity: 0.3, duration: 0.3, ease: "none" }, stuck + 0.1);
+      tl.fromTo("#bl-t", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none" }, from - 0.1);
+      tl.fromTo("#bl-t2", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, from + 0.7);
+      tl.fromTo(p, { s: 0 }, { s: 3, duration: 3, ease: "none", onUpdate: () => ($("#bl-t").textContent = p.s.toFixed(1) + " s") }, from);
+      // Omar arrives 0.2 s later and has to stand outside
+      tl.to("#bl-n3", { opacity: 0.55, duration: 0.3, ease: "none" }, stuck + 0.1);
+      tl.to("#bl-n3 text", { opacity: 1, duration: 0.15, ease: "none" }, from + 0.2);
+      // Free again: one step on is Omar, and the answer takes no time
+      tl.to("#bl-hand path", { attr: { stroke: "#2fb4ec" }, duration: 0.15, ease: "none" }, free);
+      tl.to("#bl-n2 > circle:first-child", { attr: { stroke: "#a78bfa", fill: "#271f3f" }, duration: 0.2, ease: "none" }, free);
+      tl.to("#bl-n0, #bl-n1, #bl-n4, #bl-n5", { opacity: 1, duration: 0.3, ease: "none" }, free);
+      const o = cue("omar", -0.35);
+      tl.to("#bl-t, #bl-t2, #bl-call", { opacity: 0, duration: 0.25, ease: "none" }, o - 0.2);
+      tl.to("#bl-hand", { rotation: 21 * 60, svgOrigin: "0 0", duration: 0.4, ease: "power3.inOut" }, o);
+      tl.to("#bl-n3", { opacity: 1, duration: 0.15, ease: "none" }, o + 0.25);
+      tl.fromTo("#bl-rec", { y: 1000 }, { y: 0, duration: 0.55, ease: E.enter }, cue("start", -0.9));
+      tl.fromTo("#bl-rec p", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none" }, cue("line4", -0.05));
+      tl.to("#bl-p3", { attr: { "stroke-dashoffset": 0 }, duration: 0.1, ease: "none" }, cue("line4", -0.1));
+      tl.fromTo("#bl-miss", { clipPath: "inset(-10% 100% -10% 0)" }, { clipPath: "inset(-10% 0% -10% 0)", duration: 0.5, ease: E.move }, cue("lie", -0.45));
+      tl.to("#bl-ring", { x: -1100, duration: 0.45, ease: E.exit }, end - 0.45);
+      tl.to("#bl-rec", { x: 900, duration: 0.45, ease: E.exit }, end - 0.45);
+      tl.to({}, { duration: 0.01 }, end - 0.01);
+      window.__timelines["block"] = tl;
+    }
+  </script>
+</template>

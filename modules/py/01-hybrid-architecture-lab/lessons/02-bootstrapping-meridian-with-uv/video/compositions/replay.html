@@ -1,0 +1,69 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #re-svg { inset: 0; width: 1920px; height: 1080px; }
+    .re-n { left: 90px; font-size: 92px; font-weight: 720; letter-spacing: -0.045em; line-height: 1; white-space: nowrap; }
+    .re-v { font-size: 92px; font-weight: 720; letter-spacing: -0.045em; line-height: 1; white-space: nowrap; }
+    #re-rec { left: 1040px; top: 140px; width: 800px; height: 368px; border-radius: 44px; background: #1d1d1f; color: #bdbdc4; font-size: 48px; line-height: 76px; padding: 30px 50px; white-space: pre; }
+    #re-rec b { font-weight: 500; color: #6ccbf3; }
+  </style>
+  <div id="root" data-composition-id="replay" data-width="1920" data-height="1080">
+    <div class="stage">
+      <svg id="re-svg" class="abs" viewBox="0 0 1920 1080">
+        <path id="re-axis" d="M340 960H1840" stroke="#a9aab5" stroke-width="8" stroke-linecap="round" />
+        <g id="re-ticks" fill="#55555b" font-size="48" font-weight="600"></g>
+        <rect id="re-mia" x="340" y="180" width="450" height="160" rx="36" fill="#d5eefb" stroke="#009ce0" stroke-width="10" />
+        <rect id="re-omar" x="440" y="440" width="24" height="160" rx="12" fill="#009ce0" />
+        <rect id="re-old" x="340" y="710" width="1500" height="130" rx="34" fill="#dcdde3" stroke="#8a8b96" stroke-width="10" />
+        <path id="re-line" d="M790 110V900" stroke="#1d1d1f" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 28" />
+        <path id="re-wall" d="M880 660V890" stroke="#009ce0" stroke-width="24" stroke-linecap="round" />
+      </svg>
+      <p id="re-m" class="abs re-n" style="top: 214px">Mia</p>
+      <p id="re-o" class="abs re-n" style="top: 474px">Omar</p>
+      <p id="re-late" class="abs re-v" style="left: 380px; top: 214px; font-size: 84px">too late</p>
+      <p id="re-22" class="abs re-v" style="left: 500px; top: 474px; color: var(--ane-deterministic-ink)">22</p>
+      <p id="re-t" class="abs re-n" style="top: 750px; font-size: 56px; line-height: 1">Thread</p>
+      <p id="re-to" class="abs re-v" style="left: 940px; top: 730px; color: var(--ane-deterministic-ink)" data-layout-allow-overlap>client timeout</p>
+      <p id="re-rec" class="abs mono">"person":   <b>"mia"</b>
+"stage":    <b>"model"</b>
+"outcome":  <b>"too late"</b>
+"total_ms": <b>901</b></p>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("replay");
+      const E = film.ease;
+      const $ = (s) => document.querySelector(s);
+      // 0 to 3 seconds, 500 px a second
+      $("#re-ticks").innerHTML = [0, 1, 2].map((s) => `<text x="${340 + s * 500}" y="1030" text-anchor="middle">${s} s</text>`).join("");
+      tl.fromTo("#re-axis", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.7, ease: E.move }, cue("more", -0.7));
+      tl.fromTo("#re-ticks text", { opacity: 0 }, { opacity: 1, duration: 0.15, stagger: 0.12, ease: "none" }, cue("more", -0.4));
+      const show = (sel, when) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "none" }, when);
+      const m = cue("line2", -0.1), o = cue("omar", -0.1), l = cue("late", -0.35);
+      tl.fromTo("#re-m", { x: -500 }, { x: 0, duration: 0.45, ease: E.enter }, 0.05);
+      show("#re-mia", m);
+      tl.fromTo("#re-mia", { attr: { width: 40 } }, { attr: { width: 100 }, duration: o - 0.6 - m, ease: "none" }, m);
+      tl.to("#re-mia", { attr: { width: 160 }, duration: l - 1 - (o - 0.6), ease: "none" }, o - 0.6);
+      tl.to("#re-mia", { attr: { width: 450 }, duration: 1, ease: "none" }, l - 1);
+      tl.fromTo("#re-o", { x: -500 }, { x: 0, duration: 0.45, ease: E.enter }, 0.15);
+      tl.fromTo("#re-omar", { scaleY: 0, transformOrigin: "50% 50%" }, { scaleY: 1, duration: 0.25, ease: E.land }, o);
+      tl.fromTo("#re-22", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: E.enter }, o + 0.15);
+      tl.fromTo("#re-line", { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.35, ease: E.move }, l - 0.7);
+      show("#re-late", l + 0.05);
+      tl.fromTo("#re-rec", { x: 1000 }, { x: 0, duration: 0.55, ease: E.enter }, cue("record", -0.45));
+      // What the deadline can't reach: the thread runs on
+      const r = cue("line4", 0);
+      tl.fromTo("#re-t", { x: -500 }, { x: 0, duration: 0.45, ease: E.enter }, r);
+      show("#re-old", r + 0.2);
+      tl.fromTo("#re-old", { attr: { width: 60 } }, { attr: { width: 1500 }, duration: 3, ease: "none" }, r + 0.2);
+      tl.to("#re-old", { attr: { stroke: "#e5484d", fill: "#fbdcde" }, duration: 0.2, ease: "none" }, cue("stop", -0.1));
+      const w = cue("timeout", -0.2);
+      tl.fromTo("#re-wall", { y: -960 }, { y: 0, duration: 0.3, ease: "power4.in" }, w - 0.2);
+      tl.to("#re-old", { attr: { width: 520, stroke: "#8a8b96", fill: "#dcdde3" }, duration: 0.35, ease: E.enter }, w + 0.08);
+      show("#re-to", w + 0.3);
+      tl.to({}, { duration: 0.01 }, end - 0.01);
+      window.__timelines["replay"] = tl;
+    }
+  </script>
+</template>

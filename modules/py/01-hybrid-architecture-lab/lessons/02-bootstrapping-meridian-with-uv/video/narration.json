@@ -1,0 +1,183 @@
+{
+  "voice": "Ilyas-Speaking-English",
+  "engine": "chatterbox",
+  "language": "en",
+  "takes": 3,
+  "takeaway": "Give every request one deadline and one record, and keep the event loop free to enforce them.",
+  "scenes": [
+    {
+      "id": "clocks",
+      "lead": 0.5,
+      "tail": 0.8,
+      "lines": [
+        {
+          "text": "Our log says, this request took [three]three milliseconds.",
+          "pause": 0.4
+        },
+        {
+          "text": "The person who sent it had a [stopwatch]stopwatch.",
+          "pause": 2.3
+        },
+        {
+          "text": "[seconds]Two point eight seconds.",
+          "pause": 0.6
+        },
+        {
+          "text": "It's the [same]same request. And both clocks are [right]right.",
+          "pause": 0
+        }
+      ]
+    },
+    {
+      "id": "outside",
+      "lead": 0.4,
+      "tail": 0.7,
+      "lines": [
+        {
+          "text": "Let's play it [again]again. This is [omar]Omar, with a quick question. How many lamps came back in November?",
+          "pause": 0.45
+        },
+        {
+          "text": "The question [arrives]arrives at our server. And there, it [waits]waits.",
+          "pause": 0.8
+        },
+        {
+          "text": "The answer needs only three milliseconds. So what is it waiting [for]for?",
+          "pause": 0
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "lead": 0.4,
+      "tail": 0.7,
+      "lines": [
+        {
+          "text": "Let's go [inside]inside. This is the [eventloop]event loop. It's a single thread, and it serves [everybody]everybody.",
+          "pause": 0.6
+        },
+        {
+          "text": "It takes [turns]turns. A bit of this request, a bit of that one.",
+          "pause": 0.6
+        },
+        {
+          "text": "When a request has to [wait]wait for something, the loop just moves [on]on.",
+          "pause": 1.2
+        }
+      ]
+    },
+    {
+      "id": "block",
+      "lead": 0.4,
+      "tail": 0.9,
+      "lines": [
+        {
+          "text": "Then comes [mia]Mia. Mia's question goes to the model, through an old client, [sync]without async.",
+          "pause": 0.5
+        },
+        {
+          "text": "The loop goes in. And it [stuck]doesn't come out.",
+          "pause": 3.1
+        },
+        {
+          "text": "[free]Three seconds later, it's back. Now it gets to [omar]Omar, and only now does Omar's clock [start]start.",
+          "pause": 0.6
+        },
+        {
+          "text": "Three milliseconds. The log didn't [lie]lie. It just wasn't [there]there.",
+          "seed": 244,
+          "takes": 1,
+          "pause": 0
+        }
+      ]
+    },
+    {
+      "id": "deadline",
+      "lead": 0.4,
+      "tail": 0.8,
+      "lines": [
+        {
+          "text": "And there's something [worse]worse. Every request here travels in an [envelope]envelope.",
+          "pause": 0.4
+        },
+        {
+          "text": "With an [id]ID, one [limit]deadline, and one [record]record at the end.",
+          "pause": 0.6
+        },
+        {
+          "text": "Mia's deadline was [nine]nine tenths of a second. It [passed]passed. And nothing happened.",
+          "pause": 0.6
+        },
+        {
+          "text": "Because who watches the [clock]clock? The event loop.",
+          "pause": 0
+        }
+      ]
+    },
+    {
+      "id": "fix",
+      "lead": 0.4,
+      "tail": 0.9,
+      "lines": [
+        {
+          "text": "The fix is [one]one line.",
+          "pause": 0.5
+        },
+        {
+          "text": "This call [holds]holds the loop until the client is done.",
+          "pause": 0.5
+        },
+        {
+          "text": "And this one gives the client a [thread]thread of its own.",
+          "pause": 0.6
+        },
+        {
+          "text": "The same [result]result, the same [types]types. But now, the loop is [free]free.",
+          "pause": 0
+        }
+      ]
+    },
+    {
+      "id": "replay",
+      "lead": 0.4,
+      "tail": 1.0,
+      "lines": [
+        {
+          "text": "So, the same seconds, once [more]more.",
+          "pause": 0.4
+        },
+        {
+          "text": "Mia asks. The loop moves [on]on. Omar asks, and [omar]has an answer at once.",
+          "pause": 0.5
+        },
+        {
+          "text": "And at nine tenths of a [late]second, Mia hears that it's too late. With a [record]record, that we can look up.",
+          "pause": 0.7
+        },
+        {
+          "text": "One thing is still [running]running, and that's the old call. Python can't [stop]stop a thread. So give that client a [timeout]timeout of its own.",
+          "pause": 0
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "lead": 0.6,
+      "tail": 2.8,
+      "lines": [
+        {
+          "text": "Give every request one [deadline]deadline and one [record]record,",
+          "pause": 0.25
+        },
+        {
+          "text": "and keep the event loop [free]free to enforce them.",
+          "pause": 1.2
+        },
+        {
+          "text": "[next]Next, we make one client for every model.",
+          "pause": 0
+        }
+      ]
+    }
+  ]
+}

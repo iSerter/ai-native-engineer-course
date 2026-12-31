@@ -1,6 +1,6 @@
 # Task 6: Videos
 
-**Status:** Not started. Phase 2. The first one is made in the [pilot module](./01-pilot-module.md).
+**Status:** Phase 2. The first one is made in the [pilot module](./01-pilot-module.md). The two films for `py/01` have a review voice from the existing clone, and wait for Ilyas's approval. Still to do: the clearer voice, music, effects and render.
 
 ## Goal
 
@@ -11,9 +11,10 @@ One 1–5 minute explainer per lesson, uploaded to YouTube. The three courses ne
 - [x] **Voice:** Ilyas's cloned voice, `Ilyas-Speaking-English`, from local Voicebox. `pnpm video:voice` reads the script from `video/narration.json`, looks the voice up by name and keeps the best of several takes of each line.
 - [ ] **A clearer voice clone.** The current one comes from one short sample. Ilyas will record a longer one. Then regenerate the pilot video's voice and render it again before it is published.
 - [x] **Music and sound effects:** Both, from local Stable Audio 3 with `pnpm video:music`, planned in `video/sound.json`. A quiet bed that ducks under the voice, and effects only where something visible causes them. Commercial use needs registration with Stability AI first.
+- [ ] **Local settings in `.env`:** the video tools read `STABLE_AUDIO_DIR` (needed for `pnpm video:music`, and not set yet), `VOICEBOX_URL` and `WHISPER_MODEL` (both optional) from the environment only. Add a committed `.env.example`, let the tools load `.env`, and fill in the real paths. `.env` is already in `.gitignore`.
 - [ ] **Backup:** choose where rendered videos and `video/assets/audio/` are kept, since neither is in git.
 - [ ] **YouTube:** channel, playlists (one per course), title format and thumbnail template.
-- [ ] **Lab videos:** motion graphics suit concepts. Labs may work better as code walkthroughs or screen recordings.
+- [x] **Lab videos:** a film about the idea, with one or two short pieces of the lab's real code. The step-by-step work stays in the tutorial. Decided with the films for `py/01`.
 
 ## Order
 

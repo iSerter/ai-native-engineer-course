@@ -1,0 +1,197 @@
+{
+  "voice": "Ilyas-Speaking-English",
+  "engine": "chatterbox",
+  "language": "en",
+  "takes": 3,
+  "takeaway": "Let the model read the question, and let code count the answer.",
+  "scenes": [
+    {
+      "id": "two",
+      "lead": 0.6,
+      "tail": 0.7,
+      "lines": [
+        {
+          "text": "Same question. Same data. Same model.",
+          "pause": 0.35
+        },
+        {
+          "text": "[first]Two thousand, three hundred and seventy-three dollars.",
+          "pause": 0.45
+        },
+        {
+          "text": "[second]Two thousand, two hundred and twenty-four.",
+          "pause": 0.6
+        },
+        {
+          "text": "One of them is [wrong]wrong. And both sound completely [sure]sure.",
+          "pause": 0
+        }
+      ]
+    },
+    {
+      "id": "floor",
+      "lead": 0.5,
+      "tail": 0.9,
+      "lines": [
+        {
+          "text": "We asked how much money we [refunded]refunded, for lamps that came back in November.",
+          "pause": 0.5
+        },
+        {
+          "text": "So this is the [shop]shop. Two hundred and forty [orders]orders, and each one is a lamp.",
+          "pause": 0.7
+        },
+        {
+          "text": "Our notebook puts [all]all of them into one prompt, and lets the model [add]add them up.",
+          "pause": 0.6
+        },
+        {
+          "text": "We tried it [times]twenty-five times. Twice, a [missing]lamp was missing.",
+          "pause": 0.6
+        },
+        {
+          "text": "Which [which]one? The answer doesn't say.",
+          "pause": 0
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "lead": 0.4,
+      "tail": 0.8,
+      "lines": [
+        {
+          "text": "Look at the [question]question again. It has two parts.",
+          "pause": 0.5
+        },
+        {
+          "text": "[what]What do we want to know? That takes [language]language.",
+          "pause": 0.5
+        },
+        {
+          "text": "[how]How much is it? That takes [counting]counting.",
+          "pause": 0.6
+        },
+        {
+          "text": "The notebook gave [both]both parts to the model.",
+          "pause": 0
+        }
+      ]
+    },
+    {
+      "id": "form",
+      "lead": 0.4,
+      "tail": 1.0,
+      "lines": [
+        {
+          "text": "So now, the model only gets a [form]form. In Python, that's a small [class]Pydantic class.",
+          "pause": 0.6
+        },
+        {
+          "text": "The model reads the question, and fills it in. [measure]Refunds. [month]November.",
+          "pause": 0.7
+        },
+        {
+          "text": "And where does it write the [number]number?",
+          "pause": 0.8
+        },
+        {
+          "text": "[nowhere]Nowhere. There is no field for it.",
+          "pause": 0.5
+        },
+        {
+          "text": "It can't add up [wrong]wrong, because it can't add up.",
+          "pause": 0
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "lead": 0.5,
+      "tail": 1.1,
+      "lines": [
+        {
+          "text": "Now [code]code walks the floor. Did this lamp come [back]back? In [november]November?",
+          "pause": 0.4
+        },
+        {
+          "text": "Then the light goes [on]on.",
+          "pause": 3.4
+        },
+        {
+          "text": "[lamps]Twenty-two lamps. [total]Two thousand, three hundred and seventy-three dollars.",
+          "pause": 0.7
+        },
+        {
+          "text": "And every light is an [order]order that you can look up.",
+          "pause": 0.8
+        },
+        {
+          "text": "[three]Three of them cost a hundred and forty-nine dollars. The notebook missed [one]one of these.",
+          "pause": 0.5
+        },
+        {
+          "text": "Nobody can say which. [never]It never told us what it counted.",
+          "pause": 0
+        }
+      ]
+    },
+    {
+      "id": "misread",
+      "lead": 0.4,
+      "tail": 0.9,
+      "lines": [
+        {
+          "text": "Can the model still [misread]misread a question? Yes, it can.",
+          "pause": 0.6
+        },
+        {
+          "text": "Say it writes [october]October. Then other lamps light up, and we get a [other]wrong number.",
+          "pause": 0.6
+        },
+        {
+          "text": "But code also writes [read]how the question was read. So you can [see]see it.",
+          "pause": 0.6
+        },
+        {
+          "text": "A wrong sum was [hidden]hidden. A wrong reading [isnt]isn't.",
+          "pause": 0
+        }
+      ]
+    },
+    {
+      "id": "runs",
+      "lead": 0.4,
+      "tail": 0.9,
+      "lines": [
+        {
+          "text": "So we asked again. Three questions, [ten]ten times each. All thirty queries were [right]right.",
+          "pause": 0.6
+        },
+        {
+          "text": "That's no [proof]proof that it always works. But it's also [faster]faster.",
+          "pause": 0.5
+        },
+        {
+          "text": "For one question, the notebook needed [slow]fourteen seconds. Filling in the form takes [quick]less than one.",
+          "pause": 0
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "lead": 0.6,
+      "tail": 2.8,
+      "lines": [
+        {
+          "text": "Let the model [read]read the question, and let code [count]count the answer.",
+          "pause": 1.4
+        },
+        {
+          "text": "[next]Next, the model has a slow day.",
+          "pause": 0
+        }
+      ]
+    }
+  ]
+}
